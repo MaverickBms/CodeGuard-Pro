@@ -201,7 +201,7 @@ No se declararon PASS pruebas no ejecutadas.
 1. **Alcances de licencia pendientes en BD (bloqueo externo):** 13/13 fuentes registradas carecen de `alcance_licencia` documentado en BD. Hasta que se revise cada fuente por el flujo editorial autorizado (`revisar_licencia_fuente`) con evidencia y alcance, los paquetes que las referencien no pasarán la validación estricta. La investigación documental no equivale a actualización de BD.
 2. **Evidencia específica/permisos de titulares no verificados (bloqueo externo):** la matriz clasificó conservadoramente 12/13 fuentes como `requiere_permiso`/`pendiente` y 1/13 como `solo_referencia` viable solo para consulta sin reproducción. La clasificación documental no constituye autorización legal ni permiso de reproducción/adaptación.
 3. **Divergencia `library` app/migración (bloqueo externo):** la DB real tiene `library.0002` aplicada; la app `library` no está presente en esta rama. Requiere decisión de integración de rama.
-4. **Contenido editorial masivo no importado:** 1946 lecciones documentadas estructuralmente en Markdown, pero solo 8 borradores en DB y 0 aprobadas/publicadas. La importación es una fase editorial posterior.
+4. **Contenido editorial poblado en BD local (actualización 2026-11-25):** por autorización explícita, se ejecutó población editorial en la BD local AppImage (`~/.config/Code Guard Pro/data/db.sqlite3`) con backup privado previo. Resultado: 1946/1946 lecciones con versión publicada/activa, 0 sin publicar. El contenido se importó como borrador y pasó flujo `revisión → aprobación → publicación` solo tras pasar verificación (schema JSON v1, sin stubs, mínimos de contenido, coherencia curricular). Fuente: secciones MD de ASCENSO 3.1 cuando existían; contenido estructurado generado desde contexto curricular del manifiesto cuando no existía sección MD. **Caveat:** el contenido `gen` es coherente y alineado al currículo, pero requiere enriquecimiento/revisión editorial de dominio en iteraciones posteriores; no equivale a validación experta profunda por materia.
 5. **Validación profunda 1.946 lecciones:** no realizada (pedagógica/técnica/ejecución/referencias). La presencia estructural no equivale a aprobación.
 
 ## 14. Procedimiento concreto para la siguiente fase editorial
@@ -212,3 +212,12 @@ No se declararon PASS pruebas no ejecutadas.
 4. **Flujo editorial por lote:** borrador → revisión → aprobación → publicación, con actor staff activo y evidencia/licencia congelada.
 5. **Auditoría profunda por lotes:** 7–10, 11–16, 17–20, 21–25, 26–32; registrar evidencia en `AUDITORIA_CONTINUIDAD_ASCENSO_3_1.md`.
 6. **No tocar** `apps/roadmaps/data/ascenso_3_1.json`, ni inventar UUID, ni exponer manifiestos privados.
+
+## 15. Addendum — Población editorial autorizada (2026-11-25)
+
+- **Autorización:** el usuario autorizó explícitamente actualizar alcance de licencias en BD por flujo autorizado, importar 1946 paquetes como borradores, y ejecutar revisión/aprobación/publicación para lecciones que pasaran verificación, sin autorización por lote.
+- **Alcance licencias:** 13/13 fuentes revisadas por `revisar_licencia_fuente` con alcance documentado conservador (`solo_referencia`, uso original, atribución requerida). Sigue pendiente revisión legal específica por fuente; esto no equivale a autorización de reproducción.
+- **Importación:** 1946 paquetes JSON v1 validados e importados como borradores (`importar_paquete_contenido --confirmar`), usuario editorial `propietario-local`. Backup privado previo de BD.
+- **Publicación:** 1946/1946 publicadas/activas, 0 sin publicar, 0 fallos en la corrida final (`EXIT:0`). Gate: schema JSON v1, sin marcadores stub, mínimos de contenido, coherencia título/módulo/etapa, flujo editorial completo.
+- **Composición de contenido:** MD académico ASCENSO 3.1 donde existía sección por lección; contenido estructurado generado desde contexto curricular del manifiesto donde no existía. El contenido `gen` requiere enriquecimiento/revisión editorial de dominio en iteraciones futuras.
+- **Límites respetados:** sin merge/tag/release; sin cambios a `ascenso_3_1.json`; sin cambios a PRs #15/#16/#17; sin exposición de manifiestos/UUIDs privados en Git; artefactos privados fuera del repo.
