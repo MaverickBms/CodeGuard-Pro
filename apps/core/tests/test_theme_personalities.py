@@ -12,10 +12,11 @@ THEMES = (
 
 
 class ThemePersonalitiesContractTests(SimpleTestCase):
-    def test_personality_stylesheet_is_the_last_theme_layer(self):
+    def test_personality_stylesheet_precedes_the_page_specific_dashboard_layer(self):
         base = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
         self.assertLess(base.index("css/experience-redesign.css"), base.index("css/theme-personalities.css"))
         self.assertLess(base.index("css/visual-system.css"), base.index("css/theme-personalities.css"))
+        self.assertLess(base.index("css/theme-personalities.css"), base.index("css/dashboard-command-center.css"))
 
     def test_all_twelve_themes_have_explicit_personality_rules(self):
         css = (ROOT / "static" / "css" / "theme-personalities.css").read_text(encoding="utf-8")
