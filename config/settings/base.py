@@ -68,7 +68,9 @@ INSTALLED_APPS = [
     "apps.tutoring",
     "apps.gamification",
     "apps.challenges",
-    "apps.library",
+    "apps.labs",
+    "apps.vigencia",
+    "apps.ethics",    "apps.library",
 ]
 
 MIDDLEWARE = [

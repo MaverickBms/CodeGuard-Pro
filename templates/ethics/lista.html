@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ética, términos y legalidad — CodeGuard Pro{% endblock %}
+{% block page_title %}Ética, términos y legalidad{% endblock %}
+{% block page_subtitle %}Uso responsable, condiciones de uso, privacidad local y aviso legal{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/roadmaps.css' %}">{% endblock %}
+{% block content %}
+<section class="glass-card cg-card" style="margin-bottom:1rem;">
+  <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:flex-start;">
+    <div>
+      <h2 style="margin-top:0;"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Ética, términos y legalidad</h2>
+      <p class="muted" style="margin-bottom:0;">Este documento reúne las guías de uso responsable, los términos y condiciones, la privacidad local y la información legal aplicable a CodeGuard Pro 1.0.0.</p>
+    </div>
+    <div>
+      {% if aceptacion %}
+        <span class="cg-badge cg-badge-ok"><i class="fa-solid fa-circle-check me-1"></i>Aceptada v{{ aceptacion.version_guia }}</span>
+      {% else %}
+        <span class="cg-badge" style="background:rgba(245,158,11,.15); color:#f59e0b;">Pendiente de aceptación</span>
+      {% endif %}
+    </div>
+  </div>
+  <nav aria-label="Índice legal" style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+    <a class="btn btn-secondary cg-btn" href="#etica">Ética</a>
+    <a class="btn btn-secondary cg-btn" href="#terminos">Términos</a>
+    <a class="btn btn-secondary cg-btn" href="#privacidad">Privacidad</a>
+    <a class="btn btn-secondary cg-btn" href="#licencia">Licencia</a>
+    <a class="btn btn-secondary cg-btn" href="#aviso-legal">Aviso legal</a>
+    <a class="btn btn-secondary cg-btn" href="#aceptacion">Aceptación</a>
+  </nav>
+</section>
+
+<section class="glass-card cg-card" id="etica" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">1. Guía ética y uso responsable</h3>
+  <p class="muted">CodeGuard Pro es un entorno local de aprendizaje. El contenido técnico y de seguridad debe usarse solo con fines educativos, legales y autorizados.</p>
+  <div style="display:grid; gap:.75rem;">
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">1.1 Autorización y legalidad</h4>
+      <p class="muted" style="margin:0;">No realices pruebas, escaneos, explotación ni acceso a sistemas, redes, cuentas o datos sin autorización explícita y documentada. Aplica lo aprendido solo en entornos propios, laboratorios controlados o con permiso formal.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">1.2 Aislamiento de laboratorios</h4>
+      <p class="muted" style="margin:0;">Usa máquinas virtuales, redes aisladas y snapshots para prácticas de seguridad. CodeGuard Pro 1.0.0 no proporciona sandbox ni ejecuta código remoto; las prácticas se realizan en tu entorno local bajo tu control y responsabilidad.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">1.3 Privacidad y manejo de datos</h4>
+      <p class="muted" style="margin:0;">No expongas credenciales, datos personales, tokens ni información confidencial en capturas, logs, repositorios o reportes. Minimiza datos y anonimiza evidencias cuando sea necesario.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">1.4 Divulgación responsable</h4>
+      <p class="muted" style="margin:0;">Si identificas una vulnerabilidad real, no la explotes ni la publiques sin coordinación. Sigue un proceso de divulgación responsable y respeta las políticas del propietario del sistema.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">1.5 Impacto profesional</h4>
+      <p class="muted" style="margin:0;">Evalúa el impacto de tus acciones. Prioriza confidencialidad, integridad y disponibilidad. Documenta hallazgos con evidencia, alcance y recomendaciones claras.</p>
+    </div>
+  </div>
+</section>
+
+<section class="glass-card cg-card" id="terminos" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">2. Términos y condiciones de uso</h3>
+  <div style="display:grid; gap:.75rem;">
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">2.1 Aceptación</h4>
+      <p class="muted" style="margin:0;">Al usar CodeGuard Pro, aceptas estos términos, la guía ética y el aviso legal. Si no estás de acuerdo, no debes usar la aplicación para prácticas o contenidos sujetos a estas condiciones.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">2.2 Propósito educativo</h4>
+      <p class="muted" style="margin:0;">CodeGuard Pro se proporciona con fines de aprendizaje, formación técnica y práctica local. No constituye asesoría legal, asesoría profesional certificada, ni autorización para realizar pruebas sobre sistemas de terceros.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">2.3 Uso aceptable</h4>
+      <p class="muted" style="margin:0;">Te comprometes a usar la aplicación de forma legal, ética y autorizada. Está prohibido usar el contenido o las funcionalidades para actividades ilícitas, acceso no autorizado, daño a sistemas, evasión de controles, fraude, acoso o cualquier conducta que vulnere derechos de terceros.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">2.4 Responsabilidad del usuario</h4>
+      <p class="muted" style="margin:0;">Eres responsable de tu entorno local, de los datos que importas, de las prácticas que realizas y de verificar que cuentas con permisos y base legal suficiente antes de aplicar técnicas de seguridad.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">2.5 Contenido y terceros</h4>
+      <p class="muted" style="margin:0;">El currículo puede incluir referencias a fuentes externas. Dichas fuentes conservan sus propias licencias y condiciones. La presencia de una referencia no implica afiliación, respaldo ni derecho de reutilización más allá de lo permitido por la licencia correspondiente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="glass-card cg-card" id="privacidad" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">3. Privacidad y tratamiento local de datos</h3>
+  <div style="display:grid; gap:.75rem;">
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">3.1 Almacenamiento local</h4>
+      <p class="muted" style="margin:0;">CodeGuard Pro almacena datos de uso, progreso, aceptaciones, biblioteca y configuración en el directorio de datos local del usuario. No se requiere cuenta en la nube para el funcionamiento normal de la aplicación.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">3.2 Sin telemetría por defecto</h4>
+      <p class="muted" style="margin:0;">El diseño de 1.0.0 es local-first. La aplicación no transmite tu progreso, documentos o contenido académico a servidores externos como parte de su funcionamiento normal. Cualquier acción que implique red externa debe ser entendida y controlada por el usuario.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">3.3 Copias y eliminación</h4>
+      <p class="muted" style="margin:0;">Puedes crear backups locales desde la aplicación. La eliminación de datos locales depende de la gestión de tu perfil/directorio de datos y backups. Conserva copias solo cuando sea necesario y protege la información sensible.</p>
+    </div>
+  </div>
+</section>
+
+<section class="glass-card cg-card" id="licencia" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">4. Licencia de software</h3>
+  <p class="muted">CodeGuard Pro se distribuye bajo la licencia MIT, salvo indicación contraria en archivos específicos.</p>
+  <pre style="white-space:pre-wrap; word-break:break-word; padding:1rem; border-radius:.75rem; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.08); font-size:.85rem; line-height:1.5; margin:0;">MIT License
+
+Copyright (c) 2026 CodeGuard Pro Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</section>
+
+<section class="glass-card cg-card" id="aviso-legal" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">5. Aviso legal y limitación de responsabilidad</h3>
+  <div style="display:grid; gap:.75rem;">
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">5.1 Sin garantía</h4>
+      <p class="muted" style="margin:0;">El software se proporciona “tal cual”, sin garantías de ningún tipo, expresas o implícitas, incluyendo pero no limitado a comerciabilidad, idoneidad para un propósito particular y no infracción, en la medida permitida por la ley aplicable.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">5.2 Limitación de responsabilidad</h4>
+      <p class="muted" style="margin:0;">En ningún caso los autores o titulares del copyright serán responsables por reclamaciones, daños u otras responsabilidades, ya sea en una acción contractual, extracontractual u otra, derivadas de o en conexión con el software o su uso.</p>
+    </div>
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(255,255,255,.04);">
+      <h4 style="margin:0 0 .35rem;">5.3 Alcance de 1.0.0</h4>
+      <p class="muted" style="margin:0;">Competencias, laboratorios, evaluaciones y contenidos son herramientas de aprendizaje local. No sustituyen asesoría legal, autorización formal, entornos de producción, auditorías profesionales ni certificaciones externas. No hay sandbox ni ejecución remota de código por parte de CodeGuard Pro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="glass-card cg-card" id="aceptacion" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">6. Aceptación explícita</h3>
+  {% if aceptacion %}
+    <div style="padding:1rem; border-radius:.75rem; background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.2);">
+      <strong><i class="fa-solid fa-circle-check me-1"></i> Aceptación registrada</strong>
+      <p class="muted" style="margin:.5rem 0 0;">Versión {{ aceptacion.version_guia }} aceptada el {{ aceptacion.aceptado_en|date:"Y-m-d H:i" }}. El registro se conserva localmente en tu perfil.</p>
+    </div>
+  {% else %}
+    <p class="muted">Debes aceptar explícitamente estas guías, términos y condiciones antes de usar contenidos de seguridad en prácticas avanzadas. El registro se guarda localmente.</p>
+    <form method="post" action="{% url 'ethics:aceptar' %}" style="display:grid; gap:.75rem; max-width:720px;">
+      {% csrf_token %}
+      <label style="display:flex; gap:.6rem; align-items:flex-start;">
+        <input type="checkbox" name="acepto" value="1" required style="margin-top:.25rem;">
+        <span>He leído y acepto la guía ética, los términos y condiciones, la política de privacidad local y el aviso legal de CodeGuard Pro (versión {{ version_guia }}). Me comprometo a usar el contenido de forma legal, autorizada y responsable.</span>
+      </label>
+      <div><button class="btn btn-primary cg-btn cg-btn-primary" type="submit">Registrar aceptación</button></div>
+    </form>
+  {% endif %}
+</section>
+
+{% if historial %}
+<section class="glass-card cg-card">
+  <h3 style="margin-top:0;">Historial local de aceptaciones</h3>
+  <ul style="margin:0; padding-left:1.2rem;">
+    {% for h in historial %}
+      <li>Versión {{ h.version_guia }} — {{ h.aceptado_en|date:"Y-m-d H:i" }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

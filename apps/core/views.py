@@ -129,10 +129,10 @@ def panel(request):
                 },
                 {
                     "titulo": "Competencias",
-                    "descripcion": "Registro de competencias, niveles y criterios.",
+                    "descripcion": "Desafíos, competencias practicadas y resultados locales.",
                     "url": "competencies:lista",
                     "icono": "🏅",
-                    "implementado": False,
+                    "implementado": True,
                 },
                 {
                     "titulo": "Biblioteca documental",
@@ -164,10 +164,10 @@ def panel(request):
                 },
                 {
                     "titulo": "Laboratorios",
-                    "descripcion": "Guías, pasos y registro de resultados.",
+                    "descripcion": "Lecciones y actividades de laboratorio con seguimiento local.",
                     "url": "labs:lista",
                     "icono": "🧪",
-                    "implementado": False,
+                    "implementado": True,
                 },
                 {
                     "titulo": "Administración y backups",
@@ -178,17 +178,17 @@ def panel(request):
                 },
                 {
                     "titulo": "Vigencia y revisión",
-                    "descripcion": "Estado de vigencia y revisión manual de contenidos.",
+                    "descripcion": "Estado de vigencia, revisión de fuentes y contenido publicado.",
                     "url": "vigencia:lista",
                     "icono": "📅",
-                    "implementado": False,
+                    "implementado": True,
                 },
                 {
                     "titulo": "Ética y seguridad del aprendizaje",
-                    "descripcion": "Advertencias, aceptación explícita y guías de uso ético.",
+                    "descripcion": "Guías éticas, términos, privacidad local, licencia y aceptación explícita.",
                     "url": "ethics:lista",
                     "icono": "⚖️",
-                    "implementado": False,
+                    "implementado": True,
                 },
             ],
             "user": usuario,

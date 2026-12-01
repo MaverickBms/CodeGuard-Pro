@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ leccion.titulo }} — Laboratorio{% endblock %}
+{% block page_title %}{{ leccion.titulo }}{% endblock %}
+{% block page_subtitle %}Laboratorio · Etapa {{ leccion.modulo.etapa.numero }} · Módulo {{ leccion.modulo.numero }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/roadmaps.css' %}">{% endblock %}
+{% block content %}
+<section class="glass-card cg-card" style="margin-bottom:1rem;">
+  <a href="{% url 'labs:lista' %}" class="muted" style="text-decoration:none;"><i class="fa-solid fa-arrow-left me-1"></i>Volver a Laboratorios</a>
+  <h2 style="margin:.75rem 0 .25rem;">{{ leccion.titulo }}</h2>
+  <p class="muted" style="margin:0 0 .75rem;">{{ leccion.descripcion|default:"Laboratorio del currículo ASCENSO." }}</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.75rem;">
+    <span class="cg-badge">Etapa {{ leccion.modulo.etapa.numero }} — {{ leccion.modulo.etapa.titulo }}</span>
+    <span class="cg-badge">Módulo {{ leccion.modulo.numero }} — {{ leccion.modulo.titulo }}</span>
+    {% if progreso %}
+      {% if progreso.estado == "completado" %}<span class="cg-badge cg-badge-ok">Completado</span>
+      {% elif progreso.estado == "en_progreso" %}<span class="cg-badge">En progreso</span>
+      {% elif progreso.estado == "bloqueado" %}<span class="cg-badge">Bloqueado</span>
+      {% else %}<span class="cg-badge">No iniciado</span>{% endif %}
+    {% else %}
+      <span class="cg-badge">No iniciado</span>
+    {% endif %}
+  </div>
+  <div class="cg-callout" style="padding:.75rem 1rem; border-radius:.75rem; background:rgba(255,255,255,.04); margin-bottom:1rem;">
+    <strong><i class="fa-solid fa-circle-info me-1"></i> Nota:</strong> Este laboratorio se realiza en tu entorno local. CodeGuard Pro no ejecuta código ni proporciona sandbox.
+  </div>
+  <a class="btn btn-primary cg-btn cg-btn-primary" href="{% url 'roadmaps:leccion_detalle' leccion.pk %}">
+    <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Abrir lección del laboratorio
+  </a>
+</section>
+{% endblock %}

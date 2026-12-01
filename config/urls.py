@@ -13,6 +13,10 @@ urlpatterns = [
     path("tutoria/", include("apps.tutoring.urls")),
     path("gamificacion/", include("apps.gamification.urls")),
     path("biblioteca/", include("apps.library.urls")),
+    path("competencias/", include("apps.challenges.urls", namespace="competencies")),
+    path("laboratorios/", include("apps.labs.urls", namespace="labs")),
+    path("vigencia/", include("apps.vigencia.urls", namespace="vigencia")),
+    path("etica/", include("apps.ethics.urls", namespace="ethics")),
     path("", include("apps.core.urls")),
 ]
 

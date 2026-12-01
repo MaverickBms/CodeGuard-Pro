@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ desafio.nombre }} — Competencias{% endblock %}
+{% block page_title %}{{ desafio.nombre }}{% endblock %}
+{% block page_subtitle %}{{ desafio.get_tipo_display }} · {{ desafio.get_dificultad_display }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/roadmaps.css' %}">{% endblock %}
+{% block content %}
+<section class="glass-card cg-card" style="margin-bottom:1rem;">
+  <a href="{% url 'competencies:lista' %}" class="muted" style="text-decoration:none;"><i class="fa-solid fa-arrow-left me-1"></i>Volver a Competencias</a>
+  <h2 style="margin:.75rem 0 .25rem;">{{ desafio.nombre }}</h2>
+  <p class="muted" style="margin:0 0 .75rem;">{{ desafio.descripcion|default:"Sin descripción." }}</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+    <span class="cg-badge">Competencia: {{ desafio.competencia }}</span>
+    <span class="cg-badge">{{ desafio.get_tipo_display }}</span>
+    <span class="cg-badge">{{ desafio.get_dificultad_display }}</span>
+    {% if desafio.etapa %}<span class="cg-badge">Etapa {{ desafio.etapa.numero }} — {{ desafio.etapa.titulo }}</span>{% endif %}
+    {% if desafio.modulo %}<span class="cg-badge">Módulo {{ desafio.modulo.numero }} — {{ desafio.modulo.titulo }}</span>{% endif %}
+  </div>
+  <p class="muted" style="margin:.75rem 0 0; font-size:.9rem;">Este desafío practica una competencia; no sustituye exámenes formales de etapa.</p>
+</section>
+
+<section class="glass-card cg-card" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">Tu progreso</h3>
+  <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+    <div><strong>{{ stats.intentos|default:0 }}</strong> <span class="muted">intentos</span></div>
+    <div><strong>{{ stats.completados|default:0 }}</strong> <span class="muted">completados</span></div>
+    <div><strong>{% if stats.promedio != None %}{{ stats.promedio|floatformat:0 }}%{% else %}—{% endif %}</strong> <span class="muted">promedio</span></div>
+  </div>
+</section>
+
+<section class="glass-card cg-card" style="margin-bottom:1rem;">
+  <h3 style="margin-top:0;">Registrar resultado</h3>
+  <form method="post" action="{% url 'competencies:registrar_resultado' desafio.pk %}" style="display:grid; gap:.75rem; max-width:520px;">
+    {% csrf_token %}
+    <div>
+      <label for="puntuacion" class="form-label">Puntuación (0–100, opcional)</label>
+      <input class="form-control" type="number" id="puntuacion" name="puntuacion" min="0" max="100" step="1">
+    </div>
+    <div>
+      <label for="tiempo_segundos" class="form-label">Tiempo (segundos, opcional)</label>
+      <input class="form-control" type="number" id="tiempo_segundos" name="tiempo_segundos" min="0" step="1">
+    </div>
+    <div style="display:flex; gap:.5rem; align-items:center;">
+      <input type="checkbox" id="completado" name="completado">
+      <label for="completado">Marcar como completado</label>
+    </div>
+    <div>
+      <label for="retroalimentacion" class="form-label">Notas / retroalimentación (opcional)</label>
+      <textarea class="form-control" id="retroalimentacion" name="retroalimentacion" rows="3" maxlength="1000"></textarea>
+    </div>
+    <div><button class="btn btn-primary cg-btn cg-btn-primary" type="submit">Guardar resultado</button></div>
+  </form>
+</section>
+
+<section class="glass-card cg-card">
+  <h3 style="margin-top:0;">Historial reciente</h3>
+  {% if resultados %}
+  <div style="overflow-x:auto;">
+    <table class="table" style="width:100%; margin:0;">
+      <thead><tr><th>Fecha</th><th>Puntuación</th><th>Estado</th><th>Tiempo</th><th>Notas</th></tr></thead>
+      <tbody>
+        {% for r in resultados %}
+        <tr>
+          <td>{{ r.creado_en|date:"Y-m-d H:i" }}</td>
+          <td>{% if r.puntuacion != None %}{{ r.puntuacion }}%{% else %}—{% endif %}</td>
+          <td>{% if r.completado %}<span class="cg-badge cg-badge-ok">Completado</span>{% else %}<span class="cg-badge">Intento</span>{% endif %}</td>
+          <td>{% if r.tiempo_segundos != None %}{{ r.tiempo_segundos }} s{% else %}—{% endif %}</td>
+          <td>{{ r.retroalimentacion|default:"—"|truncatechars:80 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted" style="margin:0;">Aún no registras resultados para este desafío.</p>
+  {% endif %}
+</section>
+{% endblock %}

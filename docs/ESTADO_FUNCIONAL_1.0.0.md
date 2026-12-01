@@ -28,10 +28,10 @@ funcionalidad terminada.
 | Instalación Linux | Completa (host de auditoría) | AppImage, servidor PyInstaller y cierre limpio | FUSE bloqueado en este host; se usó extracción |
 | Instalación Windows | Parcial | CI de NSIS/portable, instalación y persistencia | Falta hardware Windows físico |
 | macOS / ARM64 | No disponible | — | Fuera de alcance; no se declara soporte |
-| Laboratorios | No disponible | Elemento deshabilitado con aviso | No hay sandbox |
-| Competencias | No disponible | Elemento deshabilitado con aviso | Fuera del alcance 1.0.0 |
-| Vigencia | No disponible | Elemento deshabilitado con aviso | Fuera del alcance 1.0.0 |
-| Ética | No disponible | Elemento deshabilitado con aviso | Fuera del alcance 1.0.0 |
+| Laboratorios | Completa (alcance 1.0.0) | Lista/detalle de lecciones de laboratorio del currículo, filtros y acceso a lección con seguimiento local | Sin sandbox ni ejecución de código |
+| Competencias | Completa (alcance 1.0.0) | Catálogo de desafíos, detalle, registro de resultados e historial local; alta staff | No sustituye exámenes formales; sin ejecución remota |
+| Vigencia | Completa (alcance 1.0.0) | Panel de estado editorial/fuentes, alertas de atención, filtros y paginación | Revisión/licencia sigue siendo manual y documentada |
+| Ética | Completa (alcance 1.0.0) | Guías de uso responsable, aceptación explícita e historial local | No constituye asesoría legal; registro local |
 
 ## 2. Recorrido inicial real
 
