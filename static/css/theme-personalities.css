@@ -141,7 +141,7 @@ html[data-theme="dark"] {
   --cg-theme-radius:13px; --cg-theme-control-radius:8px;
   --cg-theme-heading-weight:700; --cg-theme-heading-tracking:-.035em;
   --cg-theme-hero:linear-gradient(120deg,#21102c,#542b5b 60%,#854f6c);
-  --cg-theme-hero-border:#a37aa455; --cg-theme-nav-radius:8px;
+  --cg-theme-hero-border:1px solid #a37aa455; --cg-theme-nav-radius:8px;
 }
 /* 03 — Alto contraste: negro absoluto, amarillo de señal y geometría directa. */
 html[data-theme="high-contrast"] {
@@ -234,7 +234,7 @@ html[data-theme="warrior"] {
   --cg-theme-radius:8px; --cg-theme-control-radius:5px;
   --cg-theme-heading-weight:900; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.055em;
   --cg-theme-hero:linear-gradient(120deg,#24251f,#5c492a);
-  --cg-theme-hero-border:#b68b4a55; --cg-theme-nav-radius:5px;
+  --cg-theme-hero-border:1px solid #b68b4a55; --cg-theme-nav-radius:5px;
 }
 html[data-theme="warrior"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-bottom:3px solid #705936}
 /* 09 — Mago: biblioteca arcana, lavanda y tipografía elegante. */
