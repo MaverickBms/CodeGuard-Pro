@@ -44,3 +44,22 @@ class ThemeTechniquesStylesheetTests(SimpleTestCase):
     def test_no_external_assets_are_referenced(self):
         self.assertNotIn("https://", self.stylesheet)
         self.assertNotIn("http://", self.stylesheet)
+
+
+    def test_lesson_content_precedes_compact_table_of_contents(self):
+        self.assertIn(".cg-lesson-main { grid-column:1; grid-row:1;", self.stylesheet)
+        self.assertIn(".cg-lesson-toc {\n  grid-column:2; grid-row:1;", self.stylesheet)
+        self.assertIn("@media(max-width:1100px)", self.stylesheet)
+
+    def test_light_theme_uses_warm_neutral_palette(self):
+        self.assertIn("--cg-bg:#F3EFE8", self.stylesheet)
+        self.assertIn("--cg-surface:#FFFCF7", self.stylesheet)
+        self.assertIn("--cg-primary:#98564D", self.stylesheet)
+        self.assertIn("--cg-theme-hero:linear-gradient(120deg,#34443D", self.stylesheet)
+
+    def test_theme_bootstrap_runs_before_stylesheets(self):
+        self.assertLess(
+            self.base_template.index("js/theme-bootstrap.js"),
+            self.base_template.index("css/bootstrap.min.css"),
+        )
+        self.assertNotIn('<body data-theme="light">', self.base_template)
