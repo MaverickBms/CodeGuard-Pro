@@ -97,7 +97,7 @@ class LeccionDetalleViewTests(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<h3>Objetivos de aprendizaje</h3>", html=True)
-        self.assertContains(response, "<ul>", html=True)
+        self.assertContains(response, "<li>Identificar una variable.</li>", html=True)
         self.assertContains(response, "<strong>Concepto clave:</strong>", html=True)
         self.assertNotContains(response, "### Objetivos de aprendizaje")
 
