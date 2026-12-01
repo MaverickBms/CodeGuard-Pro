@@ -57,8 +57,8 @@ jobs:
       - name: Run Django test suite
         run: |
           python manage.py test \
-            apps.core apps.accounts apps.audit apps.roadmaps \
-            apps.tutoring apps.gamification apps.challenges \
+            apps.core.tests apps.accounts.tests apps.audit.tests apps.roadmaps.tests \
+            apps.tutoring.tests apps.gamification.tests apps.challenges.tests \
             --settings=config.settings.development
 
   electron:
