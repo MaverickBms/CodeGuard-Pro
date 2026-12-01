@@ -11,13 +11,14 @@ ASSETS = ROOT / "static" / "images" / "experience"
 
 
 class ExperienceRedesignContractTests(SimpleTestCase):
-    def test_redesigned_stylesheet_is_loaded_after_the_theme_layers(self):
+    def test_dashboard_styles_are_loaded_after_the_theme_layers(self):
         base = (TEMPLATES / "base.html").read_text(encoding="utf-8")
         self.assertLess(base.index("css/visual-system.css"), base.index("css/experience-redesign.css"))
+        self.assertLess(base.index("css/theme-personalities.css"), base.index("css/dashboard-command-center.css"))
 
-    def test_primary_workflows_use_the_new_compositions(self):
+    def test_primary_workflows_use_their_current_compositions(self):
         expected = {
-            "core/panel.html": ("cg-dashboard-hero", "dashboard-architecture.svg", "cg-dashboard-kpis"),
+            "core/panel.html": ("cg-command-welcome", "dashboard-architecture.svg", "cg-command-metrics"),
             "roadmaps/lista.html": ("cg-roadmap-hero", "ascenso-path.svg", "cg-stage-card"),
             "roadmaps/leccion.html": ("cg-lesson-shell", "learning-studio.svg", "cg-lesson-toc"),
             "gamification/perfil.html": ("cg-gamification-hero", "learning-studio.svg", "cg-gamification-stats"),
@@ -63,3 +64,12 @@ class ExperienceRedesignContractTests(SimpleTestCase):
         self.assertIn("@media(prefers-reduced-motion:reduce)", css)
         self.assertNotIn("https://", css)
         self.assertNotIn("fonts.googleapis.com", css)
+
+    def test_command_center_has_responsive_and_reduced_motion_rules(self):
+        css = (ROOT / "static" / "css" / "dashboard-command-center.css").read_text(encoding="utf-8")
+        self.assertIn(".cg-command-welcome", css)
+        self.assertIn(".cg-command-metrics", css)
+        self.assertIn("@media(max-width:600px)", css)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", css)
+        self.assertNotIn("https://", css)
+        self.assertEqual(css.count("{"), css.count("}"))
