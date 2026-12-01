@@ -25,7 +25,7 @@ jobs:
     env:
       DJANGO_SETTINGS_MODULE: config.settings.development
       DJANGO_SECRET_KEY: ci-only-not-a-production-secret
-      CODEGUARD_DATA_DIR: ${{ runner.temp }}/codeguard-data
+      CODEGUARD_DATA_DIR: /tmp/codeguard-ci-data
     steps:
       - name: Checkout
         uses: actions/checkout@v4
