@@ -6,7 +6,7 @@
 
 El núcleo corre en tu propio equipo: un servidor **Django** local + una aplicación de escritorio **Electron**, con **SQLite**. CodeGuard es **offline-first**: no requiere Internet para abrir la aplicación, estudiar con el contenido disponible ni consultar el progreso local.
 
-El roadmap ASCENSO 3.1 (33 etapas) se instala automáticamente en el primer arranque y se verifica sin reconstruirse en los siguientes. La aplicación incluye panel, roadmap, lecciones con contenido académico estructurado, evaluaciones, evidencias, biblioteca documental de PDFs, tutoría IA local (Ollama), gamificación, base de conocimiento, espacio editorial y copias de seguridad. Consulta el plan maestro en la rama `documentation` para distinguir lo implementado de lo que sigue en progreso. El flujo editorial de conocimiento versionado (fuentes, snapshots, referencias, envío a revisión, aprobación, publicación, sustitución y retirada) está implementado mediante comandos de gestión (`crear_version_leccion`, `gestionar_version_leccion`, `registrar_fuente_conocimiento`, `revisar_licencia_fuente`). El registro local de paquetes de conocimiento y el verificador de distribución firmada (Ed25519) están implementados (`PaqueteConocimientoInstalado`, `EstadoSincronizacion`, `validate_package_archive`, `verify_signed_manifest`).
+El roadmap ASCENSO 3.1 (33 etapas) se instala automáticamente en el primer arranque y se verifica sin reconstruirse en los siguientes. La aplicación incluye panel, roadmap, lecciones con contenido académico estructurado (renderizado Markdown seguro), evaluaciones, evidencias, biblioteca documental de PDFs, tutoría IA local (Ollama), gamificación, competencias, laboratorios curriculares, base de conocimiento, espacio editorial, vigencia, ética/términos legales y copias de seguridad. Consulta el plan maestro en la rama `documentation` para distinguir lo implementado de lo que sigue en progreso. El flujo editorial de conocimiento versionado (fuentes, snapshots, referencias, envío a revisión, aprobación, publicación, sustitución y retirada) está implementado mediante comandos de gestión (`crear_version_leccion`, `gestionar_version_leccion`, `registrar_fuente_conocimiento`, `revisar_licencia_fuente`). El registro local de paquetes de conocimiento y el verificador de distribución firmada (Ed25519) están implementados (`PaqueteConocimientoInstalado`, `EstadoSincronizacion`, `validate_package_archive`, `verify_signed_manifest`).
 
 La iteración académica del 21-11-2026 añadió 8 lecciones completas del módulo 0.1 con fuentes verificables, ejercicios deterministas y videos en español, además del espacio editorial, la cobertura y la auditoría de estados. El contenido se entrega como **borrador editorial** para estudio; la aprobación y publicación son decisiones explícitas del propietario. Los videos tienen enlace y metadatos verificados, pero su **revisión pedagógica sigue pendiente** y así se muestra en la interfaz. La aceptación en hardware Windows físico sigue pendiente.
 
@@ -75,7 +75,14 @@ datos.
 - Los videos se abren en el navegador del sistema mediante un enlace HTTPS
   verificado; la lección sigue funcionando sin conexión.
 
-### 6. Biblioteca documental
+### 6. Competencias, laboratorios, vigencia y ética
+
+- **Competencias:** catálogo de desafíos locales con detalle, registro de resultados y historial. Los resultados son evidencia local, no reemplazan aprobación formal de etapas.
+- **Laboratorios:** listado/detalle de lecciones de tipo laboratorio del currículo (incluye Etapa 22 y lecciones marcadas como laboratorio), con filtros y estado de acceso/progreso. No hay sandbox ni ejecución remota de código.
+- **Vigencia:** panel de estado editorial/fuentes con alertas, filtros y paginación sobre contenido activo, versiones y fuentes de conocimiento.
+- **Ética:** guía de uso responsable, términos y condiciones, privacidad local, licencia MIT, aviso legal y aceptación explícita local versionada.
+
+### 7. Biblioteca documental
 
 - Importación de PDFs con validación de extensión, firma `%PDF-`, tamaño
   máximo de 50 MB y SHA-256; los duplicados se rechazan.
@@ -86,7 +93,7 @@ datos.
 - Los PDFs se guardan en `media/biblioteca/` dentro del perfil del usuario y se
   incluyen en las copias de seguridad.
 
-### 7. Temas visuales
+### 8. Temas visuales
 
 12 temas con las 12 paletas oficiales (P01–P12): claro (P01), oscuro (P02),
 alto contraste (P04), retro-pixel (P05), cyberpunk (P03), fantasía (P07),
@@ -99,7 +106,7 @@ El texto es blanco/negro según la luminancia para garantizar **WCAG AA
 botones, bordes, focus). Se respeta `prefers-reduced-motion` y no se usa
 `transition: all`.
 
-### 8. Autenticación (temporalmente desactivada)
+### 9. Autenticación (temporalmente desactivada)
 
 El flujo de autenticación original queda preservado y no se ha eliminado:
 
@@ -269,20 +276,12 @@ Electron + Django 5.2 LTS + SQLite + Argon2 + Waitress + WhiteNoise + Bootstrap/
 ```bash
 python manage.py check --settings=config.settings.development
 python manage.py makemigrations --check --dry-run --settings=config.settings.development
-python manage.py test apps.core apps.accounts apps.audit apps.roadmaps apps.tutoring apps.gamification apps.challenges apps.library --settings=config.settings.development
+python manage.py test apps.core apps.accounts apps.audit apps.roadmaps apps.tutoring apps.gamification apps.challenges apps.library apps.ethics apps.vigencia apps.labs --settings=config.settings.development
 python manage.py cargar_contenido_academico --dry-run
 python scripts/benchmark-startup.py
 ```
 
-Resultado verificado en este repositorio (21-11-2026): **356 pruebas OK** en
-`apps.core`, `apps.accounts`, `apps.audit`, `apps.roadmaps`, `apps.tutoring`,
-`apps.gamification`, `apps.challenges` y `apps.library`, con
-`--settings=config.settings.development` (system check 0 incidencias y
-migraciones al día). Las pruebas incluyen restauración de backups, biblioteca
-PDF, cabeceras CSP, contraste WCAG de los 12 temas e índices de
-evaluaciones/evidencias, carga idempotente de contenido académico y flujo
-editorial. `npm run test:electron` ejecuta 26 pruebas de IPC, arranque,
-restauración, enlaces externos y persistencia de tema.
+Ejecuta la verificación con el entorno virtual del proyecto y `DJANGO_SETTINGS_MODULE=config.settings.development` (o el módulo de configuración correspondiente). La suite cubre apps principales (core, accounts, audit, roadmaps, tutoring, gamification, challenges, library, ethics, vigencia, labs, entre otras), incluyendo backups, biblioteca PDF, cabeceras CSP, temas/identidades visuales, contenido académico, markdown de lecciones, flujo editorial y módulos 1.0.0. `npm run test:electron` cubre pruebas de IPC, arranque, restauración, enlaces externos y persistencia de tema. Valida los resultados en tu entorno antes de distribuir.
 
 Rendimiento medido en la auditoría (commit `24d04b6`): primer arranque ~9,6 s
 de pared; segundo ~0,9 s de servidor y ~10,2 s de AppImage solo en el primer
@@ -310,10 +309,9 @@ académico y los hallazgos editoriales están en
 - La importación o un formulario devuelve 403 → no use `Referrer-Policy:
   no-referrer`; esta versión usa `same-origin` para que Chromium envíe un
   `Origin` válido en los POST locales.
-- El AppImage se queda bloqueado al montar FUSE → ejecute
-  `CODEGUARD_APPIMAGE_EXTRACT=1 ./run.sh`.
-- Si usabas `./codeguard` antes de esta versión, `run.sh` detecta el perfil
-  heredado en `Code Guard Pro/data` y lo conserva automáticamente.
+- El AppImage tarda en el primer arranque → `run.sh` extrae a caché por defecto para evitar lentitud de FUSE; las siguientes ejecuciones reutilizan la caché. Para forzar modo FUSE/montaje: `CODEGUARD_APPIMAGE_NO_EXTRACT=1 ./codeguard`.
+- Tras cambiar de rama o actualizar código, el AppImage en `dist/` puede quedar desactualizado (dist es gitignored). Reconstruye con `rm -rf dist && npm run build:linux` y luego `./codeguard`. `run.sh` avisa si detecta un AppImage más viejo que el último commit.
+- Si usabas `./codeguard` antes de esta versión, `run.sh` detecta el perfil heredado en `Code Guard Pro/data` y lo conserva automáticamente.
 - Para reactivar el inicio de sesión, cambie `AUTH_DISABLED` a `False` en
   `config/settings/base.py` (requiere autorización expresa). El propietario
   local creado sin credenciales necesitará un restablecimiento autorizado.

@@ -1,6 +1,6 @@
 # CodeGuard Pro — Windows
 
-**Estado de la guía:** actualizado el 21-11-2026. La compilación Windows está definida y validada en CI; la aceptación de instalación limpia y primer arranque en un equipo Windows físico continúa pendiente. No considerar el paquete listo para distribución hasta cerrar los criterios de QA.
+**Estado de la guía:** actualizada el 01-12-2026. La compilación Windows está definida y validada en CI; la aceptación de instalación limpia y primer arranque en un equipo Windows físico continúa pendiente. No considerar el paquete listo para distribución hasta cerrar los criterios de QA.
 
 ## Arquitectura actual
 

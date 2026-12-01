@@ -30,7 +30,8 @@ Consulta `docs/INSTALACION.md`. Utiliza un entorno virtual Python, `npm ci` y un
 ./.venv/bin/python -m pip check
 ./.venv/bin/python manage.py test \
   apps.core apps.accounts apps.audit apps.roadmaps \
-  apps.tutoring apps.gamification apps.challenges \
+  apps.tutoring apps.gamification apps.challenges apps.library \
+  apps.ethics apps.vigencia apps.labs \
   --settings=config.settings.development
 ```
 
