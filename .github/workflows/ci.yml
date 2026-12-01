@@ -196,6 +196,13 @@ jobs:
           node --check scripts/cdp-smoke.js
           node --check scripts/cdp-form-smoke.js
           node --check scripts/cdp-responsive.js
+          node --check static/js/mundo/model.js
+          node --check static/js/mundo/world.js
+          node --check static/js/mundo/sprites.js
+          node --check static/js/mundo/game.js
 
       - name: Run Electron unit tests
         run: npm run test:electron
+
+      - name: Run THE LOST KINGDOM model tests
+        run: npm run test:mundo
