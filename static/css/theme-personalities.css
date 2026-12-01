@@ -8,7 +8,7 @@
 @font-face {
   font-family: "CG Sans";
   src: url("../fonts/LiberationSans-Bold.ttf") format("truetype");
-  font-style: normal; font-weight: 700 900; font-display: swap;
+  font-style: normal; font-weight: 700; font-display: swap;
 }
 @font-face {
   font-family: "CG Sans";
@@ -53,7 +53,7 @@ html[data-theme] body {
 }
 html[data-theme] body::before {
   background: var(--cg-theme-atmosphere);
-  background-size: auto,auto;
+  background-size: cover;
   opacity: 1;
 }
 html[data-theme] :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.v14-section-heading h2) {
@@ -98,7 +98,7 @@ html[data-theme] :is(input,select,textarea,.form-control,.form-select) {
 html[data-theme] .cg-dashboard-hero,
 html[data-theme] .cg-gamification-hero {
   background: var(--cg-theme-hero,linear-gradient(125deg,var(--cg-primary-dark),var(--cg-primary)));
-  border-color: var(--cg-theme-hero-border,transparent);
+  border: var(--cg-theme-hero-border,0 solid transparent);
 }
 html[data-theme] .cg-dashboard-hero h1,
 html[data-theme] .cg-gamification-hero h1 { color: var(--cg-theme-hero-text,#fff); }
