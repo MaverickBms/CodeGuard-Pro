@@ -108,6 +108,16 @@ html[data-theme="warrior"] :is(.etapas-grid,.cg-gamification-stats,.cg-gamificat
   scroll-snap-type:x proximity; overscroll-behavior-inline:contain;
 }
 html[data-theme="warrior"] :is(.etapas-grid,.cg-gamification-stats) > * { scroll-snap-align:start; }
+@media(max-width:760px) {
+  html[data-theme="warrior"] .etapas-grid {
+    display:grid; grid-auto-flow:column; grid-auto-columns:minmax(82%,1fr);
+    grid-template-columns:none; overflow-x:auto; padding:0 0 .75rem;
+  }
+  html[data-theme="warrior"] .cg-gamification-stats {
+    display:grid; grid-auto-flow:column; grid-auto-columns:minmax(76%,1fr);
+    grid-template-columns:none; overflow-x:auto; padding:0 0 .75rem;
+  }
+}
 html[data-theme="warrior"] :is(.etapa-card,.cg-card,.glass-card) { touch-action:pan-y pan-x; }
 html[data-theme="warrior"] :is(.btn,.cg-btn,.nav-item):active { transform:translateY(1px); }
 /* 09 MAGE — Microinteractions */
@@ -132,6 +142,8 @@ html[data-theme="paladin"] :is(.cg-gamification-stats,.v14-kpi-grid,.dashboard-s
   display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem;
 }
 html[data-theme="paladin"] :is(.cg-gamification-stats,.v14-kpi-grid,.dashboard-stats) > * { grid-column:span 3; min-width:0; }
+html[data-theme="paladin"] :is(.cg-gamification-stats,.v14-kpi-grid,.dashboard-stats) > :first-child { grid-column:span 6; grid-row:span 2; }
+html[data-theme="paladin"] :is(.cg-gamification-stats,.v14-kpi-grid,.dashboard-stats) > :nth-child(2) { grid-column:span 3; }
 html[data-theme="paladin"] :is(.cg-gamification-hero,.welcome-card) { grid-column:1 / -1; }
 @media(max-width:900px) { html[data-theme="paladin"] :is(.cg-gamification-stats,.v14-kpi-grid,.dashboard-stats) > * { grid-column:span 6; } }
 @media(max-width:560px) { html[data-theme="paladin"] :is(.cg-gamification-stats,.v14-kpi-grid,.dashboard-stats) > * { grid-column:1 / -1; } }
