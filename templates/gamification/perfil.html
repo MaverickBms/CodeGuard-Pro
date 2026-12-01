@@ -7,30 +7,18 @@
 
 {% block content %}
 <div class="gamification-page">
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <h2 style="margin-top:0;"><i class="fa-solid fa-coins" aria-hidden="true"></i> Perfil de recompensas</h2>
-  {% if perfil_gamificacion %}
-    <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:.75rem;">
-      <div class="cg-card" style="padding:1rem; min-width:180px;">
-        <div class="muted">Saldo de monedas</div>
-        <div style="font-size:1.6rem; font-weight:700;">{{ perfil_gamificacion.saldo_monedas }}</div>
-      </div>
-      <div class="cg-card" style="padding:1rem; min-width:180px;">
-        <div class="muted">Racha actual</div>
-        <div style="font-size:1.6rem; font-weight:700;">{{ perfil_gamificacion.racha_dias }} días</div>
-      </div>
-      <div class="cg-card" style="padding:1rem; min-width:180px;">
-        <div class="muted">Mejor racha</div>
-        <div style="font-size:1.6rem; font-weight:700;">{{ perfil_gamificacion.mejor_racha_dias }} días</div>
-      </div>
-    </div>
-    <p class="muted" style="margin-top:.75rem;">Las recompensas son motivacionales y no alteran resultados ni aprobaciones académicas.</p>
-  {% else %}
-    <p class="muted">No hay un perfil de gamificación disponible.</p>
-  {% endif %}
+<section class="cg-gamification-hero">
+  <div><span class="cg-dashboard-kicker"><i class="fa-solid fa-award"></i> PROGRESO Y RECOMPENSAS</span><h1>Tu constancia construye tu historia.</h1><p>Un espacio para visualizar tus logros, misiones y avances. Las recompensas son motivacionales y no alteran resultados ni aprobaciones académicas.</p></div>
+  <img src="{% static 'images/experience/learning-studio.svg' %}" alt="" aria-hidden="true">
 </section>
-
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin-bottom:1rem;">
+{% if perfil_gamificacion %}
+<section class="cg-gamification-stats" aria-label="Resumen de recompensas">
+  <article class="cg-gamification-stat"><span>Saldo de monedas</span><strong>{{ perfil_gamificacion.saldo_monedas }}</strong></article>
+  <article class="cg-gamification-stat"><span>Racha actual</span><strong>{{ perfil_gamificacion.racha_dias }} días</strong></article>
+  <article class="cg-gamification-stat"><span>Mejor racha</span><strong>{{ perfil_gamificacion.mejor_racha_dias }} días</strong></article>
+</section>
+{% endif %}
+<div class="cg-gamification-grid">
   <section class="glass-card cg-card">
     <h3 style="margin-top:0;"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> Avatar (cosmético)</h3>
     {% if avatar %}
@@ -74,7 +62,7 @@
   </section>
 </div>
 
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
+<section class="cg-gamification-world glass-card cg-card">
   <h3 style="margin-top:0;"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Mundo y progreso (refleja avance real)</h3>
   {% if zonas_mundo %}
     <ul style="list-style:none; padding:0; margin:0; display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:.75rem;">
@@ -107,7 +95,7 @@
   {% endif %}
 </section>
 
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+<div class="cg-gamification-grid">
   <section class="glass-card cg-card">
     <h3 style="margin-top:0;"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Logros obtenidos (recientes)</h3>
     {% if logros_obtenidos %}

@@ -10,8 +10,8 @@
 {% endblock %}
 
 {% block content %}
-<section class="glass-card roadmap-hero cg-card">
-  <div class="roadmap-hero-main">
+<section class="cg-roadmap-hero glass-card cg-card">
+  <div class="roadmap-hero-main cg-roadmap-hero-copy">
     <span class="roadmap-kicker"><i class="fa-solid fa-map"></i> PROYECTO ASCENSO</span>
     <h1>{{ roadmap.nombre }}</h1>
     <p>Edición {{ roadmap.edicion }} · Contenido extraído del documento maestro oficial. Las 33 etapas permanecen visibles aunque no estén desarrolladas en el MVP.</p>
@@ -29,32 +29,33 @@
     </div>
     <div class="progress-caption">{{ avance.completadas }} de {{ avance.total }} etapas completadas</div>
   </div>
+  <div class="cg-roadmap-art" aria-hidden="true"><img src="{% static 'images/experience/ascenso-path.svg' %}" alt=""></div>
 </section>
 
-<section class="roadmap-stats" aria-label="Resumen del roadmap">
-  <article class="glass-card stat-card cg-card">
+<section class="roadmap-stats cg-roadmap-overview" aria-label="Resumen del roadmap">
+  <article class="glass-card stat-card cg-card cg-roadmap-stat">
     <span class="stat-icon"><i class="fa-solid fa-flag-checkered"></i></span>
     <div><div class="stat-value">{{ resumen.total_etapas }}</div><div class="stat-label">Etapas</div></div>
   </article>
-  <article class="glass-card stat-card cg-card">
+  <article class="glass-card stat-card cg-card cg-roadmap-stat">
     <span class="stat-icon"><i class="fa-solid fa-layer-group"></i></span>
     <div><div class="stat-value">{{ resumen.total_modulos }}</div><div class="stat-label">Módulos</div></div>
   </article>
-  <article class="glass-card stat-card cg-card">
+  <article class="glass-card stat-card cg-card cg-roadmap-stat">
     <span class="stat-icon"><i class="fa-solid fa-book-open"></i></span>
     <div><div class="stat-value">{{ resumen.total_lecciones }}</div><div class="stat-label">Lecciones</div></div>
   </article>
-  <article class="glass-card stat-card cg-card">
+  <article class="glass-card stat-card cg-card cg-roadmap-stat">
     <span class="stat-icon"><i class="fa-solid fa-diagram-project"></i></span>
     <div><div class="stat-value">{{ resumen.total_proyectos }}</div><div class="stat-label">Proyectos</div></div>
   </article>
-  <article class="glass-card stat-card cg-card">
+  <article class="glass-card stat-card cg-card cg-roadmap-stat">
     <span class="stat-icon"><i class="fa-solid fa-medal"></i></span>
     <div><div class="stat-value">{{ avance.completadas }}</div><div class="stat-label">Completadas</div></div>
   </article>
 </section>
 
-<form class="glass-card roadmap-filters cg-card" method="get" action="{% url 'roadmaps:lista' %}" aria-label="Filtros del roadmap">
+<form class="glass-card roadmap-filters cg-card cg-roadmap-filter" method="get" action="{% url 'roadmaps:lista' %}" aria-label="Filtros del roadmap">
   <div class="roadmap-filters-heading">
     <div class="roadmap-filters-title">
       <span class="roadmap-filters-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
@@ -102,13 +103,13 @@
 {% if etapas %}
   {% regroup etapas by seccion as secciones %}
   {% for seccion in secciones %}
-    <section class="roadmap-section">
+    <section class="roadmap-section cg-roadmap-section">
       <h2 class="roadmap-section-title">{{ seccion.grouper|default:"Etapas" }}</h2>
-      <div class="etapas-grid">
+      <div class="etapas-grid cg-roadmap-cards">
         {% for etapa in seccion.list %}
-          <article class="glass-card etapa-card cg-card{% if etapa.completada %} etapa-completed{% endif %}{% if etapa.bloqueada %} etapa-blocked{% endif %}">
-            <header class="etapa-card-header">
-              <span class="etapa-number">{{ etapa.numero }}</span>
+          <article class="glass-card etapa-card cg-card cg-stage-card{% if etapa.completada %} etapa-completed{% endif %}{% if etapa.bloqueada %} etapa-blocked{% endif %}">
+            <header class="etapa-card-header cg-stage-top">
+              <span class="etapa-number cg-stage-index">{{ etapa.numero }}</span>
               <div class="etapa-badges">
                 <span class="cg-badge cg-badge-primary">{{ etapa.prioridad }}</span>
                 {% if etapa.completada %}
@@ -124,7 +125,7 @@
             <h3 class="etapa-title">{{ etapa.titulo }}</h3>
             {% if etapa.objetivo %}<p class="etapa-objective">{{ etapa.objetivo|truncatechars:165 }}</p>{% endif %}
 
-            <div class="etapa-meta">
+            <div class="etapa-meta cg-stage-meta">
               <span><i class="fa-solid fa-layer-group"></i> {{ etapa.total_modulos }} módulos</span>
               <span><i class="fa-solid fa-book-open"></i> {{ etapa.total_lecciones_cache }} lecciones</span>
               {% if etapa.proyecto %}<span><i class="fa-solid fa-diagram-project"></i> Proyecto</span>{% endif %}

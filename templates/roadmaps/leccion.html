@@ -24,6 +24,9 @@
     <span class="lesson-breadcrumb-current">{{ modulo.numero }} · {{ modulo.titulo }}</span>
   </nav>
 
+  <div class="cg-lesson-shell">
+    <nav class="cg-lesson-toc" aria-label="Contenido de la lección"><strong>EN ESTA LECCIÓN</strong><a href="#teoria-tecnica">Teoría técnica</a><a href="#explicacion-sencilla">Explicación sencilla</a><a href="#ejemplos">Ejemplos guiados</a><a href="#ejercicios">Ejercicios y talleres</a></nav>
+    <main class="cg-lesson-main">
   <header class="lesson-hero cg-card">
     <div class="lesson-hero-copy">
       <div class="lesson-hero-topline">
@@ -44,9 +47,10 @@
         {% if contenido and contenido.nivel_dificultad %}<span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Nivel {% if contenido.nivel_dificultad == "intermedio" %}Intermedio{% elif contenido.nivel_dificultad == "avanzado" %}Avanzado{% else %}Básico{% endif %}</span>{% endif %}
       </div>
     </div>
-    <div class="lesson-hero-index" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+    <div class="lesson-hero-index cg-lesson-art" aria-hidden="true"><img src="{% static 'images/experience/learning-studio.svg' %}" alt=""></div>
   </header>
 
+  <div class="cg-lesson-content">
   {% if contenido_es_borrador %}
     <div class="lesson-editorial-banner" role="status">
       <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
@@ -281,10 +285,13 @@
     </section>
   {% endif %}
 
+  </div>
   <footer class="lesson-footer-nav">
     <a class="btn-theme btn-theme-ghost" href="{% url 'roadmaps:detalle' etapa.numero %}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a las lecciones</a>
     {% if progreso %}<span class="muted">Progreso de la lección: {{ progreso.get_estado_display }} · {{ progreso.porcentaje }}%</span>{% endif %}
   </footer>
+    </main>
+  </div>
 </div>
 {% endblock %}
 
