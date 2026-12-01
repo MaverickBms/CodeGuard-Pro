@@ -1,0 +1,301 @@
+/* CodeGuard Pro — 12 visual identities, loaded after every legacy layer.
+   Local font assets only. No CDN, remote requests or runtime dependencies. */
+@font-face {
+  font-family: "CG Sans";
+  src: url("../fonts/LiberationSans-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "CG Sans";
+  src: url("../fonts/LiberationSans-Bold.ttf") format("truetype");
+  font-style: normal; font-weight: 700 900; font-display: swap;
+}
+@font-face {
+  font-family: "CG Sans";
+  src: url("../fonts/LiberationSans-Italic.ttf") format("truetype");
+  font-style: italic; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "CG Serif";
+  src: url("../fonts/Caladea-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "CG Serif";
+  src: url("../fonts/Caladea-Bold.ttf") format("truetype");
+  font-style: normal; font-weight: 700 900; font-display: swap;
+}
+@font-face {
+  font-family: "CG Serif";
+  src: url("../fonts/Caladea-Italic.ttf") format("truetype");
+  font-style: italic; font-weight: 400; font-display: swap;
+}
+
+html[data-theme] {
+  --cg-theme-body-font: "CG Sans", "Liberation Sans", sans-serif;
+  --cg-theme-heading-font: "CG Sans", "Liberation Sans", sans-serif;
+  --cg-theme-mono-font: "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+  --cg-theme-page: var(--cg-bg);
+  --cg-theme-atmosphere: none;
+  --cg-theme-card: var(--cg-surface);
+  --cg-theme-card-border: color-mix(in srgb,var(--cg-border) 36%,transparent);
+  --cg-theme-card-shadow: 0 12px 32px color-mix(in srgb,var(--cg-text) 9%,transparent);
+  --cg-theme-radius: 16px;
+  --cg-theme-heading-transform: none;
+  --cg-theme-heading-tracking: -.025em;
+  --cg-theme-nav-active: color-mix(in srgb,var(--cg-primary) 16%,var(--cg-surface));
+}
+html[data-theme] body {
+  font-family: var(--cg-theme-body-font);
+  background-color: var(--cg-bg);
+  background-image: var(--cg-theme-page);
+  background-attachment: fixed;
+}
+html[data-theme] body::before {
+  background: var(--cg-theme-atmosphere);
+  background-size: auto,auto;
+  opacity: 1;
+}
+html[data-theme] :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.v14-section-heading h2) {
+  font-family: var(--cg-theme-heading-font);
+  font-weight: var(--cg-theme-heading-weight,700);
+  text-transform: var(--cg-theme-heading-transform);
+  letter-spacing: var(--cg-theme-heading-tracking);
+}
+html[data-theme] :is(code,pre,kbd,samp) { font-family: var(--cg-theme-mono-font); }
+html[data-theme] .sidebar {
+  background: var(--cg-theme-sidebar,var(--cg-surface));
+  border-right: 1px solid var(--cg-theme-card-border);
+  box-shadow: var(--cg-theme-sidebar-shadow,8px 0 32px color-mix(in srgb,var(--cg-text) 7%,transparent));
+}
+html[data-theme] .main-header {
+  background: var(--cg-theme-header,color-mix(in srgb,var(--cg-surface) 92%,transparent));
+  border-bottom: 1px solid var(--cg-theme-card-border);
+}
+html[data-theme] .main-content,html[data-theme] .page-container { background: transparent; }
+html[data-theme] .sidebar-brand .brand-icon {
+  border-radius: var(--cg-theme-brand-radius,var(--cg-theme-radius));
+  box-shadow: var(--cg-theme-brand-shadow,none);
+}
+html[data-theme] .nav-item { border-radius: var(--cg-theme-nav-radius,var(--cg-theme-radius)); }
+html[data-theme] .nav-item.cg-nav-active,html[data-theme] .nav-item.active {
+  background: var(--cg-theme-nav-active);
+  box-shadow: inset var(--cg-theme-active-mark,3px) 0 var(--cg-primary);
+}
+html[data-theme] :is(.cg-card,.glass-card,.module-card,.form-card,.v14-panel,.v14-kpi,.v14-module,.etapa-card,.stat-card,.cg-surface-panel,.cg-metric,.cg-workspace-card,.cg-stage-card,.cg-lesson-toc,.cg-gamification-stat) {
+  border-radius: var(--cg-theme-radius);
+  border-color: var(--cg-theme-card-border);
+  background: var(--cg-theme-card);
+  box-shadow: var(--cg-theme-card-shadow);
+}
+html[data-theme] :is(.cg-metric,.cg-workspace-card,.cg-stage-card,.cg-lesson-toc,.cg-gamification-stat) {
+  backdrop-filter: var(--cg-theme-card-filter,none);
+}
+html[data-theme] :is(input,select,textarea,.form-control,.form-select) {
+  border-radius: var(--cg-theme-control-radius,var(--cg-theme-radius));
+  font-family: var(--cg-theme-body-font);
+}
+html[data-theme] .cg-dashboard-hero,
+html[data-theme] .cg-gamification-hero {
+  background: var(--cg-theme-hero,linear-gradient(125deg,var(--cg-primary-dark),var(--cg-primary)));
+  border-color: var(--cg-theme-hero-border,transparent);
+}
+html[data-theme] .cg-dashboard-hero h1,
+html[data-theme] .cg-gamification-hero h1 { color: var(--cg-theme-hero-text,#fff); }
+html[data-theme] .cg-dashboard-hero p,
+html[data-theme] .cg-gamification-hero p { color: var(--cg-theme-hero-muted,#f4f4f4); }
+html[data-theme] .cg-roadmap-hero,
+html[data-theme] .cg-lesson-hero { background: var(--cg-theme-card); }
+html[data-theme] .cg-stage-card,
+html[data-theme] .cg-workspace-card { border-top: var(--cg-theme-card-top,1px solid var(--cg-theme-card-border)); }
+html[data-theme] .cg-section-head h2,
+html[data-theme] .cg-panel-top h3 { font-family: var(--cg-theme-heading-font); }
+html[data-theme] .cg-lesson-toc a { border-radius: var(--cg-theme-radius); }
+html[data-theme] .cg-progress-track { background: color-mix(in srgb,var(--cg-text) 15%,var(--cg-surface)); }
+html[data-theme] .cg-progress-track span { background: linear-gradient(90deg,var(--cg-primary),var(--cg-accent)); }
+
+/* 01 — Claro: editorial cálido, papel y tinta. Conserva la paleta oficial P01. */
+html[data-theme="light"] {
+  --cg-theme-body-font: "CG Sans","Liberation Sans",sans-serif;
+  --cg-theme-heading-font: "CG Serif",Georgia,serif;
+  --cg-theme-page: radial-gradient(ellipse at 86% 4%,#fff9f4 0,transparent 34rem),linear-gradient(145deg,#fff8f2 0%,var(--cg-bg) 72%,#f4d8ce);
+  --cg-theme-atmosphere: radial-gradient(ellipse at 9% 75%,#d85c7020,transparent 30rem),repeating-linear-gradient(0deg,#7c394008 0 1px,transparent 1px 7px);
+  --cg-theme-sidebar:#fff9f4; --cg-theme-header:#fff9f4eF;
+  --cg-theme-card:#fffdfa; --cg-theme-card-border:#e6c9bf;
+  --cg-theme-card-shadow:0 2px 4px #5b2b2010,0 16px 42px #5b2b2012;
+  --cg-theme-radius:17px; --cg-theme-control-radius:9px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-tracking:-.045em;
+  --cg-theme-hero:linear-gradient(120deg,#542b3a,#8c3f52 62%,#bd6570);
+  --cg-theme-nav-radius:9px;
+}
+/* 02 — Oscuro: estudio nocturno, superficies de tinta y acento malva. */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif;
+  --cg-theme-heading-font:"CG Sans","Liberation Sans",sans-serif;
+  --cg-theme-page:radial-gradient(ellipse at 82% 0%,#80538a45,transparent 36rem),linear-gradient(150deg,#0b0711,#190019 60%,#100b18);
+  --cg-theme-atmosphere:radial-gradient(ellipse at 20% 85%,#a56a8b18,transparent 32rem);
+  --cg-theme-sidebar:#110b18; --cg-theme-header:#190f20ed;
+  --cg-theme-card:linear-gradient(145deg,#321c3b,#24132e);
+  --cg-theme-card-border:#68466e; --cg-theme-card-shadow:0 18px 48px #05020880;
+  --cg-theme-radius:13px; --cg-theme-control-radius:8px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-tracking:-.035em;
+  --cg-theme-hero:linear-gradient(120deg,#21102c,#542b5b 60%,#854f6c);
+  --cg-theme-hero-border:#a37aa455; --cg-theme-nav-radius:8px;
+}
+/* 03 — Alto contraste: negro absoluto, amarillo de señal y geometría directa. */
+html[data-theme="high-contrast"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Sans",Arial,sans-serif; --cg-theme-heading-font:"CG Sans",Arial,sans-serif;
+  --cg-theme-page:#000; --cg-theme-atmosphere:none;
+  --cg-theme-sidebar:#000; --cg-theme-header:#000; --cg-theme-card:#050505;
+  --cg-theme-card-border:#ffff00; --cg-theme-card-shadow:none;
+  --cg-theme-radius:2px; --cg-theme-control-radius:2px;
+  --cg-theme-heading-weight:900; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.025em;
+  --cg-theme-hero:#111; --cg-theme-hero-border:2px solid #ff0;
+  --cg-theme-hero-text:#ff0; --cg-theme-hero-muted:#fff;
+  --cg-theme-nav-radius:0; --cg-theme-active-mark:5px;
+}
+html[data-theme="high-contrast"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel,.cg-metric,.cg-workspace-card) {border:2px solid #ff0;box-shadow:none}
+html[data-theme="high-contrast"] :is(.btn,.cg-btn,input,select,textarea) {border:2px solid #ff0!important;border-radius:2px!important}
+/* 04 — Retro Pixel: consola 16-bit, grid y bloques sin redondeo. */
+html[data-theme="retro-pixel"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Mono","DejaVu Sans Mono","Courier New",monospace;
+  --cg-theme-heading-font:"CG Mono","DejaVu Sans Mono","Courier New",monospace;
+  --cg-theme-mono-font:"DejaVu Sans Mono","Courier New",monospace;
+  --cg-theme-page:linear-gradient(180deg,#08151b,#101820 55%,#071117);
+  --cg-theme-atmosphere:repeating-linear-gradient(0deg,#00e5a810 0 1px,transparent 1px 4px),linear-gradient(90deg,#00e5a808 1px,transparent 1px),linear-gradient(#00e5a808 1px,transparent 1px);
+  --cg-theme-sidebar:#0a171e; --cg-theme-header:#101c25;
+  --cg-theme-card:#1e2b36; --cg-theme-card-border:#00a982;
+  --cg-theme-card-shadow:5px 5px 0 #03090d;
+  --cg-theme-radius:0; --cg-theme-control-radius:0;
+  --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.06em;
+  --cg-theme-hero:linear-gradient(90deg,#102e2c,#154d46);
+  --cg-theme-nav-radius:0; --cg-theme-active-mark:4px;
+}
+html[data-theme="retro-pixel"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel,.cg-metric,.cg-workspace-card,.btn,.cg-btn) {border:2px solid var(--cg-primary);box-shadow:4px 4px 0 #03090d;image-rendering:pixelated}
+html[data-theme="retro-pixel"] .cg-dashboard-hero:before {background-size:16px 16px;opacity:.28}
+/* 05 — Cyberpunk: ciudad nocturna, HUD y líneas diagonales neón. */
+html[data-theme="cyberpunk"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif; --cg-theme-heading-font:"CG Mono","DejaVu Sans Mono",monospace;
+  --cg-theme-page:linear-gradient(125deg,#080b1a,#10112a 48%,#190d25);
+  --cg-theme-atmosphere:radial-gradient(ellipse at 12% 14%,#00e5ff24,transparent 28rem),radial-gradient(ellipse at 90% 25%,#ff2e8828,transparent 30rem),repeating-linear-gradient(135deg,#00e5ff08 0 1px,transparent 1px 18px);
+  --cg-theme-sidebar:#090e20; --cg-theme-header:#0c1127ed;
+  --cg-theme-card:linear-gradient(135deg,#1a203c,#11172d);
+  --cg-theme-card-border:#00bcd466; --cg-theme-card-shadow:0 0 0 1px #00e5ff20,0 15px 38px #0009;
+  --cg-theme-radius:7px; --cg-theme-control-radius:5px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.075em;
+  --cg-theme-hero:linear-gradient(115deg,#141c3c,#4a174d 65%,#102b43);
+  --cg-theme-hero-border:#00e5ff55; --cg-theme-nav-radius:4px;
+}
+html[data-theme="cyberpunk"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-left:2px solid #00e5ff;border-right:1px solid #ff2e8866}
+html[data-theme="cyberpunk"] .cg-dashboard-hero {box-shadow:0 0 45px #00e5ff18,0 20px 65px #0008}
+/* 06 — Fantasía: códice antiguo, pergamino y serif clásica. */
+html[data-theme="fantasy"] {
+  --cg-theme-body-font:"CG Serif",Georgia,serif; --cg-theme-heading-font:"CG Serif",Georgia,serif;
+  --cg-theme-page:radial-gradient(ellipse at 50% 0%,#fff9e8,transparent 45rem),linear-gradient(135deg,#e8dcc4,#f5edda 48%,#e4d6bb);
+  --cg-theme-atmosphere:repeating-linear-gradient(90deg,#7952a10a 0 1px,transparent 1px 8px),radial-gradient(ellipse at 85% 80%,#9b76401b,transparent 28rem);
+  --cg-theme-sidebar:#e9ddc5; --cg-theme-header:#f6eedfed;
+  --cg-theme-card:linear-gradient(145deg,#fff9ec,#f1e6d0);
+  --cg-theme-card-border:#bca77e; --cg-theme-card-shadow:0 3px 0 #b6a27b,0 14px 32px #49351d20;
+  --cg-theme-radius:5px; --cg-theme-control-radius:4px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-tracking:.015em;
+  --cg-theme-hero:linear-gradient(120deg,#4b3b2c,#7952a1);
+  --cg-theme-nav-radius:4px;
+}
+html[data-theme="fantasy"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-top:3px double #bca77e;border-bottom:3px double #bca77e}
+/* 07 — Ciencia ficción: panel orbital, retícula y cian técnico. */
+html[data-theme="sci-fi"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif; --cg-theme-heading-font:"CG Sans","Liberation Sans",sans-serif;
+  --cg-theme-page:linear-gradient(145deg,#04131e,#0a2738 55%,#061723);
+  --cg-theme-atmosphere:linear-gradient(#8ceeff0c 1px,transparent 1px),linear-gradient(90deg,#8ceeff0c 1px,transparent 1px),radial-gradient(circle at 20% 20%,#00bcd425 0 1px,transparent 2px);
+  --cg-theme-sidebar:#071c29; --cg-theme-header:#092332ed;
+  --cg-theme-card:linear-gradient(145deg,#123448,#0b2635);
+  --cg-theme-card-border:#28738a; --cg-theme-card-shadow:0 12px 36px #00131d99,inset 0 1px #b8f4ff18;
+  --cg-theme-radius:10px; --cg-theme-control-radius:6px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.055em;
+  --cg-theme-hero:linear-gradient(120deg,#092b3b,#07566a);
+  --cg-theme-hero-border:#00bcd455; --cg-theme-nav-radius:6px;
+}
+html[data-theme="sci-fi"] .cg-dashboard-hero:before {background-size:28px 28px;opacity:.35}
+html[data-theme="sci-fi"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-top:1px solid #7beaff88}
+/* 08 — Guerrero: forja, placas industriales y bronce. */
+html[data-theme="warrior"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif; --cg-theme-heading-font:"CG Sans","Liberation Sans",sans-serif;
+  --cg-theme-page:linear-gradient(145deg,#151713,#272820 54%,#171915);
+  --cg-theme-atmosphere:repeating-linear-gradient(135deg,#b68b4a0b 0 2px,transparent 2px 16px),radial-gradient(ellipse at 80% 0%,#b68b4a24,transparent 35rem);
+  --cg-theme-sidebar:#191b17; --cg-theme-header:#22241fed;
+  --cg-theme-card:linear-gradient(145deg,#34372f,#242820);
+  --cg-theme-card-border:#75613d; --cg-theme-card-shadow:0 4px 0 #10120e,0 16px 34px #0008;
+  --cg-theme-radius:8px; --cg-theme-control-radius:5px;
+  --cg-theme-heading-weight:900; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.055em;
+  --cg-theme-hero:linear-gradient(120deg,#24251f,#5c492a);
+  --cg-theme-hero-border:#b68b4a55; --cg-theme-nav-radius:5px;
+}
+html[data-theme="warrior"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-bottom:3px solid #705936}
+/* 09 — Mago: biblioteca arcana, lavanda y tipografía elegante. */
+html[data-theme="mage"] {
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif; --cg-theme-heading-font:"CG Serif",Georgia,serif;
+  --cg-theme-page:radial-gradient(ellipse at 15% 0%,#fff,transparent 38rem),linear-gradient(140deg,#e5dfff,#f0edff 58%,#dfe7ff);
+  --cg-theme-atmosphere:radial-gradient(circle at 82% 16%,#7555d922 0 2px,transparent 3px),radial-gradient(circle at 78% 22%,#7555d916 0 1px,transparent 2px),radial-gradient(ellipse at 10% 90%,#a28be51c,transparent 25rem);
+  --cg-theme-sidebar:#eeeaff; --cg-theme-header:#f7f5ffee;
+  --cg-theme-card:linear-gradient(145deg,#fffaff,#f4f0ff);
+  --cg-theme-card-border:#c9bdf1; --cg-theme-card-shadow:0 14px 38px #57408b1c;
+  --cg-theme-radius:22px; --cg-theme-control-radius:14px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-tracking:-.02em;
+  --cg-theme-hero:linear-gradient(120deg,#46368a,#7555d9 70%,#8b7ae6);
+  --cg-theme-nav-radius:15px;
+}
+/* 10 — Pícaro: sigilo, bosque oscuro y líneas austeras. */
+html[data-theme="rogue"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif; --cg-theme-heading-font:"CG Sans","Liberation Sans",sans-serif;
+  --cg-theme-page:linear-gradient(160deg,#0b1110,#151d1a 54%,#0b1010);
+  --cg-theme-atmosphere:radial-gradient(ellipse at 4% 80%,#6d8b742b,transparent 34rem),linear-gradient(120deg,transparent 48%,#c6a56b0c 49% 50%,transparent 51%);
+  --cg-theme-sidebar:#101715; --cg-theme-header:#151e1aed;
+  --cg-theme-card:#1b2521; --cg-theme-card-border:#3e5b49; --cg-theme-card-shadow:0 10px 26px #0009;
+  --cg-theme-radius:6px; --cg-theme-control-radius:5px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.035em;
+  --cg-theme-hero:linear-gradient(120deg,#17241d,#344c3a);
+  --cg-theme-hero-border:#6d8b7455; --cg-theme-nav-radius:5px;
+}
+html[data-theme="rogue"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-left:2px solid #6d8b74}
+/* 11 — Paladín: santuario luminoso, marfil y oro ceremonial. */
+html[data-theme="paladin"] {
+  --cg-theme-body-font:"CG Sans","Liberation Sans",sans-serif; --cg-theme-heading-font:"CG Serif",Georgia,serif;
+  --cg-theme-page:radial-gradient(ellipse at 50% -10%,#fff,transparent 40rem),linear-gradient(145deg,#fffdf5,#f4f0df 62%,#e8dfc9);
+  --cg-theme-atmosphere:radial-gradient(ellipse at 100% 80%,#a7863620,transparent 30rem),linear-gradient(90deg,transparent 49.8%,#a7863608 50%,transparent 50.2%);
+  --cg-theme-sidebar:#fffdf5; --cg-theme-header:#fffdf5ed;
+  --cg-theme-card:linear-gradient(145deg,#fffefa,#fff9e9);
+  --cg-theme-card-border:#d8c99f; --cg-theme-card-shadow:0 3px 0 #e0d5b9,0 14px 34px #55451c16;
+  --cg-theme-radius:16px; --cg-theme-control-radius:9px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-tracking:.01em;
+  --cg-theme-hero:linear-gradient(120deg,#6d5728,#a78636 70%,#c3a85f);
+  --cg-theme-nav-radius:11px;
+}
+html[data-theme="paladin"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-top:2px solid #c3a85f}
+/* 12 — Mago oscuro: grimorio gótico, tinta violeta y aura espectral. */
+html[data-theme="dark-mage"] {
+  color-scheme:dark;
+  --cg-theme-body-font:"CG Serif",Georgia,serif; --cg-theme-heading-font:"CG Serif",Georgia,serif;
+  --cg-theme-page:radial-gradient(ellipse at 50% 0%,#45285b66,transparent 38rem),linear-gradient(155deg,#090711,#171020 58%,#0b0813);
+  --cg-theme-atmosphere:radial-gradient(ellipse at 90% 80%,#9b6bdf2a,transparent 34rem),radial-gradient(ellipse at 10% 15%,#3f9cb01c,transparent 30rem);
+  --cg-theme-sidebar:#100b19; --cg-theme-header:#171020ed;
+  --cg-theme-card:linear-gradient(145deg,#2a1d3a,#1a1227);
+  --cg-theme-card-border:#62477c; --cg-theme-card-shadow:0 18px 46px #05020b99,inset 0 1px #d9c1ff12;
+  --cg-theme-radius:10px; --cg-theme-control-radius:6px;
+  --cg-theme-heading-weight:700; --cg-theme-heading-tracking:.015em;
+  --cg-theme-hero:linear-gradient(120deg,#21132f,#4b2864 65%,#26334b);
+  --cg-theme-hero-border:#9b6bdf55; --cg-theme-nav-radius:7px;
+}
+html[data-theme="dark-mage"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-top:1px solid #9b6bdf88}
+@media(max-width:760px) {
+  html[data-theme] body {background-attachment:scroll}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] *,html[data-theme] *::before,html[data-theme] *::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
