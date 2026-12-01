@@ -163,3 +163,120 @@ html[data-theme="dark-mage"] :is(.cg-gamification-stat,.cg-gamification-world,.c
     animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important;
   }
 }
+
+
+/* Lesson layout correction — reading content is the primary column.
+   The TOC remains a compact secondary rail on desktop and moves below
+   the lesson content on narrow screens. */
+.cg-lesson-shell {
+  grid-template-columns:minmax(0,1fr) minmax(190px,220px);
+  gap:clamp(1.25rem,2.4vw,2rem);
+}
+.cg-lesson-main { grid-column:1; grid-row:1; min-width:0; }
+.cg-lesson-toc {
+  grid-column:2; grid-row:1;
+  position:sticky; top:calc(var(--cg-header-height,64px) + 1rem);
+  max-height:calc(100vh - var(--cg-header-height,64px) - 2rem);
+  overflow:auto;
+}
+.cg-lesson-content { display:grid; gap:var(--cg-section-gap); }
+.cg-lesson-content > .lesson-panel { margin:0; }
+@media(max-width:1100px) {
+  .cg-lesson-shell { grid-template-columns:minmax(0,1fr); }
+  .cg-lesson-main { grid-column:1; grid-row:1; }
+  .cg-lesson-toc {
+    grid-column:1; grid-row:2; position:static; max-height:none;
+    display:flex; flex-wrap:wrap; align-items:center; gap:.45rem;
+    padding:.85rem 1rem;
+  }
+  .cg-lesson-toc strong { flex:0 0 100%; margin:0 0 .2rem; }
+  .cg-lesson-toc a { padding:.55rem .7rem; }
+}
+
+/* LIGHT DAY — warm ivory, soft stone and restrained terracotta.
+   A calmer editorial palette replaces the overly saturated coral canvas. */
+html[data-theme="light"] {
+  color-scheme:light;
+  --cg-bg:#F3EFE8;
+  --cg-surface:#FFFCF7;
+  --cg-surface-hover:#EEE7DE;
+  --cg-surface-elevada:#FFFEFB;
+  --cg-primary:#98564D;
+  --cg-primary-hover:#7D443D;
+  --cg-primary-dark:#673A36;
+  --cg-primary-light:#D8B5A8;
+  --cg-accent:#687765;
+  --cg-text:#292824;
+  --cg-text-on-surface:#292824;
+  --cg-text-secondary:#5E5A53;
+  --cg-text-muted:#777168;
+  --cg-text-inverse:#FFFFFF;
+  --cg-on-primary:#FFFFFF;
+  --cg-border:#D8CEC2;
+  --cg-border-light:#E8DED3;
+  --cg-border-focus:#75443D;
+  --cg-theme-page:radial-gradient(ellipse at 88% 0%,#fffaf2 0,transparent 34rem),linear-gradient(145deg,#F8F5EF 0%,#F3EFE8 65%,#E9E1D7);
+  --cg-theme-atmosphere:radial-gradient(ellipse at 8% 82%,#98564d12,transparent 30rem),repeating-linear-gradient(0deg,#66594b07 0 1px,transparent 1px 8px);
+  --cg-theme-sidebar:#F8F5EF;
+  --cg-theme-header:#F8F5EFEE;
+  --cg-theme-card:#FFFCF7;
+  --cg-theme-card-border:#DED4C9;
+  --cg-theme-card-shadow:0 2px 5px #4b3d2e0a,0 14px 34px #4b3d2e0d;
+  --cg-theme-hero:linear-gradient(120deg,#34443D,#52685A 62%,#788574);
+  --cg-theme-hero-text:#FFFFFF;
+  --cg-theme-hero-muted:#F0F2EC;
+  --cg-theme-nav-active:#E9DED4;
+}
+html[data-theme="light"] body {
+  background-color:#F3EFE8;
+  color:#292824;
+}
+html[data-theme="light"] .main-content:has(.lesson-page) {
+  background:linear-gradient(145deg,#F8F5EF,#F0EBE3);
+}
+html[data-theme="light"] :is(.cg-card,.glass-card,.module-card,.form-card,.v14-panel,.v14-kpi,.v14-module,.etapa-card,.stat-card,.lesson-panel,.cg-surface-panel,.cg-metric,.cg-workspace-card,.cg-stage-card,.cg-lesson-toc) {
+  color:var(--cg-text);
+  background:var(--cg-theme-card);
+  border-color:var(--cg-theme-card-border);
+}
+html[data-theme="light"] :is(input,select,textarea,.form-control,.form-select) {
+  color:var(--cg-text);
+  background:#FFFEFB;
+  border-color:#D5C9BC;
+}
+html[data-theme="light"] :is(input,select,textarea,.form-control,.form-select)::placeholder {
+  color:#81796F;
+}
+html[data-theme="light"] :is(.btn-theme,.btn-primary,.cg-btn-primary) {
+  background:var(--cg-primary);
+  border-color:var(--cg-primary);
+  color:#FFFFFF;
+}
+html[data-theme="light"] :is(.btn-theme,.btn-primary,.cg-btn-primary):hover:not(:disabled) {
+  background:var(--cg-primary-hover);
+  border-color:var(--cg-primary-hover);
+  color:#FFFFFF;
+}
+html[data-theme="light"] .lesson-code,
+html[data-theme="light"] .lesson-output pre {
+  background:#282B29;
+  color:#F7F4EE;
+}
+
+/* Theme switching is immediate; avoid interpolating old and new palettes.
+   Focus/pressed states continue to use the active theme tokens. */
+html[data-theme],
+html[data-theme] body,
+html[data-theme] .main-content,
+html[data-theme] .sidebar,
+html[data-theme] .main-header,
+html[data-theme] :is(button,.btn,.cg-btn,input,select,textarea,.form-control,.form-select) {
+  transition-property:transform,box-shadow,border-color,outline-color;
+}
+html[data-theme] body,
+html[data-theme] .main-content,
+html[data-theme] .sidebar,
+html[data-theme] .main-header,
+html[data-theme] :is(.cg-card,.glass-card,.lesson-panel,.cg-lesson-toc) {
+  background-color:var(--cg-bg);
+}
