@@ -29,7 +29,7 @@
         </div>
       </div>
       <div class="lk-canvas-wrap">
-        <canvas id="lost-kingdom-canvas" width="960" height="540" aria-label="Mundo de juego: utiliza las flechas o WASD para moverte y E para interactuar"></canvas>
+        <canvas id="lost-kingdom-canvas" data-save-url="{% url 'gamification:guardar_lost_kingdom' %}" width="960" height="540" aria-label="Mundo de juego: utiliza las flechas o WASD para moverte y E para interactuar"></canvas>
         <div class="lk-canvas-hint" id="lk-hint">WASD / Flechas para moverte · E para interactuar</div>
       </div>
       <div class="lk-hud">
