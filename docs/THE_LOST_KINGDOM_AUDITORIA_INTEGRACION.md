@@ -132,3 +132,16 @@ Fuentes inspeccionadas en el repositorio:
 - Metadatos y cambios de los PR #15 y #16.
 
 Las cifras de pruebas incluidas en los documentos son resultados históricos atribuidos a commits concretos; no se afirma que hayan sido ejecutadas en esta sesión ni que correspondan al HEAD actual de `main`. No se modificó código de la aplicación, migraciones, datos de usuario, ramas de los PR #15/#16 ni configuración de release durante esta auditoría.
+
+
+## 9. Advertencia de integración documental — PR #18
+
+La revisión de metadatos y archivos del PR #18 (`documentation` → `main`) encontró que permanece abierto y que GitHub lo marca como **no mergeable**. El PR contiene 249 archivos modificados, con aproximadamente 36.352 eliminaciones y 2.845 adiciones. La lista incluye archivos fuente, migraciones, pruebas, configuración, recursos estáticos y plantillas de la aplicación que aparecen como eliminados respecto de `main`.
+
+Esto es coherente con una rama documental que no comparte el árbol completo de la aplicación. **No fusionar PR #18 en su estado actual**: hacerlo podría eliminar gran parte del proyecto. Los documentos nuevos de The Lost Kingdom se han añadido a `documentation` y quedan visibles en ese PR; la integración de documentación con `main` debe hacerse mediante una estrategia selectiva de cherry-pick o PR de solo archivos documentales, no mediante la fusión ciega de la rama completa.
+
+## 10. Base de código para el trabajo de implementación
+
+El HEAD consultado de `main` es `e5f388765008d3af0d08cf839e1e1a9896fbe690`. En ese HEAD, `apps.gamification` contiene perfil, logros, misiones, avatar e inventario, pero todavía no contiene el módulo jugable `mundo.py`, el modelo `EstadoMundo`, las rutas ni los archivos `static/js/mundo/*` descritos por el PR #15. Por ello, el prototipo existe en una rama de PR, pero no está disponible en la rama predeterminada.
+
+La rama de implementación de The Lost Kingdom debe partir del HEAD de `main` y portar de forma selectiva el prototipo Mundo CodeGuard, conciliando sus cambios con las versiones actuales de modelos, vistas, navegación y servicios. No debe asumir que la rama `feature/mundo-codeguard` es una base limpia: incorpora 40 commits respecto de `main` y está un commit por detrás de `main`, con base histórica en `release/1.0.0`.
