@@ -208,7 +208,9 @@ html[data-theme] .sidebar-footer .btn {width:100%;justify-content:center;border-
 .cg-gamification-stat strong {display:block;margin-top:5px;color:var(--cg-text);font-size:1.6rem;letter-spacing:-.05em}
 .cg-gamification-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .cg-gamification-grid > section,.cg-gamification-world {min-width:0;padding:22px;border:1px solid var(--cg-exp-line);border-radius:18px;background:var(--cg-exp-paper)}
-.cg-gamification-world {margin:0 0 15px!important}
+.gamification-page > .cg-gamification-hero {padding:30px;border:0;border-radius:23px;background:linear-gradient(120deg,#17243f,#3e4f78);box-shadow:none}
+.gamification-page > .cg-gamification-world {margin:0 0 15px!important;padding:22px;border:1px solid var(--cg-exp-line);border-radius:18px;background:var(--cg-exp-paper)}
+.gamification-page > .cg-gamification-grid > section {padding:22px;border:1px solid var(--cg-exp-line);border-radius:18px;background:var(--cg-exp-paper)}
 .cg-gamification-grid h2,.cg-gamification-grid h3 {font-size:.96rem;font-weight:820;letter-spacing:-.03em}
 .cg-gamification-grid ul {margin:0}
 .cg-gamification-grid li {padding:11px 0!important;border-bottom:1px solid var(--cg-exp-line)!important}
