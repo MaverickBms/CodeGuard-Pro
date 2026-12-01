@@ -1,6 +1,4 @@
 from pathlib import Path
-import re
-
 from django.template import Engine
 from django.test import SimpleTestCase
 
