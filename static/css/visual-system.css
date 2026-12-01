@@ -274,8 +274,9 @@ html[data-theme="dark-mage"] {
   --cg-vs-sidebar-bg: #120d1d; --cg-vs-header-bg: #171020e8;
 }
 @media (max-width:900px) {
-  html[data-theme] .sidebar { width: var(--cg-sidebar-collapsed,72px); }
-  html[data-theme] .main-content { margin-left: var(--cg-sidebar-collapsed,72px); }
+  /* Tablet keeps the full navigation; only phones switch to the drawer. */
+  html[data-theme] .sidebar { width: var(--cg-vs-sidebar-width,264px); }
+  html[data-theme] .main-content { margin-left: var(--cg-vs-sidebar-width,264px); }
 }
 @media (max-width:640px) {
   html[data-theme] .sidebar { width: 0; }
