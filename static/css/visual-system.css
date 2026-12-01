@@ -391,3 +391,33 @@ html[data-theme] .gamification-page .cg-card {
   html[data-theme] .roadmap-hero-progress { border-left: 0; border-top: 1px solid var(--cg-border); padding: 18px 0 0; }
   html[data-theme] .lesson-hero { align-items: flex-start; }
 }
+
+/* Preserve the existing persisted desktop collapse and the mobile drawer. */
+html[data-theme] .sidebar.collapsed {
+  width: var(--cg-sidebar-collapsed,72px);
+}
+html[data-theme] .main-content.collapsed {
+  margin-left: var(--cg-sidebar-collapsed,72px);
+}
+@media (max-width:640px) {
+  html[data-theme] .sidebar {
+    width: min(86vw,320px);
+    transform: translateX(-105%);
+    transition: transform 240ms var(--cg-vs-ease),box-shadow 240ms var(--cg-vs-ease);
+    z-index: calc(var(--cg-z-modal,1300) - 1);
+  }
+  html[data-theme] .sidebar.mobile-open {
+    width: min(86vw,320px);
+    transform: translateX(0);
+    box-shadow: 20px 0 60px #0006;
+  }
+  html[data-theme] .main-content,
+  html[data-theme] .main-content.collapsed { margin-left: 0; }
+  html[data-theme] .sidebar-backdrop.is-visible {
+    display: block; position: fixed; inset: 0; z-index: calc(var(--cg-z-modal,1300) - 2);
+    background: #05030b99; backdrop-filter: blur(3px);
+  }
+  html[data-theme] .sidebar .brand-text,
+  html[data-theme] .sidebar .nav-label,
+  html[data-theme] .sidebar .nav-section-title { display: initial; }
+}
