@@ -140,14 +140,14 @@
 
   function applyServerState(nuevo) {
     if (!nuevo) return;
-    state.misiones = nuevo.misiones || state.misiones;
-    state.banderas = nuevo.banderas || state.banderas;
-    state.inventario = nuevo.inventario || state.inventario;
-    state.experiencia = nuevo.experiencia || 0;
-    state.nivel = nuevo.nivel || 1;
-    state.xpSiguiente = nuevo.xp_siguiente || 50;
-    state.tiempoJugado = nuevo.tiempo_jugado || state.tiempoJugado;
-    state.audioSilenciado = Boolean(nuevo.audio_silenciado);
+    if (Array.isArray(nuevo.misiones)) state.misiones = nuevo.misiones;
+    if (nuevo.banderas && typeof nuevo.banderas === 'object') state.banderas = nuevo.banderas;
+    if (Array.isArray(nuevo.inventario)) state.inventario = nuevo.inventario;
+    if (typeof nuevo.experiencia === 'number') state.experiencia = nuevo.experiencia;
+    if (typeof nuevo.nivel === 'number') state.nivel = nuevo.nivel;
+    if (typeof nuevo.xp_siguiente === 'number') state.xpSiguiente = nuevo.xp_siguiente;
+    if (typeof nuevo.tiempo_jugado === 'number') state.tiempoJugado = nuevo.tiempo_jugado;
+    if (typeof nuevo.audio_silenciado === 'boolean') state.audioSilenciado = nuevo.audio_silenciado;
     if (nuevo.coleccion) config.coleccion = nuevo.coleccion;
     renderHud();
     renderSidebar();
