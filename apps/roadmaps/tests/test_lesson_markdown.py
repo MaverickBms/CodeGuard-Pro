@@ -5,7 +5,16 @@ from apps.roadmaps.templatetags.lesson_markdown import render_lesson_markdown
 
 class LessonMarkdownFilterTests(SimpleTestCase):
     def test_renders_headings_lists_emphasis_and_fenced_code(self):
-        source = "### Objetivos\\n\\n- Primero\\n- Segundo\\n\\n**Importante**\\n\\n```python\\nprint(1)\\n```"
+        source = """### Objetivos
+
+- Primero
+- Segundo
+
+**Importante**
+
+\x60\x60\x60python
+print(1)
+\x60\x60\x60"""
         html = str(render_lesson_markdown(source))
         self.assertIn("<h3>Objetivos</h3>", html)
         self.assertIn("<ul>", html)
