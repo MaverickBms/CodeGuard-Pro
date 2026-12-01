@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 from django.test import SimpleTestCase
 
@@ -45,12 +46,10 @@ class VisualSystemContractTests(SimpleTestCase):
         self.assertLess(legacy, visual)
 
     def test_each_theme_declares_its_own_typographic_and_surface_tokens(self):
-        import re
-
         for theme in THEMES:
             with self.subTest(theme=theme):
                 match = re.search(
-                    rf'html\\[data-theme="{re.escape(theme)}"\\]\\s*\\{{([^}}]+)\\}}',
+                    rf'html\[data-theme="{re.escape(theme)}"\]\s*\{{([^}}]+)\}}',
                     self.css,
                 )
                 self.assertIsNotNone(match, f"Missing theme block: {theme}")
