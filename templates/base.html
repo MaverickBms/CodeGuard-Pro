@@ -8,6 +8,9 @@
   <meta name="referrer" content="no-referrer">
   <title>{% block title %}CodeGuard Pro{% endblock %}</title>
 
+  <!-- Aplica la preferencia guardada antes de cargar CSS y renderizar la página. -->
+  <script src="{% static 'js/theme-bootstrap.js' %}"></script>
+
   <!-- Recursos estáticos locales (sin CDN, offline-first) -->
   <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/codeguard.css' %}">
@@ -41,7 +44,7 @@
   <script src="{% static 'js/codeguard.js' %}" defer></script>
   <script src="{% static 'js/ui-v14.js' %}" defer></script>
 </head>
-<body data-theme="light">
+<body>
   <!-- Barra lateral semántica -->
   <aside class="sidebar cg-sidebar" id="sidebar">
     <div class="sidebar-brand">
