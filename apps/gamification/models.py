@@ -329,3 +329,25 @@ class DecisionEvolutiva(models.Model):
 
     def __str__(self) -> str:
         return f"{self.avatar} — {self.clave}: {self.valor}"
+
+
+class PartidaLostKingdom(models.Model):
+    """Estado persistente de la aventura; separado del progreso académico oficial."""
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="partida_lost_kingdom",
+        verbose_name="usuario",
+    )
+    version_estado = models.PositiveSmallIntegerField(default=1, verbose_name="versión del estado")
+    estado = models.JSONField(default=dict, blank=True, verbose_name="estado de la partida")
+    creada_en = models.DateTimeField(auto_now_add=True, verbose_name="creada en")
+    actualizado_en = models.DateTimeField(auto_now=True, verbose_name="actualizada en")
+
+    class Meta:
+        verbose_name = "partida de The Lost Kingdom"
+        verbose_name_plural = "partidas de The Lost Kingdom"
+
+    def __str__(self):
+        return f"The Lost Kingdom — {self.usuario}"
