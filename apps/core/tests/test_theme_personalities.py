@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 from django.template import Engine
 from django.test import SimpleTestCase
 
@@ -36,6 +37,14 @@ class ThemePersonalitiesContractTests(SimpleTestCase):
             with self.subTest(font=font_file):
                 self.assertIn(font_file, css)
                 self.assertTrue((ROOT / "static" / "fonts" / font_file).is_file())
+
+    def test_theme_hero_border_tokens_use_valid_border_shorthands(self):
+        css = (ROOT / "static" / "css" / "theme-personalities.css").read_text(encoding="utf-8")
+        values = re.findall(r"--cg-theme-hero-border:([^;]+);", css)
+        self.assertTrue(values)
+        for value in values:
+            with self.subTest(border=value):
+                self.assertRegex(value.strip(), r"^\\d+px solid #[0-9a-fA-F]{3,8}$")
 
     def test_theme_stylesheet_has_balanced_blocks_and_no_remote_assets(self):
         css = (ROOT / "static" / "css" / "theme-personalities.css").read_text(encoding="utf-8")
