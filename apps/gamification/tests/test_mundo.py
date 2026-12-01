@@ -6,7 +6,8 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from apps.gamification.models import EstadoMundo, ItemInventario
-from apps.roadmaps.models import Etapa, Roadmap
+from apps.roadmaps.models import CumplimientoCriterio, Etapa, Progreso, Roadmap
+from apps.roadmaps.models_evaluacion import ResultadoEvaluacion
 
 
 class MundoCodeGuardTests(TestCase):
@@ -134,6 +135,26 @@ class MundoCodeGuardTests(TestCase):
         self.assertEqual(
             EstadoMundo.objects.get(usuario=self.usuario).region, "biblioteca-aldear"
         )
+
+    def test_completar_mision_no_modifica_expediente_academico(self):
+        progreso_antes = Progreso.objects.count()
+        cumplimientos_antes = CumplimientoCriterio.objects.count()
+        evaluaciones_antes = ResultadoEvaluacion.objects.count()
+
+        with override_settings(AUTH_DISABLED=True):
+            self._post("gamification:interactuar_mundo", {"objeto": "ada"})
+            self._post("gamification:interactuar_mundo", {"objeto": "terminal"})
+            respuesta = self._post(
+                "gamification:completar_mision_mundo",
+                {"mision": "metodo-principal"},
+            )
+
+        self.assertEqual(respuesta.status_code, 200)
+        estado = EstadoMundo.objects.get(usuario=self.usuario)
+        self.assertEqual(estado.experiencia, 25)
+        self.assertEqual(Progreso.objects.count(), progreso_antes)
+        self.assertEqual(CumplimientoCriterio.objects.count(), cumplimientos_antes)
+        self.assertEqual(ResultadoEvaluacion.objects.count(), evaluaciones_antes)
 
     def test_salon_refleja_trofeo_de_mision_completada(self):
         with override_settings(AUTH_DISABLED=True):
