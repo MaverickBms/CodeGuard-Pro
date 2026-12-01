@@ -125,3 +125,65 @@ def guardar_avatar(request):
     avatar.save(update_fields=["nombre_avatar", "especie", "clase", "actualizado_en"])
     messages.success(request, "Avatar actualizado.")
     return redirect("gamification:perfil")
+
+
+@requiere_acceso
+def lost_kingdom(request):
+    """Vista integrada del juego; mantiene la partida separada del expediente académico."""
+    from .models import PartidaLostKingdom
+
+    usuario = get_usuario_actual(request)
+    estado = {}
+    if usuario is not None:
+        partida, _ = PartidaLostKingdom.objects.get_or_create(usuario=usuario)
+        if partida.version_estado == 1 and isinstance(partida.estado, dict):
+            estado = partida.estado
+    return render(request, "gamification/lost_kingdom.html", {"game_state": estado})
+
+
+@requiere_acceso
+@require_POST
+def guardar_lost_kingdom(request):
+    """Guarda campos permitidos del estado de juego; nunca toca ASCENSO."""
+    import json
+    from django.http import JsonResponse
+    from .models import PartidaLostKingdom
+
+    usuario = get_usuario_actual(request)
+    if usuario is None:
+        return JsonResponse({"ok": False, "error": "No hay propietario local configurado."}, status=403)
+    if len(request.body) > 8192:
+        return JsonResponse({"ok": False, "error": "Estado demasiado grande."}, status=413)
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return JsonResponse({"ok": False, "error": "JSON no válido."}, status=400)
+    if not isinstance(payload, dict) or payload.get("version") != 1:
+        return JsonResponse({"ok": False, "error": "Versión de partida no compatible."}, status=400)
+
+    def entero(nombre, defecto, minimo, maximo):
+        valor = payload.get(nombre, defecto)
+        if isinstance(valor, bool) or not isinstance(valor, int):
+            raise ValueError(nombre)
+        return max(minimo, min(maximo, valor))
+
+    try:
+        estado = {
+            "version": 1,
+            "x": entero("x", 130, 22, 1578),
+            "y": entero("y", 300, 22, 878),
+            "hp": entero("hp", 100, 0, 100),
+            "xp": entero("xp", 0, 0, 100000),
+            "level": entero("level", 1, 1, 99),
+            "talkedAda": payload.get("talkedAda") is True,
+            "talkedElyra": payload.get("talkedElyra") is True,
+            "runes": entero("runes", 0, 0, 1),
+        }
+    except ValueError:
+        return JsonResponse({"ok": False, "error": "Campos de partida no válidos."}, status=400)
+
+    partida, _ = PartidaLostKingdom.objects.get_or_create(usuario=usuario)
+    partida.version_estado = 1
+    partida.estado = estado
+    partida.save(update_fields=["version_estado", "estado", "actualizado_en"])
+    return JsonResponse({"ok": True, "saved": True})
