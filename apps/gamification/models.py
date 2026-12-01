@@ -30,11 +30,11 @@ class PerfilGamificacion(models.Model):
     actualizado_en = models.DateTimeField(auto_now=True, verbose_name="actualizado en")
 
     class Meta:
-        verbose_name = "perfil de gamificación"
-        verbose_name_plural = "perfiles de gamificación"
+        verbose_name = "perfil de THE LOST KINGDOM"
+        verbose_name_plural = "perfiles de THE LOST KINGDOM"
 
     def __str__(self) -> str:
-        return f"Perfil gamificación — {self.usuario} ({self.saldo_monedas} monedas)"
+        return f"Perfil THE LOST KINGDOM — {self.usuario} ({self.saldo_monedas} monedas)"
 
 
 class Logro(models.Model):
