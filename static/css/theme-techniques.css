@@ -265,18 +265,10 @@ html[data-theme="light"] .lesson-output pre {
 
 /* Theme switching is immediate; avoid interpolating old and new palettes.
    Focus/pressed states continue to use the active theme tokens. */
-html[data-theme],
-html[data-theme] body,
-html[data-theme] .main-content,
-html[data-theme] .sidebar,
-html[data-theme] .main-header,
-html[data-theme] :is(button,.btn,.cg-btn,input,select,textarea,.form-control,.form-select) {
-  transition-property:transform,box-shadow,border-color,outline-color;
+html[data-theme] {
+  --cg-transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  --cg-transition-fast:border-color .12s ease,box-shadow .12s ease,transform .12s ease;
 }
-html[data-theme] body,
-html[data-theme] .main-content,
-html[data-theme] .sidebar,
-html[data-theme] .main-header,
-html[data-theme] :is(.cg-card,.glass-card,.lesson-panel,.cg-lesson-toc) {
-  background-color:var(--cg-bg);
+html[data-theme] :is(body,.main-content,.sidebar,.main-header) {
+  transition:background-color 0s,color 0s;
 }
