@@ -57,3 +57,14 @@ El contrato de frontend se protege con pruebas Django que comprueban:
 - ausencia de dependencias tipográficas remotas.
 
 La validación automatizada completa y la inspección en ejecución deben confirmarse en un entorno con dependencias instaladas y con GitHub Actions operativo.
+
+## Comportamiento adaptable
+
+- En escritorio se conserva el ancho de navegación habitual.
+- En tablet se mantiene la barra lateral completa para no ocultar etiquetas ni forzar el uso de iconos sin texto.
+- En móvil la navegación se convierte en un drawer lateral con fondo de cierre, sin reservar espacio horizontal al contenido principal.
+- Se conserva el estado de colapso de escritorio y el mecanismo de apertura/cierre móvil existentes.
+
+## Contrato automatizado añadido
+
+La suite de contrato ahora comprueba también que cada uno de los doce temas declara sus propios tokens tipográficos y de superficie, y que los breakpoints mantienen la navegación correcta en tablet y móvil. Estas pruebas están añadidas al proyecto, pero no se consideran ejecutadas hasta que CI o el entorno local las reporte como satisfactorias.
