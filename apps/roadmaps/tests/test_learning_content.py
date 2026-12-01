@@ -63,7 +63,7 @@ class LeccionDetalleViewTests(TestCase):
         self.leccion = Leccion.objects.create(modulo=modulo, titulo="Variables")
         ContenidoLeccion.objects.create(
             leccion=self.leccion,
-            teoria_tecnica="Fundamento técnico de una variable.",
+            teoria_tecnica="### Objetivos de aprendizaje\n\nAl terminar, podrás:\n\n- Identificar una variable.\n- Explicar su propósito.\n\n**Concepto clave:** un nombre referencia un valor.",
             explicacion_sencilla="Una variable permite nombrar un dato.",
             publicado=True,
         )
@@ -89,6 +89,17 @@ class LeccionDetalleViewTests(TestCase):
         self.assertContains(response, "Explicación sencilla")
         self.assertContains(response, "Primer ejemplo")
         self.assertContains(response, "Practica")
+
+
+    def test_contenido_markdown_se_renderiza_con_estructura_semantica(self):
+        response = self.client.get(
+            reverse("roadmaps:leccion_detalle", args=[self.leccion.id])
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "<h3>Objetivos de aprendizaje</h3>", html=True)
+        self.assertContains(response, "<ul>", html=True)
+        self.assertContains(response, "<strong>Concepto clave:</strong>", html=True)
+        self.assertNotContains(response, "### Objetivos de aprendizaje")
 
     def test_leccion_sin_contenido_muestra_estado_en_preparacion(self):
         self.leccion.contenido.delete()
