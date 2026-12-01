@@ -56,6 +56,25 @@ APPIMAGE_BASENAME="$(basename "$APPIMAGE")"
 APPIMAGE_ID="$(stat -c '%s-%Y' "$APPIMAGE" 2>/dev/null || stat -f '%z-%m' "$APPIMAGE" 2>/dev/null || echo unknown)"
 EXTRACT_DIR="$CACHE_HOME/codeguard-pro/extracted/${APPIMAGE_BASENAME}.${APPIMAGE_ID}"
 
+echo "=============================================="
+echo "   CodeGuard Pro — Iniciando..."
+echo "=============================================="
+echo "AppImage: $APPIMAGE"
+echo "Datos:    $CODEGUARD_DATA_DIR"
+echo "Rama:     $(git -C "$PROJECT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || echo 'desconocida')"
+echo "Commit:   $(git -C "$PROJECT_DIR" rev-parse --short HEAD 2>/dev/null || echo 'desconocido')"
+echo ""
+
+# Aviso si el AppImage es más antiguo que el código fuente actual.
+APPIMAGE_MTIME=$(stat -c %Y "$APPIMAGE" 2>/dev/null || echo 0)
+SRC_MTIME=$(git -C "$PROJECT_DIR" log -1 --format=%ct 2>/dev/null || echo 0)
+if [ "$APPIMAGE_MTIME" -gt 0 ] && [ "$SRC_MTIME" -gt 0 ] && [ "$APPIMAGE_MTIME" -lt "$SRC_MTIME" ]; then
+    echo "[AVISO] El AppImage puede estar desactualizado respecto al último commit."
+    echo "        Si la interfaz no refleja cambios recientes o no abre correctamente,"
+    echo "        reconstruye con: npm run build:linux"
+    echo ""
+fi
+
 resolve_extracted_app() {
   local dir="$1"
   if [ -x "$dir/AppRun" ]; then echo "$dir/AppRun"; return 0; fi
