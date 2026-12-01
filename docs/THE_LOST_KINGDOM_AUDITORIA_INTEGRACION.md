@@ -145,3 +145,8 @@ Esto es coherente con una rama documental que no comparte el árbol completo de 
 El HEAD consultado de `main` es `e5f388765008d3af0d08cf839e1e1a9896fbe690`. En ese HEAD, `apps.gamification` contiene perfil, logros, misiones, avatar e inventario, pero todavía no contiene el módulo jugable `mundo.py`, el modelo `EstadoMundo`, las rutas ni los archivos `static/js/mundo/*` descritos por el PR #15. Por ello, el prototipo existe en una rama de PR, pero no está disponible en la rama predeterminada.
 
 La rama de implementación de The Lost Kingdom debe partir del HEAD de `main` y portar de forma selectiva el prototipo Mundo CodeGuard, conciliando sus cambios con las versiones actuales de modelos, vistas, navegación y servicios. No debe asumir que la rama `feature/mundo-codeguard` es una base limpia: incorpora 40 commits respecto de `main` y está un commit por detrás de `main`, con base histórica en `release/1.0.0`.
+
+
+## 11. Rama de implementación reservada
+
+Se creó `feature/the-lost-kingdom-integration` desde el HEAD de `main` `e5f388765008d3af0d08cf839e1e1a9896fbe690`. Esta rama queda como espacio de trabajo aislado para portar selectivamente el prototipo y ampliar la vertical slice. No se ha modificado `main`, no se han fusionado PRs y todavía no se han aplicado cambios de código a esta rama.
