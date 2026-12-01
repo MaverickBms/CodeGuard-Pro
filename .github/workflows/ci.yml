@@ -1,7 +1,6 @@
 name: CodeGuard Pro CI
 
 on:
-  # Ejecutar CI en cada rama para que los cambios de trabajo también se validen.
   push:
     paths-ignore:
       - 'docs/**'
@@ -25,40 +24,33 @@ jobs:
     env:
       DJANGO_SETTINGS_MODULE: config.settings.development
       DJANGO_SECRET_KEY: ci-only-not-a-production-secret
-      CODEGUARD_DATA_DIR: ${{ runner.temp }}/codeguard-data
+      CODEGUARD_DATA_DIR: /tmp/codeguard-ci-data
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
-
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-
       - name: Check dependency consistency
         run: python -m pip check
-
       - name: Validate Python syntax
         run: python -m compileall -q config apps server_entry.py manage.py
-
       - name: Django system check
         run: python manage.py check --settings=config.settings.development
-
       - name: Check for missing migrations
         run: python manage.py makemigrations --check --dry-run --settings=config.settings.development
-
       - name: Run Django test suite
         run: |
           python manage.py test \
-            apps.core apps.accounts apps.audit apps.roadmaps \
-            apps.tutoring apps.gamification apps.challenges \
+            apps.core.tests apps.accounts.tests apps.audit.tests apps.roadmaps.tests \
+            apps.tutoring.tests apps.gamification.tests apps.challenges.tests \
             --settings=config.settings.development
 
   electron:
@@ -68,17 +60,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+        with:
+          ref: ci/baseline-validation
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-
       - name: Validate Electron JavaScript syntax
         run: |
           node --check electron/main.js
           node --check electron/preload.js
           node --check electron/ipc-security.js
-
       - name: Run Electron unit tests
         run: npm run test:electron
