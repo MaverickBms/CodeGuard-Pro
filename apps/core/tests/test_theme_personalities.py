@@ -44,7 +44,7 @@ class ThemePersonalitiesContractTests(SimpleTestCase):
         self.assertTrue(values)
         for value in values:
             with self.subTest(border=value):
-                self.assertRegex(value.strip(), r"^\\d+px solid #[0-9a-fA-F]{3,8}$")
+                self.assertRegex(value.strip(), r"^\d+px solid #[0-9a-fA-F]{3,8}$")
 
     def test_theme_stylesheet_has_balanced_blocks_and_no_remote_assets(self):
         css = (ROOT / "static" / "css" / "theme-personalities.css").read_text(encoding="utf-8")
