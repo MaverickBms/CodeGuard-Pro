@@ -188,7 +188,7 @@ html[data-theme="cyberpunk"] {
   --cg-theme-radius:7px; --cg-theme-control-radius:5px;
   --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.075em;
   --cg-theme-hero:linear-gradient(115deg,#141c3c,#4a174d 65%,#102b43);
-  --cg-theme-hero-border:#00e5ff55; --cg-theme-nav-radius:4px;
+  --cg-theme-hero-border:1px solid #00e5ff55; --cg-theme-nav-radius:4px;
 }
 html[data-theme="cyberpunk"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-left:2px solid #00e5ff;border-right:1px solid #ff2e8866}
 html[data-theme="cyberpunk"] .cg-dashboard-hero {box-shadow:0 0 45px #00e5ff18,0 20px 65px #0008}
@@ -218,7 +218,7 @@ html[data-theme="sci-fi"] {
   --cg-theme-radius:10px; --cg-theme-control-radius:6px;
   --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.055em;
   --cg-theme-hero:linear-gradient(120deg,#092b3b,#07566a);
-  --cg-theme-hero-border:#00bcd455; --cg-theme-nav-radius:6px;
+  --cg-theme-hero-border:1px solid #00bcd455; --cg-theme-nav-radius:6px;
 }
 html[data-theme="sci-fi"] .cg-dashboard-hero:before {background-size:28px 28px;opacity:.35}
 html[data-theme="sci-fi"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-top:1px solid #7beaff88}
@@ -261,7 +261,7 @@ html[data-theme="rogue"] {
   --cg-theme-radius:6px; --cg-theme-control-radius:5px;
   --cg-theme-heading-weight:700; --cg-theme-heading-transform:uppercase; --cg-theme-heading-tracking:.035em;
   --cg-theme-hero:linear-gradient(120deg,#17241d,#344c3a);
-  --cg-theme-hero-border:#6d8b7455; --cg-theme-nav-radius:5px;
+  --cg-theme-hero-border:1px solid #6d8b7455; --cg-theme-nav-radius:5px;
 }
 html[data-theme="rogue"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-left:2px solid #6d8b74}
 /* 11 — Paladín: santuario luminoso, marfil y oro ceremonial. */
@@ -290,7 +290,7 @@ html[data-theme="dark-mage"] {
   --cg-theme-radius:10px; --cg-theme-control-radius:6px;
   --cg-theme-heading-weight:700; --cg-theme-heading-tracking:.015em;
   --cg-theme-hero:linear-gradient(120deg,#21132f,#4b2864 65%,#26334b);
-  --cg-theme-hero-border:#9b6bdf55; --cg-theme-nav-radius:7px;
+  --cg-theme-hero-border:1px solid #9b6bdf55; --cg-theme-nav-radius:7px;
 }
 html[data-theme="dark-mage"] :is(.cg-card,.glass-card,.module-card,.etapa-card,.cg-surface-panel) {border-top:1px solid #9b6bdf88}
 @media(max-width:760px) {
