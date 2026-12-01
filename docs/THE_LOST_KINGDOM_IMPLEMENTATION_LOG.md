@@ -71,3 +71,12 @@ Después debe ejecutarse la suite Django completa, la suite Node completa y una 
 3. Mejorar Valdoria con la dirección visual de THE LOST KINGDOM y spritesheets originales validados.
 4. Diseñar combate e inventario ampliado sobre el dominio existente, sin crear modelos paralelos.
 5. Vincular misiones a contenido ASCENSO real solo como referencia/entrada al estudio; nunca como aprobación automática.
+
+
+## Actualización de validación — 2026-12-01
+
+- Se corrigió el contexto inválido `runner.temp` en `jobs.django.env`; ahora se usa un directorio temporal explícito de CI.
+- GitHub Actions ya crea jobs. El primer run posterior pasó checks de dependencias, sintaxis Python, `manage.py check`, migraciones y el job Electron (11 pruebas IPC y 8 pruebas del modelo JS); el job Django falló durante el descubrimiento porque los labels `apps.core` y otros apuntaban a paquetes namespace sin `__file__`.
+- Se cambió el descubrimiento a paquetes concretos `apps.*.tests`, que contienen `__init__.py`. Nuevo run disparado para confirmar la suite completa.
+- Se añadió `test_completar_mision_no_modifica_expediente_academico`: compara recuentos de `Progreso`, `CumplimientoCriterio` y `ResultadoEvaluacion` antes y después de completar una misión RPG, y comprueba que la XP se mantiene en `EstadoMundo`.
+- La suite Django completa y el nuevo test académico quedan sujetos al resultado del run actual. No se considera validada la GUI Electron ni el offline empaquetado.
