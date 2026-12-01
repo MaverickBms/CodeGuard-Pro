@@ -44,6 +44,30 @@ class VisualSystemContractTests(SimpleTestCase):
         visual = self.base_template.index("css/visual-system.css")
         self.assertLess(legacy, visual)
 
+    def test_each_theme_declares_its_own_typographic_and_surface_tokens(self):
+        import re
+
+        for theme in THEMES:
+            with self.subTest(theme=theme):
+                match = re.search(
+                    rf'html\\[data-theme="{re.escape(theme)}"\\]\\s*\\{{([^}}]+)\\}}',
+                    self.css,
+                )
+                self.assertIsNotNone(match, f"Missing theme block: {theme}")
+                block = match.group(1)
+                for token in (
+                    "--cg-vs-font-body:",
+                    "--cg-vs-font-heading:",
+                    "--cg-vs-radius:",
+                    "--cg-vs-page-bg:",
+                ):
+                    self.assertIn(token, block)
+
+    def test_tablet_keeps_full_sidebar_and_mobile_uses_drawer(self):
+        self.assertIn("Tablet keeps the full navigation", self.css)
+        self.assertIn(".sidebar.mobile-open", self.css)
+        self.assertIn("transform: translateX(-105%)", self.css)
+
     def test_visual_system_does_not_require_remote_assets(self):
         self.assertNotIn("fonts.googleapis.com", self.css)
         self.assertNotIn("fonts.gstatic.com", self.css)
