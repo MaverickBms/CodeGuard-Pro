@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static academic %}
+{% load static academic lesson_markdown %}
 
 {% block title %}{{ leccion.titulo }} — CodeGuard Pro{% endblock %}
 {% block page_title %}Lección{% endblock %}
@@ -66,28 +66,28 @@
     {% if contenido.conocimientos_previos %}
       <section class="lesson-panel cg-card lesson-prerequisites">
         <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><div><span class="lesson-overline">ANTES DE EMPEZAR</span><h2>Conocimientos previos</h2></div></div>
-        <div class="lesson-prose">{{ contenido.conocimientos_previos|academico }}</div>
+        <div class="lesson-prose">{{ contenido.conocimientos_previos|render_lesson_markdown }}</div>
       </section>
     {% endif %}
 
     {% if contenido.objetivos_aprendizaje %}
       <section class="lesson-panel cg-card lesson-objectives">
         <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span><div><span class="lesson-overline">PROPÓSITO</span><h2>Qué aprenderás</h2></div></div>
-        <div class="lesson-prose">{{ contenido.objetivos_aprendizaje|academico }}</div>
+        <div class="lesson-prose">{{ contenido.objetivos_aprendizaje|render_lesson_markdown }}</div>
       </section>
     {% endif %}
 
     {% if contenido.introduccion %}
       <section class="lesson-panel cg-card" id="introduccion">
         <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></span><div><span class="lesson-overline">PUNTO DE PARTIDA</span><h2>Introducción</h2></div></div>
-        <div class="lesson-prose">{{ contenido.introduccion|academico }}</div>
+        <div class="lesson-prose">{{ contenido.introduccion|render_lesson_markdown }}</div>
       </section>
     {% endif %}
 
     <section class="lesson-panel cg-card" id="teoria-tecnica">
       <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></span><div><span class="lesson-overline">FUNDAMENTO</span><h2>Explicación teórica</h2><p>Definiciones, evidencia y terminología precisa.</p></div></div>
       {% if contenido.teoria_tecnica %}
-        <div class="lesson-prose">{{ contenido.teoria_tecnica|academico }}</div>
+        <div class="lesson-prose">{{ contenido.teoria_tecnica|render_lesson_markdown }}</div>
       {% else %}
         <div class="lesson-empty"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>La explicación teórica está pendiente de elaboración.</span></div>
       {% endif %}
@@ -96,7 +96,7 @@
     <section class="lesson-panel cg-card" id="explicacion-sencilla">
       <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span><div><span class="lesson-overline">EN PALABRAS CLARAS</span><h2>Explicación sencilla</h2><p>Una segunda explicación para comprender el concepto paso a paso.</p></div></div>
       {% if contenido.explicacion_sencilla %}
-        <div class="lesson-prose">{{ contenido.explicacion_sencilla|academico }}</div>
+        <div class="lesson-prose">{{ contenido.explicacion_sencilla|render_lesson_markdown }}</div>
       {% else %}
         <div class="lesson-empty"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i><span>La explicación sencilla está pendiente de elaboración.</span></div>
       {% endif %}
@@ -105,21 +105,21 @@
     {% if contenido.conceptos_fundamentales %}
       <section class="lesson-panel cg-card" id="conceptos">
         <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><div><span class="lesson-overline">VOCABULARIO Y MODELO MENTAL</span><h2>Conceptos fundamentales</h2></div></div>
-        <div class="lesson-prose">{{ contenido.conceptos_fundamentales|academico }}</div>
+        <div class="lesson-prose">{{ contenido.conceptos_fundamentales|render_lesson_markdown }}</div>
       </section>
     {% endif %}
 
     {% if contenido.aplicaciones_practicas %}
       <section class="lesson-panel cg-card" id="aplicaciones">
         <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><div><span class="lesson-overline">DEL CONCEPTO A LA PRÁCTICA</span><h2>Aplicaciones prácticas</h2></div></div>
-        <div class="lesson-prose">{{ contenido.aplicaciones_practicas|academico }}</div>
+        <div class="lesson-prose">{{ contenido.aplicaciones_practicas|render_lesson_markdown }}</div>
       </section>
     {% endif %}
 
     {% if contenido.errores_frecuentes %}
       <section class="lesson-panel cg-card lesson-common-errors" id="errores">
         <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span><div><span class="lesson-overline">LÍMITES Y EQUÍVOCOS</span><h2>Errores frecuentes</h2></div></div>
-        <div class="lesson-prose">{{ contenido.errores_frecuentes|academico }}</div>
+        <div class="lesson-prose">{{ contenido.errores_frecuentes|render_lesson_markdown }}</div>
       </section>
     {% endif %}
   {% else %}
@@ -139,10 +139,10 @@
       {% for ejemplo in ejemplos %}
         <article class="lesson-example">
           <header><div><span class="lesson-example-number">EJEMPLO {{ forloop.counter|stringformat:"02d" }}</span><h3>{{ ejemplo.titulo }}</h3></div>{% if ejemplo.lenguaje %}<span class="lesson-language">{{ ejemplo.lenguaje }}</span>{% endif %}</header>
-          {% if ejemplo.contexto %}<div class="lesson-prose">{{ ejemplo.contexto|academico }}</div>{% endif %}
+          {% if ejemplo.contexto %}<div class="lesson-prose">{{ ejemplo.contexto|render_lesson_markdown }}</div>{% endif %}
           {% if ejemplo.codigo %}<pre class="lesson-code"><code>{{ ejemplo.codigo }}</code></pre>{% endif %}
           {% if ejemplo.salida_esperada %}<div class="lesson-output"><strong><i class="fa-solid fa-terminal" aria-hidden="true"></i> Salida esperada</strong><pre><code>{{ ejemplo.salida_esperada }}</code></pre></div>{% endif %}
-          {% if ejemplo.explicacion %}<div class="lesson-prose lesson-example-explanation">{{ ejemplo.explicacion|academico }}</div>{% endif %}
+          {% if ejemplo.explicacion %}<div class="lesson-prose lesson-example-explanation">{{ ejemplo.explicacion|render_lesson_markdown }}</div>{% endif %}
         </article>
       {% empty %}
         <div class="lesson-empty"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Esta lección todavía no tiene ejemplos publicados.</span></div>
@@ -192,8 +192,8 @@
         <article class="lesson-exercise">
           <div class="lesson-exercise-top"><span class="lesson-difficulty difficulty-{{ ejercicio.nivel }}">{{ ejercicio.get_nivel_display }}</span>{% if ejercicio.obligatorio %}<span class="lesson-required">Obligatorio</span>{% else %}<span class="lesson-optional">Complementario</span>{% endif %}</div>
           <h3>{{ forloop.counter }}. {{ ejercicio.titulo }}</h3>
-          <div class="lesson-prose">{{ ejercicio.enunciado|academico }}</div>
-          {% if ejercicio.instrucciones %}<div class="lesson-exercise-instructions"><strong>Instrucciones</strong><div class="lesson-prose">{{ ejercicio.instrucciones|academico }}</div></div>{% endif %}
+          <div class="lesson-prose">{{ ejercicio.enunciado|render_lesson_markdown }}</div>
+          {% if ejercicio.instrucciones %}<div class="lesson-exercise-instructions"><strong>Instrucciones</strong><div class="lesson-prose">{{ ejercicio.instrucciones|render_lesson_markdown }}</div></div>{% endif %}
           {% if ejercicio.codigo_inicial %}<pre class="lesson-code"><code>{{ ejercicio.codigo_inicial }}</code></pre>{% endif %}
 
           {% if etapa_bloqueada %}
@@ -256,7 +256,7 @@
   {% if contenido.evaluacion_aprendizaje or evaluaciones_leccion %}
     <section class="lesson-panel cg-card" id="evaluacion-aprendizaje">
       <div class="lesson-section-heading"><span class="lesson-section-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span><div><span class="lesson-overline">COMPRUEBA TU COMPRENSIÓN</span><h2>Evaluación del aprendizaje</h2></div></div>
-      {% if contenido.evaluacion_aprendizaje %}<div class="lesson-prose">{{ contenido.evaluacion_aprendizaje|academico }}</div>{% endif %}
+      {% if contenido.evaluacion_aprendizaje %}<div class="lesson-prose">{{ contenido.evaluacion_aprendizaje|render_lesson_markdown }}</div>{% endif %}
       {% if evaluaciones_leccion %}
         <div class="lesson-evaluation-links">
           {% for evaluacion in evaluaciones_leccion %}

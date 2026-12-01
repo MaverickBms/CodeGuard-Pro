@@ -47,6 +47,7 @@ class ExperienceRedesignContractTests(SimpleTestCase):
             libraries={
                 "static": "django.templatetags.static",
                 "academic": "apps.roadmaps.templatetags.academic",
+                "lesson_markdown": "apps.roadmaps.templatetags.lesson_markdown",
             },
         )
         for template_name in (
