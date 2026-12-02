@@ -59,6 +59,10 @@ class ArcaneTechInterfaceTests(SimpleTestCase):
             ".mundo-topbar",
             ".mundo-stage-wrap",
             ".mundo-sidebar",
+            ".cg-lesson-shell",
+            ".cg-lesson-toc",
+            ".quiz-form",
+            ".cg-pagination",
         ):
             with self.subTest(selector=selector):
                 self.assertIn(selector, css)
