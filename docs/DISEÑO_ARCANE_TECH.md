@@ -15,7 +15,7 @@ Arcane Tech es la identidad visual propuesta para CodeGuard Pro: una plataforma 
 
 ## Implementación
 
-- static/css/arcane-tech.css: capa aditiva de identidad visual.
+- static/css/arcane-tech.css: capa aditiva de identidad visual, con estilos compartidos para formularios, controles, menús, modales, alertas, tablas y estados.
 - templates/base.html: carga de estilos y dock inferior para móvil.
 - La navegación móvil expone Inicio, ASCENSO, Mundo y Biblioteca; la barra lateral completa sigue disponible en escritorio.
 - ASCENSO mantiene visibles sus estados reales (disponible, bloqueada, completada), dependencias, progreso, módulos y lecciones; el CSS no modifica reglas de desbloqueo ni aprobación.
@@ -23,6 +23,8 @@ Arcane Tech es la identidad visual propuesta para CodeGuard Pro: una plataforma 
 - La biblioteca y los laboratorios conservan sus formularios, filtros, paginación y acciones Django.
 - Las lecciones priorizan lectura, índice de contenido, ejemplos, ejercicios y envío de evidencias; las evaluaciones resaltan preguntas y opciones sin cambiar su calificación ni validación.
 - Las estadísticas y el contenido del panel continúan procediendo de las vistas y modelos Django existentes.
+- Se incorporó la migración pendiente `0007_alter_perfilgamificacion_options.py`, detectada por `makemigrations --check`; solo actualiza las opciones descriptivas del modelo y no cambia columnas ni datos.
+- La auditoría CI detectó dos vulnerabilidades conocidas en Bleach 6.2.0; se actualizó a 6.4.0 y la auditoría posterior informó que no encontró vulnerabilidades conocidas.
 
 ## Sincronización
 
