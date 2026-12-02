@@ -52,3 +52,13 @@ test('no deja archivos temporales tras escribir', () => {
   assert.deepEqual(restantes, [FILE_NAME]);
   fs.rmSync(directory, { recursive: true, force: true });
 });
+
+test('sobrescribe una preferencia existente sin dejar temporales', () => {
+  const { directory, file } = temporaryFile();
+  writeTheme(file, 'light', THEMES);
+  writeTheme(file, 'dark', THEMES);
+  assert.equal(readTheme(file, THEMES), 'dark');
+  const restantes = fs.readdirSync(directory);
+  assert.deepEqual(restantes, [FILE_NAME]);
+  fs.rmSync(directory, { recursive: true, force: true });
+});
