@@ -1,0 +1,41 @@
+name: Sync Arcane UI branch
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-arcane-ui
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge latest main into feature branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Merge main into Arcane UI branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main feature/arcane-tech-ui
+          git checkout feature/arcane-tech-ui
+          if git merge --no-edit origin/main; then
+            git push origin feature/arcane-tech-ui
+          else
+            echo "::error::Automatic sync stopped because main and feature/arcane-tech-ui have conflicts. Resolve the conflicts manually; no force push was attempted."
+            git merge --abort
+            exit 1
+          fi
