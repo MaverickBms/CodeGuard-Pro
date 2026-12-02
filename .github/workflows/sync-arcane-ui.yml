@@ -30,8 +30,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main feature/arcane-tech-ui
-          git checkout feature/arcane-tech-ui
+          git fetch origin +refs/heads/main:refs/remotes/origin/main +refs/heads/feature/arcane-tech-ui:refs/remotes/origin/feature/arcane-tech-ui
+          git checkout -B feature/arcane-tech-ui origin/feature/arcane-tech-ui
           if git merge --no-edit origin/main; then
             git push origin feature/arcane-tech-ui
           else
