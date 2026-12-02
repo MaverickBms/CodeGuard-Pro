@@ -24,6 +24,7 @@ class ArcaneTechInterfaceTests(SimpleTestCase):
         for fragment in (
             'class="cg-mobile-dock"',
             "core:panel",
+            "request.resolver_match.url_name == 'panel'",
             "roadmaps:lista",
             "gamification:lost_kingdom",
             "library:lista",
