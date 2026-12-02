@@ -108,8 +108,26 @@ async function main() {
 
   if (mode === 'set') {
     if (!THEMES.includes(expectedTheme)) throw new Error('Tema de prueba inválido.');
-    await evaluate(`window.codeguardUI.setTheme(${JSON.stringify(expectedTheme)})`);
-    await new Promise(resolve => setTimeout(resolve, 800));
+    await evaluate(`(async () => {
+      if (window.codeguardUI && typeof window.codeguardUI.setTheme === 'function') {
+        window.codeguardUI.setTheme(${JSON.stringify(expectedTheme)});
+      }
+      if (window.codeguardAPI && typeof window.codeguardAPI.setTheme === 'function') {
+        await Promise.resolve(window.codeguardAPI.setTheme(${JSON.stringify(expectedTheme)}));
+      }
+    })()`);
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    const persisted = await evaluate(`(async () => {
+      if (window.codeguardAPI && typeof window.codeguardAPI.getTheme === 'function') {
+        return await window.codeguardAPI.getTheme();
+      }
+      return null;
+    })()`);
+    if (persisted.result.value !== expectedTheme) {
+      throw new Error(
+        `Tema persistido ${persisted.result.value}; se esperaba ${expectedTheme}`
+      );
+    }
   }
 
   const applied = await evaluate(

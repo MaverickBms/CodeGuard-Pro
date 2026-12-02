@@ -1171,12 +1171,17 @@ function isTrustedIpcEvent(event) {
 // IPC: el renderer solicita cambiar el tema; el proceso principal lo persiste
 // en el perfil (fuera del origen HTTP, cuyo puerto cambia en cada arranque) y
 // lo difunde a la ventana.
+function handleSetTheme(event, theme) {
+  if (!isTrustedIpcEvent(event)) return false;
+  if (!THEME_IDS.includes(theme)) return false;
+  sendTheme(theme);
+  return storedTheme() === theme;
+}
+
 ipcMain.on('set-theme', (event, theme) => {
-  if (!isTrustedIpcEvent(event)) return;
-  if (THEME_IDS.includes(theme)) {
-    sendTheme(theme);
-  }
+  handleSetTheme(event, theme);
 });
+ipcMain.handle('set-theme', (event, theme) => handleSetTheme(event, theme));
 
 // IPC: recupera el tema persistido del perfil para aplicarlo antes de pintar.
 ipcMain.handle('get-theme', event => {

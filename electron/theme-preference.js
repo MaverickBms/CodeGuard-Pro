@@ -31,14 +31,22 @@ function writeTheme(filePath, theme, allowedThemes) {
   }
   const directory = path.dirname(filePath);
   fs.mkdirSync(directory, { recursive: true });
-  const temporary = `${filePath}.tmp-${process.pid}`;
+  const payload = JSON.stringify({ theme }, null, 2) + '\n';
+  const temporary = `${filePath}.tmp-${process.pid}-${Date.now()}`;
   try {
-    fs.writeFileSync(
-      temporary,
-      JSON.stringify({ theme }, null, 2) + '\n',
-      { mode: 0o600 }
-    );
-    fs.renameSync(temporary, filePath);
+    fs.writeFileSync(temporary, payload, { mode: 0o600 });
+    try {
+      fs.renameSync(temporary, filePath);
+    } catch (renameError) {
+      // Windows puede fallar al renombrar sobre un archivo existente.
+      try { fs.unlinkSync(filePath); } catch (_error) {}
+      try {
+        fs.renameSync(temporary, filePath);
+      } catch (_retryError) {
+        fs.writeFileSync(filePath, payload, { mode: 0o600 });
+        try { fs.unlinkSync(temporary); } catch (_error) {}
+      }
+    }
   } finally {
     try {
       fs.unlinkSync(temporary);
