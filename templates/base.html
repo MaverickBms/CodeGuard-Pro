@@ -33,6 +33,7 @@
   <!-- Sistema visual unificado: última capa intencional de diseño y temas. -->
   <link rel="stylesheet" href="{% static 'css/visual-system.css' %}">
   <link rel="stylesheet" href="{% static 'css/experience-redesign.css' %}">
+  <link rel="stylesheet" href="{% static 'css/arcane-tech.css' %}">
 
   <!-- Script de temas en el head con defer: aplica el tema guardado antes del primer paint -->
   <script src="{% static 'js/codeguard.js' %}" defer></script>
@@ -259,6 +260,22 @@
       </div>
     </footer>
   </div>
+
+  <!-- Navegación compacta para uso con una mano en pantallas pequeñas. -->
+  <nav class="cg-mobile-dock" aria-label="Accesos principales">
+    <a href="{% url 'core:panel' %}"{% if request.resolver_match.app_name == 'core' %} aria-current="page"{% endif %}>
+      <i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span>
+    </a>
+    <a href="{% url 'roadmaps:lista' %}"{% if request.resolver_match.app_name == 'roadmaps' %} aria-current="page"{% endif %}>
+      <i class="fa-solid fa-route" aria-hidden="true"></i><span>ASCENSO</span>
+    </a>
+    <a href="{% url 'gamification:lost_kingdom' %}"{% if request.resolver_match.app_name == 'gamification' %} aria-current="page"{% endif %}>
+      <i class="fa-solid fa-dragon" aria-hidden="true"></i><span>Mundo</span>
+    </a>
+    <a href="{% url 'library:lista' %}"{% if request.resolver_match.app_name == 'library' %} aria-current="page"{% endif %}>
+      <i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Biblioteca</span>
+    </a>
+  </nav>
 
   <!-- Scripts locales (sin CDN) -->
   <script src="{% static 'js/htmx.min.js' %}"></script>
