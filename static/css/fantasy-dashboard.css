@@ -1,0 +1,113 @@
+/* CodeGuard Pro — Fantasy Tech RPG dashboard skin.
+   Dashboard-only composition. Keeps Django data, existing routes and global theme settings intact. */
+.cg-fantasy-dashboard{--fg-bg:#050b1c;--fg-panel:#0b1530;--fg-panel-2:#101d3b;--fg-line:#4775c966;--fg-text:#edf4ff;--fg-muted:#a6b7d6;--fg-cyan:#37d9ff;--fg-blue:#268cff;--fg-violet:#a56bff;--fg-gold:#ffc65c;--fg-green:#36e6a0;color:var(--fg-text);gap:22px;max-width:1600px;margin-inline:auto}
+.cg-fantasy-dashboard :is(h1,h2,h3,h4,p){color:inherit}
+.cg-fantasy-hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:clamp(28px,4vw,54px);border:1px solid #3979c988;border-radius:25px;background:radial-gradient(ellipse at 74% 28%,#5639a766,transparent 34%),radial-gradient(ellipse at 14% 100%,#087ab855,transparent 40%),linear-gradient(115deg,#07132b 0%,#101d43 48%,#14143d 100%);box-shadow:0 20px 65px #020615aa,inset 0 1px #b9dcff22}
+.cg-fantasy-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061027f5 0%,#08132bdc 38%,#08132b44 70%,#08132b22),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M90 0V180M0 90H180' stroke='%237abfff' stroke-opacity='.07'/%3E%3C/svg%3E");mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 100%)}
+.cg-fantasy-scene{position:absolute;z-index:-1;right:0;top:0;width:69%;height:100%;opacity:.98;pointer-events:none}
+.cg-fantasy-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08132b 0%,transparent 36%),linear-gradient(0deg,#071127 0%,transparent 26%)}
+.cg-fantasy-scene img{width:100%;height:100%;object-fit:cover;object-position:center 56%}
+.cg-fantasy-hero-copy{position:relative;z-index:2;max-width:620px}
+.cg-fantasy-kicker,.cg-fantasy-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#8eeaff;font-size:.63rem;font-weight:850;letter-spacing:.16em}
+.cg-fantasy-kicker{padding:8px 12px;border:1px solid #55caff55;border-radius:30px;background:#07152caa;box-shadow:inset 0 0 16px #168bff1b}
+.cg-fantasy-kicker span{color:#647da8}
+.cg-fantasy-overline{margin:27px 0 8px;color:#e8c77e!important;font-size:.72rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.cg-fantasy-hero h1{max-width:12ch;margin:0 0 13px;font-size:clamp(2.6rem,5vw,4.7rem);font-weight:900;line-height:.96;letter-spacing:-.065em;text-shadow:0 4px 25px #0008}
+.cg-fantasy-hero h1 em{font-style:normal;color:#74e8ff;text-shadow:0 0 25px #36caff77}
+.cg-fantasy-intro{max-width:48ch;color:#d0def5!important;font-size:.91rem;line-height:1.75}
+.cg-fantasy-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+.cg-fantasy-primary,.cg-fantasy-secondary{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:46px;padding:0 17px;border-radius:12px;font-size:.76rem;font-weight:850;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cg-fantasy-primary{border:1px solid #ffe19a;color:#241a20;background:linear-gradient(115deg,#ffe6a0,#e8a93e);box-shadow:0 0 0 3px #ffc65c22,0 8px 25px #ffb52e38}
+.cg-fantasy-secondary{border:1px solid #8bbfff66;color:#e8f3ff;background:#091a36bd}
+.cg-fantasy-primary:hover,.cg-fantasy-secondary:hover{transform:translateY(-2px);color:inherit;box-shadow:0 8px 28px #2f9eff44}
+.cg-fantasy-primary:hover{color:#241a20}
+.cg-fantasy-trust{margin-top:21px;color:#9db4d4;font-size:.64rem;letter-spacing:.025em}
+.cg-fantasy-trust i{color:#69e4b1}.cg-fantasy-trust span{padding:0 5px;color:#536c94}
+.cg-ascenso-relic{position:absolute;z-index:3;right:24px;bottom:22px;width:min(355px,38%);display:grid;grid-template-columns:52px 1fr 76px;gap:9px 12px;align-items:center;padding:15px;border:1px solid #65bfff88;border-radius:17px;background:linear-gradient(135deg,#07172deF,#0d1c3bea);box-shadow:0 10px 35px #0008,inset 0 1px #d9f3ff30;backdrop-filter:blur(16px);text-decoration:none;color:#fff}
+.cg-relic-icon{grid-row:span 2;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;color:#7beaff;font-size:1.45rem;background:radial-gradient(circle,#267dcb66,#102b51);border:1px solid #61bfff77;box-shadow:0 0 22px #19aaff44}
+.cg-relic-copy small,.cg-relic-stage small{display:block;color:#8fcfff;font-size:.54rem;font-weight:850;letter-spacing:.13em}
+.cg-relic-copy strong{display:block;margin:3px 0;color:#fff;font-size:.95rem;letter-spacing:.02em}
+.cg-relic-copy>span{display:block;color:#aebfdb;font-size:.62rem}
+.cg-relic-progress{grid-column:3;grid-row:1/3;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#38e5b0 calc(var(--progress)*1%),#243b5d 0);position:relative}
+.cg-relic-progress:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0a1933}
+.cg-relic-progress strong{position:relative;color:#fff;font-size:1rem}.cg-relic-progress small{font-size:.56rem;color:#a6c9ee}
+.cg-relic-stage{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding-top:7px;border-top:1px solid #75a9db33}
+.cg-relic-stage strong{font-size:.95rem;color:#fff}.cg-relic-stage i{color:#6983a9;font-style:normal}
+.cg-relic-link{grid-column:3;grid-row:3;color:#65dfff;text-align:right;font-size:.62rem;font-weight:800}
+.cg-fantasy-coordinate{position:absolute;top:19px;right:23px;color:#9ab8dd77;font: .52rem monospace;letter-spacing:.13em}
+.cg-fantasy-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.cg-fantasy-stat{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;min-width:0;min-height:112px;padding:17px;border:1px solid #5578b655;border-radius:17px;background:linear-gradient(140deg,#111d3a,#09152b);box-shadow:0 9px 25px #02071699,inset 0 1px #d4eaff17}
+.cg-stat-emblem{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;font-size:1.35rem;background:#986bff1d;border:1px solid #a77bff66;color:#c7a3ff;box-shadow:0 0 24px #8b4fff28}
+.cg-fantasy-stat>div{min-width:0}.cg-fantasy-stat small{display:block;color:#a7b9d6;font-size:.57rem;font-weight:850;letter-spacing:.09em}
+.cg-fantasy-stat strong{display:block;margin:4px 0;color:#f3f7ff;font-size:1.65rem;font-weight:900;letter-spacing:-.055em}
+.cg-fantasy-stat strong i{color:#9eafd0;font-size:.8rem;font-style:normal;font-weight:650}
+.cg-fantasy-stat>div>span{display:block;color:#879cbd;font-size:.61rem}
+.cg-stat-glint{position:absolute;right:-27px;top:-35px;width:100px;height:100px;border-radius:50%;background:#a46aff18;filter:blur(12px);z-index:-1}
+.stat-cyan{border-color:#2ca9d955}.stat-cyan .cg-stat-emblem{color:#62eaff;background:#17bce51a;border-color:#39d8ff66}.stat-gold{border-color:#c9933d66}.stat-gold .cg-stat-emblem{color:#ffd16b;background:#e5a52a1b;border-color:#ffc65c66}.stat-green{border-color:#36c99b55}.stat-green .cg-stat-emblem{color:#62f0b8;background:#21c88b1a;border-color:#3be3aa66}
+.cg-fantasy-section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.cg-fantasy-section-heading h2{margin:5px 0 4px;color:#f1f5ff;font-size:1.4rem;font-weight:880;letter-spacing:-.04em}
+.cg-fantasy-section-heading p{margin:0;color:#91a6c8;font-size:.72rem}
+.cg-fantasy-section-heading>a{display:inline-flex;gap:8px;align-items:center;color:#69dfff;font-size:.69rem;font-weight:800;text-decoration:none}
+.cg-fantasy-journey{padding:2px 0}
+.cg-journey-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:14px}
+.cg-fantasy-panel{min-width:0;padding:22px;border:1px solid #4b70ad66;border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#1c3d6a44,transparent 45%),linear-gradient(145deg,#0e1b37,#091329);box-shadow:0 12px 32px #02071699,inset 0 1px #d5e9ff18}
+.cg-panel-heading{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.cg-panel-symbol{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid #42caff77;border-radius:12px;color:#65dfff;background:#1c7ed222;box-shadow:0 0 20px #24aaff25}
+.cg-panel-symbol.gold{color:#ffd16b;border-color:#d9a64d88;background:#bd7c201f;box-shadow:0 0 20px #f5b83c22}
+.cg-panel-heading small{display:block;color:#84b8e8;font-size:.53rem;font-weight:850;letter-spacing:.12em}
+.cg-panel-heading h3{margin:3px 0 0;color:#f3f6ff;font-size:.91rem;font-weight:850}
+.cg-panel-tag{margin-left:auto;padding:6px 9px;border:1px solid #5d80b655;border-radius:20px;color:#9dbce0;font-size:.53rem;font-weight:800;letter-spacing:.08em}
+.cg-journey-number{display:flex;align-items:end;justify-content:space-between;gap:14px}
+.cg-journey-number strong{color:#73e6ff;font-size:clamp(2.8rem,5vw,4.2rem);line-height:.9;letter-spacing:-.08em;text-shadow:0 0 26px #29baff3d}
+.cg-journey-number strong small{font-size:.55em}
+.cg-journey-number>span{max-width:19ch;color:#9db0d0;text-align:right;font-size:.67rem}
+.cg-arcane-track{height:11px;margin:20px 0 18px;padding:2px;border:1px solid #48658c88;border-radius:99px;background:#071027;overflow:hidden}
+.cg-arcane-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#237cff,#36e6d4,#a2ffca);box-shadow:0 0 16px #39d9ff99}
+.cg-journey-legend{display:flex;flex-wrap:wrap;gap:13px 20px}
+.cg-journey-legend span{display:flex;align-items:center;gap:6px;color:#94a9ca;font-size:.61rem}
+.cg-journey-legend b{color:#eff5ff;font-size:.72rem}
+.cg-journey-legend i{width:7px;height:7px;border-radius:50%;background:#42dca9}.cg-journey-legend .legend-pending{background:#586b8d}.cg-journey-legend .legend-lessons{background:#9b70ff}
+.cg-mission-pulse{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#39e5a6;box-shadow:0 0 0 5px #39e5a622,0 0 16px #39e5a6}
+.cg-mission-body{min-height:115px;padding:3px 0 10px}
+.cg-mission-number{color:#ffd16b;font-size:.58rem;font-weight:900;letter-spacing:.13em}
+.cg-mission-body h4{margin:9px 0 7px;color:#fff;font-size:1.12rem;font-weight:850}
+.cg-mission-body p{margin:0;color:#a6b8d5;font-size:.7rem;line-height:1.65}
+.cg-mission-cta{display:inline-flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid #d6a94c88;border-radius:10px;color:#ffe2a0;background:linear-gradient(110deg,#9a641d33,#ffc65c13);font-size:.67rem;font-weight:850;text-decoration:none}
+.cg-mission-cta:hover{color:#fff2ca;border-color:#ffcf72}
+.cg-fantasy-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:14px}
+.cg-fantasy-section-heading.compact{margin-bottom:15px}
+.cg-fantasy-section-heading.compact h2{font-size:1.05rem}
+.cg-fantasy-timeline{position:relative;display:grid;gap:0}
+.cg-fantasy-timeline:before{content:"";position:absolute;left:15px;top:17px;bottom:17px;width:1px;background:linear-gradient(#39dfff,#936bff,#d9aa4e)}
+.cg-timeline-entry{position:relative;display:grid;grid-template-columns:31px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0}
+.cg-timeline-node{z-index:1;width:31px;height:31px;display:grid;place-items:center;border:1px solid #4cbbd988;border-radius:50%;background:#0d2041;color:#6ee8ff;font-size:.68rem;box-shadow:0 0 14px #168dce33}
+.cg-timeline-entry>div{min-width:0}.cg-timeline-entry strong{display:block;overflow:hidden;color:#e7efff;font-size:.7rem;text-overflow:ellipsis;white-space:nowrap}
+.cg-timeline-entry small{display:block;margin-top:3px;color:#91a6c7;font-size:.6rem}
+.cg-timeline-state{color:#69ddb5;font-size:.57rem;font-weight:750}
+.cg-live-dot{display:inline-flex;align-items:center;gap:7px;color:#52e7ad;font-size:.56rem;font-weight:900;letter-spacing:.1em}
+.cg-live-dot:before{content:"";width:7px;height:7px;border-radius:50%;background:#42e7a9;box-shadow:0 0 12px #42e7a9}
+.cg-environment-intro{margin:-5px 0 14px;color:#9aafd0;font-size:.68rem}
+.cg-environment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cg-environment-list>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:3px 7px;padding:10px;border:1px solid #46628d55;border-radius:11px;background:#07132999}
+.cg-environment-list i{grid-row:span 2;color:#69dfff;font-size:.8rem}
+.cg-environment-list span{color:#92a8c8;font-size:.59rem}
+.cg-environment-list strong{color:#e9f4ff;font-size:.66rem}
+.cg-fantasy-workspaces{padding-top:2px}
+.cg-fantasy-workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.cg-fantasy-workspace{position:relative;overflow:hidden;min-width:0;padding:17px;border:1px solid #496da755;border-radius:15px;background:linear-gradient(145deg,#101f3d,#0a142a);transition:transform .2s,border-color .2s,box-shadow .2s}
+.cg-fantasy-workspace:after{content:"";position:absolute;right:-32px;top:-42px;width:95px;height:95px;border:1px solid #56caff22;border-radius:50%;box-shadow:0 0 0 12px #56caff08,0 0 0 25px #56caff05}
+.cg-fantasy-workspace:hover{transform:translateY(-3px);border-color:#54bfff99;box-shadow:0 12px 25px #020817aa}
+.cg-workspace-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid #5c91ce66;border-radius:11px;color:#77e8ff;background:#1b6caa2b}
+.cg-fantasy-workspace h3{margin:12px 0 5px;color:#eff5ff;font-size:.8rem;font-weight:850}
+.cg-fantasy-workspace p{min-height:38px;margin:0 0 10px;color:#91a6c7;font-size:.63rem;line-height:1.5}
+.cg-fantasy-workspace a{display:inline-flex;align-items:center;gap:7px;color:#69dcff;font-size:.62rem;font-weight:850;text-decoration:none}
+.cg-fantasy-workspace.is-disabled{opacity:.58}.cg-coming-soon{color:#b2a0d4;font-size:.61rem}
+.cg-fantasy-empty{display:flex;align-items:center;gap:12px;padding:17px;border:1px dashed #54729c;border-radius:12px;color:#9db4d5}.cg-fantasy-empty i{color:#8aafff;font-size:1.3rem}.cg-fantasy-empty p{margin:0;font-size:.7rem}
+.cg-empty-roadmap{text-align:center;padding:38px}.cg-empty-roadmap>i{color:#70dcff;font-size:2rem}.cg-empty-roadmap h2{margin:12px 0 5px}.cg-empty-roadmap p{color:#9db1d1}
+.cg-fantasy-footer{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 2px;border-top:1px solid #3b5d8b66;color:#7188ad;font-size:.57rem;letter-spacing:.09em}.cg-fantasy-footer span:first-child{color:#8bdfff;font-weight:900}
+.cg-fantasy-dashboard :is(a,button):focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+.cg-fantasy-dashboard :is(a,button):focus:not(:focus-visible){outline:none}
+@media(max-width:1180px){.cg-fantasy-hero{min-height:430px}.cg-ascenso-relic{width:330px}.cg-fantasy-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-fantasy-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cg-fantasy-hero{min-height:480px}.cg-fantasy-scene{width:100%;opacity:.64}.cg-fantasy-hero:before{background:linear-gradient(90deg,#061027f5,#08132bdc 60%,#08132b66)}.cg-ascenso-relic{left:28px;right:auto;bottom:20px;width:min(390px,calc(100% - 56px))}.cg-fantasy-coordinate{display:none}.cg-fantasy-hero-copy{max-width:100%}.cg-journey-grid,.cg-fantasy-lower{grid-template-columns:1fr}}
+@media(max-width:600px){.cg-fantasy-dashboard{gap:17px}.cg-fantasy-hero{min-height:540px;padding:24px 20px 185px;border-radius:18px}.cg-fantasy-scene{width:135%;right:-30%;opacity:.42}.cg-fantasy-overline{margin-top:22px}.cg-fantasy-hero h1{font-size:2.7rem}.cg-fantasy-intro{font-size:.82rem}.cg-fantasy-trust{font-size:.57rem;line-height:1.6}.cg-ascenso-relic{left:14px;bottom:14px;width:calc(100% - 28px);grid-template-columns:43px 1fr 65px;padding:11px;gap:7px 9px}.cg-relic-icon{width:41px;height:41px}.cg-relic-progress{width:59px;height:59px}.cg-relic-copy strong{font-size:.83rem}.cg-relic-copy>span{font-size:.56rem}.cg-fantasy-stats{gap:8px}.cg-fantasy-stat{min-height:100px;padding:12px;gap:9px}.cg-stat-emblem{width:36px;height:36px;flex-basis:36px;border-radius:11px;font-size:1rem}.cg-fantasy-stat small{font-size:.49rem}.cg-fantasy-stat strong{font-size:1.3rem}.cg-fantasy-stat>div>span{font-size:.53rem}.cg-fantasy-section-heading{align-items:flex-start}.cg-fantasy-section-heading h2{font-size:1.17rem}.cg-fantasy-section-heading p{font-size:.65rem}.cg-fantasy-section-heading>a{font-size:.6rem}.cg-fantasy-panel{padding:16px}.cg-journey-number strong{font-size:3rem}.cg-journey-number>span{font-size:.59rem}.cg-journey-legend{gap:9px 12px}.cg-journey-legend span{font-size:.55rem}.cg-timeline-entry{grid-template-columns:29px minmax(0,1fr)}.cg-timeline-state{display:none}.cg-environment-list{grid-template-columns:1fr 1fr}.cg-fantasy-workspace-grid{grid-template-columns:1fr 1fr;gap:8px}.cg-fantasy-workspace{padding:13px}.cg-fantasy-workspace p{min-height:50px}.cg-fantasy-footer{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){.cg-fantasy-dashboard *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
