@@ -18,21 +18,30 @@ function isTrustedIpcSender(event, host, port) {
     return false;
   }
 
-  const frameUrl = event?.senderFrame?.url;
-  if (typeof frameUrl !== 'string' || !frameUrl) return false;
+  const candidates = [
+    event?.senderFrame?.url,
+    typeof event?.sender?.getURL === 'function' ? event.sender.getURL() : undefined,
+  ];
 
-  try {
-    const parsed = new URL(frameUrl);
-    return (
-      parsed.protocol === 'http:' &&
-      parsed.hostname === host &&
-      parsed.port === String(port) &&
-      !parsed.username &&
-      !parsed.password
-    );
-  } catch (_error) {
-    return false;
+  for (const frameUrl of candidates) {
+    if (typeof frameUrl !== 'string' || !frameUrl) continue;
+    try {
+      const parsed = new URL(frameUrl);
+      if (
+        parsed.protocol === 'http:' &&
+        parsed.hostname === host &&
+        parsed.port === String(port) &&
+        !parsed.username &&
+        !parsed.password
+      ) {
+        return true;
+      }
+    } catch (_error) {
+      // Intentar siguiente candidato.
+    }
   }
+
+  return false;
 }
 
 module.exports = { isTrustedIpcSender };

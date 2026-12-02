@@ -4,7 +4,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('codeguardAPI', {
   // Temas (persistidos en el perfil por el proceso principal)
   getTheme: () => ipcRenderer.invoke('get-theme'),
-  setTheme: (theme) => ipcRenderer.send('set-theme', theme),
+  setTheme: (theme) => ipcRenderer.invoke('set-theme', theme),
   
   // Notificaciones
   showNotification: (options) => ipcRenderer.send('show-notification', options),

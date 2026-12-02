@@ -54,3 +54,13 @@ test('rechaza eventos, frames y puertos inválidos', () => {
   assert.equal(isTrustedIpcSender(sender(`http://${HOST}:${PORT}/`), HOST, 0), false);
   assert.equal(isTrustedIpcSender(sender(`http://${HOST}:${PORT}/`), HOST, null), false);
 });
+
+test('acepta sender.getURL() como respaldo cuando senderFrame no está disponible', () => {
+  const event = { sender: { getURL: () => `http://${HOST}:${PORT}/settings/` } };
+  assert.equal(isTrustedIpcSender(event, HOST, PORT), true);
+});
+
+test('rechaza sender.getURL() malicioso aunque senderFrame esté ausente', () => {
+  const event = { sender: { getURL: () => `http://127.0.0.1.evil:${PORT}/` } };
+  assert.equal(isTrustedIpcSender(event, HOST, PORT), false);
+});
