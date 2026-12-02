@@ -63,6 +63,10 @@ class ArcaneTechInterfaceTests(SimpleTestCase):
             ".cg-lesson-toc",
             ".quiz-form",
             ".cg-pagination",
+            ".form-control:focus",
+            ".modal-content",
+            ".dropdown-menu",
+            ".cg-mobile-dock a[aria-current=page]",
         ):
             with self.subTest(selector=selector):
                 self.assertIn(selector, css)
