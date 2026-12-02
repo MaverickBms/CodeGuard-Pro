@@ -45,3 +45,26 @@ class ArcaneTechInterfaceTests(SimpleTestCase):
         self.assertIn(".cg-mobile-dock{display:none}", css)
         self.assertIn("@media(max-width:760px)", css)
         self.assertIn(".cg-mobile-dock{position:fixed", css)
+
+
+    def test_arcane_visual_language_covers_academic_and_game_screens(self):
+        css = (ROOT / "static" / "css" / "arcane-tech.css").read_text(encoding="utf-8")
+        for selector in (
+            ".cg-roadmap-hero",
+            ".cg-roadmap-overview",
+            ".cg-stage-card",
+            ".etapa-hero",
+            ".modulo-card",
+            ".mundo-topbar",
+            ".mundo-stage-wrap",
+            ".mundo-sidebar",
+        ):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, css)
+
+    def test_arcane_styles_use_theme_tokens_instead_of_fixed_theme_colors(self):
+        css = (ROOT / "static" / "css" / "arcane-tech.css").read_text(encoding="utf-8")
+        self.assertIn("var(--cg-surface)", css)
+        self.assertIn("var(--cg-text)", css)
+        self.assertIn("var(--cg-primary)", css)
+        self.assertIn("var(--cg-accent)", css)
