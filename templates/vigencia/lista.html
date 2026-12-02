@@ -5,56 +5,56 @@
 {% block page_subtitle %}Estado de revisión de fuentes, licencias y contenido académico publicado{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/roadmaps.css' %}">{% endblock %}
 {% block content %}
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <h2 style="margin-top:0;"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Estado de vigencia</h2>
-  <p class="muted" style="margin-bottom:0;">Control local de vigencia y revisión. La vigencia no se infiere automáticamente: requiere revisión manual documentada de fuentes y contenido.</p>
+<section class="glass-card cg-card cg-mb-4">
+  <h2 class="mt-0 mb-2"><i class="fa-solid fa-calendar-check me-2" aria-hidden="true"></i>Estado de vigencia</h2>
+  <p class="muted mb-0">Control local de vigencia y revisión. La vigencia no se infiere automáticamente: requiere revisión manual documentada de fuentes y contenido.</p>
 </section>
 
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <h3 style="margin-top:0;">Atención requerida</h3>
-  <ul style="margin:0; padding-left:1.2rem;">
+<section class="glass-card cg-card cg-mb-4">
+  <h3 class="mt-0 mb-3">Atención requerida</h3>
+  <ul class="mb-0 ps-3">
     {% for item in atencion %}
-      <li class="muted" style="margin-bottom:.25rem;">{{ item }}</li>
+      <li class="muted mb-1">{{ item }}</li>
     {% endfor %}
   </ul>
 </section>
 
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <h3 style="margin-top:0;">Contenido editorial</h3>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem;">
-    <div style="padding:.85rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong style="font-size:1.35rem;">{{ activas }}</strong><div class="muted">Lecciones activas</div></div>
-    <div style="padding:.85rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong style="font-size:1.35rem;">{{ publicadas }}</strong><div class="muted">Versiones publicadas</div></div>
-    <div style="padding:.85rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong style="font-size:1.35rem;">{{ en_revision }}</strong><div class="muted">En revisión</div></div>
-    <div style="padding:.85rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong style="font-size:1.35rem;">{{ borradores }}</strong><div class="muted">Borradores</div></div>
-    <div style="padding:.85rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong style="font-size:1.35rem;">{{ retiradas }}</strong><div class="muted">Retiradas</div></div>
+<section class="glass-card cg-card cg-mb-4">
+  <h3 class="mt-0 mb-3">Contenido editorial</h3>
+  <div class="cg-stat-grid">
+    <div class="cg-stat-tile"><strong>{{ activas }}</strong><span class="muted">Lecciones activas</span></div>
+    <div class="cg-stat-tile"><strong>{{ publicadas }}</strong><span class="muted">Versiones publicadas</span></div>
+    <div class="cg-stat-tile"><strong>{{ en_revision }}</strong><span class="muted">En revisión</span></div>
+    <div class="cg-stat-tile"><strong>{{ borradores }}</strong><span class="muted">Borradores</span></div>
+    <div class="cg-stat-tile"><strong>{{ retiradas }}</strong><span class="muted">Retiradas</span></div>
   </div>
-  <p class="muted" style="margin:.75rem 0 0; font-size:.9rem;">Última publicación registrada: {% if ultima_publicacion %}{{ ultima_publicacion|date:"Y-m-d H:i" }}{% else %}—{% endif %}</p>
+  <p class="muted mt-3 mb-0 small">Última publicación registrada: {% if ultima_publicacion %}{{ ultima_publicacion|date:"Y-m-d H:i" }}{% else %}—{% endif %}</p>
 </section>
 
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <h3 style="margin-top:0;">Fuentes de conocimiento</h3>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; margin-bottom:1rem;">
-    <div style="padding:.75rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong>{{ total_fuentes }}</strong><div class="muted">Total</div></div>
-    <div style="padding:.75rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong>{{ fuentes_pendientes }}</strong><div class="muted">Pendientes</div></div>
-    <div style="padding:.75rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong>{{ fuentes_solo_ref }}</strong><div class="muted">Solo referencia</div></div>
-    <div style="padding:.75rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong>{{ fuentes_compatibles }}</strong><div class="muted">Compatibles</div></div>
-    <div style="padding:.75rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong>{{ fuentes_requieren }}</strong><div class="muted">Requieren permiso</div></div>
-    <div style="padding:.75rem; border-radius:.75rem; background:rgba(255,255,255,.03);"><strong>{{ fuentes_sin_revision }}</strong><div class="muted">Sin revisión</div></div>
+<section class="glass-card cg-card cg-mb-4">
+  <h3 class="mt-0 mb-3">Fuentes de conocimiento</h3>
+  <div class="cg-stat-grid mb-4">
+    <div class="cg-stat-tile"><strong>{{ total_fuentes }}</strong><span class="muted">Total</span></div>
+    <div class="cg-stat-tile"><strong>{{ fuentes_pendientes }}</strong><span class="muted">Pendientes</span></div>
+    <div class="cg-stat-tile"><strong>{{ fuentes_solo_ref }}</strong><span class="muted">Solo referencia</span></div>
+    <div class="cg-stat-tile"><strong>{{ fuentes_compatibles }}</strong><span class="muted">Compatibles</span></div>
+    <div class="cg-stat-tile"><strong>{{ fuentes_requieren }}</strong><span class="muted">Requieren permiso</span></div>
+    <div class="cg-stat-tile"><strong>{{ fuentes_sin_revision }}</strong><span class="muted">Sin revisión</span></div>
   </div>
 
-  <form method="get" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:1rem;">
-    <div style="flex:1 1 220px;">
+  <form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-12 col-md-4">
       <label for="q" class="form-label">Buscar</label>
       <input class="form-control" type="search" id="q" name="q" value="{{ q }}" maxlength="120" placeholder="Publicador, título, URL o licencia">
     </div>
-    <div>
+    <div class="col-12 col-sm-6 col-md-3">
       <label for="estado" class="form-label">Estado licencia</label>
       <select class="form-select" id="estado" name="estado">
         <option value="">Todos</option>
         {% for v,e in estados_licencia %}<option value="{{ v }}" {% if estado == v %}selected{% endif %}>{{ e }}</option>{% endfor %}
       </select>
     </div>
-    <div>
+    <div class="col-12 col-sm-6 col-md-2">
       <label for="activa" class="form-label">Activa</label>
       <select class="form-select" id="activa" name="activa">
         <option value="">Todas</option>
@@ -62,33 +62,33 @@
         <option value="0" {% if activa_filtro == "0" %}selected{% endif %}>Inactivas</option>
       </select>
     </div>
-    <div>
+    <div class="col-12 col-md-3 d-flex gap-2 flex-wrap">
       <button class="btn btn-primary cg-btn cg-btn-primary" type="submit">Filtrar</button>
       {% if q or estado or activa_filtro %}<a class="btn btn-secondary cg-btn" href="{% url 'vigencia:lista' %}">Limpiar</a>{% endif %}
     </div>
   </form>
 
   {% if fuentes %}
-  <div style="overflow-x:auto;">
-    <table class="table" style="width:100%; margin:0;">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
       <thead><tr><th>Fuente</th><th>Licencia</th><th>Revisión</th><th>Estado</th></tr></thead>
       <tbody>
         {% for f in fuentes %}
         <tr>
-          <td style="min-width:260px;">
+          <td>
             <strong>{{ f.publicador }}</strong>
-            <div class="muted" style="font-size:.85rem;">{{ f.titulo }}</div>
-            <div class="muted" style="font-size:.8rem; word-break:break-word;">{{ f.url_canonica }}</div>
-            {% if f.alcance_licencia %}<div class="muted" style="font-size:.8rem; margin-top:.2rem;">Alcance: {{ f.alcance_licencia }}</div>{% endif %}
+            <div class="muted small">{{ f.titulo }}</div>
+            <div class="muted small text-break">{{ f.url_canonica }}</div>
+            {% if f.alcance_licencia %}<div class="muted small mt-1">Alcance: {{ f.alcance_licencia }}</div>{% endif %}
           </td>
-          <td style="min-width:180px;">
+          <td>
             <div>{{ f.get_estado_revision_licencia_display }}</div>
-            {% if f.identificador_licencia %}<div class="muted" style="font-size:.8rem;">{{ f.identificador_licencia }}</div>{% endif %}
-            {% if f.nota_revision_licencia %}<div class="muted" style="font-size:.8rem;">{{ f.nota_revision_licencia|truncatechars:120 }}</div>{% endif %}
+            {% if f.identificador_licencia %}<div class="muted small">{{ f.identificador_licencia }}</div>{% endif %}
+            {% if f.nota_revision_licencia %}<div class="muted small">{{ f.nota_revision_licencia|truncatechars:120 }}</div>{% endif %}
           </td>
           <td>
             {% if f.revisada_en %}{{ f.revisada_en|date:"Y-m-d" }}{% else %}<span class="muted">Sin revisión</span>{% endif %}
-            <div class="muted" style="font-size:.8rem;">Consultada: {{ f.consultada_en|date:"Y-m-d" }}</div>
+            <div class="muted small">Consultada: {{ f.consultada_en|date:"Y-m-d" }}</div>
           </td>
           <td>
             {% if f.activa %}<span class="cg-badge cg-badge-ok">Activa</span>{% else %}<span class="cg-badge">Inactiva</span>{% endif %}
@@ -99,14 +99,14 @@
     </table>
   </div>
   {% if pagina.has_other_pages %}
-  <nav class="cg-pagination" aria-label="Paginación" style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+  <nav class="cg-pagination mt-3 d-flex gap-2 flex-wrap align-items-center" aria-label="Paginación">
     {% if pagina.has_previous %}<a class="btn btn-secondary cg-btn" href="?page={{ pagina.previous_page_number }}&q={{ q }}&estado={{ estado }}&activa={{ activa_filtro }}">Anterior</a>{% endif %}
-    <span class="muted" style="align-self:center;">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    <span class="muted">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
     {% if pagina.has_next %}<a class="btn btn-secondary cg-btn" href="?page={{ pagina.next_page_number }}&q={{ q }}&estado={{ estado }}&activa={{ activa_filtro }}">Siguiente</a>{% endif %}
   </nav>
   {% endif %}
   {% else %}
-  <p class="muted" style="margin:0;">No hay fuentes que coincidan con los filtros.</p>
+  <p class="muted mb-0">No hay fuentes que coincidan con los filtros.</p>
   {% endif %}
 </section>
 {% endblock %}

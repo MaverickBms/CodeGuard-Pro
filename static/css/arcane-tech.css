@@ -318,3 +318,68 @@ hr{border-color:var(--cg-arcane-border);opacity:1}
 @media(prefers-reduced-motion:reduce){
  .form-control,.form-select,.btn,.btn-theme,.cg-btn{transition:none!important}
 }
+
+/* --------------------------------------------------------------------------
+   Utility/admin screens · Arcane Tech coherence for glass-card layouts
+   -------------------------------------------------------------------------- */
+.page-container :is(.glass-card,.cg-card){
+  position:relative;overflow:hidden;
+  border:1px solid var(--cg-arcane-border);border-radius:18px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cg-surface) 96%,var(--cg-primary) 4%),var(--cg-surface));
+  box-shadow:var(--cg-shadow-sm);
+}
+.page-container :is(.glass-card,.cg-card)>:first-child{margin-top:0}
+.page-container :is(.glass-card,.cg-card)>:last-child{margin-bottom:0}
+.page-container :is(.glass-card,.cg-card) :is(h2,h3,h4){color:var(--cg-text);letter-spacing:-.025em}
+.page-container :is(.glass-card,.cg-card) h2{font-size:clamp(1.15rem,2vw,1.45rem);font-weight:820}
+.page-container :is(.glass-card,.cg-card) h3{font-size:1rem;font-weight:780}
+.page-container .muted{color:var(--cg-text-muted)}
+.page-container :is(.glass-card,.cg-card) code{
+  padding:.12em .38em;border-radius:6px;
+  background:color-mix(in srgb,var(--cg-primary) 10%,var(--cg-surface));
+  color:var(--cg-text);font-size:.88em;word-break:break-word;
+}
+.page-container :is(.glass-card,.cg-card) pre{
+  max-width:100%;overflow:auto;padding:1rem;border-radius:12px;
+  border:1px solid var(--cg-arcane-border);
+  background:color-mix(in srgb,var(--cg-bg) 72%,var(--cg-surface));
+  color:var(--cg-text-secondary);
+}
+.page-container :is(.glass-card,.cg-card) .table{width:100%;margin:0;color:var(--cg-text)}
+.page-container :is(.glass-card,.cg-card) .table thead th{
+  padding:.75rem .7rem;border-bottom:1px solid var(--cg-arcane-border);
+  color:var(--cg-text-muted);font-size:.7rem;font-weight:780;
+  letter-spacing:.08em;text-transform:uppercase;background:transparent;
+}
+.page-container :is(.glass-card,.cg-card) .table tbody td{padding:.8rem .7rem;vertical-align:top}
+.page-container :is(.glass-card,.cg-card) .table tbody tr:hover{background:color-mix(in srgb,var(--cg-primary) 4%,transparent)}
+.page-container .v14-empty{
+  display:grid;justify-items:center;gap:.45rem;padding:clamp(1.5rem,3vw,2.25rem);
+  text-align:center;color:var(--cg-text-muted);
+}
+.page-container .v14-empty i{font-size:1.5rem;color:var(--cg-primary);opacity:.85}
+.page-container .v14-empty h3{margin:0;font-size:1rem;color:var(--cg-text)}
+.page-container .v14-empty p{margin:0;max-width:42ch;font-size:.86rem;line-height:1.6}
+.page-container .cg-badge-ok{background:color-mix(in srgb,var(--cg-success,#22c55e) 14%,var(--cg-surface));color:var(--cg-success,#22c55e)}
+@media(max-width:760px){
+  .page-container :is(.glass-card,.cg-card){border-radius:16px}
+  .page-container :is(.glass-card,.cg-card) .table{min-width:560px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-container :is(.glass-card,.cg-card),.page-container :is(.glass-card,.cg-card) *{scroll-behavior:auto}
+}
+.page-container .cg-badge-warn{background:color-mix(in srgb,var(--cg-warning,#f59e0b) 14%,var(--cg-surface));color:var(--cg-warning,#f59e0b)}
+.page-container .cg-info-block{
+  padding:1rem;border-radius:12px;
+  border:1px solid var(--cg-arcane-border);
+  background:color-mix(in srgb,var(--cg-surface) 92%,var(--cg-primary) 8%);
+}
+.page-container .cg-info-block h4{margin:0 0 .35rem;font-size:.92rem;font-weight:750;color:var(--cg-text)}
+.page-container .cg-info-block p{margin:0;color:var(--cg-text-muted);line-height:1.6}
+.page-container .cg-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+.page-container .cg-stat-tile{
+  padding:.85rem;border-radius:12px;border:1px solid var(--cg-arcane-border);
+  background:color-mix(in srgb,var(--cg-surface) 94%,var(--cg-primary) 6%);
+}
+.page-container .cg-stat-tile strong{display:block;font-size:1.35rem;line-height:1;color:var(--cg-text);font-weight:850}
+.page-container .cg-stat-tile span,.page-container .cg-stat-tile .muted{display:block;margin-top:.3rem;font-size:.8rem}
