@@ -260,3 +260,6 @@ button,.btn,a{-webkit-tap-highlight-color:transparent}.cg-dashboard .btn,.nav-it
 @media(prefers-reduced-motion:reduce){
  .cg-lesson-toc a,.quiz-form .form-check{transition:none!important}
 }
+
+.cg-lesson-shell{display:grid;grid-template-columns:205px minmax(0,1fr)}
+.cg-lesson-main{min-width:0}
