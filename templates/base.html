@@ -66,7 +66,7 @@
       </div>
       <div class="nav-section">
         <div class="nav-section-title">Academia</div>
-        <button class="nav-item cg-nav-item{% if request.resolver_match.app_name == 'roadmaps' and request.resolver_match.url_name != 'evaluaciones' and request.resolver_match.url_name != 'evidencias' and request.resolver_match.url_name != 'conocimiento' and request.resolver_match.url_name != 'cobertura' and request.resolver_match.url_name != 'quiz_detalle' and request.resolver_match.url_name != 'quiz_resultado' and request.resolver_match.url_name != 'quiz_historial' %} cg-nav-active{% endif %}" data-url="{% url 'roadmaps:lista' %}">
+        <button class="nav-item cg-nav-item{% if request.resolver_match.app_name == 'roadmaps' and request.resolver_match.url_name != 'evaluaciones' and request.resolver_match.url_name != 'evidencias' and request.resolver_match.url_name != 'conocimiento' and request.resolver_match.url_name != 'quiz_detalle' and request.resolver_match.url_name != 'quiz_resultado' and request.resolver_match.url_name != 'quiz_historial' %} cg-nav-active{% endif %}" data-url="{% url 'roadmaps:lista' %}">
           <span class="nav-icon"><i class="fa-solid fa-map"></i></span>
           <span class="nav-label">Roadmap ASCENSO</span>
         </button>
