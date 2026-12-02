@@ -263,3 +263,58 @@ button,.btn,a{-webkit-tap-highlight-color:transparent}.cg-dashboard .btn,.nav-it
 
 .cg-lesson-shell{display:grid;grid-template-columns:205px minmax(0,1fr)}
 .cg-lesson-main{min-width:0}
+
+
+/* --------------------------------------------------------------------------
+   Sistema de componentes compartidos · formularios, overlays y feedback
+   -------------------------------------------------------------------------- */
+.form-control,.form-select,.input-group-text{
+  min-height:44px;border:1px solid var(--cg-arcane-border);border-radius:11px;
+  color:var(--cg-text);background-color:var(--cg-surface);
+  box-shadow:none;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
+}
+.form-control::placeholder{color:var(--cg-text-muted);opacity:.85}
+.form-control:focus,.form-select:focus{
+  color:var(--cg-text);background-color:var(--cg-surface);
+  border-color:var(--cg-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--cg-accent) 17%,transparent);
+}
+.form-control:disabled,.form-select:disabled{opacity:.62;cursor:not-allowed}
+textarea.form-control{min-height:120px;resize:vertical}
+.form-label,.form-check-label{color:var(--cg-text-secondary);font-size:.84rem;font-weight:650}
+.form-text,.invalid-feedback,.valid-feedback{font-size:.75rem}
+.form-check-input{width:1.1em;height:1.1em;margin-top:.2em;border-color:var(--cg-border)}
+.form-check-input:checked{border-color:var(--cg-primary);background-color:var(--cg-primary)}
+.form-check-input:focus{border-color:var(--cg-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--cg-accent) 17%,transparent)}
+.btn,.btn-theme,.cg-btn{min-height:40px;border-radius:11px;font-weight:700;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.btn:not(:disabled):active,.btn-theme:not(:disabled):active,.cg-btn:not(:disabled):active{transform:translateY(1px) scale(.99)}
+.btn:disabled,.btn-theme:disabled,.cg-btn:disabled{opacity:.58;cursor:not-allowed;transform:none}
+.btn:focus-visible,.btn-theme:focus-visible,.cg-btn:focus-visible{outline:3px solid var(--cg-border-focus);outline-offset:3px}
+.dropdown-menu{
+  padding:7px;border:1px solid var(--cg-arcane-border);border-radius:14px;
+  color:var(--cg-text);background:var(--cg-surface);box-shadow:var(--cg-shadow-lg);
+}
+.dropdown-item{min-height:38px;display:flex;align-items:center;gap:9px;border-radius:9px;color:var(--cg-text-secondary);font-size:.83rem}
+.dropdown-item:hover,.dropdown-item:focus{color:var(--cg-text);background:color-mix(in srgb,var(--cg-primary) 11%,var(--cg-surface))}
+.modal-content,.offcanvas{
+  border:1px solid var(--cg-arcane-border);border-radius:18px;
+  color:var(--cg-text);background:var(--cg-surface);box-shadow:var(--cg-shadow-lg);
+}
+.modal-header,.modal-footer{border-color:var(--cg-arcane-border)}
+.modal-title{font-size:1.05rem;font-weight:800;letter-spacing:-.025em}
+.modal-backdrop.show{opacity:.64}
+.alert,.cg-alert{border-radius:13px;border-width:1px;font-size:.86rem;line-height:1.55}
+.badge,.cg-badge{font-weight:750;letter-spacing:.01em}
+.progress{height:9px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--cg-border) 60%,var(--cg-surface))}
+.progress-bar{border-radius:inherit;background:linear-gradient(90deg,var(--cg-primary),var(--cg-accent))}
+.table-responsive{border:1px solid var(--cg-arcane-border);border-radius:15px}
+.table>:not(caption)>*>*{border-bottom-color:var(--cg-arcane-border)}
+hr{border-color:var(--cg-arcane-border);opacity:1}
+@media(max-width:760px){
+ .form-control,.form-select,.input-group-text{min-height:46px}
+ .btn,.btn-theme,.cg-btn{min-height:44px}
+ .modal-dialog{margin:10px}
+ .modal-content{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .form-control,.form-select,.btn,.btn-theme,.cg-btn{transition:none!important}
+}
