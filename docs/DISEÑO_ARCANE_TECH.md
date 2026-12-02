@@ -18,6 +18,9 @@ Arcane Tech es la identidad visual propuesta para CodeGuard Pro: una plataforma 
 - static/css/arcane-tech.css: capa aditiva de identidad visual.
 - templates/base.html: carga de estilos y dock inferior para móvil.
 - La navegación móvil expone Inicio, ASCENSO, Mundo y Biblioteca; la barra lateral completa sigue disponible en escritorio.
+- ASCENSO mantiene visibles sus estados reales (disponible, bloqueada, completada), dependencias, progreso, módulos y lecciones; el CSS no modifica reglas de desbloqueo ni aprobación.
+- The Lost Kingdom conserva el motor Canvas, sus controles, diálogos y validación del servidor; solo se estilizan el HUD, los paneles y los controles táctiles.
+- La biblioteca conserva sus formularios, filtros, paginación y acciones Django.
 - Las estadísticas y el contenido del panel continúan procediendo de las vistas y modelos Django existentes.
 
 ## Sincronización
