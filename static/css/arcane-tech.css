@@ -196,3 +196,67 @@ button,.btn,a{-webkit-tap-highlight-color:transparent}.cg-dashboard .btn,.nav-it
  .page-container:has(.table) .table tbody td:last-child{grid-column:1/-1;text-align:left!important}
 }
 @media(prefers-reduced-motion:reduce){.cg-stage-card,.leccion-item,.mundo-controles-tactiles button{transition:none!important}}
+
+
+/* --------------------------------------------------------------------------
+   Lecciones y evaluaciones · estudio enfocado, sin ruido visual
+   -------------------------------------------------------------------------- */
+.lesson-page{width:min(100%,1180px)}
+.cg-lesson-shell{gap:18px;align-items:start}
+.cg-lesson-toc{position:sticky;top:18px;padding:16px;border:1px solid var(--cg-arcane-border);border-radius:16px;background:var(--cg-surface);box-shadow:var(--cg-shadow-sm)}
+.cg-lesson-toc>strong{display:block;margin-bottom:10px;color:var(--cg-accent);font-size:.65rem;letter-spacing:.13em}
+.cg-lesson-toc a{display:block;padding:9px 10px;border-radius:9px;color:var(--cg-text-secondary);font-size:.77rem;text-decoration:none;transition:background .16s ease,color .16s ease}
+.cg-lesson-toc a:hover,.cg-lesson-toc a:focus-visible{color:var(--cg-text);background:color-mix(in srgb,var(--cg-primary) 10%,var(--cg-surface))}
+.lesson-hero{position:relative;overflow:hidden;border-color:var(--cg-arcane-border);background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--cg-primary) 14%,transparent),transparent 42%),var(--lesson-card)}
+.lesson-hero-index.cg-lesson-art{width:min(24%,210px);height:auto;flex:0 0 auto;border:0;background:transparent}
+.lesson-hero-index.cg-lesson-art img{width:100%;height:auto;filter:drop-shadow(0 12px 25px color-mix(in srgb,var(--cg-primary) 20%,transparent))}
+.lesson-panel{border-color:var(--cg-arcane-border);box-shadow:var(--cg-shadow-sm)}
+.lesson-section-icon{color:var(--cg-accent);background:color-mix(in srgb,var(--cg-accent) 11%,var(--lesson-card))}
+.lesson-prose{max-width:82ch}
+.lesson-example,.lesson-exercise{border-color:var(--cg-arcane-border);border-radius:16px;background:color-mix(in srgb,var(--cg-surface) 92%,var(--cg-primary) 8%)}
+.lesson-code,.lesson-output pre{border-color:color-mix(in srgb,var(--cg-accent) 24%,var(--cg-border));border-radius:13px}
+.lesson-submission{border-color:var(--cg-arcane-border);border-radius:15px}
+.lesson-submission textarea{min-height:160px;border-color:var(--cg-arcane-border);border-radius:11px}
+.lesson-footer-nav .btn-theme{min-height:44px;border-radius:12px}
+.quiz-form{display:grid;gap:14px}
+.quiz-form fieldset{min-width:0;padding:clamp(16px,2vw,23px);border:1px solid var(--cg-arcane-border)!important;border-radius:17px;background:var(--cg-surface);box-shadow:var(--cg-shadow-sm)}
+.quiz-form fieldset>legend{float:none;width:auto;padding:0 6px;color:var(--cg-text);font-size:1rem;font-weight:800}
+.quiz-form .form-check{padding:10px 12px 10px 2rem;border:1px solid var(--cg-arcane-border);border-radius:11px;background:color-mix(in srgb,var(--cg-surface) 92%,var(--cg-primary) 8%);transition:border-color .16s ease,background .16s ease}
+.quiz-form .form-check:has(input:checked){border-color:var(--cg-accent);background:color-mix(in srgb,var(--cg-primary) 10%,var(--cg-surface))}
+.quiz-form .form-check-input{margin-top:.25rem}
+.quiz-form .form-check-label{color:var(--cg-text-secondary);font-size:.86rem;line-height:1.5}
+.quiz-form .form-control{min-height:44px;border-radius:11px}
+.quiz-form textarea.form-control{min-height:130px}
+.quiz-form .btn-theme{min-height:44px;border-radius:12px}
+
+/* Laboratorios y evidencias · práctica responsable y trazabilidad */
+.page-container:has(.cg-pagination) .table,
+.page-container:has([aria-label="Evidencias registradas"]) .table{width:100%}
+.page-container:has(.cg-pagination) .table tbody td{vertical-align:middle}
+.page-container:has(.cg-pagination) .table tbody td:first-child strong{display:block;margin-bottom:4px;color:var(--cg-text)}
+.page-container:has(.cg-pagination) .table tbody td .muted{max-width:54ch;line-height:1.5}
+.page-container:has(.cg-pagination) .table tbody tr:hover{background:color-mix(in srgb,var(--cg-primary) 6%,var(--cg-surface))}
+.page-container:has(.cg-pagination) .table .btn{min-width:76px}
+.cg-pagination{align-items:center;justify-content:center}
+.cg-pagination .btn{min-height:40px;border-radius:11px}
+.page-container [aria-label="Evidencias registradas"],
+.page-container [aria-label="Criterios obligatorios pendientes"]{padding:clamp(17px,2.2vw,25px);border:1px solid var(--cg-arcane-border);border-radius:18px;background:var(--cg-surface);box-shadow:var(--cg-shadow-sm)}
+.page-container [aria-label="Evidencias registradas"] h3,
+.page-container [aria-label="Criterios obligatorios pendientes"] h3{font-size:1.02rem;letter-spacing:-.025em}
+.page-container .cg-callout{border:1px solid var(--cg-arcane-border);background:color-mix(in srgb,var(--cg-info) 7%,var(--cg-surface))!important;color:var(--cg-text-secondary)}
+.page-container .cg-callout strong{color:var(--cg-text)}
+@media(max-width:900px){
+ .cg-lesson-toc{position:static;display:flex;flex-wrap:wrap;gap:5px;padding:10px}
+ .cg-lesson-toc>strong{width:100%;margin:0 0 3px}
+ .cg-lesson-toc a{padding:7px 9px}
+}
+@media(max-width:760px){
+ .cg-lesson-shell{grid-template-columns:1fr;gap:12px}
+ .lesson-hero-index.cg-lesson-art{width:90px;opacity:.3}
+ .lesson-hero{gap:12px}
+ .quiz-form fieldset{padding:15px}
+ .quiz-form .form-check{padding-block:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cg-lesson-toc a,.quiz-form .form-check{transition:none!important}
+}
