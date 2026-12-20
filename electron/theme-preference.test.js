@@ -62,3 +62,19 @@ test('sobrescribe una preferencia existente sin dejar temporales', () => {
   assert.deepEqual(restantes, [FILE_NAME]);
   fs.rmSync(directory, { recursive: true, force: true });
 });
+
+
+test('preserva la preferencia anterior si falla el reemplazo atómico', () => {
+  const { directory, file } = temporaryFile();
+  writeTheme(file, 'light', THEMES);
+  const rename = fs.renameSync;
+  try {
+    fs.renameSync = () => { throw new Error('rename simulado'); };
+    assert.throws(() => writeTheme(file, 'dark', THEMES), /rename simulado/);
+  } finally {
+    fs.renameSync = rename;
+  }
+  assert.equal(readTheme(file, THEMES), 'light');
+  assert.deepEqual(fs.readdirSync(directory), [FILE_NAME]);
+  fs.rmSync(directory, { recursive: true, force: true });
+});

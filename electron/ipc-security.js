@@ -18,30 +18,23 @@ function isTrustedIpcSender(event, host, port) {
     return false;
   }
 
-  const candidates = [
-    event?.senderFrame?.url,
-    typeof event?.sender?.getURL === 'function' ? event.sender.getURL() : undefined,
-  ];
+  // La identidad del frame emisor es la frontera de confianza. WebContents.getURL()
+  // devuelve la URL del frame principal y no debe autorizar mensajes de subframes.
+  const frameUrl = event?.senderFrame?.url;
+  if (typeof frameUrl !== 'string' || !frameUrl) return false;
 
-  for (const frameUrl of candidates) {
-    if (typeof frameUrl !== 'string' || !frameUrl) continue;
-    try {
-      const parsed = new URL(frameUrl);
-      if (
-        parsed.protocol === 'http:' &&
-        parsed.hostname === host &&
-        parsed.port === String(port) &&
-        !parsed.username &&
-        !parsed.password
-      ) {
-        return true;
-      }
-    } catch (_error) {
-      // Intentar siguiente candidato.
-    }
+  try {
+    const parsed = new URL(frameUrl);
+    return (
+      parsed.protocol === 'http:' &&
+      parsed.hostname === host &&
+      parsed.port === String(port) &&
+      !parsed.username &&
+      !parsed.password
+    );
+  } catch (_error) {
+    return false;
   }
-
-  return false;
 }
 
 module.exports = { isTrustedIpcSender };

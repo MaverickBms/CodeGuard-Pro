@@ -1111,11 +1111,12 @@ function buildMenu() {
 }
 
 function sendTheme(theme) {
-  if (!THEME_IDS.includes(theme)) return;
-  persistTheme(theme);
+  if (!THEME_IDS.includes(theme)) return false;
+  if (!persistTheme(theme)) return false;
   if (mainWindow) {
     mainWindow.webContents.send('theme-changed', theme);
   }
+  return true;
 }
 
 function showAbout() {
@@ -1173,9 +1174,7 @@ function isTrustedIpcEvent(event) {
 // lo difunde a la ventana.
 function handleSetTheme(event, theme) {
   if (!isTrustedIpcEvent(event)) return false;
-  if (!THEME_IDS.includes(theme)) return false;
-  sendTheme(theme);
-  return storedTheme() === theme;
+  return sendTheme(theme);
 }
 
 ipcMain.on('set-theme', (event, theme) => {
