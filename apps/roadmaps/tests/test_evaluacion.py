@@ -132,6 +132,7 @@ class ResultadoEvaluacionModelTests(TestCase):
             tipo=Quiz.TIPO_QUIZ,
             modulo=modulo,
             umbral_aprobacion=70,
+            estado=Quiz.ESTADO_PUBLICADO,
         )
         self.pregunta = Pregunta.objects.create(
             quiz=self.quiz,
@@ -229,6 +230,7 @@ class CorreccionAutomaticaQuizTests(TestCase):
             tipo=Quiz.TIPO_QUIZ,
             modulo=self.modulo,
             umbral_aprobacion=70,
+            estado=Quiz.ESTADO_PUBLICADO,
         )
         self.p1 = Pregunta.objects.create(
             quiz=self.quiz,
@@ -301,6 +303,7 @@ class CorreccionAutomaticaQuizTests(TestCase):
             modulo=self.modulo,
             umbral_aprobacion=70,
             version=2,
+            estado=Quiz.ESTADO_PUBLICADO,
         )
         Pregunta.objects.create(
             quiz=quiz_abierto,
@@ -690,6 +693,7 @@ class QuizBlockedSubmissionTests(TestCase):
         self.quiz = Quiz.objects.create(
             nombre="Quiz bloqueado", tipo=Quiz.TIPO_QUIZ,
             modulo=self.modulo, umbral_aprobacion=70,
+            estado=Quiz.ESTADO_PUBLICADO,
         )
         self.pregunta = Pregunta.objects.create(
             quiz=self.quiz, orden=1, formato=Pregunta.FORMATO_RESPUESTA,
@@ -817,3 +821,157 @@ class BlockedStageCriterionTests(TestCase):
                 estado="completado",
             ).exists()
         )
+
+
+class EvaluacionSecurityTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(username="owner-eval-sec", password="ClaveSegura123!")
+        self.user.es_propietario_local = True
+        self.user.save(update_fields=["es_propietario_local"])
+        self.other = User.objects.create_user(username="other-eval-sec", password="ClaveSegura123!")
+        self.roadmap = Roadmap.objects.create(nombre="ASCENSO seguridad eval", edicion="test")
+        self.etapa = Etapa.objects.create(roadmap=self.roadmap, numero=1, titulo="Etapa 1")
+        self.modulo = Modulo.objects.create(etapa=self.etapa, numero="1.1", titulo="Módulo 1")
+        self.quiz = Quiz.objects.create(
+            nombre="Quiz seguridad",
+            tipo=Quiz.TIPO_QUIZ,
+            modulo=self.modulo,
+            umbral_aprobacion=70,
+            estado=Quiz.ESTADO_PUBLICADO,
+        )
+        self.p1 = Pregunta.objects.create(
+            quiz=self.quiz,
+            orden=1,
+            formato=Pregunta.FORMATO_SELECCION,
+            enunciado="Selecciona",
+            datos_respuesta={"opciones": [{"texto": "A", "correcta": True}, {"texto": "B", "correcta": False}]},
+        )
+        self.p2 = Pregunta.objects.create(
+            quiz=self.quiz,
+            orden=2,
+            formato=Pregunta.FORMATO_RESPUESTA,
+            enunciado="Escribe",
+            datos_respuesta={"respuesta_esperada": "ok"},
+        )
+
+    def test_no_puede_ver_resultado_de_otro_usuario(self):
+        resultado = evaluar_quiz(self.other, self.quiz, {str(self.p1.id): 0, str(self.p2.id): "ok"})
+        # owner tries to view other's result
+        resp = self.client.get(f"/roadmaps/quiz/{self.quiz.id}/resultado/{resultado.id}/")
+        # should be 404 (filtered by usuario)
+        self.assertEqual(resp.status_code, 404)
+
+    def test_no_puede_ver_historial_ajeno(self):
+        evaluar_quiz(self.other, self.quiz, {str(self.p1.id): 0, str(self.p2.id): "ok"})
+        resp = self.client.get(f"/roadmaps/quiz/{self.quiz.id}/historial/")
+        self.assertEqual(resp.status_code, 200)
+        # owner history should not contain other's result
+        self.assertNotContains(resp, "Intento 1")
+        self.assertContains(resp, "No hay intentos registrados")
+
+    def test_servicio_rechaza_quiz_borrador(self):
+        borrador = Quiz.objects.create(
+            nombre="Borrador", tipo=Quiz.TIPO_QUIZ, modulo=self.modulo,
+            estado=Quiz.ESTADO_BORRADOR, version=99,
+        )
+        Pregunta.objects.create(
+            quiz=borrador, orden=1, formato=Pregunta.FORMATO_RESPUESTA,
+            enunciado="P", datos_respuesta={"respuesta_esperada": "x"},
+        )
+        with self.assertRaisesMessage(ValidationError, "publicadas"):
+            evaluar_quiz(self.user, borrador, {"1": "x"})
+        self.assertFalse(ResultadoEvaluacion.objects.filter(quiz=borrador).exists())
+
+    def test_respuestas_de_otro_quiz_no_afectan_puntuacion(self):
+        otro_quiz = Quiz.objects.create(
+            nombre="Otro", tipo=Quiz.TIPO_QUIZ, modulo=self.modulo,
+            estado=Quiz.ESTADO_PUBLICADO, version=50,
+        )
+        otra_p = Pregunta.objects.create(
+            quiz=otro_quiz, orden=1, formato=Pregunta.FORMATO_RESPUESTA,
+            enunciado="Otra", datos_respuesta={"respuesta_esperada": "secreto"},
+        )
+        # enviar respuestas usando IDs de otro quiz / basura; no debe puntuar ni romper
+        resultado = evaluar_quiz(self.user, self.quiz, {
+            str(otra_p.id): "secreto",
+            "999999": "basura",
+            "mal": {"nested": "x"},
+        })
+        # no respondió preguntas reales -> 0
+        self.assertEqual(resultado.puntuacion, 0)
+        self.assertFalse(resultado.aprobado)
+        # solo se crearon resultados para preguntas del quiz real
+        self.assertEqual(ResultadoPregunta.objects.filter(resultado=resultado).count(), 2)
+        ids = set(ResultadoPregunta.objects.filter(resultado=resultado).values_list("pregunta_id", flat=True))
+        self.assertEqual(ids, {self.p1.id, self.p2.id})
+
+    def test_tipos_inesperados_no_rompen_evaluacion(self):
+        resultado = evaluar_quiz(self.user, self.quiz, {str(self.p1.id): [1, 2, 3], str(self.p2.id): {"texto": None}})
+        self.assertEqual(resultado.puntuacion, 0)
+        self.assertFalse(resultado.aprobado)
+
+    def test_payload_no_dict_rechazado(self):
+        with self.assertRaisesMessage(ValidationError, "objeto"):
+            evaluar_quiz(self.user, self.quiz, ["no", "dict"])
+
+    def test_envio_duplicado_identico_reciente_rechazado(self):
+        evaluar_quiz(self.user, self.quiz, {str(self.p1.id): 0, str(self.p2.id): "ok"})
+        with self.assertRaisesMessage(ValidationError, "ya fue registrado"):
+            evaluar_quiz(self.user, self.quiz, {str(self.p1.id): 0, str(self.p2.id): "ok"})
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 1)
+
+    def test_reintento_con_respuestas_distintas_permitido(self):
+        r1 = evaluar_quiz(self.user, self.quiz, {str(self.p1.id): 1, str(self.p2.id): "mal"})
+        r2 = evaluar_quiz(self.user, self.quiz, {str(self.p1.id): 0, str(self.p2.id): "ok"})
+        self.assertNotEqual(r1.id, r2.id)
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 2)
+
+    def test_puntuacion_calculada_en_servidor_ignora_campos_extra(self):
+        # el cliente no puede enviar "puntuacion" o "aprobado"
+        resultado = evaluar_quiz(self.user, self.quiz, {
+            str(self.p1.id): 0,
+            str(self.p2.id): "ok",
+            "puntuacion": 999,
+            "aprobado": True,
+        })
+        self.assertEqual(resultado.puntuacion, 100)
+        self.assertTrue(resultado.aprobado)
+        self.assertEqual(resultado.umbral_aprobacion, 70)
+
+    def test_quiz_bloqueado_por_prerrequisito_rechaza_envio(self):
+        from apps.roadmaps.models import Prerrequisito
+        etapa2 = Etapa.objects.create(roadmap=self.roadmap, numero=2, titulo="Etapa 2")
+        Prerrequisito.objects.create(etapa=etapa2, etapa_requerida=self.etapa, justificacion="req")
+        mod2 = Modulo.objects.create(etapa=etapa2, numero="2.1", titulo="M2")
+        quiz2 = Quiz.objects.create(nombre="Q2", tipo=Quiz.TIPO_QUIZ, modulo=mod2, estado=Quiz.ESTADO_PUBLICADO)
+        Pregunta.objects.create(quiz=quiz2, orden=1, formato=Pregunta.FORMATO_RESPUESTA, enunciado="P", datos_respuesta={"respuesta_esperada": "ok"})
+        with self.assertRaisesMessage(ValidationError, "prerrequisitos"):
+            evaluar_quiz(self.user, quiz2, {"1": "ok"})
+        self.assertFalse(ResultadoEvaluacion.objects.filter(quiz=quiz2).exists())
+
+    def test_usuario_no_autenticado_rechazado(self):
+        from django.contrib.auth.models import AnonymousUser
+        with self.assertRaisesMessage(ValidationError, "autenticado"):
+            evaluar_quiz(AnonymousUser(), self.quiz, {str(self.p1.id): 0})
+
+    def test_post_duplicado_identico_reciente_no_crea_segundo_resultado(self):
+        url = f"/roadmaps/quiz/{self.quiz.id}/"
+        payload = {f"respuesta_{self.p1.id}": "0", f"respuesta_{self.p2.id}": "ok"}
+        r1 = self.client.post(url, payload)
+        self.assertEqual(r1.status_code, 302)
+        r2 = self.client.post(url, payload)
+        self.assertEqual(r2.status_code, 302)
+        # duplicate guard should have rejected second identical submission
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 1)
+
+    def test_post_no_puede_evaluar_quiz_borrador(self):
+        borrador = Quiz.objects.create(
+            nombre="Borrador2", tipo=Quiz.TIPO_QUIZ, modulo=self.modulo,
+            estado=Quiz.ESTADO_BORRADOR, version=100,
+        )
+        Pregunta.objects.create(quiz=borrador, orden=1, formato=Pregunta.FORMATO_RESPUESTA,
+                                enunciado="P", datos_respuesta={"respuesta_esperada": "x"})
+        resp = self.client.post(f"/roadmaps/quiz/{borrador.id}/", {"respuesta_1": "x"})
+        self.assertEqual(resp.status_code, 404)
+        self.assertFalse(ResultadoEvaluacion.objects.filter(quiz=borrador).exists())

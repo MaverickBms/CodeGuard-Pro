@@ -69,3 +69,16 @@ class LessonNavigationTests(TestCase):
         self.assertContains(resp, "Continuar")
         self.assertContains(resp, reverse("roadmaps:leccion_detalle", args=[self.l2.id]))
         self.assertNotContains(resp, "Empezar")
+
+    @override_settings(AUTH_DISABLED=True)
+    def test_leccion_detalle_numero_de_consultas_acotado(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        # prewarm
+        self.client.get(reverse("roadmaps:leccion_detalle", args=[self.l2.id]))
+        with CaptureQueriesContext(connection) as ctx:
+            resp = self.client.get(reverse("roadmaps:leccion_detalle", args=[self.l2.id]))
+        self.assertEqual(resp.status_code, 200)
+        # Límite generoso pero acotado: no debe cargar todo el roadmap en memoria
+        # ni escalar con el número de lecciones (solo vecinos + progreso + contenido).
+        self.assertLessEqual(len(ctx), 45)

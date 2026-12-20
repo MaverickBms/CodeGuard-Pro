@@ -171,6 +171,8 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict) -> ResultadoEval
         respuestas_usuario = {}
     if not isinstance(respuestas_usuario, dict):
         raise ValidationError("Las respuestas del usuario deben enviarse como un objeto.")
+    if quiz.estado != Quiz.ESTADO_PUBLICADO:
+        raise ValidationError("Solo se pueden enviar evaluaciones publicadas.")
 
     etapa = quiz.modulo.etapa if quiz.modulo_id else quiz.etapa
     if etapa is not None and etapa.esta_bloqueada_para(
@@ -179,6 +181,21 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict) -> ResultadoEval
         raise ValidationError(
             "No puedes enviar esta evaluación hasta completar los prerrequisitos de la etapa."
         )
+
+    # Protección ante doble envío accidental (doble clic/reintento de red).
+    # No bloquea reintentos legítimos: solo rechaza payload idéntico muy reciente.
+    from django.utils import timezone
+    from datetime import timedelta
+    reciente = (
+        ResultadoEvaluacion.objects.filter(quiz=quiz, usuario=usuario)
+        .order_by("-creado_en")
+        .first()
+    )
+    if reciente is not None and reciente.respuestas == respuestas_usuario:
+        if timezone.now() - reciente.creado_en <= timedelta(seconds=10):
+            raise ValidationError(
+                "Este envío ya fue registrado hace unos segundos. Revisa el historial antes de volver a intentarlo."
+            )
 
     preguntas = list(quiz.preguntas.all())
     total = len(preguntas)
