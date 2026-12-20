@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Explorar aprendizaje — CodeGuard Pro{% endblock %}
+{% block page_title %}Explorar aprendizaje{% endblock %}
+{% block page_subtitle %}Elige tu propio camino de formación.{% endblock %}
+{% block content %}
+<div class="cg-learning-hub">
+  <section class="cg-learning-intro" aria-labelledby="learning-hub-title">
+    <div class="cg-learning-intro-copy">
+      <span class="cg-learning-eyebrow">TU FORMACIÓN, A TU MANERA</span>
+      <h1 id="learning-hub-title">¿Qué te gustaría aprender?</h1>
+      <p>Avanza por una formación completa, prepara un perfil profesional o busca un tema concreto. Puedes cambiar de enfoque cuando quieras.</p>
+    </div>
+  </section>
+
+  <section class="cg-learning-choice-grid" aria-label="Formas de aprender">
+    <article class="cg-learning-choice cg-learning-choice-primary">
+      <div class="cg-learning-choice-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+      <span class="cg-learning-eyebrow">RECORRIDO INTEGRAL</span>
+      <h2>Seguir ASCENSO</h2>
+      <p>Una formación progresiva desde los fundamentos hasta la construcción de proyectos profesionales, con etapas y prerrequisitos.</p>
+      {% if roadmap %}
+        <a class="cg-learning-action" href="{% url 'roadmaps:lista' %}">Explorar ASCENSO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      {% else %}
+        <span class="cg-learning-status">Roadmap no disponible en esta instalación</span>
+      {% endif %}
+    </article>
+
+    <article class="cg-learning-choice">
+      <div class="cg-learning-choice-icon" aria-hidden="true"><i class="fa-solid fa-compass-drafting"></i></div>
+      <span class="cg-learning-eyebrow">META PROFESIONAL</span>
+      <h2>Elegir especialización</h2>
+      <p>Explora perfiles profesionales y conoce sus competencias, tecnologías y objetivos. Las rutas se habilitarán cuando sus contenidos estén revisados.</p>
+      <span class="cg-learning-status">Catálogo en diseño · sin matrículas activas</span>
+    </article>
+
+    <article class="cg-learning-choice">
+      <div class="cg-learning-choice-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <span class="cg-learning-eyebrow">APRENDIZAJE PUNTUAL</span>
+      <h2>Aprender algo específico</h2>
+      <p>Busca un lenguaje, una tecnología o un concepto sin tener que inscribirte en una ruta profesional completa.</p>
+      <a class="cg-learning-action" href="#catalogo">Buscar contenidos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+    </article>
+  </section>
+
+  <section class="cg-learning-specializations" aria-labelledby="specializations-title">
+    <div class="cg-learning-section-heading">
+      <div><span class="cg-learning-eyebrow">RUTAS PROFESIONALES</span><h2 id="specializations-title">Especializaciones en preparación</h2></div>
+      <span class="cg-learning-status">No disponibles para matrícula</span>
+    </div>
+    <div class="cg-learning-specialization-list">
+      <article><i class="fa-solid fa-code" aria-hidden="true"></i><div><h3>Frontend</h3><p>Interfaces web accesibles, adaptables e interactivas.</p></div><span>En diseño</span></article>
+      <article><i class="fa-solid fa-server" aria-hidden="true"></i><div><h3>Backend</h3><p>Servicios, APIs, bases de datos y seguridad de aplicaciones.</p></div><span>En diseño</span></article>
+      <article><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>Ciberseguridad</h3><p>Protección, evaluación y operación segura de sistemas.</p></div><span>En diseño</span></article>
+      <article><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><h3>Full Stack</h3><p>Integración de interfaces, servicios, datos y despliegue.</p></div><span>Planificada</span></article>
+    </div>
+    <p class="cg-learning-note">Estas especializaciones son propuestas de producto, no cursos disponibles. Su publicación dependerá de que cada contenido, práctica y evaluación supere la revisión académica.</p>
+  </section>
+
+  <section class="cg-learning-catalog" id="catalogo" aria-labelledby="catalog-title">
+    <div class="cg-learning-section-heading">
+      <div><span class="cg-learning-eyebrow">CATÁLOGO ACADÉMICO</span><h2 id="catalog-title">Busca un tema concreto</h2><p>Solo se muestran lecciones con contenido publicado.</p></div>
+    </div>
+    <form class="cg-learning-search" method="get" action="{% url 'roadmaps:explorar_aprendizaje' %}" role="search">
+      <label class="visually-hidden" for="learning-search">Buscar tema, tecnología o lección</label>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="learning-search" type="search" name="q" value="{{ busqueda }}" placeholder="Ej. variables, Java, Git, redes..." maxlength="100">
+      <button type="submit">Buscar</button>
+      {% if busqueda %}<a href="{% url 'roadmaps:explorar_aprendizaje' %}">Limpiar</a>{% endif %}
+    </form>
+
+    {% if busqueda %}
+      <p class="cg-learning-results-count">{{ total_resultados }} resultado(s) para «{{ busqueda }}».</p>
+    {% endif %}
+
+    {% if lecciones_disponibles %}
+      <div class="cg-learning-results">
+        {% for leccion in lecciones_disponibles %}
+          <article class="cg-learning-result">
+            <div class="cg-learning-result-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+            <div class="cg-learning-result-copy">
+              <span>ETAPA {{ leccion.modulo.etapa.numero }} · MÓDULO {{ leccion.modulo.numero }}</span>
+              <h3>{{ leccion.titulo }}</h3>
+              <p>{{ leccion.descripcion|default:leccion.modulo.etapa.titulo|truncatechars:180 }}</p>
+            </div>
+            <a href="{% url 'roadmaps:leccion_detalle' leccion.id %}" aria-label="Abrir lección {{ leccion.titulo }}">Abrir lección <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% elif busqueda %}
+      <div class="cg-learning-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>No encontramos contenido publicado</h3><p>Prueba con otro término. Puede que el tema exista en el roadmap, pero todavía no tenga una lección publicada y lista para estudiar.</p></div>
+    {% else %}
+      <div class="cg-learning-empty"><i class="fa-solid fa-book-open" aria-hidden="true"></i><h3>Aún no hay lecciones publicadas en el catálogo</h3><p>Los títulos y borradores no se muestran como cursos disponibles. Mientras se desarrolla el contenido, puedes explorar la estructura de ASCENSO.</p>
+      {% if roadmap %}<a class="cg-learning-action" href="{% url 'roadmaps:lista' %}">Ver etapas de ASCENSO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
