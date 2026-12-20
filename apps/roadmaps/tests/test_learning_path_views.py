@@ -97,8 +97,12 @@ class LearningPathViewsTests(TestCase):
             reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
             {"principal": "1"},
         )
+        inscripcion = InscripcionRuta.objects.get(
+            usuario=self.usuario, version=self.version
+        )
         response = self.client.post(
-            reverse("roadmaps:pausar_ruta", kwargs={"slug": self.ruta.slug})
+            reverse("roadmaps:pausar_ruta", kwargs={"slug": self.ruta.slug}),
+            {"inscripcion_id": str(inscripcion.pk)},
         )
         self.assertRedirects(
             response, reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
