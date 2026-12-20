@@ -246,8 +246,47 @@ def _validate_exercises(exercises, p):
             raise _err(f"{ep}.nivel", "nivel no permitido.")
         if "obligatorio" in ex and not isinstance(ex["obligatorio"], bool):
             raise _err(f"{ep}.obligatorio", "debe ser booleano.")
-        if "evaluador" in ex and not isinstance(ex["evaluador"], dict):
-            raise _err(f"{ep}.evaluador", "debe ser un objeto.")
+        if "evaluador" in ex:
+            evaluador = ex["evaluador"]
+            if not isinstance(evaluador, dict):
+                raise _err(f"{ep}.evaluador", "debe ser un objeto.")
+            allowed_evaluator_keys = {"tipo", "configuracion", "permite_completar_leccion"}
+            unknown_evaluator_keys = set(evaluador) - allowed_evaluator_keys
+            missing_evaluator_keys = {"tipo", "configuracion"} - set(evaluador)
+            if missing_evaluator_keys:
+                raise _err(f"{ep}.evaluador", f"faltan propiedades: {', '.join(sorted(missing_evaluator_keys))}.")
+            if unknown_evaluator_keys:
+                raise _err(f"{ep}.evaluador", f"propiedades no admitidas: {', '.join(sorted(unknown_evaluator_keys))}.")
+            tipo_evaluador = evaluador["tipo"]
+            if tipo_evaluador not in {"respuesta_exacta", "codigo_contiene"}:
+                raise _err(f"{ep}.evaluador.tipo", "tipo de evaluador no soportado.")
+            config = evaluador["configuracion"]
+            if not isinstance(config, dict):
+                raise _err(f"{ep}.evaluador.configuracion", "debe ser un objeto.")
+            if "permite_completar_leccion" in evaluador and type(evaluador["permite_completar_leccion"]) is not bool:
+                raise _err(f"{ep}.evaluador.permite_completar_leccion", "debe ser booleano.")
+            if tipo_evaluador == "respuesta_exacta":
+                required_config = {"respuesta_esperada"}
+                optional_config = {"sensible_mayusculas", "normalizar_espacios"}
+                if required_config - set(config) or set(config) - required_config - optional_config:
+                    raise _err(f"{ep}.evaluador.configuracion", "configuración no válida para respuesta_exacta.")
+                _text(config["respuesta_esperada"], f"{ep}.evaluador.configuracion.respuesta_esperada", required=True, max_len=2000)
+                for flag in optional_config & set(config):
+                    if type(config[flag]) is not bool:
+                        raise _err(f"{ep}.evaluador.configuracion.{flag}", "debe ser booleano.")
+            else:
+                required_config = {"fragmentos_requeridos"}
+                optional_config = {"fragmentos_prohibidos"}
+                if required_config - set(config) or set(config) - required_config - optional_config:
+                    raise _err(f"{ep}.evaluador.configuracion", "configuración no válida para codigo_contiene.")
+                for field in required_config | (optional_config & set(config)):
+                    values = config[field]
+                    if not isinstance(values, list):
+                        raise _err(f"{ep}.evaluador.configuracion.{field}", "debe ser una lista.")
+                    for j, value in enumerate(values):
+                        _text(value, f"{ep}.evaluador.configuracion.{field}[{j}]", required=True, max_len=500)
+                if not config["fragmentos_requeridos"]:
+                    raise _err(f"{ep}.evaluador.configuracion.fragmentos_requeridos", "debe contener al menos un fragmento.")
         for f in ("lenguaje", "codigo_inicial", "pista", "criterio_evaluacion"):
             if f in ex:
                 _text(ex[f], f"{ep}.{f}")
