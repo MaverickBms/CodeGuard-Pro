@@ -26,7 +26,7 @@ from apps.roadmaps.editorial_adapter import (
     plan_authoring_import,
     validate_authoring_structure,
 )
-from apps.roadmaps.models import EjemploLeccion, EjercicioLeccion, FuenteConocimiento, VersionContenidoLeccion
+from apps.roadmaps.models import ConfiguracionEvaluacion, EjemploLeccion, EjercicioLeccion, FuenteConocimiento, RecursoAudiovisual, VersionContenidoLeccion
 
 
 class Command(BaseCommand):
@@ -139,6 +139,8 @@ class Command(BaseCommand):
 
         with transaction.atomic():
             self._ensure_db_prereqs(plan)
+            videos_stats = self._sync_videos(plan)
+            evaluadores_stats = self._sync_evaluadores(plan)
             with tempfile.TemporaryDirectory() as tmp:
                 tmp_path = Path(tmp)
                 for item in plan["planned"]:
@@ -155,7 +157,10 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS(
             f"Importación editorial completada: {len(result['created'])} versión(es) borrador creadas, "
-            f"{len(result['duplicates'])} duplicada(s). Sin publicación."
+            f"{len(result['duplicates'])} duplicada(s). "
+            f"Videos: {videos_stats['created']} creados, {videos_stats['updated']} actualizados. "
+            f"Evaluadores: {evaluadores_stats['created']} creados, {evaluadores_stats['updated']} actualizados. "
+            f"Sin publicación."
         ))
 
     def _ensure_db_prereqs(self, plan):
@@ -214,3 +219,87 @@ class Command(BaseCommand):
                     codigo_inicial=ex["codigo_inicial"], obligatorio=ex["obligatorio"],
                     orden=ex["orden"], publicado=True,
                 )
+
+    def _sync_videos(self, plan):
+        stats = {"created": 0, "updated": 0}
+        for item in plan["planned"]:
+            lesson = item["lesson"]
+            for orden, video in enumerate(item.get("original", {}).get("videos", []), start=1):
+                url = (video.get("url") or "").strip()
+                if not url:
+                    continue
+                try:
+                    video_id = RecursoAudiovisual.extraer_video_id(url)
+                except Exception as exc:
+                    raise CommandError(f"Video inválido en lección {lesson.clave_contenido}: {exc}") from exc
+                defaults_new = {
+                    "titulo": (video.get("titulo") or "").strip(),
+                    "canal": (video.get("canal") or "").strip(),
+                    "url": url,
+                    "idioma": "es",
+                    "subtitulos": (video.get("subtitulos") or "desconocido").strip(),
+                    "duracion_segundos": video.get("duracion_segundos"),
+                    "objetivo_aprendizaje": (video.get("objetivo") or "").strip(),
+                    "descripcion": (video.get("descripcion") or "").strip(),
+                    "estado_revision": "pendiente",
+                    "estado_pedagogico": "pendiente",
+                    "disponible": True,
+                    "notas_verificacion": (video.get("notas_verificacion") or "").strip(),
+                    "orden": orden,
+                }
+                obj = RecursoAudiovisual.objects.filter(leccion=lesson, video_id=video_id).first()
+                if obj:
+                    # Actualizar solo campos editoriales/importables; preservar revisión/verificación.
+                    for field in ("titulo", "canal", "url", "idioma", "subtitulos", "duracion_segundos",
+                                  "objetivo_aprendizaje", "descripcion", "notas_verificacion", "orden"):
+                        setattr(obj, field, defaults_new[field])
+                    obj.save()
+                    stats["updated"] += 1
+                else:
+                    RecursoAudiovisual.objects.create(leccion=lesson, video_id=video_id, **defaults_new)
+                    stats["created"] += 1
+        return stats
+
+    def _sync_evaluadores(self, plan):
+        stats = {"created": 0, "updated": 0}
+        supported = {"respuesta_exacta", "codigo_contiene"}
+        for item in plan["planned"]:
+            lesson = item["lesson"]
+            ejercicios_orig = item.get("original", {}).get("ejercicios", [])
+            ejercicios_db = {e.titulo: e for e in EjercicioLeccion.objects.filter(leccion=lesson)}
+            for ex_orig in ejercicios_orig:
+                evaluador = ex_orig.get("evaluador")
+                if not evaluador:
+                    continue
+                if not isinstance(evaluador, dict):
+                    raise CommandError(f"Evaluador inválido en ejercicio '{ex_orig.get('titulo')}'.")
+                tipo = evaluador.get("tipo")
+                if tipo not in supported:
+                    raise CommandError(
+                        f"Evaluador no soportado '{tipo}' en ejercicio '{ex_orig.get('titulo')}'. "
+                        f"Tipos soportados: {sorted(supported)}."
+                    )
+                config = evaluador.get("configuracion")
+                if not isinstance(config, dict):
+                    raise CommandError(f"Configuración de evaluador inválida en '{ex_orig.get('titulo')}'.")
+                ejercicio = ejercicios_db.get(ex_orig.get("titulo"))
+                if ejercicio is None:
+                    continue
+                permite = bool(evaluador.get("permite_completar_leccion", True))
+                obj = ConfiguracionEvaluacion.objects.filter(ejercicio=ejercicio, version=1).first()
+                if obj:
+                    obj.tipo = tipo
+                    obj.configuracion = config
+                    obj.activo = True
+                    obj.permite_completar_leccion = permite
+                    obj.save()
+                    stats["updated"] += 1
+                else:
+                    ConfiguracionEvaluacion.objects.create(
+                        ejercicio=ejercicio, version=1, tipo=tipo,
+                        configuracion=config, activo=True,
+                        permite_completar_leccion=permite,
+                    )
+                    stats["created"] += 1
+        return stats
+
