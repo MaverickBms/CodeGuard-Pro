@@ -2,6 +2,11 @@
 
 ## 2026-12-20
 
+### Auditoría académica
+- Medida la cobertura de ASCENSO 3.1: 8/1.946 títulos cubiertos (0,41 %), todos del módulo 0.1.
+- Documentado que el único quiz JSON es un ejemplo en borrador y que falta el archivo predeterminado `quizzes.json`.
+- Añadido `docs/AUDITORIA_COBERTURA_ACADEMICA_1.0.0.md` con fuentes, límites y acciones de cierre.
+
 ### Revisión técnica
 - Auditado PR #22 y documentados dos hallazgos: validación IPC que puede confiar en la URL del frame principal para un subframe, y fallback de escritura de preferencias que no preserva atomicidad.
 - Comentarios inline publicados en PR #22; no se integró ni modificó la rama feature.
