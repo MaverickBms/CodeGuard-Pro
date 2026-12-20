@@ -105,9 +105,9 @@ class Migration(migrations.Migration):
             model_name="pasoruta",
             constraint=models.CheckConstraint(
                 condition=(
-                    models.Q(("etapa__isnull", False), ("modulo__isnull", True), ("leccion__isnull", True))
-                    | models.Q(("etapa__isnull", True), ("modulo__isnull", False), ("leccion__isnull", True))
-                    | models.Q(("etapa__isnull", True), ("modulo__isnull", True), ("leccion__isnull", False))
+                    models.Q(etapa__isnull=False, modulo__isnull=True, leccion__isnull=True)
+                    | models.Q(etapa__isnull=True, modulo__isnull=False, leccion__isnull=True)
+                    | models.Q(etapa__isnull=True, modulo__isnull=True, leccion__isnull=False)
                 ),
                 name="paso_ruta_exactamente_un_recurso",
             ),
@@ -130,10 +130,10 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name="inscripcionruta",
-            constraint=models.UniqueConstraint(condition=models.Q(("principal", True), ("estado", "activa")), fields=("usuario",), name="inscripcion_una_ruta_principal_activa"),
+            constraint=models.UniqueConstraint(condition=models.Q(principal=True, estado="activa"), fields=("usuario",), name="inscripcion_una_ruta_principal_activa"),
         ),
         migrations.AddConstraint(
             model_name="inscripcionruta",
-            constraint=models.CheckConstraint(condition=models.Q(("principal", False), ("estado", "activa"), _connector="OR"), name="inscripcion_principal_debe_estar_activa"),
+            constraint=models.CheckConstraint(condition=models.Q(principal=False) | models.Q(estado="activa"), name="inscripcion_principal_debe_estar_activa"),
         ),
     ]
