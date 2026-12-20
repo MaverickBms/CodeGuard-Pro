@@ -35,18 +35,10 @@ function writeTheme(filePath, theme, allowedThemes) {
   const temporary = `${filePath}.tmp-${process.pid}-${Date.now()}`;
   try {
     fs.writeFileSync(temporary, payload, { mode: 0o600 });
-    try {
-      fs.renameSync(temporary, filePath);
-    } catch (renameError) {
-      // Windows puede fallar al renombrar sobre un archivo existente.
-      try { fs.unlinkSync(filePath); } catch (_error) {}
-      try {
-        fs.renameSync(temporary, filePath);
-      } catch (_retryError) {
-        fs.writeFileSync(filePath, payload, { mode: 0o600 });
-        try { fs.unlinkSync(temporary); } catch (_error) {}
-      }
-    }
+    // El temporal está en el mismo directorio para que rename sea un reemplazo
+    // en el mismo volumen. Si el SO no permite el reemplazo, se conserva el
+    // archivo anterior y se propaga el error: nunca borrar ni truncar el original.
+    fs.renameSync(temporary, filePath);
   } finally {
     try {
       fs.unlinkSync(temporary);
