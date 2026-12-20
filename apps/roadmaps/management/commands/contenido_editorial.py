@@ -204,7 +204,7 @@ class Command(BaseCommand):
                     clave_contenido=ex["clave"], leccion=lesson, titulo=ex["titulo"],
                     contexto=ex["contexto"], lenguaje=ex["lenguaje"], codigo=ex["codigo"],
                     salida_esperada=ex["salida_esperada"], explicacion=ex["explicacion"],
-                    orden=ex["orden"], publicado=True,
+                    orden=ex["orden"], publicado=False,
                 )
             for ex in doc["snapshot"]["ejercicios"]:
                 obj = EjercicioLeccion.objects.filter(clave_contenido=ex["clave"]).first()
@@ -217,7 +217,7 @@ class Command(BaseCommand):
                     enunciado=ex["enunciado"], instrucciones=ex["instrucciones"],
                     lenguaje=ex["lenguaje"], nivel=ex["nivel"],
                     codigo_inicial=ex["codigo_inicial"], obligatorio=ex["obligatorio"],
-                    orden=ex["orden"], publicado=True,
+                    orden=ex["orden"], publicado=False,
                 )
 
     def _sync_videos(self, plan):
@@ -243,7 +243,7 @@ class Command(BaseCommand):
                     "descripcion": (video.get("descripcion") or "").strip(),
                     "estado_revision": "pendiente",
                     "estado_pedagogico": "pendiente",
-                    "disponible": True,
+                    "disponible": False,
                     "notas_verificacion": (video.get("notas_verificacion") or "").strip(),
                     "orden": orden,
                 }
@@ -251,7 +251,7 @@ class Command(BaseCommand):
                 if obj:
                     # Actualizar solo campos editoriales/importables; preservar revisión/verificación.
                     for field in ("titulo", "canal", "url", "idioma", "subtitulos", "duracion_segundos",
-                                  "objetivo_aprendizaje", "descripcion", "notas_verificacion", "orden"):
+                                  "objetivo_aprendizaje", "descripcion", "orden"):
                         setattr(obj, field, defaults_new[field])
                     obj.save()
                     stats["updated"] += 1
@@ -260,14 +260,49 @@ class Command(BaseCommand):
                     stats["created"] += 1
         return stats
 
+    def _resolve_ejercicio_for_sync(self, lesson, snapshot_ex, original_ex):
+        """Resuelve ejercicio por clave_contenido determinista (estable). 
+
+        Fallback legacy solo si la clave no existe: (lección, orden, título) debe
+        ser único. Si no es resoluble de forma inequívoca, falla.
+        """
+        clave = snapshot_ex["clave"]
+        obj = EjercicioLeccion.objects.filter(clave_contenido=clave).first()
+        if obj:
+            if obj.leccion_id != lesson.id:
+                raise CommandError(
+                    f"Conflicto: ejercicio {clave} pertenece a otra lección."
+                )
+            return obj
+        # Legacy fallback (contenido previo sin clave determinista conocida en DB)
+        titulo = (original_ex.get("titulo") or "").strip()
+        orden = snapshot_ex.get("orden", 0)
+        qs = EjercicioLeccion.objects.filter(leccion=lesson, titulo=titulo, orden=orden)
+        count = qs.count()
+        if count == 1:
+            return qs.first()
+        if count > 1:
+            raise CommandError(
+                f"Asociación ambigua de evaluador para ejercicio '{titulo}' (lección {lesson.clave_contenido}, orden {orden}): "
+                f"{count} coincidencias legacy. Usa 'id' editorial estable."
+            )
+        raise CommandError(
+            f"No se pudo resolver ejercicio para evaluador '{titulo}' (lección {lesson.clave_contenido}, clave {clave}). "
+            f"La importación se aborta para evitar asociación incorrecta."
+        )
+
     def _sync_evaluadores(self, plan):
         stats = {"created": 0, "updated": 0}
         supported = {"respuesta_exacta", "codigo_contiene"}
         for item in plan["planned"]:
             lesson = item["lesson"]
             ejercicios_orig = item.get("original", {}).get("ejercicios", [])
-            ejercicios_db = {e.titulo: e for e in EjercicioLeccion.objects.filter(leccion=lesson)}
-            for ex_orig in ejercicios_orig:
+            ejercicios_snapshot = item["document"]["snapshot"]["ejercicios"]
+            if len(ejercicios_orig) != len(ejercicios_snapshot):
+                raise CommandError(
+                    f"Inconsistencia interna: ejercicios originales/snapshot no alineados para lección {lesson.clave_contenido}."
+                )
+            for ex_orig, ex_snap in zip(ejercicios_orig, ejercicios_snapshot):
                 evaluador = ex_orig.get("evaluador")
                 if not evaluador:
                     continue
@@ -282,9 +317,7 @@ class Command(BaseCommand):
                 config = evaluador.get("configuracion")
                 if not isinstance(config, dict):
                     raise CommandError(f"Configuración de evaluador inválida en '{ex_orig.get('titulo')}'.")
-                ejercicio = ejercicios_db.get(ex_orig.get("titulo"))
-                if ejercicio is None:
-                    continue
+                ejercicio = self._resolve_ejercicio_for_sync(lesson, ex_snap, ex_orig)
                 permite = bool(evaluador.get("permite_completar_leccion", True))
                 obj = ConfiguracionEvaluacion.objects.filter(ejercicio=ejercicio, version=1).first()
                 if obj:
