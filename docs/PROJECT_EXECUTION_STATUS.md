@@ -1,3 +1,12 @@
+## Seguimiento de PRs de corrección (2026-12-20)
+
+- **PR #24** incorpora versiones corregidas de Django/Bleach y la migración descriptiva `0007_alter_perfilgamificacion_options.py`, que CI había detectado como pendiente. La primera ejecución con solo las versiones nuevas confirmó `pip-audit` limpio y `manage.py check` limpio, pero falló `makemigrations --check` por esa migración. Se añadió al PR; CI del head actualizado sigue pendiente.
+- **PR #25** se abrió contra `feature/arcane-tech-ui` para corregir los dos hallazgos del PR #22: el fallback IPC que podía autorizar un subframe remoto usando la URL del frame principal, y el fallback de escritura que borraba la preferencia previa. También se añadió prueba negativa y se eliminó la doble escritura en CDP smoke. CI sigue pendiente.
+- No se fusionó ninguno de estos PRs ni se modificó `main` directamente.
+
+
+---
+
 ## Auditoría de dependencias (2026-12-20)
 
 La ejecución CI `50649453860` sobre `main` falló en `pip-audit`: Django 5.2.19 (7 CVE) y Bleach 6.2.0 (2 GHSA). El log indica Django 5.2.20 y Bleach 6.4.0 como versiones correctivas. Se abrió [PR #24](https://github.com/MaverickBms/CodeGuard-Pro/pull/24), rama `fix/security-dependencies-2026-12-20`, con solo esos dos cambios de versiones. CI de esa corrección está pendiente; no se declara resuelto. Informe: `docs/SECURITY_DEPENDENCY_AUDIT_2026-12-20.md`.
