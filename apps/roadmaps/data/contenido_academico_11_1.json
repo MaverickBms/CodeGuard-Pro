@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Estructura de documentos.",
+      "nivel": "basico",
+      "objetivos": "- Crear un documento HTML con estructura mínima válida y metadatos esenciales.\n- Diferenciar metadatos del documento y contenido visible.\n- Explicar la función de DOCTYPE, html, head, title y body.\n- Comprobar el idioma principal y la codificación del documento.",
+      "conocimientos_previos": "Manejo básico de archivos y carpetas. No se requiere experiencia previa con HTML, CSS ni JavaScript.",
+      "introduccion": "Una página web no es simplemente texto al que después se le agrega color. El navegador necesita interpretar qué documento recibe, cuál es su idioma, qué información describe la página y qué contenido debe presentar. Cuando la estructura inicial está mal formada, pueden aparecer problemas de interpretación, accesibilidad, indexación o mantenimiento. En esta lección construirás la base de un documento HTML y aprenderás a distinguir la información que pertenece a head de la que forma parte de body.",
+      "teoria_tecnica": "HTML es un lenguaje de marcado que describe la estructura y el significado del contenido. Un documento HTML se compone de elementos, normalmente representados mediante etiquetas de apertura y cierre, atributos y contenido. El navegador analiza el marcado y construye un árbol de nodos que expone mediante el DOM; CSS y JavaScript pueden actuar sobre ese documento, pero no reemplazan su estructura semántica.\n\nUn documento moderno suele comenzar con <!doctype html>. Esta declaración indica al navegador que procese el documento en modo estándar; no es una etiqueta HTML ni contiene el contenido de la página. El elemento raíz <html> contiene dos grandes áreas: <head> y <body>. En head se colocan metadatos y referencias a recursos, por ejemplo la codificación, el viewport, el idioma no se declara allí sino en el atributo lang del elemento html, y el título del documento. En body se coloca el contenido que forma la página: encabezados, párrafos, enlaces, imágenes, formularios y regiones semánticas.\n\nLa declaración <meta charset=\"UTF-8\"> permite interpretar correctamente el texto codificado en UTF-8. Debe aparecer al principio de head para que el navegador conozca pronto la codificación. El elemento <title> define el título del documento que se utiliza en la pestaña del navegador, marcadores y otros contextos; no es el encabezado visible principal del contenido. Para páginas diseñadas para distintos tamaños de pantalla, <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> establece el ancho de diseño inicial relacionado con el ancho del dispositivo. No convierte por sí solo una página en responsive: el diseño adaptable también requiere CSS y pruebas.\n\nEl atributo lang del elemento html identifica el idioma principal del documento, por ejemplo lang=\"es\". Esto ayuda a tecnologías de asistencia y herramientas que procesan el texto a seleccionar pronunciación y reglas lingüísticas apropiadas. No debe elegirse por la nacionalidad del autor, sino por el idioma predominante del contenido. Si una parte cambia de idioma, puede marcarse localmente con su propio atributo lang.\n\nNo confundas estructura con presentación. El HTML debe expresar qué es cada contenido; CSS se encarga de su presentación visual. Usar caracteres repetidos, espacios o etiquetas obsoletas para simular diseño produce documentos frágiles. Tampoco añadas etiquetas solo para obtener un aspecto: el significado del elemento debe corresponder al contenido.",
+      "explicacion_sencilla": "Piensa en HTML como el plano de una casa. El plano indica qué espacios existen y cómo se relacionan; no decide el color de las paredes ni el tipo de lámpara. En un documento, head guarda información que describe la página y body contiene lo que la persona consulta. DOCTYPE le comunica al navegador cómo interpretar el documento. Si cada parte está en su lugar, el navegador, las herramientas de accesibilidad y otros desarrolladores pueden entender mejor la página.",
+      "conceptos_fundamentales": "- **HTML:** lenguaje de marcado que estructura y describe el contenido de una página.\n- **Elemento:** unidad del documento formada por etiqueta, atributos y contenido, cuando corresponda.\n- **DOCTYPE:** declaración que solicita el modo estándar de procesamiento del navegador.\n- **html:** elemento raíz del documento.\n- **head:** contenedor de metadatos y referencias a recursos, no del contenido principal visible.\n- **body:** contenedor del contenido del documento.\n- **charset:** metadato que declara la codificación de caracteres.\n- **title:** título del documento, distinto del encabezado visible de la página.\n- **lang:** atributo que identifica el idioma del contenido.\n- **viewport:** configuración que influye en el área de visualización inicial en dispositivos móviles.",
+      "aplicaciones_practicas": "1. Crea una carpeta para un proyecto y guarda un archivo index.html.\n2. Escribe la estructura mínima y declara lang=\"es\".\n3. Añade UTF-8, viewport y un title descriptivo.\n4. Coloca en body un encabezado y un párrafo que expliquen el propósito de la página.\n5. Abre el archivo en dos navegadores o tamaños de ventana y comprueba que el texto se muestra correctamente.\n6. Inspecciona el documento con las herramientas de desarrollo y localiza head, body y el árbol DOM.\n7. Cambia temporalmente el title y observa que cambia la pestaña, no el encabezado visible.",
+      "errores_frecuentes": "- **Poner el título visible dentro de title.** title describe el documento; el encabezado visible se construye en body.\n- **Omitir charset.** Puede provocar caracteres acentuados mal interpretados en ciertos flujos.\n- **Declarar un idioma incorrecto.** lang debe corresponder al idioma principal real del contenido.\n- **Colocar contenido de página dentro de head.** El contenido que se presenta al usuario pertenece a body.\n- **Creer que viewport resuelve todo el responsive.** También hacen falta estilos adaptables y pruebas.\n- **Usar HTML para controlar la apariencia.** La estructura semántica y la presentación son responsabilidades distintas.",
+      "evaluacion_aprendizaje": "Sin consultar la lección, dibuja la jerarquía básica de un documento HTML y explica qué información colocarías en head y qué contenido en body. Después crea un archivo que incluya DOCTYPE, html con lang, charset, viewport, title y un encabezado visible. La comprobación debe verificar estructura, idioma, metadatos y la diferencia entre title y el contenido del body; la apariencia visual no sustituye estos criterios.",
+      "bibliografia_complementaria": "Consulta la especificación HTML Living Standard para resolver dudas normativas y la guía de MDN para seguir ejemplos de estructura. Usa W3C WAI para comprender cómo una estructura coherente ayuda a la navegación accesible. Las referencias se ofrecen para consulta y atribución; no se reproduce su contenido.",
+      "ejemplos": [
+        {
+          "titulo": "Documento HTML mínimo para una página informativa",
+          "contexto": "Construir la página inicial de un pequeño portafolio personal, con idioma español y metadatos esenciales.",
+          "lenguaje": "HTML",
+          "codigo": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Portafolio de Ana — Inicio</title>\n  </head>\n  <body>\n    <h1>Hola, soy Ana</h1>\n    <p>Este es mi portafolio de desarrollo web.</p>\n  </body>\n</html>",
+          "salida_esperada": "El navegador muestra el encabezado «Hola, soy Ana» y el párrafo en la página. La pestaña del navegador muestra «Portafolio de Ana — Inicio». Los caracteres españoles se interpretan correctamente.",
+          "explicacion": "DOCTYPE solicita el modo estándar. html identifica el idioma principal. head contiene codificación, viewport y título del documento. body contiene el contenido visible. El h1 es parte del contenido y no debe confundirse con title."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Identificar el contenedor del título de pestaña",
+          "enunciado": "¿Qué elemento define el título del documento que normalmente aparece en la pestaña del navegador?",
+          "instrucciones": "Escribe únicamente el nombre del elemento HTML, sin signos angulares.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "title",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir la estructura base",
+          "enunciado": "Crea un documento con DOCTYPE, html lang=\"es\", head con charset UTF-8, viewport y title; incluye en body un h1 y un párrafo. Entrega el código completo.",
+          "instrucciones": "Comprueba que title está en head y que el encabezado visible está en body. La coincidencia automática de fragmentos no valida que el documento sea correcto; la revisión del ejercicio debe comprobar la estructura completa.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<!doctype html>",
+                "<html lang=\"es\">",
+                "<meta charset=\"UTF-8\">",
+                "<title>",
+                "<body>",
+                "<h1>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Living Standard",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Especificación normativa para elementos de estructura, secciones y encabezados. Se consulta y atribuye; no se reproduce."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Structuring documents",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents",
+          "nota": "Guía didáctica sobre estructura semántica del documento. Se usa como referencia y no se copia su texto."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Orientación de accesibilidad para regiones, estructura y navegación. Referencia de consulta, sin reproducción."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "HTML semántico.",
+      "nivel": "basico",
+      "objetivos": "- Explicar qué significa que un elemento HTML aporte semántica.\n- Elegir entre main, nav, header, footer, article, section y aside según el propósito del contenido.\n- Distinguir un contenedor genérico de una región semántica.\n- Estructurar una página para mejorar comprensión, navegación y mantenimiento.",
+      "conocimientos_previos": "Conocer la estructura básica de un documento HTML y la diferencia entre head y body.",
+      "introduccion": "Dos páginas pueden verse prácticamente iguales y, sin embargo, comunicar información muy distinta a un navegador o a una persona que utiliza un lector de pantalla. Si toda la interfaz se construye con div y span, el aspecto puede funcionar, pero el significado de las regiones queda implícito. El HTML semántico permite expresar qué función cumple cada parte: navegación, contenido principal, artículo independiente o información complementaria. En esta lección aprenderás a elegir elementos por su significado y no por su apariencia.",
+      "teoria_tecnica": "La semántica de HTML describe el propósito de los elementos y las relaciones entre partes del documento. Los elementos semánticos incorporan significado nativo que el navegador expone en el árbol de accesibilidad. Esto facilita que tecnologías de asistencia identifiquen regiones y ofrezcan mecanismos de navegación. También mejora la legibilidad del código y puede ayudar a herramientas de análisis, aunque no garantiza por sí solo posicionamiento SEO ni conformidad con WCAG.\n\n<header> representa contenido introductorio o ayudas de navegación asociadas a una página o a una sección. <nav> identifica una región cuyo propósito principal es ofrecer enlaces de navegación; no todo grupo de enlaces necesita convertirse en nav. <main> representa el contenido dominante del documento. En general debe existir un único main visible en el documento, sin duplicar regiones principales. <footer> agrupa información de cierre relativa a la página o a una sección, como autoría o enlaces relacionados.\n\n<article> representa una composición independiente que tiene sentido por sí misma y que podría distribuirse o reutilizarse separadamente, como una noticia, publicación o comentario. <section> agrupa contenido temáticamente relacionado y normalmente debe tener un encabezado que describa su tema. No es un reemplazo universal de div: si solo necesitas un contenedor para estilos o scripts y no existe una agrupación temática, div es más apropiado. <aside> representa contenido relacionado de forma tangencial con el contenido que lo rodea, por ejemplo una nota lateral o enlaces complementarios.\n\nLa elección depende del propósito, no de cómo se verá. Un header puede existir dentro de article y entonces funciona como encabezado de ese artículo; no se convierte automáticamente en el encabezado global del sitio. De modo similar, un footer dentro de article es el pie de ese artículo. Una página puede tener más de una región nav si cada una cumple una función de navegación distinta; conviene identificarlas con nombres accesibles cuando sea necesario para distinguirlas.\n\nLos elementos semánticos no sustituyen a los encabezados, etiquetas de formulario ni texto alternativo. Una región main necesita contenido comprensible; nav necesita enlaces con nombres claros; un formulario necesita labels asociados a sus controles. ARIA debe complementar el HTML cuando exista una necesidad real, no duplicar sin motivo la semántica que el elemento nativo ya proporciona. La regla práctica es usar primero el elemento HTML que expresa correctamente el propósito y añadir ARIA solo cuando el comportamiento o el nombre accesible lo requiera.",
+      "explicacion_sencilla": "Imagina un libro: puedes imprimir todas las palabras con la misma letra y separarlas con cajas, pero sería difícil distinguir capítulos, notas y contenido principal. Los elementos semánticos son como las etiquetas «capítulo», «índice» y «nota al margen». No cambian necesariamente el aspecto; ayudan a que el navegador y las tecnologías de asistencia entiendan la función de cada zona. Elige el elemento por lo que contiene, no por el estilo que quieres aplicarle.",
+      "conceptos_fundamentales": "- **Semántica:** significado que expresa el marcado sobre la función del contenido.\n- **main:** contenido dominante de la página.\n- **nav:** región con enlaces de navegación.\n- **header:** contenido introductorio o ayudas de navegación de una página o sección.\n- **footer:** información de cierre de una página o sección.\n- **article:** composición independiente que puede entenderse o distribuirse por separado.\n- **section:** agrupación temática de contenido, normalmente identificada mediante un encabezado.\n- **aside:** contenido complementario o tangencial al contenido principal cercano.\n- **div:** contenedor genérico sin semántica propia, útil para agrupación técnica o presentación.\n- **Árbol de accesibilidad:** representación de roles, nombres, estados y relaciones que consumen tecnologías de asistencia.",
+      "aplicaciones_practicas": "1. Dibuja la estructura de una página de noticias con cabecera, navegación, contenido principal, dos noticias y una columna de enlaces relacionados.\n2. Marca el contenido dominante con main y cada noticia independiente con article.\n3. Decide si el grupo de enlaces relacionados es nav o aside según su función real; no lo decidas por estar en una columna lateral.\n4. Usa section solo para agrupar un tema con encabezado.\n5. Inspecciona el árbol de accesibilidad del navegador y comprueba que las regiones tienen el significado esperado.\n6. Navega con lector de pantalla o lista de landmarks y comprueba que las regiones se pueden localizar.\n7. Revisa que los elementos semánticos no se hayan utilizado únicamente para obtener estilos.",
+      "errores_frecuentes": "- **Usar section como div universal.** section expresa una agrupación temática; para un contenedor sin significado usa div.\n- **Convertir cualquier lista de enlaces en nav.** nav se reserva para bloques importantes de navegación.\n- **Usar article para cualquier caja.** El contenido debe tener sentido como composición independiente.\n- **Poner todo en aside porque está a un lado visualmente.** aside depende de la relación semántica con el contenido, no de su posición CSS.\n- **Añadir role redundante a elementos nativos.** Primero aprovecha la semántica HTML incorporada.\n- **Creer que usar main o nav garantiza accesibilidad.** También hacen falta nombres claros, encabezados, teclado y pruebas con tecnologías de asistencia.",
+      "evaluacion_aprendizaje": "Entrega el esquema semántico de una página editorial y justifica cada elemento utilizado. Debes demostrar que distingues contenido principal, navegación, composición independiente, agrupación temática y contenido complementario. La evaluación práctica debe inspeccionar el árbol de accesibilidad y verificar que el marcado corresponde al propósito real; la presencia de nombres de etiquetas en el código no demuestra por sí sola una estructura correcta.",
+      "bibliografia_complementaria": "La especificación WHATWG define los modelos y propósitos de los elementos. MDN ofrece ejemplos de composición de documentos. W3C WAI explica cómo identificar regiones y cómo estas facilitan la navegación con tecnologías de asistencia. Consulta las fuentes originales para casos límite.",
+      "ejemplos": [
+        {
+          "titulo": "Página editorial con regiones semánticas",
+          "contexto": "Una portada de noticias con navegación global, una noticia principal y una nota complementaria.",
+          "lenguaje": "HTML",
+          "codigo": "<body>\n  <header>\n    <a href=\"/\">Noticias del Barrio</a>\n    <nav aria-label=\"Principal\">\n      <a href=\"/actualidad\">Actualidad</a>\n      <a href=\"/cultura\">Cultura</a>\n    </nav>\n  </header>\n\n  <main>\n    <article>\n      <header>\n        <h1>Abre la biblioteca comunitaria</h1>\n        <p>Publicado el <time datetime=\"2026-12-20\">20 de diciembre de 2026</time></p>\n      </header>\n      <p>El nuevo espacio ofrecerá actividades gratuitas...</p>\n    </article>\n    <aside aria-label=\"Información relacionada\">\n      <h2>También te puede interesar</h2>\n      <a href=\"/agenda\">Agenda cultural</a>\n    </aside>\n  </main>\n\n  <footer><p>© Noticias del Barrio</p></footer>\n</body>",
+          "salida_esperada": "El documento contiene una región de cabecera, una navegación principal identificada, una región main con una noticia independiente y contenido complementario, y un pie de página.",
+          "explicacion": "El article puede entenderse por sí mismo como noticia. El header interno pertenece a esa noticia, no al sitio completo. aside contiene información relacionada; main delimita el contenido dominante. aria-label diferencia la navegación y la región complementaria."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elegir una agrupación temática",
+          "enunciado": "¿Qué elemento HTML representa una agrupación temática de contenido que normalmente debe tener un encabezado?",
+          "instrucciones": "Escribe únicamente el nombre del elemento.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "section",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar una estructura semántica",
+          "enunciado": "Propón el marcado de una página con cabecera global, navegación principal, contenido principal, dos artículos independientes, una nota complementaria y pie global. Añade encabezados y nombres accesibles cuando sean necesarios.",
+          "instrucciones": "Entrega HTML y una breve justificación de cada región. El evaluador automático solo comprueba fragmentos; la aprobación requiere revisión de la relación semántica y de la estructura accesible.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<header>",
+                "<nav",
+                "<main>",
+                "<article>",
+                "<aside",
+                "<footer>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Living Standard",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Especificación normativa para elementos de estructura, secciones y encabezados. Se consulta y atribuye; no se reproduce."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Structuring documents",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents",
+          "nota": "Guía didáctica sobre estructura semántica del documento. Se usa como referencia y no se copia su texto."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Orientación de accesibilidad para regiones, estructura y navegación. Referencia de consulta, sin reproducción."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Headings.",
+      "nivel": "basico",
+      "objetivos": "- Organizar el contenido mediante encabezados h1 a h6 según su jerarquía.\n- Diferenciar el nivel semántico de un encabezado de su tamaño visual.\n- Detectar saltos de nivel que confunden la estructura del documento.\n- Proponer una jerarquía de encabezados coherente para una página real.",
+      "conocimientos_previos": "Conocer los elementos básicos de HTML y comprender la idea de secciones temáticas.",
+      "introduccion": "Una página larga puede ser difícil de recorrer si solo contiene párrafos y títulos visuales. Los encabezados permiten reconocer de qué trata cada parte y saltar directamente a una sección. Para una persona que usa lector de pantalla, una lista de encabezados puede funcionar como un índice de navegación. En esta lección aprenderás a construir una jerarquía que refleje las relaciones entre ideas, en lugar de elegir h1, h2 o h3 por el tamaño que muestran en pantalla.",
+      "teoria_tecnica": "HTML proporciona seis elementos de encabezado: h1, h2, h3, h4, h5 y h6. Cada uno representa un nivel jerárquico; h1 expresa el nivel más alto y h6 el más profundo. Los encabezados comunican la organización del contenido y pueden ser utilizados por navegadores y tecnologías de asistencia para navegar por la página. Por eso deben describir el tema de la sección que encabezan y mantener una relación lógica con los encabezados cercanos.\n\nUna estructura habitual utiliza un h1 para el título principal de la página, h2 para sus secciones principales y h3 para subsecciones dentro de una sección h2. Se puede continuar hasta h6 cuando la profundidad real del contenido lo justifique. No se debe seleccionar un nivel por su apariencia predeterminada: CSS controla tipografía, tamaño, peso, márgenes y otros aspectos visuales. Si un h2 debe verse más pequeño o más grande, se cambia su estilo sin alterar su nivel semántico.\n\nComo regla de autoría, evita saltar niveles al avanzar hacia una subsección: por ejemplo, pasar de h2 directamente a h4 suele indicar que falta un nivel intermedio o que la estructura está mal representada. Es válido volver a un nivel superior cuando termina una subsección: después de un h3, puede comenzar otro h2. La jerarquía refleja relaciones de inclusión y no una secuencia numérica obligatoria en la que cada encabezado deba aumentar uno.\n\nNo uses encabezados solo para hacer texto grande, ni párrafos en negrita como sustitutos de encabezados cuando el contenido realmente inicia una sección. Tampoco elijas el nivel por la etiqueta contenedora: la semántica de encabezados debe ser comprensible en el orden del documento. Un documento con varios bloques o regiones puede tener encabezados propios, pero la organización global debe seguir siendo clara y predecible.\n\nUn encabezado útil es específico y conciso. «Información» aporta menos que «Requisitos para solicitar una beca». Evita encabezados vacíos, duplicados sin contexto o texto que no describe el contenido que sigue. Comprueba el orden de encabezados con herramientas de accesibilidad y, además, lee la página sin CSS para verificar que la jerarquía sigue teniendo sentido.",
+      "explicacion_sencilla": "Piensa en los encabezados como el índice de un libro. El título principal es el tema del libro; los capítulos son secciones y los apartados pertenecen a cada capítulo. No escribirías un subapartado de un capítulo sin que exista una relación clara con él. En HTML ocurre lo mismo: los niveles describen la organización. Si quieres que un título se vea más pequeño, cambia su CSS; no lo conviertas en h4 solo por su tamaño.",
+      "conceptos_fundamentales": "- **Encabezado:** elemento que identifica el tema de una sección o subsección.\n- **h1:** encabezado de nivel más alto.\n- **h2–h6:** niveles progresivamente más profundos de organización.\n- **Jerarquía:** relación entre un tema principal y sus partes.\n- **Orden del documento:** secuencia en que el contenido aparece en el árbol del documento.\n- **Lista de encabezados:** mecanismo de algunas tecnologías de asistencia para recorrer la estructura de una página.\n- **Estilo visual:** presentación controlada por CSS, independiente del nivel semántico del encabezado.",
+      "aplicaciones_practicas": "1. Antes de escribir HTML, redacta un esquema de los temas de la página.\n2. Asigna h1 al título principal, h2 a las secciones principales y h3 a sus subsecciones.\n3. Comprueba que no avanzas de h2 a h4 sin una razón estructural.\n4. Ajusta el aspecto visual con CSS sin cambiar el nivel del encabezado.\n5. Navega usando la lista de encabezados de un lector de pantalla o una herramienta de inspección.\n6. Lee los encabezados aislados y comprueba si permiten entender el contenido de la página.\n7. Repite la revisión cuando cambie el orden o se añadan secciones.",
+      "errores_frecuentes": "- **Elegir h1–h6 por tamaño.** El nivel es semántico; CSS define el tamaño visual.\n- **Saltar niveles al crear subsecciones.** La jerarquía debe reflejar la relación entre los contenidos.\n- **Usar encabezados sin contenido asociado.** Cada encabezado debe introducir o identificar una sección real.\n- **Escribir títulos vagos.** Un encabezado descriptivo facilita orientación y navegación.\n- **Simular encabezados con negrita.** Si el texto inicia una sección, utiliza un elemento de encabezado real.\n- **Suponer que una página solo puede tener un encabezado de nivel 1 por regla visual.** Diseña una jerarquía global coherente y comprueba la estructura; no uses encabezados como recurso de estilo.",
+      "evaluacion_aprendizaje": "Entrega el esquema de encabezados de una página de tres secciones, una de ellas con dos subsecciones. Debes justificar el nivel de cada encabezado y mostrar que el tamaño visual se controla con CSS. La revisión debe confirmar que la lista de encabezados, leída de forma aislada, comunica una jerarquía comprensible y que no hay saltos injustificados al profundizar en la estructura.",
+      "bibliografia_complementaria": "W3C WAI ofrece una guía específica sobre encabezados y su uso para navegar por páginas. MDN explica la relación entre encabezados, párrafos y estructura del contenido. La especificación WHATWG define los elementos de encabezado del lenguaje HTML.",
+      "ejemplos": [
+        {
+          "titulo": "Jerarquía de una página de guía",
+          "contexto": "Una guía de inscripción contiene un título, tres secciones principales y dos apartados dentro de una de ellas.",
+          "lenguaje": "HTML",
+          "codigo": "<main>\n  <h1>Guía de inscripción</h1>\n\n  <section>\n    <h2>Antes de comenzar</h2>\n    <p>Reúne los documentos necesarios.</p>\n  </section>\n\n  <section>\n    <h2>Completar la solicitud</h2>\n    <h3>Datos personales</h3>\n    <p>Introduce tus datos de contacto.</p>\n    <h3>Documentos adjuntos</h3>\n    <p>Adjunta los archivos solicitados.</p>\n  </section>\n\n  <section>\n    <h2>Enviar y consultar el estado</h2>\n    <p>Guarda el comprobante de envío.</p>\n  </section>\n</main>",
+          "salida_esperada": "La jerarquía comienza con h1. Las tres secciones principales utilizan h2. Los dos apartados dentro de «Completar la solicitud» utilizan h3. La estructura puede recorrerse como una lista de encabezados.",
+          "explicacion": "Los niveles siguen la relación temática: h3 depende de h2. El estilo de cada nivel podría modificarse con CSS sin alterar la jerarquía."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Identificar el siguiente nivel de sección",
+          "enunciado": "Si una sección principal está identificada con h2 y dentro de ella comienza una subsección, ¿qué nivel corresponde normalmente?",
+          "instrucciones": "Escribe el nombre del elemento, por ejemplo h3.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "h3",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Reparar una jerarquía de encabezados",
+          "enunciado": "Reorganiza una página cuyo esquema actual es h1 «Manual», h2 «Instalación», h4 «Requisitos», h2 «Uso», h3 «Crear cuenta». Entrega el HTML corregido y explica por qué cambiaste los niveles.",
+          "instrucciones": "No elijas los niveles por el tamaño visual. Conserva la relación entre temas y subsecciones. La validación automática de fragmentos no demuestra que el árbol sea coherente; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<h1>",
+                "<h2>",
+                "<h3>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Headings — Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+          "nota": "Guía de jerarquía y navegación por encabezados. Se consulta y atribuye; no se reproduce."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Headings and paragraphs",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs",
+          "nota": "Guía didáctica de encabezados y estructura del texto. Se consulta y atribuye; no se reproduce."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections and headings",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Living Standard",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Especificación normativa para los elementos de encabezado. Se consulta y atribuye; no se reproduce."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}
