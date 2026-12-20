@@ -574,3 +574,7 @@ class EditorialEvaluatorSchemaTests(TestCase):
                 "tipo": "codigo_contiene",
                 "configuracion": {"fragmentos_requeridos": ["evidencia", 7]},
             })
+
+    def test_rejects_non_text_evaluator_type(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "tipo de evaluador no soportado"):
+            self._validate_evaluator({"tipo": [], "configuracion": {}})
