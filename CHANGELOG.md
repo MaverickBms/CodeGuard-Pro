@@ -71,3 +71,9 @@
 - Recorded risks in evaluator authoring validation, boolean coercion, language variants, and missing command-level negative/integration tests.
 - Clarified that the static check result `criterios_cumplidos` is not an academic grade or lesson approval; no new publication or completion behavior was enabled.
 - Extended the module 0.1 video audit with independent source cross-checks for four links; all eight remain pending direct audiovisual review and unavailable for publication.
+
+### Fixed (academic evaluator contract)
+- Strictly validate editorial evaluator types, allowed configuration keys, required values, and boolean flags before import.
+- Reject non-boolean `permite_completar_leccion` values instead of coercing arbitrary values with `bool(...)`.
+- Revalidate critical evaluator configuration at synchronization time and add negative schema tests.
+- Execution of the new Django tests remains pending; no CI result is claimed.
