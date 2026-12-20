@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+### Integración Arcane
+- PR #25 fusionado por squash en `feature/arcane-tech-ui` (commit `4403f1e5`): IPC fail-closed por frame, persistencia de tema segura, pruebas negativas y corrección de doble escritura CDP.
+- Django 5.2.20 incorporado en la rama feature; PR #22 recibió nuevo head y debe superar CI completa, incluido Windows x64.
+
 ### Seguimiento de correcciones
 - Añadida migración descriptiva pendiente a PR #24 después de que CI detectara el desajuste de migraciones en main.
 - Abierto PR #25 para cerrar la validación IPC por frame y preservar preferencias ante fallo de rename; pruebas negativas incluidas.
