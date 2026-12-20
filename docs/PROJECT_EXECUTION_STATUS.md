@@ -1,3 +1,32 @@
+# Registro de continuidad — auditoría GitHub (2026-12-20)
+
+> Esta sección es la instantánea vigente de la auditoría remota. Las cifras y estados de secciones históricas posteriores se conservan como evidencia de su fecha, no como estado actual confirmado.
+
+## Estado remoto comprobado
+- Repositorio: `MaverickBms/CodeGuard-Pro`; rama predeterminada: `main`.
+- Ramas remotas visibles al 2026-12-20: `main`, `documentation`, `feature/arcane-tech-ui`.
+- La rama `release/1.0.0-final` y la rama `release/1.0.0` no aparecen en el inventario remoto actual. No asumir que siguen disponibles ni recrearlas sin reconciliar el historial.
+- PR #22: abierto y en borrador; `feature/arcane-tech-ui` → `main`. El último commit visible es `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802`. La descripción del PR indica que falta confirmar pruebas Django posteriores y aceptación visual navegador/Electron.
+- PR #18: abierto, no borrador; `documentation` → `main`.
+- Último CI consultado para `feature/arcane-tech-ui`: ejecución `46978311256`, completada con éxito sobre `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802`. Esto acredita ese workflow/commit, no aceptación física ni todas las pruebas manuales.
+- La última actividad de push reportada por GitHub fue 2026-12-02. No se encontraron commits posteriores en la consulta inicial.
+
+## Hallazgos y decisiones de continuidad
+1. La documentación existente contiene referencias históricas a PR #17 y ramas release que ya no aparecen en el inventario actual. Se mantienen como historial y no se deben tratar como punteros vigentes.
+2. El SRS inicial se incorpora en `docs/SRS_1.0.0.md` como borrador técnico basado en el estado observable. Requiere revisión y aprobación del propietario.
+3. No se integra PR #22 ni PR #18 automáticamente. Primero deben auditarse diffs, checks y conflictos; preservar la separación código/documentación.
+4. No se declara resuelto contenido masivo, publicación de quizzes, aceptación Windows física, firma de instaladores ni sincronización de producción.
+5. Toda cifra de pruebas debe acompañarse de commit, workflow/entorno y fecha. Los números del informe de noviembre son históricos hasta repetirlos sobre el candidato actual.
+
+## Próximas acciones técnicas
+- [ ] Revisar diff y checks completos de PR #22; ejecutar pruebas locales reproducibles si el entorno está disponible.
+- [ ] Revisar PR #18 y reconciliar documentación de ramas con el inventario actual.
+- [ ] Crear matriz de trazabilidad requisito → código → prueba → evidencia a partir de SRS.
+- [ ] Auditar contenido y quizzes desde los datos reales del repositorio; no inferir cobertura por títulos.
+- [ ] Definir aceptación Windows física, firma y sincronización como decisiones/condiciones explícitas de release.
+
+---
+
 # Estado de ejecución del proyecto
 
 **Última actualización:** 2026-11-21 (auditoría final)
