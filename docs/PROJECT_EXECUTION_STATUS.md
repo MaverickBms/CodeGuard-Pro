@@ -1,3 +1,13 @@
+## Resultados CI de correcciones (2026-12-20)
+
+- **PR #24 / run `50650500124`:** `pip-audit` limpio y `makemigrations --check --dry-run` sin cambios pendientes. PyInstaller y Electron IPC en verde. La suite Django ejecutó 420 pruebas y registró 2 fallos + 3 errores en contratos de UI/navegación que esperan los cambios de plantillas y CSS incluidos en PR #22. Windows x64 seguía en ejecución en la última consulta. No fusionar PR #24 aislado mientras la suite de la base no esté verde.
+- **PR #25 / run `50650621405`:** Electron IPC y PyInstaller en verde; suite Django en ejecución en la última consulta. Windows se omite en push porque PR #25 apunta a la rama feature, no a `main`; la validación Windows deberá ejecutarse en PR #22 tras integrar el seguimiento.
+- PR #25 también actualiza `sendTheme` para no emitir `theme-changed` cuando falla la persistencia. Su head auditado es `36841a7cf9771fdb813a2b18ce34f77580202786`.
+- No se fusionó ningún PR. La seguridad de dependencias está corregida en la rama PR #24, pero aún no integrada en `main`.
+
+
+---
+
 ## Seguimiento de PRs de corrección (2026-12-20)
 
 - **PR #24** incorpora versiones corregidas de Django/Bleach y la migración descriptiva `0007_alter_perfilgamificacion_options.py`, que CI había detectado como pendiente. La primera ejecución con solo las versiones nuevas confirmó `pip-audit` limpio y `manage.py check` limpio, pero falló `makemigrations --check` por esa migración. Se añadió al PR; CI del head actualizado sigue pendiente.
