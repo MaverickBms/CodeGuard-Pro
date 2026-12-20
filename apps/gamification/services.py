@@ -139,22 +139,28 @@ def evaluar_logros_academicos(usuario, *, modulos_completados: int | None = None
 
     asegurar_logros_academicos_defecto()
 
-    if modulos_completados is None:
-        try:
-            from apps.roadmaps.models import Progreso
+    # Un fallo de persistencia no equivale a cero progreso. Dejar que la
+    # excepción llegue al límite de servicio que la registra evita conceder o
+    # denegar logros con datos inventados durante una incidencia de BD.
+    if modulos_completados is None or etapas_completadas is None:
+        from apps.roadmaps.models import Progreso
+
+        if modulos_completados is None:
             modulos_completados = Progreso.objects.filter(
-                usuario=usuario, modulo__isnull=False, leccion__isnull=True, actividad__isnull=True, estado="completado"
+                usuario=usuario,
+                modulo__isnull=False,
+                leccion__isnull=True,
+                actividad__isnull=True,
+                estado="completado",
             ).values("modulo_id").distinct().count()
-        except Exception:
-            modulos_completados = 0
-    if etapas_completadas is None:
-        try:
-            from apps.roadmaps.models import Progreso
+        if etapas_completadas is None:
             etapas_completadas = Progreso.objects.filter(
-                usuario=usuario, modulo__isnull=True, leccion__isnull=True, actividad__isnull=True, estado="completado"
+                usuario=usuario,
+                modulo__isnull=True,
+                leccion__isnull=True,
+                actividad__isnull=True,
+                estado="completado",
             ).values("etapa_id").distinct().count()
-        except Exception:
-            etapas_completadas = 0
 
     otorgados = []
     reglas = [
