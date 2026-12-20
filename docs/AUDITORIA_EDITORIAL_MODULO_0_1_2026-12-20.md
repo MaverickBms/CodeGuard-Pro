@@ -113,3 +113,10 @@ La búsqueda documental encontró referencias independientes que corroboran la c
 
 Estas referencias secundarias ayudan a corroborar identidad y pertinencia general, pero **no sustituyen la revisión directa del vídeo completo**. Los ocho recursos permanecen pendientes de revisión pedagógica audiovisual antes de publicarse.
 
+
+
+## 10. Rúbrica propuesta para ejercicios abiertos
+
+Se añadió `docs/RUBRICA_EJERCICIOS_ABIERTOS_MODULO_0_1.md` con una rúbrica analítica común de cuatro criterios, rangos orientativos, reglas de uso por tipo de evaluador y rúbricas específicas para tres ejercicios del módulo.
+
+La plantilla es una **propuesta editorial**, no una funcionalidad implementada en el producto. No modifica los evaluadores actuales, no activa revisión humana, no asigna calificaciones y no publica ejercicios. Mientras no exista un flujo persistente de revisión humana, los ejercicios abiertos deben tratarse como práctica formativa y no como dominio evaluado automáticamente.
