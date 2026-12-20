@@ -258,7 +258,7 @@ def _validate_exercises(exercises, p):
             if unknown_evaluator_keys:
                 raise _err(f"{ep}.evaluador", f"propiedades no admitidas: {', '.join(sorted(unknown_evaluator_keys))}.")
             tipo_evaluador = evaluador["tipo"]
-            if tipo_evaluador not in {"respuesta_exacta", "codigo_contiene"}:
+            if not isinstance(tipo_evaluador, str) or tipo_evaluador not in {"respuesta_exacta", "codigo_contiene"}:
                 raise _err(f"{ep}.evaluador.tipo", "tipo de evaluador no soportado.")
             config = evaluador["configuracion"]
             if not isinstance(config, dict):
