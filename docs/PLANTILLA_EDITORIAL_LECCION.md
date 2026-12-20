@@ -79,3 +79,29 @@ Estandarizar la creación de lecciones ASCENSO para que el contenido sea:
 - `fuentes[]` / `bibliografia_complementaria` → sección de fuentes/trazabilidad.
 - `videos[]` → sección de videos complementarios (externos, opcionales).
 - Estado editorial (`borrador/publicado`) se muestra en la UI; los borradores no se presentan como contenido publicado.
+
+## Comando de adaptación/importación (implementado)
+
+Comando: `python manage.py contenido_editorial <archivo.json> [--validar|--generar DIR|--dry-run|--importar --actor USER]`
+
+- `--validar`: valida estructura editorial (sin escribir en BD).
+- `--generar DIR`: genera documentos JSON v1 (requiere BD para resolver UUID de lecciones ASCENSO; no escribe en BD).
+- `--dry-run`: compara con versiones existentes y reporta qué crearía/duplicaría y prerequisitos faltantes (sin escribir en BD).
+- `--importar --actor USER`: transaccional e idempotente. Crea prerequisitos faltantes (fuentes/ejemplos/ejercicios) con UUID deterministas, luego usa el importador v1 existente para crear `VersionContenidoLeccion` en **borrador**. No publica.
+
+Ejemplos:
+
+```bash
+python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.json --validar
+python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.json --dry-run --settings=config.settings.development
+python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.json --generar /tmp/v1-docs --settings=config.settings.development
+python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.json --importar --actor editor --settings=config.settings.development
+```
+
+## Incompatibilidades reales (formato authoring vs v1)
+
+- `videos[]`: no existe en snapshot v1. Se reportan explícitamente; se gestionan por `RecursoAudiovisual`/flujo editorial extendido.
+- `ejercicios[].evaluador` (y `pista`/`criterio_evaluacion`): no existen en snapshot v1 de ejercicio. Se preservan en la fuente authoring JSON; el snapshot v1 conserva enunciado/instrucciones/nivel/código inicial/obligatorio/orden.
+- `ejemplos[].nivel`: no existe en snapshot v1 de ejemplo; se preserva en fuente authoring.
+- Fuentes authoring (publicador/url/edicion/licencia/nota) se mapean a `FuenteConocimiento` + `ReferenciaFuenteContenido` (rol=`complementaria`, uso=`original`). La clave de fuente es determinista (`uuid5` por URL+edición) salvo reutilización de una fuente ya registrada con misma URL/edición.
+- UUIDs de ejemplos/ejercicios son deterministas (`uuid5` por lección+tipo+orden+titulo). No se generan aleatorios por ejecución.

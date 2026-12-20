@@ -31,3 +31,20 @@ class DashboardContinueTests(TestCase):
         resp = self.client.get(reverse('core:panel'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, self.l2.titulo)
+
+    @override_settings(AUTH_DISABLED=True)
+    def test_panel_continuar_consultas_acotadas(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        # Datos representativos: varias etapas/módulos/lecciones
+        for e in range(1, 6):
+            etapa = Etapa.objects.create(roadmap=self.roadmap, numero=e, titulo=f"E{e}", orden=e)
+            mod = Modulo.objects.create(etapa=etapa, numero=f"{e}.1", titulo=f"M{e}", orden=1)
+            for i in range(1, 5):
+                Leccion.objects.create(modulo=mod, titulo=f"E{e}L{i}", orden=i)
+        self.client.get(reverse('core:panel'))  # warmup
+        with CaptureQueriesContext(connection) as ctx:
+            resp = self.client.get(reverse('core:panel'))
+        self.assertEqual(resp.status_code, 200)
+        # Acotado: no debe escalar cargando todas las lecciones en memoria.
+        self.assertLessEqual(len(ctx), 60)

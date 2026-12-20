@@ -1,0 +1,216 @@
+"""Valida/adapta/importa contenido editorial (authoring JSON) al flujo v1.
+
+No publica contenido. No crea un sistema paralelo: genera documentos v1 y usa
+el importador existente para crear VersionContenidoLeccion en borrador.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+
+from django.contrib.auth import get_user_model
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
+
+from apps.roadmaps.content_import import (
+    _same_provenance,
+    importar_documentos_validados,
+    validar_directorio_contenido,
+)
+from apps.roadmaps.editorial_adapter import (
+    EditorialAdapterError,
+    load_authoring_json,
+    plan_authoring_import,
+    validate_authoring_structure,
+)
+from apps.roadmaps.models import EjemploLeccion, EjercicioLeccion, FuenteConocimiento, VersionContenidoLeccion
+
+
+class Command(BaseCommand):
+    help = "Valida, adapta o importa contenido editorial authoring JSON al importador v1 (sin publicar)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("archivo", help="Ruta al JSON editorial (authoring).")
+        parser.add_argument("--validar", action="store_true", help="Solo valida estructura editorial (sin BD).")
+        parser.add_argument("--generar", metavar="DIR", help="Genera documentos v1 en DIR (sin escribir en BD).")
+        parser.add_argument("--dry-run", action="store_true", help="Muestra qué crearía/actualizaría/rechazaría sin escribir en BD.")
+        parser.add_argument("--importar", action="store_true", help="Importa como borrador (transaccional, idempotente, sin publicar).")
+        parser.add_argument("--actor", help="Username del editor (is_staff) para --importar.")
+
+    def handle(self, *args, **opts):
+        path = Path(opts["archivo"]).expanduser()
+        try:
+            data = load_authoring_json(path)
+        except EditorialAdapterError as exc:
+            raise CommandError(str(exc)) from exc
+
+        mode_flags = [bool(opts["validar"]), bool(opts["generar"]), bool(opts["dry_run"]), bool(opts["importar"])]
+        if sum(mode_flags) != 1:
+            raise CommandError("Elige exactamente una acción: --validar, --generar DIR, --dry-run o --importar.")
+
+        if opts["validar"]:
+            try:
+                items = validate_authoring_structure(data, source_name=path.name)
+            except EditorialAdapterError as exc:
+                raise CommandError(str(exc)) from exc
+            self.stdout.write(self.style.SUCCESS(f"Validación editorial OK: {len(items)} lección(es) en {path.name}."))
+            self.stdout.write(self.style.WARNING(
+                "AVISO: videos/pista/criterio_evaluacion por ejercicio/nivel de ejemplo no tienen representación directa en snapshot v1; "
+                "el adaptador los reporta explícitamente y preserva la fuente authoring JSON."
+            ))
+            return
+
+        try:
+            plan = plan_authoring_import(data, source_name=path.name)
+        except EditorialAdapterError as exc:
+            raise CommandError(str(exc)) from exc
+
+        for w in plan["warnings"]:
+            self.stdout.write(self.style.WARNING(f"AVISO: {w}"))
+        if plan["errors"]:
+            for e in plan["errors"]:
+                self.stdout.write(self.style.ERROR(f"ERROR: {e}"))
+            raise CommandError(f"Adaptación fallida: {len(plan['errors'])} error(es).")
+
+        if opts["generar"]:
+            out = Path(opts["generar"]).expanduser().resolve()
+            out.mkdir(parents=True, exist_ok=True)
+            for item in plan["planned"]:
+                target = out / item["filename"]
+                target.write_text(json.dumps(item["document"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                self.stdout.write(f"GENERADO: {target}")
+            self.stdout.write(self.style.SUCCESS(f"Generados {len(plan['planned'])} documento(s) v1 en {out}."))
+            return
+
+        if opts["dry_run"]:
+            self._dry_run(plan)
+            return
+
+        self._import(plan, opts.get("actor"))
+
+    def _dry_run(self, plan):
+        would_create = 0
+        would_skip = 0
+        missing_prereqs = 0
+        for item in plan["planned"]:
+            doc = item["document"]
+            lesson = item["lesson"]
+            canonical = json.dumps(doc["snapshot"], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            candidates = VersionContenidoLeccion.objects.filter(leccion=lesson, sha256=digest)
+            duplicate = any(_same_provenance(v, {"document": doc}) for v in candidates)
+            status = "DUPLICADO (sin cambios)" if duplicate else "CREARÍA versión borrador"
+            if duplicate:
+                would_skip += 1
+            else:
+                would_create += 1
+            for src_ref, src_orig in zip(doc["fuentes"], item.get("source_originals", [])):
+                exists = (
+                    FuenteConocimiento.objects.filter(clave=src_ref["clave"]).exists()
+                    or FuenteConocimiento.objects.filter(url_canonica=src_orig["url"].strip(), edicion="").exists()
+                )
+                if not exists:
+                    missing_prereqs += 1
+            for ex in doc["snapshot"]["ejemplos"]:
+                if not EjemploLeccion.objects.filter(clave_contenido=ex["clave"]).exists():
+                    missing_prereqs += 1
+            for ex in doc["snapshot"]["ejercicios"]:
+                if not EjercicioLeccion.objects.filter(clave_contenido=ex["clave"]).exists():
+                    missing_prereqs += 1
+            self.stdout.write(f"{status}: {item['filename']} (lección {lesson.clave_contenido})")
+        self.stdout.write(self.style.SUCCESS(
+            f"Dry-run: {would_create} crearían versión, {would_skip} duplicados, "
+            f"{missing_prereqs} prerequisito(s) de BD faltantes (se crearían en importación). Sin escrituras."
+        ))
+
+    def _import(self, plan, actor_username):
+        if not actor_username:
+            raise CommandError("--actor es obligatorio para --importar.")
+        User = get_user_model()
+        try:
+            actor = User.objects.get(username=actor_username)
+        except User.DoesNotExist as exc:
+            raise CommandError(f"Usuario actor no existe: {actor_username}") from exc
+        if not actor.is_staff or not actor.is_active:
+            raise CommandError("El actor debe ser un usuario activo con is_staff.")
+
+        with transaction.atomic():
+            self._ensure_db_prereqs(plan)
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_path = Path(tmp)
+                for item in plan["planned"]:
+                    (tmp_path / item["filename"]).write_text(
+                        json.dumps(item["document"], ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                report = validar_directorio_contenido(tmp_path)
+                if report["errors"]:
+                    for e in report["errors"]:
+                        self.stdout.write(self.style.ERROR(f"ERROR: {e}"))
+                    raise CommandError("La validación v1 del lote adaptado falló; no se importó nada.")
+                result = importar_documentos_validados(report, actor=actor)
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Importación editorial completada: {len(result['created'])} versión(es) borrador creadas, "
+            f"{len(result['duplicates'])} duplicada(s). Sin publicación."
+        ))
+
+    def _ensure_db_prereqs(self, plan):
+        """Crea/asegura fuentes y recursos con UUID deterministas. Idempotente."""
+        for item in plan["planned"]:
+            lesson = item["lesson"]
+            doc = item["document"]
+            originals = item.get("source_originals", [])
+            for src_ref, src_orig in zip(doc["fuentes"], originals):
+                url = src_orig["url"].strip()
+                existing_by_key = FuenteConocimiento.objects.filter(clave=src_ref["clave"]).first()
+                existing_by_url = FuenteConocimiento.objects.filter(url_canonica=url, edicion="").first()
+                if existing_by_key:
+                    if existing_by_key.url_canonica != url:
+                        raise CommandError(
+                            f"Conflicto de fuente {src_ref['clave']}: URL existente no coincide con la fuente editorial."
+                        )
+                    continue
+                if existing_by_url:
+                    # Reusar clave existente para que la referencia v1 apunte a la fuente real.
+                    src_ref["clave"] = str(existing_by_url.clave)
+                    continue
+                FuenteConocimiento.objects.create(
+                    clave=src_ref["clave"],
+                    publicador=(src_orig.get("tipo") or "Fuente editorial").strip().capitalize(),
+                    titulo=src_orig["titulo"].strip(),
+                    url_canonica=url,
+                    edicion="",
+                    identificador_licencia=src_orig.get("licencia", "")[:120],
+                    estado_revision_licencia="pendiente",
+                    activa=True,
+                    notas=f"Registrada por adaptador editorial. Uso: {src_orig.get('por_que_se_uso', '')}"[:500],
+                )
+            for ex in doc["snapshot"]["ejemplos"]:
+                obj = EjemploLeccion.objects.filter(clave_contenido=ex["clave"]).first()
+                if obj:
+                    if obj.leccion_id != lesson.id:
+                        raise CommandError(f"Conflicto: ejemplo {ex['clave']} pertenece a otra lección.")
+                    continue
+                EjemploLeccion.objects.create(
+                    clave_contenido=ex["clave"], leccion=lesson, titulo=ex["titulo"],
+                    contexto=ex["contexto"], lenguaje=ex["lenguaje"], codigo=ex["codigo"],
+                    salida_esperada=ex["salida_esperada"], explicacion=ex["explicacion"],
+                    orden=ex["orden"], publicado=True,
+                )
+            for ex in doc["snapshot"]["ejercicios"]:
+                obj = EjercicioLeccion.objects.filter(clave_contenido=ex["clave"]).first()
+                if obj:
+                    if obj.leccion_id != lesson.id:
+                        raise CommandError(f"Conflicto: ejercicio {ex['clave']} pertenece a otra lección.")
+                    continue
+                EjercicioLeccion.objects.create(
+                    clave_contenido=ex["clave"], leccion=lesson, titulo=ex["titulo"],
+                    enunciado=ex["enunciado"], instrucciones=ex["instrucciones"],
+                    lenguaje=ex["lenguaje"], nivel=ex["nivel"],
+                    codigo_inicial=ex["codigo_inicial"], obligatorio=ex["obligatorio"],
+                    orden=ex["orden"], publicado=True,
+                )

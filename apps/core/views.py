@@ -7,7 +7,7 @@ from django.shortcuts import render
 from apps.accounts.identity import obtener_actor_auditoria, obtener_usuario_local, requiere_acceso, get_usuario_actual
 from apps.audit.services import registrar_evento
 from apps.core.models import ConfiguracionSistema
-from apps.roadmaps.models import Etapa, Progreso, Roadmap
+from apps.roadmaps.models import Etapa, Leccion, Progreso, Roadmap
 from apps.roadmaps.coverage import calcular_cobertura
 from apps.roadmaps.services import (
     etapas_completadas,
@@ -62,7 +62,6 @@ def _continuar_aprendizaje(usuario, roadmap):
     etapas = list(
         roadmap.etapas.order_by("orden", "numero").prefetch_related(
             "prerrequisitos__etapa_requerida",
-            "modulos__lecciones",
         )
     )
     primera_bloqueada = None
@@ -70,22 +69,25 @@ def _continuar_aprendizaje(usuario, roadmap):
         if etapa.numero in completadas_etapas:
             continue
         bloqueada = etapa.esta_bloqueada_para(completadas_etapas)
-        modulos = sorted(etapa.modulos.all(), key=lambda m: (m.orden, str(m.numero)))
-        for modulo in modulos:
-            lecciones = sorted(modulo.lecciones.all(), key=lambda l: (l.orden, l.id))
-            for leccion in lecciones:
-                if leccion.id in completadas_lecciones:
-                    continue
-                item = {
-                    "etapa": etapa,
-                    "modulo": modulo,
-                    "leccion": leccion,
-                    "bloqueada": bloqueada,
-                }
-                if not bloqueada:
-                    return item
-                if primera_bloqueada is None:
-                    primera_bloqueada = item
+        leccion = (
+            Leccion.objects.filter(modulo__etapa=etapa)
+            .exclude(id__in=completadas_lecciones)
+            .select_related("modulo", "modulo__etapa")
+            .order_by("modulo__orden", "modulo__numero", "orden", "id")
+            .first()
+        )
+        if leccion is None:
+            continue
+        item = {
+            "etapa": etapa,
+            "modulo": leccion.modulo,
+            "leccion": leccion,
+            "bloqueada": bloqueada,
+        }
+        if not bloqueada:
+            return item
+        if primera_bloqueada is None:
+            primera_bloqueada = item
     return primera_bloqueada
 
 

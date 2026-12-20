@@ -1,74 +1,74 @@
 {
-  "etapa": 0,
-  "modulo": "0.0",
-  "leccion": 1,
-  "nivel": "fundamentos",
-  "objetivos": [
-    "Describir ...",
-    "Aplicar ...",
-    "Identificar ..."
-  ],
-  "conocimientos_previos": [
-    "Concepto previo necesario"
-  ],
-  "introduccion": "Contexto real, problema que resuelve y por qué importa.",
-  "teoria_tecnica": "Explicación técnica precisa y progresiva.",
-  "explicacion_sencilla": "Versión clara y accesible sin perder corrección.",
-  "conceptos_fundamentales": [
-    "Concepto 1: definición breve.",
-    "Concepto 2: definición breve."
-  ],
-  "aplicaciones_practicas": [
-    "Aplicación real 1",
-    "Aplicación real 2"
-  ],
-  "errores_frecuentes": [
-    "Error común y cómo evitarlo."
-  ],
-  "evaluacion_aprendizaje": "Qué debe poder demostrar el estudiante al finalizar.",
-  "bibliografia_complementaria": [
-    "Autor/Organización. Título. Edición/Año. URL o localizador."
-  ],
-  "ejemplos": [
+  "schema_version": 1,
+  "modulo": "0.1",
+  "lecciones": [
     {
-      "titulo": "Ejemplo guiado",
-      "contexto": "Situación donde aplica.",
-      "lenguaje": "python",
-      "codigo": "# código",
-      "salida_esperada": "resultado esperado",
-      "explicacion": "Qué muestra el ejemplo y por qué.",
-      "nivel": "fundamentos"
-    }
-  ],
-  "ejercicios": [
-    {
-      "titulo": "Ejercicio práctico",
-      "enunciado": "Qué debe lograr el estudiante.",
-      "instrucciones": "Pasos concretos.",
-      "lenguaje": "python",
+      "etapa": 0,
+      "modulo": "0.1",
+      "leccion": "Nombre de la lección (o número de orden).",
       "nivel": "fundamentos",
-      "codigo_inicial": "",
-      "pista": "Pista opcional.",
-      "criterio_evaluacion": "Criterio observable de corrección."
-    }
-  ],
-  "fuentes": [
-    {
-      "titulo": "Título de la fuente",
-      "publicador": "Organización/Autor",
-      "edicion": "Año/edición",
-      "url": "https://...",
-      "localizador": "Capítulo/sección",
-      "licencia": "Tipo de licencia"
-    }
-  ],
-  "videos": [
-    {
-      "titulo": "Título del video",
-      "canal": "Canal",
-      "url": "https://...",
-      "idioma": "es",
-      "enfoque": "Qué refuerza este video"
+      "objetivos": "- Objetivo medible 1.\n- Objetivo medible 2.\n- Objetivo medible 3.",
+      "conocimientos_previos": "Qué debe saber el estudiante antes de empezar.",
+      "introduccion": "Contexto real, problema que resuelve y por qué importa.",
+      "teoria_tecnica": "Explicación técnica precisa y progresiva.",
+      "explicacion_sencilla": "Versión clara y accesible sin perder corrección.",
+      "conceptos_fundamentales": "Conceptos clave explicados uno por uno.",
+      "aplicaciones_practicas": "Dónde se aplica en proyectos reales.",
+      "errores_frecuentes": "Errores comunes y cómo evitarlos.",
+      "evaluacion_aprendizaje": "Qué debe poder demostrar el estudiante al finalizar.",
+      "bibliografia_complementaria": "Referencias verificables (texto).",
+      "ejemplos": [
+        {
+          "titulo": "Ejemplo guiado",
+          "contexto": "Situación donde aplica.",
+          "lenguaje": "python",
+          "codigo": "# código",
+          "salida_esperada": "resultado esperado",
+          "explicacion": "Qué muestra el ejemplo y por qué."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Ejercicio práctico",
+          "enunciado": "Qué debe lograr el estudiante.",
+          "instrucciones": "Pasos concretos.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "respuesta",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": true
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Organización/Autor",
+          "titulo": "Título de la fuente",
+          "url": "https://...",
+          "edicion": "2024",
+          "licencia": "CC BY 4.0",
+          "evidencia": "https://...",
+          "nota": "Por qué se usó esta fuente.",
+          "localizador": "Capítulo/sección"
+        }
+      ],
+      "videos": [
+        {
+          "titulo": "Título del video",
+          "canal": "Canal",
+          "url": "https://...",
+          "objetivo": "Qué refuerza este video.",
+          "duracion_segundos": 300,
+          "subtitulos": "manual",
+          "descripcion": "Descripción breve.",
+          "notas_verificacion": "Qué se verificó y cuándo."
+        }
+      ]
     }
   ]
 }
