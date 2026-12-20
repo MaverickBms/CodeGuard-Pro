@@ -9,7 +9,6 @@ implícita.
 from types import SimpleNamespace
 
 from django.conf import settings
-
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q
