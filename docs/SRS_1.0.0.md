@@ -4,7 +4,8 @@
 **Versión del documento:** 0.1 — línea base de trabajo  
 **Fecha:** 2026-12-20  
 **Estado:** borrador técnico; requiere revisión y aprobación del propietario  
-**Rama:** `documentation`  
+**Rama de trabajo:** `docs/continuity-2026-12-20`  
+**Destino de integración:** `main`  
 **Norma de referencia:** ISO/IEC/IEEE 29148 (estructura y prácticas de ingeniería de requisitos). Este documento no declara certificación ni conformidad formal.
 
 ## 1. Propósito
