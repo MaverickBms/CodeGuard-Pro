@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `main` | `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e` | Código de producto | Predeterminada |
 | `documentation` | `60a5bda7d918dde2e20552d0d2bb15e94718cfe4` | Documentación | PR #18 abierto, divergente y no fusionable |
-| `feature/arcane-tech-ui` | `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802` | Identidad visual | PR #22 abierto en borrador |
+| `feature/arcane-tech-ui` | `4403f1e5b50de6b035f7242ddd89f2b3508d6427` | Identidad visual | PR #22 abierto en borrador |
 | `docs/continuity-2026-12-20` | Creada desde `main` | Documentación de continuidad | PR #23 abierto hacia main |
 | `fix/security-dependencies-2026-12-20` | Creada desde `main` | Dependencias + migración de metadatos | PR #24 abierto; CI en curso |
 | `fix/arcane-ipc-theme-safety` | Creada desde `feature/arcane-tech-ui` | Corrección IPC y persistencia | PR #25 fusionado en feature; commit `4403f1e5` |
