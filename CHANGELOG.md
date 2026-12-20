@@ -2,6 +2,11 @@
 
 ## 2026-12-20
 
+### Seguridad de dependencias
+- CI detectó 7 CVE en Django 5.2.19 y 2 avisos GHSA en Bleach 6.2.0; versiones correctivas indicadas: 5.2.20 y 6.4.0.
+- Preparado PR #24 con actualización de versiones, pendiente de CI.
+- Añadido informe `docs/SECURITY_DEPENDENCY_AUDIT_2026-12-20.md`.
+
 ### Auditoría académica
 - Medida la cobertura de ASCENSO 3.1: 8/1.946 títulos cubiertos (0,41 %), todos del módulo 0.1.
 - Documentado que el único quiz JSON es un ejemplo en borrador y que falta el archivo predeterminado `quizzes.json`.
