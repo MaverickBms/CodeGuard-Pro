@@ -133,3 +133,15 @@ python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.
 - Misma clave + mismo payload => devuelve el resultado ya registrado (sin duplicar).
 - Misma clave + payload distinto => rechazo.
 - Clientes sin clave: compatibilidad mantenida (guardia de doble envío idéntico reciente).
+
+## Política de publicación (iteración 7)
+
+- La importación editorial crea/actualiza contenido en estado **pendiente** (ejemplos/ejercicios `publicado=False`, videos `disponible=False`, revisión pendiente). Nunca aprueba ni publica automáticamente.
+- Reimportar **no degrada** estados existentes ya aprobados/publicados/verificados.
+- Los evaluadores se asocian por `clave_contenido` determinista (derivada del `id` editorial estable cuando existe). Si falta `id` en contenido legacy, se usa fallback inequívoco (lección+orden+título único); si hay ambigüedad la importación falla (transacción abortada).
+
+## Idempotencia de evaluaciones (actualización)
+
+- Con `idempotency_key` explícita: misma clave+payload => devuelve resultado existente; misma clave+payload distinto => rechazo; claves distintas => intentos independientes (la guardia de 10s no aplica).
+- Sin clave (clientes legacy): se mantiene guardia de 10s por payload idéntico reciente (limitación: no distingue intención legítima en ventana corta).
+- Recuperación de carrera por constraint única se hace con savepoint (transacción externa permanece válida).

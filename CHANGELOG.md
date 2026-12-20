@@ -49,3 +49,11 @@
 
 ### Security
 - `evaluar_quiz` soporta idempotencia por clave: misma clave+payload devuelve resultado existente; misma clave con payload distinto se rechaza. Compatibilidad con clientes sin clave (guarda ventana corta existente).
+
+### Fixed (iteration 7)
+- Importador editorial: nuevos ejemplos/ejercicios se crean como `publicado=False` (pendientes de revisión); videos nuevos como `disponible=False`/pendiente. Reimportación preserva estados de revisión/publicación/verificación existentes (no degrada).
+- Asociación de evaluadores: ya no usa título; se resuelve por `clave_contenido` determinista (derivada de `id` editorial estable cuando existe), con fallback legacy inequívoco (lección+orden+título único) o error transaccional si hay ambigüedad.
+- Idempotencia de evaluaciones: la guardia de 10s solo aplica a clientes sin clave explícita; claves distintas permiten intentos legítimos aunque el payload sea idéntico. Creación+efectos envueltos en savepoint para recuperación segura ante `IntegrityError` concurrente (sin consulta sobre transacción rota).
+
+### Limitations
+- Prueba de concurrencia real de idempotencia se ejecuta solo en motores con concurrencia de escritura real (omitida en SQLite).
