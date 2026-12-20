@@ -1,3 +1,12 @@
+## Auditoría de dependencias (2026-12-20)
+
+La ejecución CI `50649453860` sobre `main` falló en `pip-audit`: Django 5.2.19 (7 CVE) y Bleach 6.2.0 (2 GHSA). El log indica Django 5.2.20 y Bleach 6.4.0 como versiones correctivas. Se abrió [PR #24](https://github.com/MaverickBms/CodeGuard-Pro/pull/24), rama `fix/security-dependencies-2026-12-20`, con solo esos dos cambios de versiones. CI de esa corrección está pendiente; no se declara resuelto. Informe: `docs/SECURITY_DEPENDENCY_AUDIT_2026-12-20.md`.
+
+La última ejecución CI del PR #23 (`50650246108`) está en curso al momento de esta actualización. La ejecución anterior `50649453860` falló por el estado de dependencias de `main`, no por el contenido documental.
+
+
+---
+
 ## Auditoría de cobertura académica (2026-12-20)
 
 **Base:** `main` @ `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e`.
