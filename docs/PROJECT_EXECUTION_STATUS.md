@@ -1,3 +1,14 @@
+## Integración de endurecimiento Arcane (2026-12-20)
+
+- PR #25 fue fusionado por squash en `feature/arcane-tech-ui`, commit `4403f1e5b50de6b035f7242ddd89f2b3508d6427`.
+- El cambio incorpora: validación IPC estricta por `senderFrame`, fallo cerrado ante frame ausente, pruebas de subframe remoto, preservación del archivo de preferencias si falla rename, prueba de fallo simulado, escritura de tema solo si persiste correctamente, eliminación de doble escritura CDP y Django 5.2.20.
+- La suite Django, Electron IPC y PyInstaller pasaron en PR #25. Windows x64 se omitió porque PR #25 apunta a una rama feature; se ejecutará ahora en PR #22.
+- PR #22 sigue abierto en borrador. Nuevo head `4403f1e5b50de6b035f7242ddd89f2b3508d6427`; CI PR run `50650835726` está en cola. No integrar hasta que los cuatro jobs del PR #22 estén en verde y se complete revisión visual.
+- PR #24 continúa abierto; su corrección de dependencias se solapa con el nuevo head de PR #22. No fusionar ambos sin reconciliar los cambios. Tras la validación del PR #22, cerrar PR #24 como duplicado si la corrección ya está incluida en el candidato integrado.
+
+
+---
+
 ## Resultados CI de correcciones (2026-12-20)
 
 - **PR #24 / run `50650500124`:** `pip-audit` limpio y `makemigrations --check --dry-run` sin cambios pendientes. PyInstaller y Electron IPC en verde. La suite Django ejecutó 420 pruebas y registró 2 fallos + 3 errores en contratos de UI/navegación que esperan los cambios de plantillas y CSS incluidos en PR #22. Windows x64 seguía en ejecución en la última consulta. No fusionar PR #24 aislado mientras la suite de la base no esté verde.
