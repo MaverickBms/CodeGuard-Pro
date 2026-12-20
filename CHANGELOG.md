@@ -57,3 +57,11 @@
 
 ### Limitations
 - Prueba de concurrencia real de idempotencia se ejecuta solo en motores con concurrencia de escritura real (omitida en SQLite).
+
+
+### Fixed (academic editorial audit, 2026-12-20)
+- Replaced mismatched quiz references for formal validity/soundness, primary sources, analogical reasoning, and software interface contracts with sources that directly address those concepts.
+- Added direct logic and source-evaluation references to the critical-thinking lesson; added analogy and software-interface references to the corresponding lessons.
+- Qualified the «método Feynman» explanation so the course's four-step routine is not misrepresented as a standardized protocol validated by the cited self-explanation study.
+- Softened the statement about uncorrected retrieval errors to avoid implying an inevitable consolidation effect.
+- Added an editorial audit documenting evidence, remaining video-review work, evaluator limitations, and publication gates. The quiz remains a draft.
