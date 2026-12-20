@@ -202,21 +202,21 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict, *, idempotency_k
             raise ValidationError(
                 "La clave de idempotencia ya fue usada con un envío diferente."
             )
-
-    # Protección ante doble envío accidental (doble clic/reintento de red).
-    # No bloquea reintentos legítimos: solo rechaza payload idéntico muy reciente.
-    from django.utils import timezone
-    from datetime import timedelta
-    reciente = (
-        ResultadoEvaluacion.objects.filter(quiz=quiz, usuario=usuario)
-        .order_by("-creado_en")
-        .first()
-    )
-    if reciente is not None and reciente.respuestas == respuestas_usuario:
-        if timezone.now() - reciente.creado_en <= timedelta(seconds=10):
-            raise ValidationError(
-                "Este envío ya fue registrado hace unos segundos. Revisa el historial antes de volver a intentarlo."
-            )
+    else:
+        # Protección ante doble envío accidental solo para clientes sin clave explícita.
+        # No bloquea reintentos legítimos con claves distintas.
+        from django.utils import timezone
+        from datetime import timedelta
+        reciente = (
+            ResultadoEvaluacion.objects.filter(quiz=quiz, usuario=usuario)
+            .order_by("-creado_en")
+            .first()
+        )
+        if reciente is not None and reciente.respuestas == respuestas_usuario:
+            if timezone.now() - reciente.creado_en <= timedelta(seconds=10):
+                raise ValidationError(
+                    "Este envío ya fue registrado hace unos segundos. Revisa el historial antes de volver a intentarlo."
+                )
 
     preguntas = list(quiz.preguntas.all())
     total = len(preguntas)
@@ -263,7 +263,7 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict, *, idempotency_k
     else:
         retroalimentacion = "Evaluación no aprobada. Revisa los temas señalados para repaso."
 
-    try:
+    def _crear_resultado_y_efectos():
         resultado = ResultadoEvaluacion.objects.create(
             quiz=quiz,
             usuario=usuario,
@@ -276,45 +276,46 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict, *, idempotency_k
             requiere_revision=requiere_revision_global,
             idempotency_key=idempotency_key,
         )
-    except IntegrityError:
-        if idempotency_key:
-            existente = ResultadoEvaluacion.objects.filter(
-                quiz=quiz, usuario=usuario, idempotency_key=idempotency_key
-            ).first()
-            if existente is not None:
-                if existente.respuestas == respuestas_usuario:
-                    return existente
-                raise ValidationError("La clave de idempotencia ya fue usada con un envío diferente.")
-        raise
-
-    for detalle in detalles_preguntas:
-        ResultadoPregunta.objects.create(
-            resultado=resultado,
-            pregunta=detalle["pregunta"],
-            correcta=detalle["correcta"],
-            puntuacion=detalle["puntuacion"],
-            respuesta=(
-                detalle["respuesta"]
-                if isinstance(detalle["respuesta"], dict)
-                else {"valor": detalle["respuesta"]}
+        for detalle in detalles_preguntas:
+            ResultadoPregunta.objects.create(
+                resultado=resultado,
+                pregunta=detalle["pregunta"],
+                correcta=detalle["correcta"],
+                puntuacion=detalle["puntuacion"],
+                respuesta=(
+                    detalle["respuesta"]
+                    if isinstance(detalle["respuesta"], dict)
+                    else {"valor": detalle["respuesta"]}
+                ),
+                retroalimentacion=detalle["retroalimentacion"],
+                requiere_revision=detalle["requiere_revision"],
+            )
+        registrar_evento(
+            "evaluacion_resultado_registrado",
+            usuario=usuario,
+            descripcion=(
+                f"Quiz {quiz.id} ({quiz.nombre}); resultado {resultado.id}; "
+                f"puntuación {puntuacion_total}; aprobado={aprobado}; "
+                f"requiere_revision={requiere_revision_global}."
             ),
-            retroalimentacion=detalle["retroalimentacion"],
-            requiere_revision=detalle["requiere_revision"],
         )
+        actualizar_progreso_por_evaluacion(usuario, quiz, resultado)
+        return resultado
 
-    registrar_evento(
-        "evaluacion_resultado_registrado",
-        usuario=usuario,
-        descripcion=(
-            f"Quiz {quiz.id} ({quiz.nombre}); resultado {resultado.id}; "
-            f"puntuación {puntuacion_total}; aprobado={aprobado}; "
-            f"requiere_revision={requiere_revision_global}."
-        ),
-    )
-
-    actualizar_progreso_por_evaluacion(usuario, quiz, resultado)
-    return resultado
-
+    try:
+        with transaction.atomic():  # savepoint: colisión concurrente -> rollback seguro
+            return _crear_resultado_y_efectos()
+    except IntegrityError:
+        if not idempotency_key:
+            raise
+        existente = ResultadoEvaluacion.objects.filter(
+            quiz=quiz, usuario=usuario, idempotency_key=idempotency_key
+        ).first()
+        if existente is None:
+            raise
+        if existente.respuestas == respuestas_usuario:
+            return existente
+        raise ValidationError("La clave de idempotencia ya fue usada con un envío diferente.")
 
 def actualizar_progreso_por_evaluacion(usuario, quiz: Quiz, resultado: ResultadoEvaluacion) -> Progreso | None:
     """Actualiza el progreso académico cuando una evaluación se aprueba.
