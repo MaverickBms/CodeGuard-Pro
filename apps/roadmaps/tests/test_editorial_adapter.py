@@ -505,3 +505,72 @@ class EditorialAdapterStableIdTests(TestCase):
         self.assertEqual(clave, plan2["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"])
         joined = "\n".join(plan["warnings"])
         self.assertIn("sin id explícito", joined)
+
+
+class EditorialEvaluatorSchemaTests(TestCase):
+    def _validate_evaluator(self, evaluator):
+        item = _base_item()
+        item["ejercicios"][0]["evaluador"] = evaluator
+        data = {"schema_version": 1, "modulo": "0.1", "lecciones": [item]}
+        return validate_authoring_structure(data, source_name="evaluador.json")
+
+    def test_accepts_supported_exact_answer_contract(self):
+        self._validate_evaluator({
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+                "respuesta_esperada": "respuesta",
+                "sensible_mayusculas": False,
+                "normalizar_espacios": True,
+            },
+            "permite_completar_leccion": True,
+        })
+
+    def test_accepts_supported_keyword_contract(self):
+        self._validate_evaluator({
+            "tipo": "codigo_contiene",
+            "configuracion": {"fragmentos_requeridos": ["evidencia"], "fragmentos_prohibidos": []},
+            "permite_completar_leccion": False,
+        })
+
+    def test_rejects_string_boolean_for_completion(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "debe ser booleano"):
+            self._validate_evaluator({
+                "tipo": "respuesta_exacta",
+                "configuracion": {"respuesta_esperada": "ok"},
+                "permite_completar_leccion": "false",
+            })
+
+    def test_rejects_integer_boolean_for_exact_answer_option(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "debe ser booleano"):
+            self._validate_evaluator({
+                "tipo": "respuesta_exacta",
+                "configuracion": {"respuesta_esperada": "ok", "normalizar_espacios": 1},
+            })
+
+    def test_rejects_unknown_evaluator_type(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "no soportado"):
+            self._validate_evaluator({
+                "tipo": "ia_magica",
+                "configuracion": {},
+            })
+
+    def test_rejects_unknown_evaluator_configuration_key(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "configuración no válida"):
+            self._validate_evaluator({
+                "tipo": "respuesta_exacta",
+                "configuracion": {"respuesta_esperada": "ok", "umbral": 0.8},
+            })
+
+    def test_rejects_empty_required_keyword_list(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "al menos un fragmento"):
+            self._validate_evaluator({
+                "tipo": "codigo_contiene",
+                "configuracion": {"fragmentos_requeridos": []},
+            })
+
+    def test_rejects_non_text_keyword(self):
+        with self.assertRaisesMessage(EditorialAdapterError, "debe ser texto"):
+            self._validate_evaluator({
+                "tipo": "codigo_contiene",
+                "configuracion": {"fragmentos_requeridos": ["evidencia", 7]},
+            })
