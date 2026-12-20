@@ -23,7 +23,7 @@ Se abrió [PR #24](https://github.com/MaverickBms/CodeGuard-Pro/pull/24) desde `
 - `Django==5.2.19` → `Django==5.2.20`
 - `bleach==6.2.0` → `bleach==6.4.0`
 
-La rama principal no se modificó directamente. La corrección queda pendiente de CI completa. No marcar como resuelta hasta que `pip-audit`, checks Django, migraciones, tests y builds terminen en verde.
+La rama principal no se modificó directamente. La primera ejecución tras la actualización de versiones confirmó `pip-audit` limpio y `makemigrations --check --dry-run` sin cambios pendientes. La suite Django ejecutó 420 pruebas, con 2 fallos y 3 errores en contratos de UI/navegación que esperan las composiciones ausentes en `main` y presentes en PR #22. PyInstaller y Electron IPC pasaron; Windows x64 seguía en ejecución en la última consulta. No marcar como resuelta hasta obtener CI completa en el candidato integrado.
 
 ## Interpretación
 
