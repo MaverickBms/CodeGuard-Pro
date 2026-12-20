@@ -88,7 +88,7 @@ Tras completar una etapa, el servicio intenta conceder monedas y evaluar logros.
 
 Las consultas de módulos y etapas completadas están dentro de bloques `except Exception` que asignan cero. Un fallo de base de datos o de esquema puede interpretarse como ausencia de progreso y dejar logros sin conceder, sin diagnóstico.
 
-**Corrección propuesta:** registrar la excepción, distinguir un fallo de consulta de un conteo legítimo de cero y mantener la operación académica independiente de la recompensa.
+**Corrección implementada en `fix/academic-logros-observability`:** los errores de consulta ya no se convierten en cero; se propagan al límite de servicio para su registro. Se añadió una prueba de regresión que simula `DatabaseError` y comprueba que el fallo no se interpreta como ausencia de progreso. La ejecución de la prueba sigue pendiente.
 
 ### H-03 — Reabrir una etapa no define qué ocurre con las etapas dependientes ya completadas
 
@@ -156,7 +156,7 @@ Estos valores proceden del código inspeccionado, no de una especificación de b
 | P1 | Definir política de reapertura de prerrequisitos | Pruebas de reapertura con dependientes completados y estados coherentes |
 | P1 | Registrar origen de finalización/homologación | Historial auditable y presentación inequívoca |
 | P2 | Registrar excepciones en recompensa de etapa | Error visible en logs; aprobación académica preservada |
-| P2 | Registrar fallos de consulta en logros | No convertir silenciosamente errores en cero |
+| P2 | Registrar fallos de consulta en logros | Implementado en `fix/academic-logros-observability`; prueba añadida, ejecución pendiente |
 | P2 | Definir economía de rutas y mundo | Tabla de eventos y recompensas idempotentes aprobada |
 | P2 | Añadir pruebas de integración ruta→recurso→recompensa | Recurso compartido no duplica progreso ni recompensas |
 
