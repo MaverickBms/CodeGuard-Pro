@@ -396,31 +396,31 @@
         {
           "orden": 14,
           "formato": "seleccion",
-          "enunciado": "¿Qué describe mejor un producto mínimo viable (MVP)?",
-          "objetivo": "Evaluar el concepto de descomposición de problemas complejos.",
-          "contenido": "Lección: Descomposición de problemas complejos. Un MVP demuestra el flujo principal y permite aprender con evidencia.",
-          "fuente": "Wing (2006), https://doi.org/10.1145/1118178.1118215",
+          "enunciado": "¿Qué riesgo aparece cuando un problema se divide en demasiadas partes pequeñas sin una necesidad clara?",
+          "objetivo": "Reconocer los costes de la sobre-descomposición.",
+          "contenido": "Lección: Descomposición de problemas complejos. La sobre-descomposición crea demasiados fragmentos y aumenta la complejidad de coordinación e integración.",
+          "fuente": "Wing (2006), Computational Thinking, https://doi.org/10.1145/1118178.1118215",
           "datos_respuesta": {
             "opciones": [
               {
-                "texto": "La versión mínima que demuestra el flujo principal y permite aprender con evidencia.",
+                "texto": "Aumenta la coordinación y dificulta integrar las partes.",
                 "correcta": true
               },
               {
-                "texto": "Una maqueta sin comportamiento comprobable.",
+                "texto": "Elimina todas las dependencias entre componentes.",
                 "correcta": false
               },
               {
-                "texto": "La versión final con todas las funciones.",
+                "texto": "Garantiza que cada parte pueda probarse sin contratos.",
                 "correcta": false
               },
               {
-                "texto": "Componentes aislados sin integración.",
+                "texto": "Reduce la necesidad de definir interfaces.",
                 "correcta": false
               }
             ]
           },
-          "retroalimentacion_base": "Un MVP no es solo algo pequeño: valida una hipótesis mediante un flujo útil."
+          "retroalimentacion_base": "Dividir ayuda a manejar la complejidad, pero crear demasiados fragmentos sin justificación aumenta la coordinación y hace más difícil integrar."
         },
         {
           "orden": 15,
