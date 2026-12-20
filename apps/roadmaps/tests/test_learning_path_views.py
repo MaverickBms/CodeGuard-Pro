@@ -5,6 +5,8 @@ from django.urls import reverse
 from apps.roadmaps.learning_paths import publicar_version_ruta
 from apps.roadmaps.models import (
     ContenidoLeccion,
+    EjemploLeccion,
+    EjercicioLeccion,
     Etapa,
     InscripcionRuta,
     Leccion,
@@ -18,6 +20,35 @@ from apps.roadmaps.models import (
 
 @override_settings(AUTH_DISABLED=False)
 class LearningPathViewsTests(TestCase):
+    def _crear_contenido_completo(self, leccion):
+        ContenidoLeccion.objects.create(
+            leccion=leccion,
+            objetivos_aprendizaje="Identificar y aplicar los conceptos fundamentales de la lección.",
+            conocimientos_previos="Conocimientos básicos de programación y uso del navegador.",
+            introduccion=("Esta introducción sitúa el concepto, su propósito y el problema que resuelve. " * 3),
+            teoria_tecnica=("Explicación técnica rigurosa con definiciones, comportamiento, reglas y casos de uso verificables. " * 5),
+            explicacion_sencilla=("Explicación gradual con una analogía concreta y vocabulario accesible para principiantes. " * 3),
+            conceptos_fundamentales=("Concepto, terminología, sintaxis, reglas, límites y relaciones con otros elementos del tema. " * 4),
+            aplicaciones_practicas=("Aplicación en un escenario realista, con decisiones justificadas y resultado comprobable. " * 3),
+            evaluacion_aprendizaje=("El estudiante demuestra el objetivo mediante una tarea observable y criterios de aceptación. " * 3),
+            bibliografia_complementaria="Documentación oficial del tema y especificación técnica aplicable.",
+            publicado=True,
+        )
+        EjemploLeccion.objects.create(
+            leccion=leccion,
+            titulo="Ejemplo guiado",
+            contexto="Caso de uso pequeño y verificable.",
+            codigo="const resultado = 2 + 2;",
+            salida_esperada="4",
+            explicacion="Se analiza cada instrucción y se justifica el resultado.",
+        )
+        EjercicioLeccion.objects.create(
+            leccion=leccion,
+            titulo="Práctica de aplicación",
+            enunciado="Construye una solución que aplique el concepto explicado.",
+            instrucciones="Implementa, ejecuta y comprueba el resultado esperado.",
+        )
+
     def setUp(self):
         self.usuario = get_user_model().objects.create_user(
             username="path-view-student", password="ClaveSegura123!"
@@ -35,12 +66,7 @@ class LearningPathViewsTests(TestCase):
         self.leccion = Leccion.objects.create(
             modulo=self.modulo, titulo="Estructura HTML"
         )
-        ContenidoLeccion.objects.create(
-            leccion=self.leccion,
-            teoria_tecnica="HTML define la estructura semántica de un documento.",
-            explicacion_sencilla="HTML organiza el contenido de una página.",
-            publicado=True,
-        )
+        self._crear_contenido_completo(self.leccion)
         self.ruta = RutaAprendizaje.objects.create(
             slug="frontend-views",
             titulo="Frontend Developer",
@@ -168,12 +194,7 @@ class LearningPathViewsTests(TestCase):
         leccion2 = Leccion.objects.create(
             modulo=modulo2, titulo="Variables JS"
         )
-        ContenidoLeccion.objects.create(
-            leccion=leccion2,
-            teoria_tecnica="JavaScript define variables mediante declaraciones.",
-            explicacion_sencilla="Las variables guardan valores.",
-            publicado=True,
-        )
+        self._crear_contenido_completo(leccion2)
         version2 = VersionRuta.objects.create(ruta=self.ruta, numero=2)
         PasoRuta.objects.create(
             version=version2, orden=1, leccion=leccion2, obligatorio=True

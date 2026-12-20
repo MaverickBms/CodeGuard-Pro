@@ -11,6 +11,8 @@ from apps.roadmaps.learning_paths import (
 )
 from apps.roadmaps.models import (
     ContenidoLeccion,
+    EjemploLeccion,
+    EjercicioLeccion,
     Etapa,
     InscripcionRuta,
     Leccion,
@@ -53,13 +55,37 @@ class LearningPathDomainTests(TestCase):
             ruta=self.ruta, numero=1, estado="borrador"
         )
 
-    def _publicar_con_leccion(self):
+    def _crear_contenido_completo(self, leccion):
         ContenidoLeccion.objects.create(
-            leccion=self.leccion,
-            teoria_tecnica="Una explicación técnica suficiente.",
-            explicacion_sencilla="Una explicación clara.",
+            leccion=leccion,
+            objetivos_aprendizaje="Identificar y aplicar los conceptos fundamentales de la lección.",
+            conocimientos_previos="Conocimientos básicos de programación y uso del navegador.",
+            introduccion=("Esta introducción sitúa el concepto, su propósito y el problema que resuelve. " * 3),
+            teoria_tecnica=("Explicación técnica rigurosa con definiciones, comportamiento, reglas y casos de uso verificables. " * 5),
+            explicacion_sencilla=("Explicación gradual con una analogía concreta y vocabulario accesible para principiantes. " * 3),
+            conceptos_fundamentales=("Concepto, terminología, sintaxis, reglas, límites y relaciones con otros elementos del tema. " * 4),
+            aplicaciones_practicas=("Aplicación en un escenario realista, con decisiones justificadas y resultado comprobable. " * 3),
+            evaluacion_aprendizaje=("El estudiante demuestra el objetivo mediante una tarea observable y criterios de aceptación. " * 3),
+            bibliografia_complementaria="Documentación oficial del tema y especificación técnica aplicable.",
             publicado=True,
         )
+        EjemploLeccion.objects.create(
+            leccion=leccion,
+            titulo="Ejemplo guiado",
+            contexto="Caso de uso pequeño y verificable.",
+            codigo="const resultado = 2 + 2;",
+            salida_esperada="4",
+            explicacion="Se analiza cada instrucción y se justifica el resultado.",
+        )
+        EjercicioLeccion.objects.create(
+            leccion=leccion,
+            titulo="Práctica de aplicación",
+            enunciado="Construye una solución que aplique el concepto explicado.",
+            instrucciones="Implementa, ejecuta y comprueba el resultado esperado.",
+        )
+
+    def _publicar_con_leccion(self):
+        self._crear_contenido_completo(self.leccion)
         paso = PasoRuta.objects.create(
             version=self.version, orden=1, leccion=self.leccion, obligatorio=True
         )
@@ -78,12 +104,7 @@ class LearningPathDomainTests(TestCase):
         leccion = Leccion.objects.create(
             modulo=modulo, titulo=f"Lección de {slug}"
         )
-        ContenidoLeccion.objects.create(
-            leccion=leccion,
-            teoria_tecnica="Contenido técnico publicado.",
-            explicacion_sencilla="Contenido sencillo publicado.",
-            publicado=True,
-        )
+        self._crear_contenido_completo(leccion)
         ruta = RutaAprendizaje.objects.create(
             slug=slug,
             titulo=f"Ruta {slug}",
@@ -138,6 +159,19 @@ class LearningPathDomainTests(TestCase):
         with self.assertRaises(ValidationError):
             publicar_version_ruta(self.version)
 
+    def test_publicacion_rechaza_contenido_heredado_sin_calidad_academica(self):
+        ContenidoLeccion.objects.create(
+            leccion=self.leccion,
+            teoria_tecnica="Texto mínimo.",
+            explicacion_sencilla="Texto mínimo.",
+            publicado=True,
+        )
+        PasoRuta.objects.create(
+            version=self.version, orden=1, leccion=self.leccion, obligatorio=True
+        )
+        with self.assertRaisesRegex(ValidationError, "estructura académica mínima"):
+            publicar_version_ruta(self.version)
+
     def test_publicacion_exige_contenido_academico_publicado(self):
         PasoRuta.objects.create(
             version=self.version, orden=1, leccion=self.leccion, obligatorio=True
@@ -148,12 +182,7 @@ class LearningPathDomainTests(TestCase):
         self.assertEqual(self.version.estado, "borrador")
 
     def test_publicacion_rechaza_pasos_que_repiten_lecciones(self):
-        ContenidoLeccion.objects.create(
-            leccion=self.leccion,
-            teoria_tecnica="Teoría publicada.",
-            explicacion_sencilla="Explicación sencilla.",
-            publicado=True,
-        )
+        self._crear_contenido_completo(self.leccion)
         PasoRuta.objects.create(
             version=self.version, orden=1, modulo=self.modulo, obligatorio=True
         )

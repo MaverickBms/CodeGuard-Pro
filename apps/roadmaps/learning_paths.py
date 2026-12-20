@@ -4,15 +4,17 @@ El progreso de una ruta se deriva de apps.roadmaps.models.Progreso. Este módulo
 no crea ni modifica registros de progreso académico ni concede recompensas.
 """
 
-from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import Q
 from django.utils import timezone
 
+from .knowledge import (
+    validar_contenido_legado_para_ruta,
+    validar_version_publicada_para_ruta,
+    validar_snapshot_academico,
+)
 from .models import (
-    EstadoSincronizacion,
     InscripcionRuta,
     Leccion,
     PasoRuta,
@@ -20,25 +22,59 @@ from .models import (
     RutaAprendizaje,
     VersionRuta,
 )
+from .services import obtener_contenido_activo
 
+
+
+def _validar_leccion_para_ruta(leccion):
+    """Exige una versión académica completa, no solo texto mínimamente visible."""
+    activo = obtener_contenido_activo(leccion)
+
+    if activo["origen"] == "editorial":
+        version = activo["version"]
+        if version is None:
+            raise ValidationError("No existe una versión editorial publicada.")
+        validar_version_publicada_para_ruta(version)
+        return
+
+    if activo["origen"] == "paquete":
+        paquete = activo["paquete"]
+        if paquete is None or paquete.estado != "activo":
+            raise ValidationError("El paquete de conocimiento no está activo.")
+        if not paquete.fuentes_catalogo.exists():
+            raise ValidationError("El paquete no conserva fuentes documentadas para el contenido.")
+        documento = leccion.contenidos_paquete.filter(
+            paquete=paquete
+        ).values_list("documento", flat=True).first()
+        if not isinstance(documento, dict):
+            raise ValidationError("El paquete no contiene un snapshot válido para esta lección.")
+        referencias = documento.get("fuentes")
+        if not isinstance(referencias, list) or not referencias:
+            raise ValidationError("El snapshot offline no documenta fuentes para esta lección.")
+        fuentes_documento = {
+            str(item.get("clave"))
+            for item in referencias
+            if isinstance(item, dict) and item.get("clave")
+        }
+        fuentes_paquete = {
+            str(clave)
+            for clave in paquete.fuentes_catalogo.values_list("source_uuid", flat=True)
+        }
+        if not fuentes_documento or not fuentes_documento.issubset(fuentes_paquete):
+            raise ValidationError("Las fuentes del snapshot no coinciden con el catálogo firmado del paquete.")
+        validar_snapshot_academico(
+            documento.get("snapshot"), exigir_esquema_v2=True
+        )
+        return
+
+    contenido = activo["contenido"]
+    if contenido is None:
+        raise ValidationError("La lección no tiene contenido publicado disponible.")
+    validar_contenido_legado_para_ruta(leccion, contenido)
 
 
 def _validar_contenido_publicado(pasos):
-    """Impide publicar pasos cuyo contenido académico no está disponible."""
-    canal = getattr(settings, "CODEGUARD_KNOWLEDGE_CHANNEL", "stable")
-    paquetes_activos = EstadoSincronizacion.objects.filter(
-        channel=canal, active_package__estado="activo"
-    ).values_list("active_package_id", flat=True)
-    publicadas = Leccion.objects.filter(
-        Q(
-            contenido__publicado=True,
-            contenido__teoria_tecnica__gt="",
-            contenido__explicacion_sencilla__gt="",
-        )
-        | Q(contenido_activo__version__estado="publicada")
-        | Q(contenidos_paquete__paquete_id__in=paquetes_activos)
-    ).distinct()
-
+    """Valida disponibilidad y calidad académica de cada lección incluida."""
     lecciones_ya_incluidas = set()
     for paso in pasos:
         if paso.leccion_id:
@@ -63,14 +99,23 @@ def _validar_contenido_publicado(pasos):
                 f"El paso {paso.orden} repite lecciones ya incluidas en otro paso."
             )
         lecciones_ya_incluidas.update(ids_requeridos)
-        disponibles = set(
-            publicadas.filter(pk__in=ids_requeridos).values_list("pk", flat=True)
-        )
-        faltantes = len(ids_requeridos - disponibles)
-        if faltantes:
+
+    lecciones = list(
+        Leccion.objects.filter(pk__in=lecciones_ya_incluidas)
+        .select_related("contenido", "modulo__etapa")
+        .order_by("modulo__etapa__numero", "modulo__numero", "orden", "id")
+    )
+    if len(lecciones) != len(lecciones_ya_incluidas):
+        raise ValidationError("Uno o más recursos de la ruta ya no existen.")
+
+    for leccion in lecciones:
+        try:
+            _validar_leccion_para_ruta(leccion)
+        except ValidationError as exc:
+            detalle = "; ".join(exc.messages)
             raise ValidationError(
-                f"El paso {paso.orden} contiene {faltantes} lección(es) sin contenido publicado."
-            )
+                f"La lección «{leccion.titulo}» no supera la puerta editorial: {detalle}"
+            ) from exc
 
 
 @transaction.atomic

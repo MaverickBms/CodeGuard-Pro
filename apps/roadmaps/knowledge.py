@@ -177,15 +177,22 @@ CAMPOS_ACADEMICOS_AMPLIADOS = {
 }
 
 
-def _validar_calidad_academica(version: VersionContenidoLeccion) -> None:
-    """Puerta de calidad para snapshots nuevos (esquema 2).
+def validar_snapshot_academico(
+    snapshot: dict, *, exigir_esquema_v2: bool = False
+) -> None:
+    """Valida estructura, profundidad mínima, ejemplos y ejercicios de un snapshot.
 
-    Las versiones históricas v1 conservan la validación mínima anterior para no
-    invalidar contenido ya auditado. Todo contenido nuevo debe declarar la
-    estructura completa y al menos un ejemplo y un ejercicio.
+    Las versiones históricas v1 pueden seguir leyéndose, pero una ruta nueva
+    exige explícitamente el esquema 2 para no convertir contenido heredado
+    incompleto en una especialización profesional publicable.
     """
-    snapshot = version.snapshot
+    if not isinstance(snapshot, dict):
+        raise ValidationError("El snapshot académico debe ser un objeto JSON.")
     if snapshot.get("esquema_version") != 2:
+        if exigir_esquema_v2:
+            raise ValidationError(
+                "La lección no alcanza la estructura académica mínima de esquema 2."
+            )
         return
     contenido = snapshot.get("contenido")
     if not isinstance(contenido, dict):
@@ -224,6 +231,23 @@ def _validar_calidad_academica(version: VersionContenidoLeccion) -> None:
                 raise ValidationError(
                     f"El ejercicio {indice} necesita {campo.replace('_', ' ')}."
                 )
+
+
+def validar_contenido_legado_para_ruta(leccion: Leccion, contenido: ContenidoLeccion) -> None:
+    """Adapta el contenido heredado a la misma puerta v2 usada por el flujo editorial."""
+    if not contenido.publicado:
+        raise ValidationError("El contenido heredado de la lección no está publicado.")
+    snapshot = _serializar_snapshot(leccion, contenido)
+    validar_snapshot_academico(snapshot, exigir_esquema_v2=True)
+    if not contenido.bibliografia_complementaria.strip():
+        raise ValidationError(
+            "El contenido heredado necesita bibliografía complementaria documentada."
+        )
+
+
+def _validar_calidad_academica(version: VersionContenidoLeccion) -> None:
+    """Mantiene una única implementación de la puerta de calidad editorial."""
+    validar_snapshot_academico(version.snapshot)
 
 
 def _validar_version_para_revision(version: VersionContenidoLeccion) -> None:
@@ -293,6 +317,14 @@ def _validar_version_para_revision(version: VersionContenidoLeccion) -> None:
                 raise ValidationError(
                     f"La decisión de licencia de '{fuente.titulo}' cambió después del envío a revisión."
                 )
+
+
+def validar_version_publicada_para_ruta(version: VersionContenidoLeccion) -> None:
+    """Revalida hash, calidad y procedencia de una versión editorial ya publicada."""
+    if version.estado != "publicada":
+        raise ValidationError("La ruta requiere una versión editorial publicada.")
+    _validar_version_para_revision(version)
+    validar_snapshot_academico(version.snapshot, exigir_esquema_v2=True)
 
 
 @transaction.atomic

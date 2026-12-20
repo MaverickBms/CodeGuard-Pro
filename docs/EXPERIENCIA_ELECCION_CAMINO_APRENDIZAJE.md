@@ -1,6 +1,6 @@
 # Experiencia de entrada y elección del aprendizaje
 
-**Estado:** especificación funcional; selector de entrada y búsqueda puntual básica implementados en PR #28. Especializaciones navegables, matrículas, preferencias persistentes y progreso por ruta siguen pendientes.
+**Estado:** selector de entrada y búsqueda puntual implementados en PR #28; catálogo de rutas, detalle, matrículas, pausa/reactivación, ruta principal y progreso derivado implementados en PR #30. La publicación exige calidad académica de esquema 2 en PR #33. No hay especializaciones publicadas por defecto; las preferencias de modalidad inicial y los diagnósticos siguen pendientes.
 **Rama:** `feature/learning-paths-specializations`.
 **Fecha:** 2026-12-20.
 **Relacionado:** `DISENO_RUTAS_APRENDIZAJE_ESPECIALIZACIONES.md` y `MATRIZ_MAPEO_ASCENSO_ESPECIALIZACIONES.md`.
