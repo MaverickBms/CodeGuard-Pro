@@ -1,3 +1,32 @@
+## Revisión técnica detallada del PR #22 (2026-12-20)
+
+**PR:** https://github.com/MaverickBms/CodeGuard-Pro/pull/22  
+**Head auditado:** `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802`  
+**CI auditada:** run `46978311256`, completada el 2026-12-02 con 4/4 jobs exitosos.
+
+### Evidencia CI
+- Django checks/test suite: éxito; incluyó consistencia de dependencias, auditoría Python, sintaxis, `manage.py check`, `makemigrations --check`, suite Django y regresión de arranque.
+- Windows x64 package: éxito; build y aceptación automatizada de instalación.
+- Electron IPC unit tests: éxito; auditoría de dependencias Node, sintaxis y tests Electron.
+- PyInstaller build/smoke: éxito.
+- La aceptación automatizada Windows no sustituye pruebas en equipos físicos ni validación manual de UI.
+
+### Hallazgos que impiden recomendar integración
+1. **IPC — validación de frame (alta prioridad).** En `electron/ipc-security.js`, la función prueba `event.senderFrame.url` y luego `event.sender.getURL()`. Si el mensaje procede de un iframe no confiable, el primer candidato no coincide; el segundo puede devolver la URL confiable del frame principal y autorizar el IPC. Esto debilita el aislamiento por frame. Debe fallar cerrado si el frame emisor existe y no es confiable; no usar `WebContents.getURL()` como sustituto de la URL del frame. Añadir prueba negativa con frame remoto + WebContents local.
+2. **Preferencia de tema — integridad (prioridad media).** En `electron/theme-preference.js`, el fallback elimina el archivo de preferencias válido antes de completar el segundo rename. Si el reintento o la escritura directa fallan, o la app se cierra durante la ventana de reemplazo, se puede perder/corromper el valor previo. La ruta alternativa no es atómica, pese al comentario. Preservar/restaurar el original y probar fallos simulados de rename/escritura.
+
+Se publicó una revisión de tipo COMMENT con ambos comentarios inline (review ID `6431251354`). No fue posible enviar REQUEST_CHANGES porque GitHub no permite solicitar cambios en un PR propio. No se ha alterado la rama feature ni se ha integrado el PR.
+
+### Otros aspectos observados
+- La migración `0007_alter_perfilgamificacion_options.py` solo cambia opciones descriptivas del modelo, no columnas ni datos.
+- El test de humo `scripts/cdp-smoke.js` llama a `codeguardUI.setTheme()`, que a su vez llama a `codeguardAPI.setTheme()`, y luego invoca de nuevo `codeguardAPI.setTheme()`; duplica la escritura. Conviene simplificar el test para ejecutar una sola ruta.
+- Los tests nuevos de UI son principalmente pruebas de contrato de texto/CSS. Son útiles como guardas, pero no sustituyen capturas/revisión visual ni navegación real en tamaños objetivo.
+
+### Estado de PR #22
+Mantener abierto y no integrar hasta corregir y probar al menos los dos hallazgos inline. Repetir la suite completa en el nuevo head; el run 46978311256 es evidencia histórica del commit auditado, no de commits posteriores.
+
+---
+
 # Auditoría de continuidad — 2026-12-20
 
 ## Estado remoto verificado
