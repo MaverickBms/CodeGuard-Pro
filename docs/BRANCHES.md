@@ -9,7 +9,7 @@
 | `main` | `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e` | Código de producto | Predeterminada |
 | `documentation` | `60a5bda7d918dde2e20552d0d2bb15e94718cfe4` | Documentación | PR #18 abierto, divergente y no fusionable |
 | `feature/arcane-tech-ui` | `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802` | Identidad visual | PR #22 abierto en borrador |
-| `docs/continuity-2026-12-20` | Creada desde `main` | Documentación de continuidad | PR documental limpio en preparación |
+| `docs/continuity-2026-12-20` | Creada desde `main` | Documentación de continuidad | PR #23 abierto hacia main |
 
 Las ramas `release/1.0.0` y `release/1.0.0-final` no aparecen en el inventario remoto consultado. Las referencias históricas a PR #15–#17 y ramas antiguas no deben interpretarse como estado vigente.
 
