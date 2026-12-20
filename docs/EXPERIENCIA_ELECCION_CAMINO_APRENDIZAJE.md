@@ -1,6 +1,6 @@
 # Experiencia de entrada y elección del aprendizaje
 
-**Estado:** especificación funcional para implementación (propuesta; no implementada).
+**Estado:** especificación funcional; selector de entrada y búsqueda puntual básica implementados en PR #28. Especializaciones navegables, matrículas, preferencias persistentes y progreso por ruta siguen pendientes.
 **Rama:** `feature/learning-paths-specializations`.
 **Fecha:** 2026-12-20.
 **Relacionado:** `DISENO_RUTAS_APRENDIZAJE_ESPECIALIZACIONES.md` y `MATRIZ_MAPEO_ASCENSO_ESPECIALIZACIONES.md`.
