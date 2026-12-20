@@ -1,3 +1,132 @@
+## Última consulta de CI (2026-12-20, 16:37 UTC)
+
+- **PR #22 / run `50650835726`:** Django (420 tests), Electron IPC y PyInstaller completados en verde. Windows x64 está construyendo el instalador; la aceptación de instalación aún no ha comenzado.
+- **PR #26 / run `50651201158`:** el job Django se detuvo en `pip-audit` al heredar las versiones vulnerables de `main` (Django 5.2.19/Bleach 6.2.0), antes de ejecutar la suite. Electron pasó; empaquetado Linux y Windows seguían en curso. La corrección de dependencias está en PR #24 y también incluida en el head de PR #22.
+- **PR #24 / run `50650500124`:** pip-audit y migraciones pasan; Django falla en 2 pruebas/3 errores de contratos UI ausentes en main; Windows acceptance falla porque no aparece `ui-preferences.json` en esta rama que no incorpora PR #25. El candidato PR #22 ya incluye los cambios de PR #25 y es el lugar de verificación integrada.
+- No se fusiona a `main` hasta que el candidato combinado complete CI, incluido Windows.
+
+
+---
+
+## Quiz inicial del módulo 0.1 (2026-12-20)
+
+- Se abrió [PR #26](https://github.com/MaverickBms/CodeGuard-Pro/pull/26) desde `content/quiz-modulo-0-1`.
+- Añade el archivo predeterminado `apps/roadmaps/data/quizzes.json` con 15 preguntas originales de selección única que cubren las ocho lecciones del módulo 0.1. Cada pregunta contiene objetivo, lección/concepto, referencia bibliográfica y retroalimentación.
+- Estado intencional: `borrador`. No se publica ni se presenta como aprobado; requiere revisión pedagógica/editorial.
+- Se añade prueba de estructura y una prueba de importación idempotente. La inspección del importador detectó que la búsqueda de quizzes asociados a módulo incluía `etapa=None`, aunque el alta guarda la etapa del módulo; se corrigió el lookup para usar módulo + versión.
+- CI de PR #26 está en curso. El branch parte de `main`, por lo que su suite completa debe repetirse cuando PR #22 haya integrado las composiciones de UI que faltan en main.
+
+
+---
+
+## Integración de endurecimiento Arcane (2026-12-20)
+
+- PR #25 fue fusionado por squash en `feature/arcane-tech-ui`, commit `4403f1e5b50de6b035f7242ddd89f2b3508d6427`.
+- El cambio incorpora: validación IPC estricta por `senderFrame`, fallo cerrado ante frame ausente, pruebas de subframe remoto, preservación del archivo de preferencias si falla rename, prueba de fallo simulado, escritura de tema solo si persiste correctamente, eliminación de doble escritura CDP y Django 5.2.20.
+- La suite Django, Electron IPC y PyInstaller pasaron en PR #25. Windows x64 se omitió porque PR #25 apunta a una rama feature; se ejecutará ahora en PR #22.
+- PR #22 sigue abierto en borrador. Nuevo head `4403f1e5b50de6b035f7242ddd89f2b3508d6427`; CI PR run `50650835726` está en cola. No integrar hasta que los cuatro jobs del PR #22 estén en verde y se complete revisión visual.
+- PR #24 continúa abierto; su corrección de dependencias se solapa con el nuevo head de PR #22. No fusionar ambos sin reconciliar los cambios. Tras la validación del PR #22, cerrar PR #24 como duplicado si la corrección ya está incluida en el candidato integrado.
+
+
+---
+
+## Resultados CI de correcciones (2026-12-20)
+
+- **PR #24 / run `50650500124`:** `pip-audit` limpio y `makemigrations --check --dry-run` sin cambios pendientes. PyInstaller y Electron IPC en verde. La suite Django ejecutó 420 pruebas y registró 2 fallos + 3 errores en contratos de UI/navegación que esperan los cambios de plantillas y CSS incluidos en PR #22. Windows x64 seguía en ejecución en la última consulta. No fusionar PR #24 aislado mientras la suite de la base no esté verde.
+- **PR #25 / run `50650621405`:** Electron IPC y PyInstaller en verde; suite Django en ejecución en la última consulta. Windows se omite en push porque PR #25 apunta a la rama feature, no a `main`; la validación Windows deberá ejecutarse en PR #22 tras integrar el seguimiento.
+- PR #25 también actualiza `sendTheme` para no emitir `theme-changed` cuando falla la persistencia. Su head auditado es `36841a7cf9771fdb813a2b18ce34f77580202786`.
+- No se fusionó ningún PR. La seguridad de dependencias está corregida en la rama PR #24, pero aún no integrada en `main`.
+
+
+---
+
+## Seguimiento de PRs de corrección (2026-12-20)
+
+- **PR #24** incorpora versiones corregidas de Django/Bleach y la migración descriptiva `0007_alter_perfilgamificacion_options.py`, que CI había detectado como pendiente. La primera ejecución con solo las versiones nuevas confirmó `pip-audit` limpio y `manage.py check` limpio, pero falló `makemigrations --check` por esa migración. Se añadió al PR; CI del head actualizado sigue pendiente.
+- **PR #25** se abrió contra `feature/arcane-tech-ui` para corregir los dos hallazgos del PR #22: el fallback IPC que podía autorizar un subframe remoto usando la URL del frame principal, y el fallback de escritura que borraba la preferencia previa. También se añadió prueba negativa y se eliminó la doble escritura en CDP smoke. CI sigue pendiente.
+- No se fusionó ninguno de estos PRs ni se modificó `main` directamente.
+
+
+---
+
+## Auditoría de dependencias (2026-12-20)
+
+La ejecución CI `50649453860` sobre `main` falló en `pip-audit`: Django 5.2.19 (7 CVE) y Bleach 6.2.0 (2 GHSA). El log indica Django 5.2.20 y Bleach 6.4.0 como versiones correctivas. Se abrió [PR #24](https://github.com/MaverickBms/CodeGuard-Pro/pull/24), rama `fix/security-dependencies-2026-12-20`, con solo esos dos cambios de versiones. CI de esa corrección está pendiente; no se declara resuelto. Informe: `docs/SECURITY_DEPENDENCY_AUDIT_2026-12-20.md`.
+
+La última ejecución CI del PR #23 (`50650246108`) está en curso al momento de esta actualización. La ejecución anterior `50649453860` falló por el estado de dependencias de `main`, no por el contenido documental.
+
+
+---
+
+## Auditoría de cobertura académica (2026-12-20)
+
+**Base:** `main` @ `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e`.
+
+- Inventario: 33 etapas, 212 módulos, 1.946 títulos.
+- El lote `contenido_academico_0_1.json` contiene 8 lecciones, todas coincidentes con títulos del módulo 0.1; cobertura global del inventario: 8/1.946 (0,41 %). Las otras 1.938 no están cubiertas por este lote.
+- Las 8 lecciones tienen 8 ejemplos, 16 ejercicios, 16 fuentes y 8 videos registrados. Esta comprobación estructural no certifica la vigencia de las fuentes ni la calidad pedagógica/audiovisual.
+- `quizzes_ejemplo.json` contiene un único quiz en borrador con dos preguntas placeholder. No se encontró `quizzes.json`, que es el nombre predeterminado usado por `cargar_quizzes.py`.
+- No se infiere el estado de una base de datos instalada: la publicación real requiere consulta de esa DB.
+- Informe completo: `docs/AUDITORIA_COBERTURA_ACADEMICA_1.0.0.md`.
+
+**Decisión:** contenido académico global y evaluaciones publicadas siguen siendo brechas de release. Priorizar quiz real de 0.1, aclarar el archivo por defecto del comando de carga y ampliar contenido por lotes con revisión editorial.
+
+---
+
+## Revisión técnica detallada del PR #22 (2026-12-20)
+
+**PR:** https://github.com/MaverickBms/CodeGuard-Pro/pull/22  
+**Head auditado:** `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802`  
+**CI auditada:** run `46978311256`, completada el 2026-12-02 con 4/4 jobs exitosos.
+
+### Evidencia CI
+- Django checks/test suite: éxito; incluyó consistencia de dependencias, auditoría Python, sintaxis, `manage.py check`, `makemigrations --check`, suite Django y regresión de arranque.
+- Windows x64 package: éxito; build y aceptación automatizada de instalación.
+- Electron IPC unit tests: éxito; auditoría de dependencias Node, sintaxis y tests Electron.
+- PyInstaller build/smoke: éxito.
+- La aceptación automatizada Windows no sustituye pruebas en equipos físicos ni validación manual de UI.
+
+### Hallazgos que impiden recomendar integración
+1. **IPC — validación de frame (alta prioridad).** En `electron/ipc-security.js`, la función prueba `event.senderFrame.url` y luego `event.sender.getURL()`. Si el mensaje procede de un iframe no confiable, el primer candidato no coincide; el segundo puede devolver la URL confiable del frame principal y autorizar el IPC. Esto debilita el aislamiento por frame. Debe fallar cerrado si el frame emisor existe y no es confiable; no usar `WebContents.getURL()` como sustituto de la URL del frame. Añadir prueba negativa con frame remoto + WebContents local.
+2. **Preferencia de tema — integridad (prioridad media).** En `electron/theme-preference.js`, el fallback elimina el archivo de preferencias válido antes de completar el segundo rename. Si el reintento o la escritura directa fallan, o la app se cierra durante la ventana de reemplazo, se puede perder/corromper el valor previo. La ruta alternativa no es atómica, pese al comentario. Preservar/restaurar el original y probar fallos simulados de rename/escritura.
+
+Se publicó una revisión de tipo COMMENT con ambos comentarios inline (review ID `6431251354`). No fue posible enviar REQUEST_CHANGES porque GitHub no permite solicitar cambios en un PR propio. No se ha alterado la rama feature ni se ha integrado el PR.
+
+### Otros aspectos observados
+- La migración `0007_alter_perfilgamificacion_options.py` solo cambia opciones descriptivas del modelo, no columnas ni datos.
+- El test de humo `scripts/cdp-smoke.js` llama a `codeguardUI.setTheme()`, que a su vez llama a `codeguardAPI.setTheme()`, y luego invoca de nuevo `codeguardAPI.setTheme()`; duplica la escritura. Conviene simplificar el test para ejecutar una sola ruta.
+- Los tests nuevos de UI son principalmente pruebas de contrato de texto/CSS. Son útiles como guardas, pero no sustituyen capturas/revisión visual ni navegación real en tamaños objetivo.
+
+### Estado de PR #22
+Mantener abierto y no integrar hasta corregir y probar al menos los dos hallazgos inline. Repetir la suite completa en el nuevo head; el run 46978311256 es evidencia histórica del commit auditado, no de commits posteriores.
+
+---
+
+# Auditoría de continuidad — 2026-12-20
+
+## Estado remoto verificado
+- Repositorio: `MaverickBms/CodeGuard-Pro`; rama predeterminada `main`, SHA `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e`.
+- Ramas visibles: `main`, `documentation`, `feature/arcane-tech-ui`. No aparecen `release/1.0.0` ni `release/1.0.0-final`.
+- PR #22: abierto en borrador, `feature/arcane-tech-ui` → `main`, head `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802`.
+- CI run `46978311256`: los cuatro jobs terminaron en éxito: Django checks/tests, Windows x64 package/acceptance automatizada, Electron IPC/model tests y PyInstaller build/smoke. No equivale a aceptación física Windows ni revisión visual manual.
+- PR #18: abierto, `documentation` → `main`, GitHub indica no mergeable. Comparación: 20 commits exclusivos y 245 commits detrás. El diff elimina archivos de producto y raíz (workflow CI, módulos Django, tests, README_WINDOWS, LICENSE, .gitignore y otros). **No fusionar PR #18 en su estado actual.**
+- GitHub reporta último push el 2026-12-02.
+
+## Decisiones de esta iteración
+1. Se conserva PR #18 abierto, sin fusionarlo ni cerrarlo. Requiere reconstruir la rama documental sobre el `main` actual.
+2. Se crea `docs/continuity-2026-12-20` desde `main` para mantener cambios exclusivamente documentales.
+3. Se incorpora `docs/SRS_1.0.0.md`, borrador alineado estructuralmente con ISO/IEC/IEEE 29148. No declara certificación ni aprobación.
+4. No se modifica código de producto, esquema de datos ni comportamiento runtime.
+5. No se declaran cerrados contenido académico, quizzes publicados, Windows físico, firma, sincronización remota, sandbox ni macOS/ARM64.
+
+## Acciones siguientes
+- Auditar PR #22 en detalle y confirmar aceptación visual, persistencia y migraciones sobre el candidato.
+- Construir matriz SRS → requisito → código → prueba → evidencia.
+- Auditar cobertura real de lecciones y evaluaciones publicadas en datos y fixtures.
+- Mantener el PR documental nuevo separado del PR #18 hasta validar su diff.
+
+---
+
 # Estado de ejecución del proyecto
 
 **Última actualización:** 2026-11-21 (auditoría final)
