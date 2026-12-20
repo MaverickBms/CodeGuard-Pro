@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] - fix/academic-logros-observability
+
+### Fixed
+- Los fallos de consulta del progreso al evaluar logros académicos ya no se convierten silenciosamente en cero; se propagan al límite de servicio para quedar registrados. Los fallos de recompensa/logros tras aprobar una etapa también quedan registrados sin revertir la aprobación académica.
+
+### Tests
+- Añadida una prueba que verifica que un error de base de datos al consultar progreso no se interpreta como ausencia de progreso. Ejecución pendiente en entorno con dependencias.
+
 ## [Unreleased] - feature/learning-hub-catalog
 
 ### Added
