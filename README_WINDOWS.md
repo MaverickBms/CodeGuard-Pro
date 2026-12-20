@@ -68,7 +68,7 @@ host, no una promesa para hardware Windows.
 
 La aplicación empaquetada utiliza el directorio de datos administrado por Electron (`app.getPath('userData')`) o el valor explícito de `CODEGUARD_DATA_DIR`. Allí deben permanecer la base SQLite, logs, media y clave secreta. No se deben incluir datos personales del desarrollador dentro del instalador.
 
-Para diagnósticos o aceptación automatizada, `CODEGUARD_DATA_DIR` debe llegar al proceso Electron (no solo a Django). El script `scripts/windows-acceptance.ps1` lo pasa explícitamente al lanzar la app y valida que `ui-preferences.json` se cree en ese mismo directorio.
+Para diagnósticos o aceptación automatizada, `CODEGUARD_DATA_DIR` debe llegar al proceso Electron (no solo a Django). El script `scripts/windows-acceptance.ps1` fija `CODEGUARD_DATA_DIR` antes de lanzar la app y valida que `ui-preferences.json` se cree en ese mismo directorio; la escritura de preferencias usa reemplazo atómico con verificación de existencia y fallback seguro solo cuando no existe archivo previo.
 
 ## Copias de seguridad
 

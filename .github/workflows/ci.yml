@@ -141,6 +141,10 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Theme persistence regression (Electron IPC)
+        shell: pwsh
+        run: node scripts/theme-persistence-regression.js
+
       - name: Build Windows server and installers
         shell: cmd
         run: npm run build:win

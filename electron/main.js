@@ -150,9 +150,10 @@ function persistTheme(theme) {
   if (!THEME_IDS.includes(theme)) return false;
   try {
     writeTheme(themePreferencePath(), theme, THEME_IDS);
+    console.log(`[Theme] Preferencia guardada: ${THEME_FILE}`);
     return true;
   } catch (error) {
-    console.error('[Theme] No se pudo guardar la preferencia:', error);
+    console.error('[Theme] No se pudo guardar la preferencia:', error.message);
     return false;
   }
 }

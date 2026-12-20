@@ -118,3 +118,19 @@ test('resolveDataDir usa userData en empaquetado y directorio de proyecto en des
     '/repo/data'
   );
 });
+
+test('si el destino no existe y rename falla, usa escritura directa sin dejar temporales', () => {
+  const { directory, file } = temporaryFile();
+  const rename = fs.renameSync;
+  try {
+    fs.renameSync = () => { const err = new Error('rename simulado'); err.code = 'EPERM'; throw err; };
+    assert.equal(writeTheme(file, 'fantasy', THEMES), 'fantasy');
+  } finally {
+    fs.renameSync = rename;
+  }
+  assert.equal(readTheme(file, THEMES), 'fantasy');
+  const restantes = fs.readdirSync(directory);
+  assert.deepEqual(restantes, [FILE_NAME]);
+  fs.rmSync(directory, { recursive: true, force: true });
+});
+

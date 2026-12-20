@@ -82,15 +82,11 @@ function Start-App([string]$Executable, [string]$DataDir, [int]$Port, [string]$L
     $env:CODEGUARD_DATA_DIR = $DataDir
     $stdout = Join-Path $env:TEMP "$LogPrefix-out.log"
     $stderr = Join-Path $env:TEMP "$LogPrefix-err.log"
-    # Pasar CODEGUARD_DATA_DIR explícitamente: en Windows el proceso Electron
-    # debe usar el mismo directorio que la aserción de aceptación. La herencia
-    # implícita de entorno no es suficiente garantía en todos los contextos.
     $process = Start-Process -FilePath $Executable `
         -ArgumentList "--remote-debugging-port=$Port" `
         -WorkingDirectory $WorkingDirectory `
         -RedirectStandardOutput $stdout `
         -RedirectStandardError $stderr `
-        -Environment @{ CODEGUARD_DATA_DIR = $DataDir } `
         -PassThru
     return $process
 }

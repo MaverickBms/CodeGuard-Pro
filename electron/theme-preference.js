@@ -44,18 +44,32 @@ function writeTheme(filePath, theme, allowedThemes) {
   fs.mkdirSync(directory, { recursive: true });
   const payload = JSON.stringify({ theme }, null, 2) + '\n';
   const temporary = `${filePath}.tmp-${process.pid}-${Date.now()}`;
+  const hadExisting = fs.existsSync(filePath);
+  fs.writeFileSync(temporary, payload, { mode: 0o600 });
   try {
-    fs.writeFileSync(temporary, payload, { mode: 0o600 });
-    // El temporal está en el mismo directorio para que rename sea un reemplazo
-    // en el mismo volumen. Si el SO no permite el reemplazo, se conserva el
-    // archivo anterior y se propaga el error: nunca borrar ni truncar el original.
     fs.renameSync(temporary, filePath);
-  } finally {
-    try {
-      fs.unlinkSync(temporary);
-    } catch (_error) {
-      // El rename ya movió el archivo o no llegó a crearse.
+  } catch (renameError) {
+    // Si no existía archivo previo, no hay original que preservar: usar
+    // escritura directa como último recurso (Windows puede fallar rename).
+    if (!hadExisting && !fs.existsSync(filePath)) {
+      fs.writeFileSync(filePath, payload, { mode: 0o600 });
+      try { fs.unlinkSync(temporary); } catch (_error) {}
+      return theme;
     }
+    // Había archivo previo: no borrar ni truncar el original.
+    try { fs.unlinkSync(temporary); } catch (_error) {}
+    throw renameError;
+  }
+  try { fs.unlinkSync(temporary); } catch (_error) {
+    // El rename ya movió el archivo.
+  }
+  if (!fs.existsSync(filePath)) {
+    // Defensa ante rename "exitoso" sin archivo final visible.
+    if (!hadExisting) {
+      fs.writeFileSync(filePath, payload, { mode: 0o600 });
+      return theme;
+    }
+    throw new Error('La preferencia no quedó en disco tras el reemplazo.');
   }
   return theme;
 }
