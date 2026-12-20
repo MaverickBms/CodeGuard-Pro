@@ -83,3 +83,17 @@ El enlace de YouTube de «5 consejos para mejorar su pensamiento crítico» mues
 
 ---
 **Nota:** este informe es una primera auditoría de trazabilidad y diseño evaluativo. No sustituye la revisión línea por línea de cada lección ni una visualización completa de los vídeos.
+
+## 6. Correcciones aplicadas durante la auditoría inicial
+
+En commits posteriores al informe inicial:
+
+- Se corrigió la trazabilidad de las preguntas 3, 4, 6, 13 y 14 del quiz: ahora remiten, respectivamente, a un texto abierto de lógica formal, una guía de biblioteca universitaria sobre fuentes primarias/secundarias, la Stanford Encyclopedia of Philosophy sobre razonamiento analógico, una referencia institucional sobre contratos de servicio y el manual de ingeniería de software de NASA sobre requisitos de interfaz.
+- Se añadieron a la lección «Pensamiento crítico» las referencias directas de lógica formal y clasificación de fuentes, para que el contenido de la lección también permita consultar la base conceptual.
+- El quiz permanece en `borrador`; no se ha publicado ni se ha alterado su estado editorial.
+
+**Commits:** `33aba7c` (trazabilidad del quiz) y `241c351` (referencias directas en la lección).
+
+## 7. Verificación pendiente de esta actualización
+
+Los cambios de contenido se confirmaron en la rama remota, pero al momento de redactar esta sección GitHub no reportaba ejecuciones de workflow ni checks de estado asociados al commit `241c351`. Por tanto, estas modificaciones están publicadas en la rama, pero aún no se consideran validadas por CI.
