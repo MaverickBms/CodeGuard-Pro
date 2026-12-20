@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.roadmaps.learning_paths import publicar_version_ruta
 from apps.roadmaps.models import (
@@ -175,6 +176,103 @@ class LearningPathViewsTests(TestCase):
             reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
         )
         self.assertEqual(response.status_code, 404)
+
+    def test_ruta_archivada_sigue_accesible_para_matricula_activa(self):
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        self.ruta.estado = "archivada"
+        self.ruta.save()
+
+        response = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Esta ruta está archivada")
+        self.assertContains(response, "Estructura HTML")
+        self.assertContains(response, "Matrícula activa")
+        self.assertNotContains(response, "Comenzar esta ruta")
+
+    def test_ruta_archivada_no_es_visible_para_usuario_sin_matricula(self):
+        self.ruta.estado = "archivada"
+        self.ruta.save()
+
+        response = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_ruta_archivada_permite_reanudar_solo_la_matricula_pausada_existente(self):
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        inscripcion = InscripcionRuta.objects.get(
+            usuario=self.usuario, version=self.version
+        )
+        self.client.post(
+            reverse("roadmaps:pausar_ruta", kwargs={"slug": self.ruta.slug}),
+            {"inscripcion_id": str(inscripcion.pk)},
+        )
+        self.ruta.estado = "archivada"
+        self.ruta.save()
+
+        detalle = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        self.assertEqual(detalle.status_code, 200)
+        self.assertContains(detalle, "Reanudar ruta")
+
+        response = self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+
+        self.assertRedirects(
+            response, reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        inscripcion.refresh_from_db()
+        self.assertEqual(inscripcion.estado, "activa")
+        self.assertEqual(inscripcion.version_id, self.version.id)
+
+    def test_ruta_archivada_no_acepta_matricula_nueva(self):
+        self.ruta.estado = "archivada"
+        self.ruta.save()
+
+        response = self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertFalse(
+            InscripcionRuta.objects.filter(
+                usuario=self.usuario, version=self.version
+            ).exists()
+        )
+
+    def test_ruta_archivada_conserva_consulta_de_matricula_completada(self):
+        InscripcionRuta.objects.create(
+            usuario=self.usuario,
+            version=self.version,
+            estado="completada",
+            principal=False,
+            completada_en=timezone.now(),
+        )
+        self.ruta.estado = "archivada"
+        self.ruta.save()
+
+        response = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Ruta completada")
+        self.assertContains(response, "Estructura HTML")
+        self.assertNotContains(response, "Comenzar esta ruta")
 
     def test_matricula_pausada_conserva_version_anterior_al_publicar_otra(self):
         self.client.post(
