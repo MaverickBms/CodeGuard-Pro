@@ -664,6 +664,7 @@ class VersionContenidoLeccion(models.Model):
         ("aprobada", "Aprobada"),
         ("publicada", "Publicada"),
         ("sustituida", "Sustituida"),
+        ("retirada", "Retirada"),
     ]
 
     objects = VersionContenidoLeccionQuerySet.as_manager()
