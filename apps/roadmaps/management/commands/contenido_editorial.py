@@ -309,7 +309,7 @@ class Command(BaseCommand):
                 if not isinstance(evaluador, dict):
                     raise CommandError(f"Evaluador inválido en ejercicio '{ex_orig.get('titulo')}'.")
                 tipo = evaluador.get("tipo")
-                if tipo not in supported:
+                if not isinstance(tipo, str) or tipo not in supported:
                     raise CommandError(
                         f"Evaluador no soportado '{tipo}' en ejercicio '{ex_orig.get('titulo')}'. "
                         f"Tipos soportados: {sorted(supported)}."
