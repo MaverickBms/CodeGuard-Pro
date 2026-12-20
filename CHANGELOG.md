@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+### Seguimiento de correcciones
+- Añadida migración descriptiva pendiente a PR #24 después de que CI detectara el desajuste de migraciones en main.
+- Abierto PR #25 para cerrar la validación IPC por frame y preservar preferencias ante fallo de rename; pruebas negativas incluidas.
+
 ### Seguridad de dependencias
 - CI detectó 7 CVE en Django 5.2.19 y 2 avisos GHSA en Bleach 6.2.0; versiones correctivas indicadas: 5.2.20 y 6.4.0.
 - Preparado PR #24 con actualización de versiones, pendiente de CI.
