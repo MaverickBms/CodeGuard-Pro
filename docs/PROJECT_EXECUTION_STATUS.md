@@ -1,3 +1,28 @@
+# Auditoría de continuidad — 2026-12-20
+
+## Estado remoto verificado
+- Repositorio: `MaverickBms/CodeGuard-Pro`; rama predeterminada `main`, SHA `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e`.
+- Ramas visibles: `main`, `documentation`, `feature/arcane-tech-ui`. No aparecen `release/1.0.0` ni `release/1.0.0-final`.
+- PR #22: abierto en borrador, `feature/arcane-tech-ui` → `main`, head `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802`.
+- CI run `46978311256`: los cuatro jobs terminaron en éxito: Django checks/tests, Windows x64 package/acceptance automatizada, Electron IPC/model tests y PyInstaller build/smoke. No equivale a aceptación física Windows ni revisión visual manual.
+- PR #18: abierto, `documentation` → `main`, GitHub indica no mergeable. Comparación: 20 commits exclusivos y 245 commits detrás. El diff elimina archivos de producto y raíz (workflow CI, módulos Django, tests, README_WINDOWS, LICENSE, .gitignore y otros). **No fusionar PR #18 en su estado actual.**
+- GitHub reporta último push el 2026-12-02.
+
+## Decisiones de esta iteración
+1. Se conserva PR #18 abierto, sin fusionarlo ni cerrarlo. Requiere reconstruir la rama documental sobre el `main` actual.
+2. Se crea `docs/continuity-2026-12-20` desde `main` para mantener cambios exclusivamente documentales.
+3. Se incorpora `docs/SRS_1.0.0.md`, borrador alineado estructuralmente con ISO/IEC/IEEE 29148. No declara certificación ni aprobación.
+4. No se modifica código de producto, esquema de datos ni comportamiento runtime.
+5. No se declaran cerrados contenido académico, quizzes publicados, Windows físico, firma, sincronización remota, sandbox ni macOS/ARM64.
+
+## Acciones siguientes
+- Auditar PR #22 en detalle y confirmar aceptación visual, persistencia y migraciones sobre el candidato.
+- Construir matriz SRS → requisito → código → prueba → evidencia.
+- Auditar cobertura real de lecciones y evaluaciones publicadas en datos y fixtures.
+- Mantener el PR documental nuevo separado del PR #18 hasta validar su diff.
+
+---
+
 # Estado de ejecución del proyecto
 
 **Última actualización:** 2026-11-21 (auditoría final)
