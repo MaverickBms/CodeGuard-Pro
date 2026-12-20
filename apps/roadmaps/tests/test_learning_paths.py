@@ -188,6 +188,42 @@ class LearningPathDomainTests(TestCase):
         with self.assertRaises(ValidationError):
             paso.delete()
 
+    def test_operaciones_masivas_no_eluden_inmutabilidad_de_rutas_publicadas(self):
+        paso, version = self._publicar_con_leccion()
+
+        with self.assertRaises(ValidationError):
+            PasoRuta.objects.filter(pk=paso.pk).update(titulo_contextual="Alterado")
+        with self.assertRaises(ValidationError):
+            PasoRuta.objects.filter(pk=paso.pk).delete()
+        with self.assertRaises(ValidationError):
+            VersionRuta.objects.filter(pk=version.pk).update(notas_cambio="Alterado")
+        with self.assertRaises(ValidationError):
+            VersionRuta.objects.filter(pk=version.pk).delete()
+        with self.assertRaises(ValidationError):
+            RutaAprendizaje.objects.filter(pk=self.ruta.pk).update(titulo="Alterada")
+        with self.assertRaises(ValidationError):
+            RutaAprendizaje.objects.filter(pk=self.ruta.pk).delete()
+
+        paso.titulo_contextual = "Cambio en lote"
+        with self.assertRaises(ValidationError):
+            PasoRuta.objects.bulk_update([paso], ["titulo_contextual"])
+        version.notas_cambio = "Cambio en lote"
+        with self.assertRaises(ValidationError):
+            VersionRuta.objects.bulk_update([version], ["notas_cambio"])
+
+    def test_operaciones_masivas_no_eluden_integridad_de_matriculas(self):
+        self._publicar_con_leccion()
+        inscripcion = inscribir_en_ruta(self.usuario, self.version)
+
+        with self.assertRaises(ValidationError):
+            InscripcionRuta.objects.filter(pk=inscripcion.pk).update(estado="completada")
+        with self.assertRaises(ValidationError):
+            InscripcionRuta.objects.filter(pk=inscripcion.pk).update(principal=True)
+        with self.assertRaises(ValidationError):
+            InscripcionRuta.objects.filter(pk=inscripcion.pk).delete()
+        with self.assertRaises(ValidationError):
+            InscripcionRuta.objects.bulk_update([inscripcion], ["principal"])
+
     def test_version_publicada_no_se_puede_reescribir(self):
         _, version = self._publicar_con_leccion()
         version.notas_cambio = "Alteración retroactiva"

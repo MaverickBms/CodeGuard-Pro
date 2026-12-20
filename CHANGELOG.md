@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] - fix/learning-path-immutability-guards
+
+### Fixed
+- Se bloquean las actualizaciones y eliminaciones masivas que podían saltarse la inmutabilidad de rutas, versiones y pasos publicados.
+- Las matrículas conservan sus invariantes también frente a operaciones masivas; solo se permite el cambio de ruta principal mediante los campos controlados por el servicio.
+- El cambio de ruta principal actualiza la marca temporal de las matrículas afectadas.
+
+### Tests
+- Añadidas pruebas de regresión para operaciones masivas sobre rutas/versiones publicadas y matrículas. Ejecución pendiente en entorno Django.
+
+
 ## [Unreleased] - feature/learning-path-enrollments
 
 ### Added

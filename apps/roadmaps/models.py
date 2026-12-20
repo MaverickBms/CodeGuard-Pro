@@ -13,7 +13,7 @@ import uuid
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 
 
@@ -1803,8 +1803,124 @@ class RecursoAudiovisual(models.Model):
         return f"{minutos}:{segundos:02d} min"
 
 
+class RutaAprendizajeQuerySet(models.QuerySet):
+    """Protege el historial de rutas también frente a operaciones masivas."""
+
+    def update(self, **kwargs):
+        raise ValidationError("Las rutas se modifican mediante save() y transiciones validadas, no con update().")
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise ValidationError("No se permiten actualizaciones masivas de rutas.")
+    
+    def bulk_create(self, objs, **kwargs):
+        objs = list(objs)
+        for obj in objs:
+            obj.full_clean()
+        return super().bulk_create(objs, **kwargs)
+
+    def delete(self):
+        if self.filter(models.Q(estado="publicada") | models.Q(versiones__isnull=False)).exists():
+            raise ValidationError("No se puede eliminar una ruta publicada o con versiones.")
+        return super().delete()
+
+
+class VersionRutaQuerySet(models.QuerySet):
+    """Impide saltarse la inmutabilidad de versiones publicadas con SQL masivo."""
+
+    def update(self, **kwargs):
+        raise ValidationError("Las versiones solo cambian mediante publicar_version_ruta().")
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise ValidationError("No se permiten actualizaciones masivas de versiones.")
+
+    def bulk_create(self, objs, **kwargs):
+        objs = list(objs)
+        for obj in objs:
+            if obj.estado != "borrador":
+                raise ValidationError("Las versiones se crean como borrador y se publican mediante el servicio.")
+            obj.full_clean()
+        return super().bulk_create(objs, **kwargs)
+
+    def delete(self):
+        with transaction.atomic():
+            ids = list(self.values_list("pk", flat=True))
+            versiones = list(
+                VersionRuta.objects.select_for_update()
+                .filter(pk__in=ids)
+                .order_by("pk")
+            )
+            if any(version.estado == "publicada" for version in versiones):
+                raise ValidationError("No se puede eliminar una versión publicada.")
+            if any(version.inscripciones.exists() for version in versiones):
+                raise ValidationError("No se puede eliminar una versión con matrículas.")
+            if any(version.pasos.exists() for version in versiones):
+                raise ValidationError("Elimina primero los pasos de una versión que siga en borrador.")
+            return super().delete()
+
+
+class PasoRutaQuerySet(models.QuerySet):
+    """Protege la composición curricular congelada de una versión publicada."""
+
+    def update(self, **kwargs):
+        raise ValidationError("Los pasos se modifican mediante save() en versiones borrador.")
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise ValidationError("No se permiten actualizaciones masivas de pasos curriculares.")
+
+    def bulk_create(self, objs, **kwargs):
+        objs = list(objs)
+        with transaction.atomic():
+            version_ids = sorted({obj.version_id for obj in objs if obj.version_id})
+            versiones = list(
+                VersionRuta.objects.select_for_update()
+                .filter(pk__in=version_ids)
+                .order_by("pk")
+            )
+            if any(version.estado == "publicada" for version in versiones):
+                raise ValidationError("No se pueden añadir pasos a una versión publicada.")
+            for obj in objs:
+                obj.full_clean()
+            return super().bulk_create(objs, **kwargs)
+
+    def delete(self):
+        with transaction.atomic():
+            version_ids = list(self.values_list("version_id", flat=True).distinct())
+            versiones = list(
+                VersionRuta.objects.select_for_update()
+                .filter(pk__in=version_ids)
+                .order_by("pk")
+            )
+            if any(version.estado == "publicada" for version in versiones):
+                raise ValidationError("No se pueden eliminar pasos de versiones publicadas.")
+            return super().delete()
+
+
+class InscripcionRutaQuerySet(models.QuerySet):
+    """Permite solo el cambio masivo de ruta principal usado por el servicio."""
+
+    CAMPOS_ACTUALIZABLES = {"principal", "actualizada_en"}
+
+    def update(self, **kwargs):
+        if not set(kwargs).issubset(self.CAMPOS_ACTUALIZABLES):
+            raise ValidationError("El estado y la versión de una matrícula solo cambian mediante servicios.")
+        if kwargs.get("principal") is True:
+            raise ValidationError("La ruta principal se selecciona mediante establecer_ruta_principal().")
+        return super().update(**kwargs)
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise ValidationError("Las matrículas se actualizan mediante servicios transaccionales.")
+
+    def bulk_create(self, objs, **kwargs):
+        raise ValidationError("Las matrículas se crean mediante inscribir_en_ruta().")
+
+    def delete(self):
+        raise ValidationError("Las matrículas forman parte del historial académico y no se eliminan en bloque.")
+
+
 class RutaAprendizaje(models.Model):
     """Ruta profesional o curso independiente que compone recursos académicos canónicos."""
+
+    objects = RutaAprendizajeQuerySet.as_manager()
 
     TIPOS = [
         ("especializacion", "Especialización"),
@@ -1871,15 +1987,34 @@ class RutaAprendizaje(models.Model):
                 )
 
     def save(self, *args, **kwargs):
-        self.full_clean()
-        return super().save(*args, **kwargs)
+        with transaction.atomic():
+            if self.pk:
+                anterior = type(self).objects.select_for_update().filter(pk=self.pk).first()
+                if (
+                    anterior is not None
+                    and anterior.estado == "publicada"
+                    and self.version_activa_id != anterior.version_activa_id
+                    and not getattr(self, "_publicacion_validada", False)
+                ):
+                    if self.version_activa_id is None:
+                        # Un objeto cargado antes de publicar puede estar obsoleto.
+                        # Nunca debe borrar accidentalmente el puntero activo.
+                        self.version_activa_id = anterior.version_activa_id
+                    else:
+                        raise ValidationError(
+                            "La versión activa de una ruta publicada solo cambia mediante el servicio de publicación."
+                        )
+            self.full_clean()
+            return super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        if self.versiones.exists():
-            raise ValidationError(
-                "No se puede eliminar una ruta que tenga versiones; conserva su historial."
-            )
-        return super().delete(*args, **kwargs)
+        with transaction.atomic():
+            type(self).objects.select_for_update().get(pk=self.pk)
+            if self.versiones.exists():
+                raise ValidationError(
+                    "No se puede eliminar una ruta que tenga versiones; conserva su historial."
+                )
+            return super().delete(*args, **kwargs)
 
     def __str__(self):
         return self.titulo
@@ -1887,6 +2022,8 @@ class RutaAprendizaje(models.Model):
 
 class VersionRuta(models.Model):
     """Composición versionada e inmutable una vez publicada."""
+
+    objects = VersionRutaQuerySet.as_manager()
 
     ESTADOS = [
         ("borrador", "Borrador"),
@@ -1920,32 +2057,38 @@ class VersionRuta(models.Model):
             )
 
     def save(self, *args, **kwargs):
-        anterior = type(self).objects.filter(pk=self.pk).first() if self.pk else None
-        if self.estado == "publicada" and (
-            anterior is None or anterior.estado != "publicada"
-        ) and not getattr(self, "_publicacion_validada", False):
-            raise ValidationError(
-                "Las versiones solo se publican mediante publicar_version_ruta()."
+        with transaction.atomic():
+            anterior = (
+                type(self).objects.select_for_update().filter(pk=self.pk).first()
+                if self.pk else None
             )
-        if anterior is not None and anterior.estado == "publicada" and (
-            self.ruta_id != anterior.ruta_id
-            or self.numero != anterior.numero
-            or self.notas_cambio != anterior.notas_cambio
-            or self.publicada_en != anterior.publicada_en
-            or self.estado != anterior.estado
-        ):
-            raise ValidationError(
-                "Una versión publicada es inmutable; crea una versión nueva."
-            )
-        self.full_clean()
-        return super().save(*args, **kwargs)
+            if self.estado == "publicada" and (
+                anterior is None or anterior.estado != "publicada"
+            ) and not getattr(self, "_publicacion_validada", False):
+                raise ValidationError(
+                    "Las versiones solo se publican mediante publicar_version_ruta()."
+                )
+            if anterior is not None and anterior.estado == "publicada" and (
+                self.ruta_id != anterior.ruta_id
+                or self.numero != anterior.numero
+                or self.notas_cambio != anterior.notas_cambio
+                or self.publicada_en != anterior.publicada_en
+                or self.estado != anterior.estado
+            ):
+                raise ValidationError(
+                    "Una versión publicada es inmutable; crea una versión nueva."
+                )
+            self.full_clean()
+            return super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        if VersionRuta.objects.filter(pk=self.pk, estado="publicada").exists() or self.inscripciones.exists():
-            raise ValidationError(
-                "No se puede eliminar una versión publicada o con matrículas."
-            )
-        return super().delete(*args, **kwargs)
+        with transaction.atomic():
+            version = VersionRuta.objects.select_for_update().get(pk=self.pk)
+            if version.estado == "publicada" or version.inscripciones.exists() or version.pasos.exists():
+                raise ValidationError(
+                    "No se puede eliminar una versión publicada, con matrículas o con pasos."
+                )
+            return super().delete(*args, **kwargs)
 
     def __str__(self):
         return f"{self.ruta.slug} v{self.numero}"
@@ -1953,6 +2096,8 @@ class VersionRuta(models.Model):
 
 class PasoRuta(models.Model):
     """Referencia ordenada a exactamente un recurso académico existente."""
+
+    objects = PasoRutaQuerySet.as_manager()
 
     version = models.ForeignKey(
         VersionRuta, on_delete=models.PROTECT, related_name="pasos"
@@ -2028,23 +2173,35 @@ class PasoRuta(models.Model):
                 )
 
     def save(self, *args, **kwargs):
-        if self.version_id and VersionRuta.objects.filter(
-            pk=self.version_id, estado="publicada"
-        ).exists():
-            raise ValidationError(
-                "Los pasos de una versión publicada no se pueden modificar; crea una nueva versión."
+        with transaction.atomic():
+            version_ids = {self.version_id} if self.version_id else set()
+            if self.pk:
+                version_anterior = type(self).objects.filter(pk=self.pk).values_list(
+                    "version_id", flat=True
+                ).first()
+                if version_anterior:
+                    version_ids.add(version_anterior)
+            versiones = list(
+                VersionRuta.objects.select_for_update()
+                .filter(pk__in=version_ids)
+                .order_by("pk")
             )
-        self.full_clean()
-        return super().save(*args, **kwargs)
+            if any(version.estado == "publicada" for version in versiones):
+                raise ValidationError(
+                    "Los pasos de una versión publicada no se pueden modificar; crea una nueva versión."
+                )
+            self.full_clean()
+            return super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        if self.version_id and VersionRuta.objects.filter(
-            pk=self.version_id, estado="publicada"
-        ).exists():
-            raise ValidationError(
-                "Los pasos de una versión publicada no se pueden eliminar; crea una nueva versión."
-            )
-        return super().delete(*args, **kwargs)
+        with transaction.atomic():
+            if self.version_id:
+                version = VersionRuta.objects.select_for_update().get(pk=self.version_id)
+                if version.estado == "publicada":
+                    raise ValidationError(
+                        "Los pasos de una versión publicada no se pueden eliminar; crea una nueva versión."
+                    )
+            return super().delete(*args, **kwargs)
 
     def __str__(self):
         recurso = self.etapa or self.modulo or self.leccion
@@ -2053,6 +2210,8 @@ class PasoRuta(models.Model):
 
 class InscripcionRuta(models.Model):
     """Matrícula del usuario en una versión publicada de una ruta."""
+
+    objects = InscripcionRutaQuerySet.as_manager()
 
     ESTADOS = [
         ("activa", "Activa"),
