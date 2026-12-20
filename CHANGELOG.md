@@ -70,3 +70,4 @@
 - Documented the real behavior of all 16 module 0.1 exercises, including the distinction between exact-answer approval and static keyword matches.
 - Recorded risks in evaluator authoring validation, boolean coercion, language variants, and missing command-level negative/integration tests.
 - Clarified that the static check result `criterios_cumplidos` is not an academic grade or lesson approval; no new publication or completion behavior was enabled.
+- Extended the module 0.1 video audit with independent source cross-checks for four links; all eight remain pending direct audiovisual review and unavailable for publication.
