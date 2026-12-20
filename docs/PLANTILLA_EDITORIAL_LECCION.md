@@ -105,3 +105,17 @@ python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.
 - `ejemplos[].nivel`: no existe en snapshot v1 de ejemplo; se preserva en fuente authoring.
 - Fuentes authoring (publicador/url/edicion/licencia/nota) se mapean a `FuenteConocimiento` + `ReferenciaFuenteContenido` (rol=`complementaria`, uso=`original`). La clave de fuente es determinista (`uuid5` por URL+edición) salvo reutilización de una fuente ya registrada con misma URL/edición.
 - UUIDs de ejemplos/ejercicios son deterministas (`uuid5` por lección+tipo+orden+titulo). No se generan aleatorios por ejecución.
+
+## Identidad estable de recursos (iteración 5)
+
+- `ejemplos[]` y `ejercicios[]` aceptan campo opcional `id` (texto estable definido por el autor).
+- Si `id` está presente, el UUID determinista usa `id` (estable ante renombre/reorden).
+- Si `id` no está presente, se usa el esquema heredado (`orden+titulo`) por compatibilidad con contenido ya importado; se emite aviso. Para nuevas revisiones editoriales, añadir `id`.
+- IDs duplicados dentro de la misma lección se rechazan.
+
+## Campos no representados en snapshot v1 (análisis)
+
+- **Videos / RecursoAudiovisual**: existen en authoring y en modelo `RecursoAudiovisual`; no en snapshot v1. Integración segura recomendada: importar/sincronizar videos desde authoring al modelo `RecursoAudiovisual` en el mismo comando transaccional (o paso explícito) ligado a la lección, sin publicar automáticamente; no duplicar en snapshot v1 hasta ampliar esquema.
+- **Evaluadores de ejercicios**: existen en authoring (`evaluador`) y en `ConfiguracionEvaluacion`/modelo de intentos; snapshot v1 no los incluye. Integración recomendada: materializar `ConfiguracionEvaluacion` por ejercicio (upsert idempotente por ejercicio) en fase de importación editorial explícita.
+- **Pistas/criterio_evaluacion**: no representadas en snapshot v1; pueden mapearse a campos del ejercicio (`pista_1..3` / notas) mediante importación editorial explícita.
+- **Nivel de ejemplo**: no existe en `EjemploLeccion` ni snapshot v1; requiere decisión de esquema (campo nuevo o metadata). Documentado; no implementado.

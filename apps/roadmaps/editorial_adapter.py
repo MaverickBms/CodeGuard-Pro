@@ -67,6 +67,15 @@ def _stable_uuid(*parts: str) -> str:
     return str(uuid.uuid5(NAMESPACE, ":".join(parts)))
 
 
+def _reject_duplicate_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise EditorialAdapterError(f"Clave JSON duplicada: {key}")
+        result[key] = value
+    return result
+
+
 def load_authoring_json(path: Path) -> dict:
     if path.is_symlink() or not path.is_file() or path.suffix.lower() != ".json":
         raise EditorialAdapterError(f"{path.name}: solo se admite un archivo JSON regular.")
@@ -78,19 +87,37 @@ def load_authoring_json(path: Path) -> dict:
     except UnicodeDecodeError as exc:
         raise EditorialAdapterError(f"{path.name}: no es UTF-8 válido.") from exc
     try:
-        return json.loads(text)
+        data = json.loads(text, object_pairs_hook=_reject_duplicate_pairs)
     except json.JSONDecodeError as exc:
         raise EditorialAdapterError(f"{path.name}: JSON inválido en línea {exc.lineno}, columna {exc.colno}.") from exc
+    except RecursionError as exc:
+        raise EditorialAdapterError(f"{path.name}: estructura JSON demasiado profunda.") from exc
+
+    def _depth(value, level=0):
+        if level > 20:
+            raise EditorialAdapterError(f"{path.name}: estructura JSON demasiado profunda.")
+        if isinstance(value, dict):
+            for v in value.values():
+                _depth(v, level + 1)
+        elif isinstance(value, list):
+            for v in value:
+                _depth(v, level + 1)
+    _depth(data)
+    return data
 
 
 def validate_authoring_structure(data: dict, *, source_name: str = "contenido") -> list[dict]:
     if not isinstance(data, dict):
         raise EditorialAdapterError(f"{source_name}: el documento debe ser un objeto JSON.")
-    if data.get("schema_version") != AUTHORING_SCHEMA_VERSION:
+    allowed_root = {"schema_version", "modulo", "lecciones"}
+    missing_root = allowed_root - set(data)
+    unknown_root = set(data) - allowed_root
+    if missing_root:
+        raise EditorialAdapterError(f"{source_name}: faltan propiedades: {', '.join(sorted(missing_root))}.")
+    if unknown_root:
+        raise EditorialAdapterError(f"{source_name}: propiedades no admitidas: {', '.join(sorted(unknown_root))}.")
+    if type(data.get("schema_version")) is not int or data["schema_version"] != AUTHORING_SCHEMA_VERSION:
         raise EditorialAdapterError(f"{source_name}.schema_version: versión no soportada.")
-    for key in ("schema_version", "modulo", "lecciones"):
-        if key not in data:
-            raise EditorialAdapterError(f"{source_name}: falta propiedad requerida '{key}'.")
     # Real format: modulo is a string like "0.1"; also accept object {etapa,numero,titulo}
     modulo_raw = data["modulo"]
     if isinstance(modulo_raw, str):
@@ -101,7 +128,7 @@ def validate_authoring_structure(data: dict, *, source_name: str = "contenido") 
             if k not in modulo_raw:
                 raise _err(f"{source_name}.modulo", f"falta '{k}'.")
         modulo_num_header = _text(str(modulo_raw["numero"]), f"{source_name}.modulo.numero", required=True, max_len=20)
-        if not isinstance(modulo_raw["etapa"], int) or modulo_raw["etapa"] < 0:
+        if type(modulo_raw["etapa"]) is not int or modulo_raw["etapa"] < 0:
             raise _err(f"{source_name}.modulo.etapa", "debe ser entero >= 0.")
         modulo_etapa_header = modulo_raw["etapa"]
     else:
@@ -123,8 +150,12 @@ def validate_authoring_structure(data: dict, *, source_name: str = "contenido") 
             raise _err(p, f"faltan propiedades: {', '.join(sorted(missing))}.")
         if unknown:
             raise _err(p, f"propiedades no admitidas: {', '.join(sorted(unknown))}.")
-        if not isinstance(item["etapa"], int) or item["etapa"] < 0:
+        if type(item["etapa"]) is not int or item["etapa"] < 0:
             raise _err(f"{p}.etapa", "debe ser entero >= 0.")
+        if not isinstance(item["modulo"], (str, int)) or isinstance(item["modulo"], bool):
+            raise _err(f"{p}.modulo", "debe ser texto o entero.")
+        if not isinstance(item["leccion"], (str, int)) or isinstance(item["leccion"], bool):
+            raise _err(f"{p}.leccion", "debe ser texto o entero.")
         modulo_num = _text(str(item["modulo"]), f"{p}.modulo", required=True, max_len=20)
         leccion_num = _text(str(item["leccion"]), f"{p}.leccion", required=True, max_len=220)
         key = (item["etapa"], modulo_num, leccion_num)
@@ -162,12 +193,13 @@ def validate_authoring_structure(data: dict, *, source_name: str = "contenido") 
 def _validate_examples(examples, p):
     if not isinstance(examples, list):
         raise _err(f"{p}.ejemplos", "debe ser una lista.")
+    seen_ids = set()
     for i, ex in enumerate(examples):
         ep = f"{p}.ejemplos[{i}]"
         if not isinstance(ex, dict):
             raise _err(ep, "debe ser un objeto.")
         required = {"titulo", "contexto", "lenguaje", "codigo", "salida_esperada", "explicacion"}
-        optional = {"nivel"}
+        optional = {"nivel", "id"}
         missing = required - set(ex)
         unknown = set(ex) - (required | optional)
         if missing:
@@ -182,18 +214,24 @@ def _validate_examples(examples, p):
             nivel = _text(ex["nivel"], f"{ep}.nivel", required=True).lower()
             if nivel not in NIVELES:
                 raise _err(f"{ep}.nivel", "nivel no permitido.")
+        if "id" in ex:
+            ex_id = _text(ex["id"], f"{ep}.id", required=True, max_len=120)
+            if ex_id in seen_ids:
+                raise _err(f"{ep}.id", "id de ejemplo duplicado en la lección.")
+            seen_ids.add(ex_id)
 
 
 def _validate_exercises(exercises, p):
     if not isinstance(exercises, list):
         raise _err(f"{p}.ejercicios", "debe ser una lista.")
+    seen_ids = set()
     for i, ex in enumerate(exercises):
         ep = f"{p}.ejercicios[{i}]"
         if not isinstance(ex, dict):
             raise _err(ep, "debe ser un objeto.")
-        # Real format: titulo,enunciado,instrucciones,nivel,obligatorio,evaluador (+ optional codigo_inicial,pista,lenguaje,criterio_evaluacion)
+        # Real format: titulo,enunciado,instrucciones,nivel,obligatorio,evaluador (+ optional codigo_inicial,pista,lenguaje,criterio_evaluacion,id)
         required = {"titulo", "enunciado", "instrucciones", "nivel"}
-        optional = {"obligatorio", "evaluador", "codigo_inicial", "pista", "lenguaje", "criterio_evaluacion"}
+        optional = {"obligatorio", "evaluador", "codigo_inicial", "pista", "lenguaje", "criterio_evaluacion", "id"}
         missing = required - set(ex)
         unknown = set(ex) - (required | optional)
         if missing:
@@ -213,6 +251,11 @@ def _validate_exercises(exercises, p):
         for f in ("lenguaje", "codigo_inicial", "pista", "criterio_evaluacion"):
             if f in ex:
                 _text(ex[f], f"{ep}.{f}")
+        if "id" in ex:
+            ex_id = _text(ex["id"], f"{ep}.id", required=True, max_len=120)
+            if ex_id in seen_ids:
+                raise _err(f"{ep}.id", "id de ejercicio duplicado en la lección.")
+            seen_ids.add(ex_id)
 
 
 def _validate_sources(sources, p):
@@ -240,7 +283,9 @@ def _validate_sources(sources, p):
         _text(src["licencia"], f"{sp}.licencia", required=True)
         for f in optional:
             if f in src and src[f] is not None:
-                _text(str(src[f]), f"{sp}.{f}")
+                if not isinstance(src[f], (str, int)):
+                    raise _err(f"{sp}.{f}", "debe ser texto.")
+                _text(str(src[f]) if isinstance(src[f], int) and not isinstance(src[f], bool) else src[f], f"{sp}.{f}")
         key = (url, _text(str(src.get("edicion", "")), f"{sp}.edicion"))
         if key in seen:
             raise _err(sp, "fuente duplicada en la lección (misma URL/edición).")
@@ -335,8 +380,15 @@ def build_v1_document(item: dict, lesson: Leccion, *, source_name: str, index: i
 
     ejemplos = []
     for i, ex in enumerate(item["ejemplos"], start=1):
+        explicit_id = ex.get("id")
+        if explicit_id:
+            clave = _stable_uuid(lesson_uuid, "ejemplo", "id", str(explicit_id).strip())
+        else:
+            # Compatibilidad: esquema heredado (orden+titulo). No cambiar para contenido existente.
+            clave = _stable_uuid(lesson_uuid, "ejemplo", str(i), ex["titulo"].strip())
+            warnings.append(f"{p}.ejemplos[{i-1}]: sin id explícito; la identidad UUID depende de orden+titulo (añade 'id' para estabilidad ante renombres/reorden)." )
         ejemplos.append({
-            "clave": _stable_uuid(lesson_uuid, "ejemplo", str(i), ex["titulo"].strip()),
+            "clave": clave,
             "titulo": ex["titulo"].strip(),
             "contexto": ex.get("contexto", "").strip(),
             "lenguaje": ex.get("lenguaje", "").strip(),
@@ -350,8 +402,15 @@ def build_v1_document(item: dict, lesson: Leccion, *, source_name: str, index: i
 
     ejercicios = []
     for i, ex in enumerate(item["ejercicios"], start=1):
+        explicit_id = ex.get("id")
+        if explicit_id:
+            clave = _stable_uuid(lesson_uuid, "ejercicio", "id", str(explicit_id).strip())
+        else:
+            # Compatibilidad: esquema heredado (orden+titulo). No cambiar para contenido existente.
+            clave = _stable_uuid(lesson_uuid, "ejercicio", str(i), ex["titulo"].strip())
+            warnings.append(f"{p}.ejercicios[{i-1}]: sin id explícito; la identidad UUID depende de orden+titulo (añade 'id' para estabilidad ante renombres/reorden)." )
         ejercicios.append({
-            "clave": _stable_uuid(lesson_uuid, "ejercicio", str(i), ex["titulo"].strip()),
+            "clave": clave,
             "titulo": ex["titulo"].strip(),
             "enunciado": ex["enunciado"].strip(),
             "instrucciones": ex.get("instrucciones", "").strip(),

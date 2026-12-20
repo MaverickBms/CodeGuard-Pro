@@ -30,3 +30,15 @@
 ### Known limitations
 - Campos editoriales sin representación directa en snapshot v1 (videos, `evaluador`/pista por ejercicio, nivel de ejemplo) se reportan explícitamente; se preservan en la fuente authoring y requieren flujo editorial extendido para importación completa.
 - La guardia de duplicado de quiz es por ventana de 10s + payload idéntico (no clave de idempotencia explícita por intento).
+
+### Fixed (iteration 5)
+- `load_authoring_json` rechaza claves JSON duplicadas (todos los niveles), JSON inválido/codificación incorrecta y profundidad excesiva.
+- Validación editorial estricta de tipos (rechaza bool como entero, tipos incorrectos, claves raíz desconocidas).
+
+### Added (iteration 5)
+- Soporte opcional de `id` estable en ejemplos/ejercicios del authoring para conservar UUID ante renombre/reorden; esquema heredado orden+titulo mantenido por compatibilidad.
+- Pruebas de rechazo de duplicados JSON, tipos estrictos, identidad estable de UUID y escalabilidad de dashboard (33 etapas/330 lecciones).
+
+### Notes
+- Medición dashboard `_continuar_aprendizaje`: 21 consultas para 33 etapas / 66 módulos / 330 lecciones (sin escala por lección/módulo).
+- Campos no representados en snapshot v1 (videos, evaluador, pistas/criterio, nivel ejemplo) quedan documentados; integración segura diferida para no ampliar esquema sin migración controlada.

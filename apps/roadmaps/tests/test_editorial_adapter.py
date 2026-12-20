@@ -85,13 +85,57 @@ class EditorialAdapterStructureTests(TestCase):
         with self.assertRaises(EditorialAdapterError):
             validate_authoring_structure(data, source_name="x.json")
 
-    def test_rejects_invalid_json_duplicate_keys(self):
-        # load_authoring_json uses json.loads; duplicates are not detected at this layer but JSON is parsed.
-        # The important safety is: invalid JSON fails.
+    def test_rejects_invalid_json(self):
         bad = Path(self._tmp("bad.json"))
         bad.write_text('{"a":1', encoding="utf-8")
         with self.assertRaises(EditorialAdapterError):
             load_authoring_json(bad)
+
+    def test_rejects_duplicate_keys_root(self):
+        p = Path(self._tmp("dup.json"))
+        p.write_text('{"schema_version":1,"schema_version":1,"modulo":"0.1","lecciones":[]}', encoding="utf-8")
+        with self.assertRaisesMessage(EditorialAdapterError, "Clave JSON duplicada"):
+            load_authoring_json(p)
+
+    def test_rejects_duplicate_keys_nested_lesson(self):
+        p = Path(self._tmp("dup2.json"))
+        p.write_text('{"schema_version":1,"modulo":"0.1","lecciones":[{"etapa":0,"etapa":1,"modulo":"0.1","leccion":"1","nivel":"fundamentos","objetivos":"x","conocimientos_previos":"x","introduccion":"x","teoria_tecnica":"x","explicacion_sencilla":"x","conceptos_fundamentales":"x","aplicaciones_practicas":"x","errores_frecuentes":"x","evaluacion_aprendizaje":"x","bibliografia_complementaria":"x","ejemplos":[],"ejercicios":[],"fuentes":[],"videos":[]}]}', encoding="utf-8")
+        with self.assertRaisesMessage(EditorialAdapterError, "Clave JSON duplicada"):
+            load_authoring_json(p)
+
+    def test_rejects_duplicate_keys_inside_exercise(self):
+        p = Path(self._tmp("dup3.json"))
+        p.write_text('{"schema_version":1,"modulo":"0.1","lecciones":[{"etapa":0,"modulo":"0.1","leccion":"1","nivel":"fundamentos","objetivos":"x","conocimientos_previos":"x","introduccion":"x","teoria_tecnica":"x","explicacion_sencilla":"x","conceptos_fundamentales":"x","aplicaciones_practicas":"x","errores_frecuentes":"x","evaluacion_aprendizaje":"x","bibliografia_complementaria":"x","ejemplos":[],"ejercicios":[{"titulo":"t","titulo":"t2","enunciado":"e","instrucciones":"i","nivel":"basico"}],"fuentes":[{"publicador":"p","titulo":"t","url":"https://example.com","edicion":"1","licencia":"CC","evidencia":"https://example.com","nota":"n","localizador":""}],"videos":[]}]}', encoding="utf-8")
+        with self.assertRaisesMessage(EditorialAdapterError, "Clave JSON duplicada"):
+            load_authoring_json(p)
+
+    def test_rejects_unknown_root_key(self):
+        data = {"schema_version": 1, "modulo": "0.1", "lecciones": [_base_item()], "extra": True}
+        with self.assertRaises(EditorialAdapterError):
+            validate_authoring_structure(data, source_name="x.json")
+
+    def test_rejects_bool_etapa(self):
+        data = {"schema_version": 1, "modulo": "0.1", "lecciones": [_base_item(etapa=True)]}
+        with self.assertRaises(EditorialAdapterError):
+            validate_authoring_structure(data, source_name="x.json")
+
+    def test_rejects_non_string_objetivos(self):
+        data = {"schema_version": 1, "modulo": "0.1", "lecciones": [_base_item(objetivos=123)]}
+        with self.assertRaises(EditorialAdapterError):
+            validate_authoring_structure(data, source_name="x.json")
+
+    def test_rejects_duplicate_keys_inside_source(self):
+        p = Path(self._tmp("dup-src.json"))
+        # duplicate "url" inside fuente
+        p.write_text('{"schema_version":1,"modulo":"0.1","lecciones":[{"etapa":0,"modulo":"0.1","leccion":"1","nivel":"fundamentos","objetivos":"x","conocimientos_previos":"x","introduccion":"x","teoria_tecnica":"x","explicacion_sencilla":"x","conceptos_fundamentales":"x","aplicaciones_practicas":"x","errores_frecuentes":"x","evaluacion_aprendizaje":"x","bibliografia_complementaria":"x","ejemplos":[],"ejercicios":[],"fuentes":[{"publicador":"p","titulo":"t","url":"https://example.com","url":"https://example.com/2","edicion":"1","licencia":"CC","evidencia":"https://example.com","nota":"n","localizador":""}],"videos":[]}]}', encoding="utf-8")
+        with self.assertRaisesMessage(EditorialAdapterError, "Clave JSON duplicada"):
+            load_authoring_json(p)
+
+    def test_rejects_duplicate_keys_inside_example(self):
+        p = Path(self._tmp("dup-ex.json"))
+        p.write_text('{"schema_version":1,"modulo":"0.1","lecciones":[{"etapa":0,"modulo":"0.1","leccion":"1","nivel":"fundamentos","objetivos":"x","conocimientos_previos":"x","introduccion":"x","teoria_tecnica":"x","explicacion_sencilla":"x","conceptos_fundamentales":"x","aplicaciones_practicas":"x","errores_frecuentes":"x","evaluacion_aprendizaje":"x","bibliografia_complementaria":"x","ejemplos":[{"titulo":"t","titulo":"t2","contexto":"c","lenguaje":"","codigo":"","salida_esperada":"","explicacion":"e"}],"ejercicios":[],"fuentes":[{"publicador":"p","titulo":"t","url":"https://example.com","edicion":"1","licencia":"CC","evidencia":"https://example.com","nota":"n","localizador":""}],"videos":[]}]}', encoding="utf-8")
+        with self.assertRaisesMessage(EditorialAdapterError, "Clave JSON duplicada"):
+            load_authoring_json(p)
 
     def _tmp(self, name):
         import tempfile, os
@@ -237,3 +281,78 @@ class EditorialImportCommandTests(TestCase):
         p.refresh_from_db()
         self.assertEqual(p.estado, "en_progreso")
         self.assertEqual(p.porcentaje, 40)
+
+
+class EditorialAdapterStableIdTests(TestCase):
+    def setUp(self):
+        self.roadmap = Roadmap.objects.create(nombre="ASCENSO", edicion="3.1", activo=True)
+        self.etapa = Etapa.objects.create(roadmap=self.roadmap, numero=0, titulo="Etapa 0")
+        self.modulo = Modulo.objects.create(etapa=self.etapa, numero="0.1", titulo="Aprender a aprender", orden=1)
+        self.lesson = Leccion.objects.create(modulo=self.modulo, titulo="Aprendizaje activo.", orden=1, tipo="concepto")
+
+    def _data(self, item):
+        return {"schema_version": 1, "modulo": "0.1", "lecciones": [item]}
+
+    def _item_with_ids(self, **overrides):
+        it = _base_item(leccion="1")
+        it["ejemplos"] = [{"id": "ex-ej-1", "titulo": "Ej", "contexto": "ctx", "lenguaje": "python", "codigo": "print(1)", "salida_esperada": "1", "explicacion": "exp"}]
+        it["ejercicios"] = [{"id": "ex-act-1", "titulo": "Ex", "enunciado": "Haz", "instrucciones": "Paso", "nivel": "basico", "obligatorio": True, "evaluador": {"tipo": "respuesta_exacta", "configuracion": {"respuesta_esperada": "x"}, "permite_completar_leccion": True}}]
+        it.update(overrides)
+        return it
+
+    def test_same_resource_same_uuid_with_explicit_id(self):
+        a = plan_authoring_import(self._data(self._item_with_ids()), source_name="a.json")
+        b = plan_authoring_import(self._data(self._item_with_ids()), source_name="a.json")
+        self.assertEqual(a["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"],
+                         b["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"])
+
+    def test_title_change_keeps_uuid_when_id_present(self):
+        a = self._item_with_ids()
+        b = self._item_with_ids()
+        b["ejemplos"][0]["titulo"] = "Nuevo título"
+        b["ejercicios"][0]["titulo"] = "Nuevo ejercicio"
+        pa = plan_authoring_import(self._data(a), source_name="a.json")
+        pb = plan_authoring_import(self._data(b), source_name="a.json")
+        self.assertEqual(pa["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"],
+                         pb["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"])
+        self.assertEqual(pa["planned"][0]["document"]["snapshot"]["ejercicios"][0]["clave"],
+                         pb["planned"][0]["document"]["snapshot"]["ejercicios"][0]["clave"])
+
+    def test_order_change_keeps_uuid_when_id_present(self):
+        a = self._item_with_ids()
+        # add a second example and swap order
+        a["ejemplos"] = [
+            {"id": "ex-ej-1", "titulo": "Ej1", "contexto": "c", "lenguaje": "", "codigo": "", "salida_esperada": "", "explicacion": "e"},
+            {"id": "ex-ej-2", "titulo": "Ej2", "contexto": "c", "lenguaje": "", "codigo": "", "salida_esperada": "", "explicacion": "e"},
+        ]
+        b = self._item_with_ids()
+        b["ejemplos"] = [a["ejemplos"][1], a["ejemplos"][0]]
+        pa = plan_authoring_import(self._data(a), source_name="a.json")
+        pb = plan_authoring_import(self._data(b), source_name="a.json")
+        ids_a = {e["clave"] for e in pa["planned"][0]["document"]["snapshot"]["ejemplos"]}
+        ids_b = {e["clave"] for e in pb["planned"][0]["document"]["snapshot"]["ejemplos"]}
+        self.assertEqual(ids_a, ids_b)
+
+    def test_different_resources_different_uuids(self):
+        a = self._item_with_ids()
+        a["ejemplos"].append({"id": "ex-ej-2", "titulo": "Ej2", "contexto": "c", "lenguaje": "", "codigo": "", "salida_esperada": "", "explicacion": "e"})
+        plan = plan_authoring_import(self._data(a), source_name="a.json")
+        claves = [e["clave"] for e in plan["planned"][0]["document"]["snapshot"]["ejemplos"]]
+        self.assertEqual(len(claves), len(set(claves)))
+
+    def test_duplicate_explicit_id_rejected(self):
+        a = self._item_with_ids()
+        a["ejemplos"].append({"id": "ex-ej-1", "titulo": "Otro", "contexto": "c", "lenguaje": "", "codigo": "", "salida_esperada": "", "explicacion": "e"})
+        with self.assertRaises(EditorialAdapterError):
+            validate_authoring_structure(self._data(a), source_name="a.json")
+
+    def test_legacy_without_id_keeps_old_scheme(self):
+        # no id -> deterministic by orden+titulo (compatibilidad)
+        item = _base_item(leccion="1")
+        plan = plan_authoring_import(self._data(item), source_name="a.json")
+        self.assertEqual(len(plan["planned"]), 1)
+        clave = plan["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"]
+        plan2 = plan_authoring_import(self._data(item), source_name="a.json")
+        self.assertEqual(clave, plan2["planned"][0]["document"]["snapshot"]["ejemplos"][0]["clave"])
+        joined = "\n".join(plan["warnings"])
+        self.assertIn("sin id explícito", joined)
