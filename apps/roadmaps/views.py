@@ -8,6 +8,8 @@ implícita.
 
 from types import SimpleNamespace
 
+from django.conf import settings
+
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q
@@ -939,6 +941,10 @@ def explorar_aprendizaje(request):
     lecciones = Leccion.objects.none()
 
     if roadmap is not None:
+        canal = getattr(settings, "CODEGUARD_KNOWLEDGE_CHANNEL", "stable")
+        paquetes_activos = EstadoSincronizacion.objects.filter(
+            channel=canal, active_package__estado="activo"
+        ).values_list("active_package_id", flat=True)
         lecciones = (
             Leccion.objects.filter(modulo__etapa__roadmap=roadmap)
             .filter(
@@ -948,6 +954,7 @@ def explorar_aprendizaje(request):
                     contenido__explicacion_sencilla__gt="",
                 )
                 | Q(contenido_activo__version__estado="publicada")
+                | Q(contenidos_paquete__paquete_id__in=paquetes_activos)
             )
             .select_related("modulo__etapa", "contenido")
             .distinct()
