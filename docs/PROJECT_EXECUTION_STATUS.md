@@ -1,3 +1,14 @@
+## Quiz inicial del módulo 0.1 (2026-12-20)
+
+- Se abrió [PR #26](https://github.com/MaverickBms/CodeGuard-Pro/pull/26) desde `content/quiz-modulo-0-1`.
+- Añade el archivo predeterminado `apps/roadmaps/data/quizzes.json` con 15 preguntas originales de selección única que cubren las ocho lecciones del módulo 0.1. Cada pregunta contiene objetivo, lección/concepto, referencia bibliográfica y retroalimentación.
+- Estado intencional: `borrador`. No se publica ni se presenta como aprobado; requiere revisión pedagógica/editorial.
+- Se añade prueba de estructura y una prueba de importación idempotente. La inspección del importador detectó que la búsqueda de quizzes asociados a módulo incluía `etapa=None`, aunque el alta guarda la etapa del módulo; se corrigió el lookup para usar módulo + versión.
+- CI de PR #26 está en curso. El branch parte de `main`, por lo que su suite completa debe repetirse cuando PR #22 haya integrado las composiciones de UI que faltan en main.
+
+
+---
+
 ## Integración de endurecimiento Arcane (2026-12-20)
 
 - PR #25 fue fusionado por squash en `feature/arcane-tech-ui`, commit `4403f1e5b50de6b035f7242ddd89f2b3508d6427`.
