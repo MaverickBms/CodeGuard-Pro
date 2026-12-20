@@ -5,41 +5,41 @@
 {% block page_subtitle %}Prácticas guiadas de tipo laboratorio con seguimiento local{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/roadmaps.css' %}">{% endblock %}
 {% block content %}
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <h2 style="margin-top:0;"><i class="fa-solid fa-flask" aria-hidden="true"></i> Laboratorios</h2>
-  <p class="muted" style="margin-bottom:0;">Lecciones prácticas marcadas como laboratorio en el currículo ASCENSO. Ejecútalas en tu entorno local; CodeGuard no ejecuta código ni proporciona sandbox.</p>
+<section class="glass-card cg-card cg-mb-4">
+  <h2 class="mt-0 mb-2"><i class="fa-solid fa-flask me-2" aria-hidden="true"></i>Laboratorios</h2>
+  <p class="muted mb-0">Lecciones prácticas marcadas como laboratorio en el currículo ASCENSO. Ejecútalas en tu entorno local; CodeGuard no ejecuta código ni proporciona sandbox.</p>
 </section>
 
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <form method="get" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end;">
-    <div style="flex:1 1 240px;">
+<section class="glass-card cg-card cg-mb-4">
+  <form method="get" class="row g-3 align-items-end">
+    <div class="col-12 col-md-6">
       <label for="q" class="form-label">Buscar</label>
       <input class="form-control" type="search" id="q" name="q" value="{{ q }}" maxlength="120" placeholder="Título, descripción o módulo">
     </div>
-    <div>
+    <div class="col-12 col-md-4">
       <label for="etapa" class="form-label">Etapa</label>
       <select class="form-select" id="etapa" name="etapa">
         <option value="">Todas</option>
         {% for n,t in etapas %}<option value="{{ n }}" {% if etapa_filtro == n|stringformat:"s" %}selected{% endif %}>Etapa {{ n }} — {{ t }}</option>{% endfor %}
       </select>
     </div>
-    <div>
+    <div class="col-12 col-md-2 d-flex gap-2 flex-wrap">
       <button class="btn btn-primary cg-btn cg-btn-primary" type="submit">Filtrar</button>
       {% if q or etapa_filtro %}<a class="btn btn-secondary cg-btn" href="{% url 'labs:lista' %}">Limpiar</a>{% endif %}
     </div>
   </form>
-  <p class="muted" style="margin:.75rem 0 0; font-size:.9rem;">{{ total }} laboratorio{{ total|pluralize:"s" }}.</p>
+  <p class="muted mt-3 mb-0 small">{{ total }} laboratorio{{ total|pluralize:"s" }}.</p>
 </section>
 
 {% if lecciones %}
 <section class="glass-card cg-card">
-  <div style="overflow-x:auto;">
-    <table class="table" style="width:100%; margin:0;">
-      <thead><tr><th>Laboratorio</th><th>Ubicación</th><th>Estado</th><th style="text-align:right;">Acción</th></tr></thead>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Laboratorio</th><th>Ubicación</th><th>Estado</th><th class="text-end">Acción</th></tr></thead>
       <tbody>
         {% for l in lecciones %}
         <tr>
-          <td><strong>{{ l.titulo }}</strong>{% if l.descripcion %}<div class="muted" style="font-size:.85rem;">{{ l.descripcion|truncatechars:120 }}</div>{% endif %}</td>
+          <td><strong>{{ l.titulo }}</strong>{% if l.descripcion %}<div class="muted small">{{ l.descripcion|truncatechars:120 }}</div>{% endif %}</td>
           <td>Etapa {{ l.modulo.etapa.numero }} · M{{ l.modulo.numero }} {{ l.modulo.titulo }}</td>
           <td>
             {% if l.estado_usuario == "completado" %}<span class="cg-badge cg-badge-ok">Completado</span>
@@ -47,21 +47,21 @@
             {% elif l.estado_usuario == "bloqueado" %}<span class="cg-badge">Bloqueado</span>
             {% else %}<span class="cg-badge">No iniciado</span>{% endif %}
           </td>
-          <td style="text-align:right;"><a class="btn btn-secondary cg-btn" href="{% url 'labs:detalle' l.pk %}">Abrir</a></td>
+          <td class="text-end"><a class="btn btn-secondary cg-btn btn-sm" href="{% url 'labs:detalle' l.pk %}">Abrir</a></td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
   {% if pagina.has_other_pages %}
-  <nav class="cg-pagination" aria-label="Paginación" style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+  <nav class="cg-pagination mt-3 d-flex gap-2 flex-wrap align-items-center" aria-label="Paginación">
     {% if pagina.has_previous %}<a class="btn btn-secondary cg-btn" href="?page={{ pagina.previous_page_number }}&q={{ q }}&etapa={{ etapa_filtro }}">Anterior</a>{% endif %}
-    <span class="muted" style="align-self:center;">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    <span class="muted">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
     {% if pagina.has_next %}<a class="btn btn-secondary cg-btn" href="?page={{ pagina.next_page_number }}&q={{ q }}&etapa={{ etapa_filtro }}">Siguiente</a>{% endif %}
   </nav>
   {% endif %}
 </section>
 {% else %}
-<section class="glass-card cg-card"><p class="muted" style="margin:0;">No se encontraron laboratorios en el currículo con los filtros actuales.</p></section>
+<section class="glass-card cg-card"><p class="muted mb-0">No se encontraron laboratorios en el currículo con los filtros actuales.</p></section>
 {% endif %}
 {% endblock %}

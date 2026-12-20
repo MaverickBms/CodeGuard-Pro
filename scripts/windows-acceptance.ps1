@@ -17,6 +17,15 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
+trap {
+    Write-Host '=== DIAGNÓSTICO: logs de aceptación ==='
+    Get-ChildItem "$env:TEMP\cg-win-*.log" -ErrorAction SilentlyContinue | ForEach-Object {
+        Write-Host "--- $($_.Name) ---"
+        Get-Content $_.FullName -Tail 120 -ErrorAction SilentlyContinue
+    }
+    throw $_
+}
+
 function Assert-True([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw $Message }
 }
@@ -104,7 +113,11 @@ function Wait-AppClosed([int]$ProcessId, [string]$Context) {
 
 function Assert-Preference([string]$DataDir, [string]$Expected) {
     $file = Join-Path $DataDir 'ui-preferences.json'
-    Assert-True (Test-Path $file) 'No se creó ui-preferences.json.'
+    if (-not (Test-Path $file)) {
+        $contents = @(Get-ChildItem -Path $DataDir -Force -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
+        $listing = if ($contents.Count -gt 0) { $contents -join ', ' } else { '(vacío)' }
+        throw "No se creó ui-preferences.json en '$DataDir'. Contenido: $listing"
+    }
     $preference = Get-Content $file -Raw | ConvertFrom-Json
     Assert-True ($preference.theme -eq $Expected) "Tema persistido inesperado: $($preference.theme)"
 }

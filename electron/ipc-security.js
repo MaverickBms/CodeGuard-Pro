@@ -18,6 +18,8 @@ function isTrustedIpcSender(event, host, port) {
     return false;
   }
 
+  // La identidad del frame emisor es la frontera de confianza. WebContents.getURL()
+  // devuelve la URL del frame principal y no debe autorizar mensajes de subframes.
   const frameUrl = event?.senderFrame?.url;
   if (typeof frameUrl !== 'string' || !frameUrl) return false;
 

@@ -17,7 +17,7 @@ const { performance } = require('perf_hooks');
 const { isTrustedIpcSender } = require('./ipc-security');
 const { getChildStartupFailure } = require('./process-health');
 const { resolveBackupPath } = require('./restore-backup');
-const { FILE_NAME: THEME_FILE, readTheme, writeTheme } = require('./theme-preference');
+const { FILE_NAME: THEME_FILE, readTheme, writeTheme, resolveDataDir } = require('./theme-preference');
 const { isAllowedExternalUrl } = require('./external-links');
 const {
   parseBootEvent,
@@ -128,10 +128,12 @@ function projectRoot() {
 }
 
 function dataDir() {
-  const dir = process.env.CODEGUARD_DATA_DIR
-    || (app.isPackaged
-      ? app.getPath('userData')
-      : path.join(projectRoot(), 'data'));
+  const dir = resolveDataDir({
+    envDataDir: process.env.CODEGUARD_DATA_DIR,
+    isPackaged: app.isPackaged,
+    userDataDir: app.getPath('userData'),
+    projectDataDir: path.join(projectRoot(), 'data'),
+  });
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -148,9 +150,10 @@ function persistTheme(theme) {
   if (!THEME_IDS.includes(theme)) return false;
   try {
     writeTheme(themePreferencePath(), theme, THEME_IDS);
+    console.log(`[Theme] Preferencia guardada: ${THEME_FILE}`);
     return true;
   } catch (error) {
-    console.error('[Theme] No se pudo guardar la preferencia:', error);
+    console.error('[Theme] No se pudo guardar la preferencia:', error.message);
     return false;
   }
 }
@@ -1111,11 +1114,12 @@ function buildMenu() {
 }
 
 function sendTheme(theme) {
-  if (!THEME_IDS.includes(theme)) return;
-  persistTheme(theme);
+  if (!THEME_IDS.includes(theme)) return false;
+  if (!persistTheme(theme)) return false;
   if (mainWindow) {
     mainWindow.webContents.send('theme-changed', theme);
   }
+  return true;
 }
 
 function showAbout() {
@@ -1171,12 +1175,15 @@ function isTrustedIpcEvent(event) {
 // IPC: el renderer solicita cambiar el tema; el proceso principal lo persiste
 // en el perfil (fuera del origen HTTP, cuyo puerto cambia en cada arranque) y
 // lo difunde a la ventana.
+function handleSetTheme(event, theme) {
+  if (!isTrustedIpcEvent(event)) return false;
+  return sendTheme(theme);
+}
+
 ipcMain.on('set-theme', (event, theme) => {
-  if (!isTrustedIpcEvent(event)) return;
-  if (THEME_IDS.includes(theme)) {
-    sendTheme(theme);
-  }
+  handleSetTheme(event, theme);
 });
+ipcMain.handle('set-theme', (event, theme) => handleSetTheme(event, theme));
 
 // IPC: recupera el tema persistido del perfil para aplicarlo antes de pintar.
 ipcMain.handle('get-theme', event => {
@@ -1328,6 +1335,10 @@ if (!gotLock) {
     if (process.platform === 'win32') {
       app.setAppUserModelId('com.codeguard.pro');
     }
+    const dataDirSource = process.env.CODEGUARD_DATA_DIR
+      ? 'env:CODEGUARD_DATA_DIR'
+      : (app.isPackaged ? 'app.getPath(userData)' : 'project:data');
+    console.log(`[Config] data_dir_source=${dataDirSource}`);
 
     createSplashWindow();
 

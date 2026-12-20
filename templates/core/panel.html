@@ -4,90 +4,172 @@
 {% block page_title %}Centro de control{% endblock %}
 {% block page_subtitle %}Tu espacio de aprendizaje, progreso y actividad local.{% endblock %}
 {% block content %}
-<div class="cg-experience cg-dashboard">
+<div class="cg-experience cg-dashboard cg-command-center">
   {% if auth_disabled %}<div class="alert alert-info cg-alert" role="status"><i class="fa-solid fa-shield-halved me-2"></i><strong>Entorno local:</strong> acceso sin autenticación habilitado. Tus datos permanecen en este equipo.</div>{% endif %}
-  <section class="cg-dashboard-hero" aria-labelledby="dashboard-title">
-    <div class="cg-dashboard-hero-copy">
-      <span class="cg-dashboard-kicker"><i class="fa-solid fa-sparkles"></i> CODEGUARD PRO <span aria-hidden="true">/</span> LEARNING WORKSPACE</span>
+
+  <div class="cg-command-topline">
+    <div class="cg-command-context">
+      <span class="cg-command-orb" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+      <span><strong>CODEGUARD PRO</strong><small>LEARNING WORKSPACE</small></span>
+    </div>
+    <div class="cg-local-state"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Entorno local · Sin telemetría</span></div>
+  </div>
+
+  <section class="cg-command-welcome" aria-labelledby="dashboard-title">
+    <div class="cg-command-welcome-copy">
+      <span class="cg-command-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> CENTRO DE CONTROL</span>
       <h1 id="dashboard-title">Aprende. Construye. Avanza.</h1>
       <p>Bienvenido, {{ usuario_nombre|default:"Usuario" }}. Tu formación técnica, organizada en un solo espacio privado. Retoma tu ruta ASCENSO y convierte cada sesión en progreso real.</p>
-      <div class="cg-dashboard-actions">
-        {% if roadmap_existe %}<a class="btn" href="{% url 'roadmaps:lista' %}"><i class="fa-solid fa-compass me-2"></i>Explorar ASCENSO</a>{% endif %}
-        <button class="btn btn-outline-light" type="button" id="btnAjustesDashboard"><i class="fa-solid fa-sliders me-2"></i>Personalizar espacio</button>
+      <div class="cg-command-actions">
+        {% if roadmap_existe %}<a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:lista' %}"><i class="fa-solid fa-compass"></i>Explorar ASCENSO</a>{% endif %}
+        <button class="cg-command-button cg-command-button-secondary" type="button" id="btnAjustesDashboard"><i class="fa-solid fa-sliders"></i>Personalizar espacio</button>
       </div>
-      <div class="cg-hero-footnote"><i class="fa-solid fa-shield-halved me-1"></i> Entorno local · Sin telemetría · Preparado para trabajar offline</div>
     </div>
-    <div class="cg-dashboard-art" aria-hidden="true"><img src="{% static 'images/experience/dashboard-architecture.svg' %}" alt=""></div>
+    <div class="cg-command-visual" aria-hidden="true">
+      <div class="cg-command-visual-glow"></div>
+      <img src="{% static 'images/experience/dashboard-architecture.svg' %}" alt="">
+      <span class="cg-command-visual-caption">ARQUITECTURA LOCAL</span>
+    </div>
   </section>
 
   {% if roadmap_existe %}
-  <section class="cg-dashboard-kpis" aria-label="Indicadores de progreso">
-    <article class="cg-metric"><span class="cg-metric-icon"><i class="fa-solid fa-flag-checkered"></i></span><div><span class="cg-metric-label">Etapas completadas</span><strong class="cg-metric-value">{{ avance.completadas }} / {{ avance.total }}</strong><span class="cg-metric-note">Ruta ASCENSO</span></div></article>
-    <article class="cg-metric"><span class="cg-metric-icon"><i class="fa-solid fa-layer-group"></i></span><div><span class="cg-metric-label">Módulos finalizados</span><strong class="cg-metric-value">{{ modulos_completados }}</strong><span class="cg-metric-note">Progreso registrado</span></div></article>
-    <article class="cg-metric"><span class="cg-metric-icon"><i class="fa-solid fa-book-open"></i></span><div><span class="cg-metric-label">Lecciones finalizadas</span><strong class="cg-metric-value">{{ lecciones_completadas }}</strong><span class="cg-metric-note">Conocimiento consolidado</span></div></article>
-    <article class="cg-metric"><span class="cg-metric-icon"><i class="fa-solid fa-chart-line"></i></span><div><span class="cg-metric-label">Avance global</span><strong class="cg-metric-value">{{ avance.porcentaje }}%</strong><span class="cg-metric-note">Porcentaje calculado</span></div></article>
+  <section class="cg-command-metrics" aria-label="Indicadores de progreso">
+    <article class="cg-command-metric">
+      <span class="cg-command-metric-icon" aria-hidden="true"><i class="fa-solid fa-flag-checkered"></i></span>
+      <div><span>Etapas completadas</span><strong>{{ avance.completadas }} <small>/ {{ avance.total }}</small></strong></div>
+    </article>
+    <article class="cg-command-metric">
+      <span class="cg-command-metric-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+      <div><span>Módulos finalizados</span><strong>{{ modulos_completados }}</strong></div>
+    </article>
+    <article class="cg-command-metric">
+      <span class="cg-command-metric-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+      <div><span>Lecciones finalizadas</span><strong>{{ lecciones_completadas }}</strong></div>
+    </article>
+    <article class="cg-command-metric">
+      <span class="cg-command-metric-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+      <div><span>Avance global</span><strong>{{ avance.porcentaje }}<small>%</small></strong></div>
+    </article>
   </section>
 
-  <section>
-    <div class="cg-section-head"><div><h2>Tu recorrido</h2><p>Una lectura clara de dónde estás y cuál es tu siguiente paso.</p></div><a class="cg-section-link" href="{% url 'roadmaps:lista' %}">Ver roadmap <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-    <div class="cg-dashboard-grid">
-      <article class="cg-surface-panel">
-        <div class="cg-panel-top"><h3>Progreso académico</h3><span class="cg-eyebrow">ASCENSO 3.1</span></div>
-        <div class="cg-progress-display"><strong>{{ avance.porcentaje }}%</strong><span>{{ avance.completadas }} de {{ avance.total }} etapas completadas</span></div>
-        <div class="cg-progress-track" role="progressbar" aria-label="Progreso del roadmap" aria-valuenow="{{ avance.porcentaje }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ avance.porcentaje }}%"></span></div>
-        <div class="cg-progress-breakdown"><div><strong>{{ avance.completadas }}</strong><span>Completadas</span></div><div><strong>{{ avance.total }}</strong><span>Etapas registradas</span></div><div><strong>{{ lecciones_completadas }}</strong><span>Lecciones listas</span></div></div>
+  <section class="cg-command-section">
+    <div class="cg-command-section-heading">
+      <div><span class="cg-command-overline">RECORRIDO</span><h2>Tu recorrido</h2><p>Una lectura clara de dónde estás y cuál es tu siguiente paso.</p></div>
+      <a class="cg-command-text-link" href="{% url 'roadmaps:lista' %}">Ver roadmap <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+    <div class="cg-command-feature-grid">
+      <article class="cg-command-panel">
+        <div class="cg-command-panel-heading">
+          <div><span class="cg-command-overline">ASCENSO 3.1</span><h3>Progreso académico</h3></div>
+          <span class="cg-command-panel-icon" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></span>
+        </div>
+        <div class="cg-command-progress-main">
+          <div class="cg-command-progress-ring" style="--cg-progress:{{ avance.porcentaje }}%" role="progressbar" aria-label="Progreso del roadmap" aria-valuenow="{{ avance.porcentaje }}" aria-valuemin="0" aria-valuemax="100">
+            <div><strong>{{ avance.porcentaje }}<small>%</small></strong><span>completado</span></div>
+          </div>
+          <div class="cg-command-progress-copy">
+            <strong>{{ avance.completadas }} de {{ avance.total }} etapas completadas</strong>
+            <p>El avance se calcula con tus registros reales de progreso en esta instalación.</p>
+            <div class="cg-command-progress-bar" aria-hidden="true"><span style="width:{{ avance.porcentaje }}%"></span></div>
+            <span class="cg-command-progress-caption">Porcentaje calculado</span>
+          </div>
+        </div>
+        <div class="cg-command-progress-foot">
+          <span><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>{{ avance.completadas }} completadas</span>
+          <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{ modulos_completados }} módulos</span>
+          <span><i class="fa-solid fa-book-open" aria-hidden="true"></i>{{ lecciones_completadas }} lecciones</span>
+        </div>
       </article>
-      <article class="cg-surface-panel cg-next-card">
-        <div class="cg-panel-top"><h3>Siguiente objetivo</h3><span class="cg-eyebrow">TU PRÓXIMO PASO</span></div>
+
+      <article class="cg-command-panel cg-command-next-panel">
+        <div class="cg-command-panel-heading">
+          <div><span class="cg-command-overline">TU PRÓXIMO PASO</span><h3>Siguiente objetivo</h3></div>
+        </div>
         {% if proxima_etapa %}
-          <span class="cg-next-number">{{ proxima_etapa.numero }}</span>
-          <h3>{{ proxima_etapa.titulo }}</h3>
+          <span class="cg-command-next-index">ETAPA {{ proxima_etapa.numero }}</span>
+          <h4>{{ proxima_etapa.titulo }}</h4>
           {% if proxima_etapa.objetivo %}<p>{{ proxima_etapa.objetivo|truncatechars:180 }}</p>{% else %}<p>Continúa con la siguiente etapa disponible de tu ruta.</p>{% endif %}
-          <a class="btn btn-primary cg-btn cg-btn-primary" href="{% url 'roadmaps:detalle' proxima_etapa.numero %}">Continuar etapa <i class="fa-solid fa-arrow-right ms-2"></i></a>
+          <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:detalle' proxima_etapa.numero %}">Continuar etapa <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         {% elif avance.completadas >= avance.total %}
-          <span class="cg-next-number"><i class="fa-solid fa-trophy"></i></span><h3>Ruta completada</h3><p>Has completado todas las etapas registradas.</p><a class="btn btn-primary" href="{% url 'roadmaps:lista' %}">Revisar roadmap</a>
+          <span class="cg-command-next-index"><i class="fa-solid fa-trophy" aria-hidden="true"></i> COMPLETADO</span>
+          <h4>Ruta completada</h4>
+          <p>Has completado todas las etapas registradas en esta ruta.</p>
+          <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:lista' %}">Revisar roadmap</a>
         {% else %}
-          <span class="cg-next-number"><i class="fa-solid fa-lock"></i></span><h3>Objetivos bloqueados</h3><p>Revisa los prerrequisitos pendientes.</p><a class="btn btn-primary" href="{% url 'roadmaps:lista' %}">Ver prerrequisitos</a>
+          <span class="cg-command-next-index"><i class="fa-solid fa-lock" aria-hidden="true"></i> BLOQUEADO</span>
+          <h4>Objetivos bloqueados</h4>
+          <p>Revisa los prerrequisitos pendientes para desbloquear tu siguiente etapa.</p>
+          <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:lista' %}">Ver prerrequisitos</a>
         {% endif %}
       </article>
     </div>
   </section>
   {% else %}
-  <section class="cg-surface-panel text-center"><h2>Tu roadmap todavía no está cargado</h2><p>Importa las etapas ASCENSO para activar los indicadores de progreso.</p><code>python manage.py cargar_ascenso</code></section>
+  <section class="cg-command-panel cg-command-empty">
+    <h2>Tu roadmap todavía no está cargado</h2>
+    <p>Importa las etapas ASCENSO para activar los indicadores de progreso.</p>
+    <code>python manage.py cargar_ascenso</code>
+  </section>
   {% endif %}
 
-  <section>
-    <div class="cg-section-head"><div><h2>Actividad y entorno</h2><p>Tu actividad reciente y el estado de esta instalación.</p></div></div>
-    <div class="cg-dashboard-grid">
-      <article class="cg-surface-panel">
-        <div class="cg-panel-top"><h3>Actividad reciente</h3><span class="cg-eyebrow">ÚLTIMOS REGISTROS</span></div>
+  <section class="cg-command-section">
+    <div class="cg-command-section-heading">
+      <div><span class="cg-command-overline">ACTIVIDAD Y ENTORNO</span><h2>Actividad y entorno</h2><p>Tu actividad reciente y el estado de esta instalación.</p></div>
+    </div>
+    <div class="cg-command-lower-grid">
+      <article class="cg-command-panel">
+        <div class="cg-command-panel-heading">
+          <div><span class="cg-command-overline">ÚLTIMOS REGISTROS</span><h3>Actividad reciente</h3></div>
+        </div>
         {% if actividad_reciente %}
-        <div class="cg-activity-list">{% for progreso in actividad_reciente %}<div class="cg-activity-row"><span class="cg-activity-icon"><i class="fa-solid {% if progreso.estado == 'completado' %}fa-check{% else %}fa-bookmark{% endif %}"></i></span><div><strong>{% if progreso.leccion %}{{ progreso.leccion.titulo }}{% elif progreso.modulo %}{{ progreso.modulo.titulo }}{% else %}{{ progreso.etapa.titulo }}{% endif %}</strong><small>Etapa {{ progreso.etapa.numero }} · {{ progreso.get_estado_display }}</small></div></div>{% endfor %}</div>
-        {% else %}<p class="text-muted">Cuando avances en una etapa o completes una lección, verás aquí tu actividad.</p>{% endif %}
+        <div class="cg-command-activity-list">
+          {% for progreso in actividad_reciente %}
+          <div class="cg-command-activity-item">
+            <span class="cg-command-activity-icon" aria-hidden="true"><i class="fa-solid {% if progreso.estado == 'completado' %}fa-check{% else %}fa-bookmark{% endif %}"></i></span>
+            <div>
+              <strong>{% if progreso.leccion %}{{ progreso.leccion.titulo }}{% elif progreso.modulo %}{{ progreso.modulo.titulo }}{% else %}{{ progreso.etapa.titulo }}{% endif %}</strong>
+              <small>Etapa {{ progreso.etapa.numero }} · {{ progreso.get_estado_display }}</small>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="cg-command-empty-activity"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><p>Cuando avances en una etapa o completes una lección, verás aquí tu actividad.</p></div>
+        {% endif %}
       </article>
-      <article class="cg-surface-panel">
-        <div class="cg-panel-top"><h3>Estado del entorno</h3><span class="cg-eyebrow">LOCAL / PRIVADO</span></div>
-        <div class="cg-status-list">
-          <div class="cg-status-cell"><span>Servidor</span><strong>127.0.0.1</strong></div>
-          <div class="cg-status-cell"><span>Conexión</span><strong>Offline-first</strong></div>
-          <div class="cg-status-cell"><span>Recursos</span><strong>Locales</strong></div>
-          <div class="cg-status-cell"><span>Configuración</span><strong>{% if configuracion.configuracion_inicial_completada %}Lista{% else %}Pendiente{% endif %}</strong></div>
-          <div class="cg-status-cell"><span>Sesión informativa</span><strong>{{ sesion_timeout_minutos }} min</strong></div>
-          <div class="cg-status-cell"><span>Modo</span><strong>Aplicación local</strong></div>
+
+      <article class="cg-command-panel">
+        <div class="cg-command-panel-heading">
+          <div><span class="cg-command-overline">LOCAL / PRIVADO</span><h3>Estado del entorno</h3></div>
+        </div>
+        <div class="cg-command-environment">
+          <div><span>Servidor</span><strong>127.0.0.1</strong></div>
+          <div><span>Conexión</span><strong>Offline-first</strong></div>
+          <div><span>Recursos</span><strong>Locales</strong></div>
+          <div><span>Configuración</span><strong>{% if configuracion.configuracion_inicial_completada %}Lista{% else %}Pendiente{% endif %}</strong></div>
+          <div><span>Sesión informativa</span><strong>{{ sesion_timeout_minutos }} min</strong></div>
+          <div><span>Modo</span><strong>Aplicación local</strong></div>
         </div>
       </article>
     </div>
   </section>
 
-  <section>
-    <div class="cg-section-head"><div><h2>Espacios de trabajo</h2><p>Accede a los módulos disponibles en la plataforma.</p></div></div>
-    <div class="cg-workspaces">{% for modulo in modulos %}
-      <article class="cg-workspace-card{% if not modulo.implementado %} is-disabled{% endif %}">
-        <span class="icon"><i class="fa-solid {% if modulo.implementado %}fa-map-location-dot{% else %}fa-cubes{% endif %}"></i></span>
-        <h3>{{ modulo.titulo }}</h3><p>{{ modulo.descripcion }}</p>
-        {% if modulo.implementado %}<a class="btn btn-primary btn-sm cg-btn cg-btn-primary" href="{% url modulo.url %}">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i></a>{% else %}<button class="btn btn-secondary btn-sm cg-btn" type="button" disabled><i class="fa-solid fa-lock me-2"></i>Próximamente</button>{% endif %}
+  <section class="cg-command-section">
+    <div class="cg-command-section-heading">
+      <div><span class="cg-command-overline">ESPACIOS</span><h2>Espacios de trabajo</h2><p>Accede a los módulos disponibles en la plataforma.</p></div>
+    </div>
+    <div class="cg-command-workspaces">
+      {% for modulo in modulos %}
+      <article class="cg-command-workspace{% if not modulo.implementado %} is-disabled{% endif %}">
+        <span class="cg-command-workspace-icon" aria-hidden="true"><i class="fa-solid {% if modulo.implementado %}fa-map-location-dot{% else %}fa-cubes{% endif %}"></i></span>
+        <div>
+          <h3>{{ modulo.titulo }}</h3>
+          <p>{{ modulo.descripcion }}</p>
+        </div>
+        {% if modulo.implementado %}<a class="cg-command-workspace-link" href="{% url modulo.url %}">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% else %}<span class="cg-command-coming-soon"><i class="fa-solid fa-lock" aria-hidden="true"></i>Próximamente</span>{% endif %}
       </article>
-    {% endfor %}</div>
+      {% endfor %}
+    </div>
   </section>
 </div>
 {% endblock %}

@@ -5,78 +5,80 @@
 {% block page_subtitle %}Desafíos y minijuegos para practicar competencias técnicas con evidencia local{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/roadmaps.css' %}">{% endblock %}
 {% block content %}
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:flex-start;">
+<section class="glass-card cg-card cg-mb-4">
+  <div class="d-flex justify-content-between gap-3 flex-wrap align-items-start">
     <div>
-      <h2 style="margin-top:0;"><i class="fa-solid fa-medal" aria-hidden="true"></i> Competencias prácticas</h2>
-      <p class="muted" style="margin-bottom:0;">Registra intentos y resultados. Los desafíos no sustituyen exámenes formales de etapa.</p>
+      <h2 class="mt-0 mb-2"><i class="fa-solid fa-medal me-2" aria-hidden="true"></i>Competencias prácticas</h2>
+      <p class="muted mb-0">Registra intentos y resultados. Los desafíos no sustituyen exámenes formales de etapa.</p>
     </div>
     {% if request.user.is_staff or request.usuario_local.is_staff %}
-    <a class="btn btn-primary cg-btn cg-btn-primary" href="{% url 'competencies:crear' %}"><i class="fa-solid fa-plus me-2"></i>Nuevo desafío</a>
+    <a class="btn btn-primary cg-btn cg-btn-primary" href="{% url 'competencies:crear' %}"><i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Nuevo desafío</a>
     {% endif %}
   </div>
 </section>
 
-<section class="glass-card cg-card" style="margin-bottom:1rem;">
-  <form method="get" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end;">
-    <div style="flex:1 1 240px;">
+<section class="glass-card cg-card cg-mb-4">
+  <form method="get" class="row g-3 align-items-end">
+    <div class="col-12 col-md-5">
       <label for="q" class="form-label">Buscar</label>
       <input class="form-control" type="search" id="q" name="q" value="{{ q }}" maxlength="120" placeholder="Nombre, competencia o descripción">
     </div>
-    <div>
+    <div class="col-12 col-sm-6 col-md-3">
       <label for="tipo" class="form-label">Tipo</label>
       <select class="form-select" id="tipo" name="tipo">
         <option value="">Todos</option>
         {% for v,e in tipos %}<option value="{{ v }}" {% if tipo == v %}selected{% endif %}>{{ e }}</option>{% endfor %}
       </select>
     </div>
-    <div>
+    <div class="col-12 col-sm-6 col-md-2">
       <label for="dificultad" class="form-label">Dificultad</label>
       <select class="form-select" id="dificultad" name="dificultad">
         <option value="">Todas</option>
         {% for v,e in dificultades %}<option value="{{ v }}" {% if dificultad == v %}selected{% endif %}>{{ e }}</option>{% endfor %}
       </select>
     </div>
-    <div>
+    <div class="col-12 col-md-2 d-flex gap-2 flex-wrap">
       <button class="btn btn-primary cg-btn cg-btn-primary" type="submit">Filtrar</button>
       {% if q or tipo or dificultad %}<a class="btn btn-secondary cg-btn" href="{% url 'competencies:lista' %}">Limpiar</a>{% endif %}
     </div>
   </form>
-  <p class="muted" style="margin:.75rem 0 0; font-size:.9rem;">{{ total }} desafío{{ total|pluralize:"s" }}.</p>
+  <p class="muted mt-3 mb-0 small">{{ total }} desafío{{ total|pluralize:"s" }}.</p>
 </section>
 
 {% if desafios %}
 <section class="glass-card cg-card">
-  <div style="overflow-x:auto;">
-    <table class="table" style="width:100%; margin:0;">
-      <thead><tr><th>Desafío</th><th>Competencia</th><th>Tipo</th><th>Dificultad</th><th>Tu progreso</th><th style="text-align:right;">Acción</th></tr></thead>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Desafío</th><th>Competencia</th><th>Tipo</th><th>Dificultad</th><th>Tu progreso</th><th class="text-end">Acción</th></tr></thead>
       <tbody>
       {% for d in desafios %}
         <tr>
-          <td><strong>{{ d.nombre }}</strong>{% if d.etapa %}<div class="muted" style="font-size:.85rem;">Etapa {{ d.etapa.numero }}{% if d.modulo %} · M{{ d.modulo.numero }}{% endif %}</div>{% endif %}</td>
+          <td><strong>{{ d.nombre }}</strong>{% if d.etapa %}<div class="muted small">Etapa {{ d.etapa.numero }}{% if d.modulo %} · M{{ d.modulo.numero }}{% endif %}</div>{% endif %}</td>
           <td>{{ d.competencia }}</td>
           <td>{{ d.get_tipo_display }}</td>
           <td>{{ d.get_dificultad_display }}</td>
           <td>
-            <span class="cg-badge">{{ d.intentos }} intento{{ d.intentos|pluralize:"s" }}</span>
-            {% if d.completados %}<span class="cg-badge cg-badge-ok">{{ d.completados }} completado{{ d.completados|pluralize:"s" }}</span>{% endif %}
-            {% if d.promedio != None %}<span class="muted" style="font-size:.85rem;">Prom. {{ d.promedio|floatformat:0 }}%</span>{% endif %}
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+              <span class="cg-badge">{{ d.intentos }} intento{{ d.intentos|pluralize:"s" }}</span>
+              {% if d.completados %}<span class="cg-badge cg-badge-ok">{{ d.completados }} completado{{ d.completados|pluralize:"s" }}</span>{% endif %}
+              {% if d.promedio != None %}<span class="muted small">Prom. {{ d.promedio|floatformat:0 }}%</span>{% endif %}
+            </div>
           </td>
-          <td style="text-align:right;"><a class="btn btn-secondary cg-btn" href="{% url 'competencies:detalle' d.pk %}">Abrir</a></td>
+          <td class="text-end"><a class="btn btn-secondary cg-btn btn-sm" href="{% url 'competencies:detalle' d.pk %}">Abrir</a></td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
   {% if pagina.has_other_pages %}
-  <nav class="cg-pagination" aria-label="Paginación" style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+  <nav class="cg-pagination mt-3 d-flex gap-2 flex-wrap align-items-center" aria-label="Paginación">
     {% if pagina.has_previous %}<a class="btn btn-secondary cg-btn" href="?page={{ pagina.previous_page_number }}&q={{ q }}&tipo={{ tipo }}&dificultad={{ dificultad }}">Anterior</a>{% endif %}
-    <span class="muted" style="align-self:center;">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    <span class="muted">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
     {% if pagina.has_next %}<a class="btn btn-secondary cg-btn" href="?page={{ pagina.next_page_number }}&q={{ q }}&tipo={{ tipo }}&dificultad={{ dificultad }}">Siguiente</a>{% endif %}
   </nav>
   {% endif %}
 </section>
 {% else %}
-<section class="glass-card cg-card"><p class="muted" style="margin:0;">No hay desafíos activos todavía.{% if request.user.is_staff or request.usuario_local.is_staff %} Crea el primero con “Nuevo desafío”.{% endif %}</p></section>
+<section class="glass-card cg-card"><p class="muted mb-0">No hay desafíos activos todavía.{% if request.user.is_staff or request.usuario_local.is_staff %} Crea el primero con “Nuevo desafío”.{% endif %}</p></section>
 {% endif %}
 {% endblock %}
