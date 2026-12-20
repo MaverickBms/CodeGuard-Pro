@@ -65,3 +65,8 @@
 - Qualified the «método Feynman» explanation so the course's four-step routine is not misrepresented as a standardized protocol validated by the cited self-explanation study.
 - Softened the statement about uncorrected retrieval errors to avoid implying an inevitable consolidation effect.
 - Added an editorial audit documenting evidence, remaining video-review work, evaluator limitations, and publication gates. The quiz remains a draft.
+
+### Added (academic evaluator audit, 2026-12-20)
+- Documented the real behavior of all 16 module 0.1 exercises, including the distinction between exact-answer approval and static keyword matches.
+- Recorded risks in evaluator authoring validation, boolean coercion, language variants, and missing command-level negative/integration tests.
+- Clarified that the static check result `criterios_cumplidos` is not an academic grade or lesson approval; no new publication or completion behavior was enabled.
