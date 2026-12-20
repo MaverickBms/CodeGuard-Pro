@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased] - feat/learning-path-editorial-quality-gate
+
+### Changed
+- La publicación de rutas ya no acepta contenido que solo tenga teoría y explicación breve. Cada lección debe superar la estructura académica de esquema 2: objetivos, conocimientos previos, introducción, teoría, explicación, conceptos, aplicaciones, evaluación, ejemplo guiado y ejercicio evaluable.
+- La misma validación se reutiliza para snapshots editoriales, paquetes offline y contenido heredado; las versiones históricas de esquema 1 pueden seguir consultándose, pero no habilitan rutas nuevas.
+- Antes de publicar la ruta se revalidan el hash, las referencias, el estado y la evidencia de licencia de cada versión editorial publicada; los paquetes offline deben conservar fuentes por lección incluidas en su catálogo firmado.
+- La validación se ejecuta al publicar la ruta, sin modificar ni publicar automáticamente el contenido de las lecciones.
+
+### Tests
+- Añadida regresión para impedir que contenido legado mínimo habilite una ruta profesional. Ejecución pendiente en CI.
+
+
 ## [Unreleased] - fix/learning-path-immutability-guards
 
 ### Fixed

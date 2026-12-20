@@ -1,6 +1,6 @@
 # Diseño funcional y técnico: rutas de aprendizaje y especializaciones
 
-**Estado:** arquitectura propuesta con primera base de dominio implementada; las rutas aún no están publicadas ni disponibles para matrícula desde la interfaz.  
+**Estado:** modelos, servicios, explorador y matrícula implementados en ramas de trabajo; el catálogo permanece vacío hasta que un editor publique rutas con contenido académico completo.  
 **Ramas de trabajo:** diseño inicial en `feature/learning-paths-specializations`; primera implementación en `feature/learning-path-enrollments`.  
 **Fecha:** 2026-12-20.  
 **Alcance:** definir una capa de rutas flexibles sobre el currículo ASCENSO, sin reemplazarlo ni alterar su fuente oficial.
@@ -16,9 +16,9 @@ La primera base de dominio está implementada en la rama `feature/learning-path-
 - `apps.roadmaps.learning_paths`: publicación transaccional, matrícula idempotente, cambio de ruta principal, pausa/reactivación y cálculo derivado del progreso.
 - Administración Django con acción explícita de publicación validada y pruebas de dominio añadidas.
 - El explorador muestra rutas publicadas desde la base de datos. Cada ruta publicada tiene página de detalle, matrícula, pausa/reactivación y selección de ruta principal; las matrículas existentes conservan su versión al publicarse una nueva.
-- La publicación exige al menos un paso obligatorio y valida que cada lección incluida (directamente o dentro de una etapa/módulo) tenga contenido legado completo y publicado, versión editorial publicada o pertenezca a un paquete offline activo. No se publican contenedores con lecciones vacías ni pasos que se solapen.
+- La publicación exige al menos un paso obligatorio, valida que cada lección incluida tenga contenido realmente disponible y aplica la puerta académica de esquema 2: objetivos, conocimientos previos, introducción, teoría técnica, explicación sencilla, conceptos, aplicaciones, evaluación, al menos un ejemplo guiado y un ejercicio evaluable. Los snapshots editoriales y offline deben ser esquema 2; el contenido legado se adapta a la misma validación. No se publican contenedores vacíos ni pasos solapados.
 
-**Límites actuales:** no hay rutas cargadas/publicadas de forma predeterminada, importador de currículo ni diagnóstico. La interfaz de detalle e inscripción funciona cuando el catálogo editorial contiene una ruta publicada. Las pruebas se añadieron pero todavía no se han ejecutado. El cálculo de ruta solo lee `Progreso`; no crea progreso ni concede recompensas. El cierre automático de matrículas se mantiene pendiente hasta definir la política de reapertura de prerrequisitos (hallazgo H-03 de la auditoría), para no declarar completada una ruta que después pudiera quedar inconsistente. La puerta inicial comprueba disponibilidad, no certifica por sí sola la calidad pedagógica completa: reutiliza los estados de publicación del catálogo, exige contenido publicado para cada lección y rechaza pasos solapados. La revisión integral de ejercicios, evaluaciones, accesibilidad y calidad didáctica sigue siendo una responsabilidad editorial adicional.
+**Límites actuales:** no hay rutas cargadas/publicadas de forma predeterminada, importador de currículo ni diagnóstico. La interfaz de detalle e inscripción funciona cuando el catálogo editorial contiene una ruta publicada. Las pruebas de dominio y vista están añadidas; la ejecución completa de CI sigue en curso. El cálculo de ruta solo lee `Progreso`; no crea progreso ni concede recompensas. La política H-03 de reapertura no destructiva está implementada en PR #31. El cierre automático de matrículas sigue pendiente hasta definir qué ocurre si se reabre un recurso de una ruta ya completada. La puerta de publicación exige contenido académico de esquema 2, con estructura técnica completa, objetivos, conocimientos previos, ejemplo guiado, ejercicio evaluable y procedencia documentada. Los snapshots editoriales y paquetes offline deben haber superado sus controles de publicación; el contenido legado debe superar la misma validación. Esta puerta comprueba estructura y disponibilidad, pero no sustituye la revisión pedagógica humana de exactitud, accesibilidad, actualidad y adecuación de cada explicación.
 
 ## 1. Resumen ejecutivo
 
@@ -240,11 +240,11 @@ En la primera versión, limitar el diagnóstico a cuestionarios objetivos y ejer
 
 ### Fase B — Modelo y administración
 
-1. **Implementado parcialmente:** entidades de ruta, versión, paso y matrícula.
+1. **Implementado en PR #30:** entidades de ruta, versión, paso y matrícula; PR #32 añade protecciones frente a operaciones ORM masivas.
 2. **Implementado parcialmente:** restricciones de unicidad, exactamente un recurso por paso, una ruta principal activa y validación de pertenencia al roadmap. Los ciclos y prerrequisitos entre pasos aún no están modelados.
 3. **Implementado parcialmente:** administración básica y estados borrador/planificada/publicada/archivada. Falta flujo editorial formal de revisión/aprobación y permisos específicos.
 4. Pendiente: importador declarativo e idempotente de rutas.
-5. **Pruebas añadidas, ejecución pendiente:** integridad, versionado, matrículas y lectura del progreso canónico. Faltan pruebas de aislamiento/permisos y concurrencia real.
+5. **Pruebas añadidas:** integridad, versionado, matrículas, progreso canónico, puerta editorial y protecciones ORM. La suite completa debe terminar en CI; faltan pruebas de concurrencia real.
 
 ### Fase C — Experiencia de usuario
 
@@ -308,4 +308,4 @@ La siguiente entrega debe ser la **matriz de mapeo curricular ASCENSO → especi
 
 ---
 
-**Nota de estado:** la propuesta ya tiene modelos y servicios iniciales en una rama de trabajo, pero no implica que existan rutas curriculares publicadas, matrículas accesibles desde la interfaz, diagnósticos o recomendaciones implementadas.
+**Nota de estado:** existen modelos, servicios e interfaz de matrícula para rutas publicadas. No se han cargado rutas curriculares reales por defecto; diagnósticos, recomendaciones y finalización automática siguen pendientes.
