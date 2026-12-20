@@ -3,7 +3,7 @@
 ## [Unreleased] - feature/learning-hub-catalog
 
 ### Added
-- Primera vista funcional de exploración de aprendizaje: acceso a ASCENSO, especializaciones claramente etiquetadas como en diseño/planificadas y búsqueda GET de lecciones con contenido legado publicado, versión editorial activa o paquete offline activo. Añadidos navegación lateral/móvil, estilos responsive y pruebas de visibilidad editorial/búsqueda; ejecución de pruebas pendiente.
+- Primera vista funcional de exploración de aprendizaje: acceso a ASCENSO, especializaciones claramente etiquetadas como en diseño/planificadas y búsqueda GET de lecciones con contenido legado publicado, versión editorial activa o paquete offline activo. Añadidos navegación lateral/móvil, CTA principal del dashboard, estilos responsive y pruebas de navegación/visibilidad editorial/búsqueda; ejecución de pruebas pendiente.
 
 ## [Unreleased] - feature/learning-paths-specializations
 
