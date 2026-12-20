@@ -109,6 +109,7 @@ def publicar_version_ruta(version):
 
     ruta.estado = "publicada"
     ruta.version_activa = version
+    ruta._publicacion_validada = True
     ruta.full_clean()
     ruta.save(update_fields=["estado", "version_activa", "actualizado_en"])
     return version
@@ -175,7 +176,9 @@ def establecer_ruta_principal(inscripcion):
         raise ValidationError("Solo una matrícula activa puede ser la ruta principal.")
     InscripcionRuta.objects.filter(
         usuario_id=inscripcion.usuario_id, principal=True, estado="activa"
-    ).exclude(pk=inscripcion.pk).update(principal=False)
+    ).exclude(pk=inscripcion.pk).update(
+        principal=False, actualizada_en=timezone.now()
+    )
     if not inscripcion.principal:
         inscripcion.principal = True
         inscripcion.save(update_fields=["principal", "actualizada_en"])
