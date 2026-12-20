@@ -120,3 +120,30 @@ Estas referencias secundarias ayudan a corroborar identidad y pertinencia genera
 Se añadió `docs/RUBRICA_EJERCICIOS_ABIERTOS_MODULO_0_1.md` con una rúbrica analítica común de cuatro criterios, rangos orientativos, reglas de uso por tipo de evaluador y rúbricas específicas para tres ejercicios del módulo.
 
 La plantilla es una **propuesta editorial**, no una funcionalidad implementada en el producto. No modifica los evaluadores actuales, no activa revisión humana, no asigna calificaciones y no publica ejercicios. Mientras no exista un flujo persistente de revisión humana, los ejercicios abiertos deben tratarse como práctica formativa y no como dominio evaluado automáticamente.
+
+
+## 11. Auditoría técnica de ejercicios y evaluadores
+
+Se contrastó el authoring JSON con el adaptador editorial, el comando `contenido_editorial`, los modelos de evaluación y el caso de uso `registrar_intento_ejercicio`.
+
+### 11.1 Comportamiento observado
+
+- Los ocho ejercicios obligatorios usan `respuesta_exacta` y están configurados para poder aportar a la finalización de la lección.
+- Los ocho ejercicios complementarios de respuesta abierta usan `codigo_contiene` y tienen `permite_completar_leccion=false`.
+- `codigo_contiene` solo cuenta coincidencias literales de fragmentos requeridos/prohibidos. Si encuentra todos los requeridos y ninguno prohibido, el resultado es `criterios_cumplidos`, no `aprobado`; por tanto, no activa el cierre automático de la lección.
+- Los intentos sin evaluador activo se guardan como `pendiente_revision`. El código no ejecuta el código del estudiante.
+- El importador sincroniza evaluadores por identidad estable del ejercicio, en una transacción, y no publica ejercicios ni recursos audiovisuales nuevos. Los vídeos permanecen no disponibles y pendientes de revisión.
+
+### 11.2 Riesgos y mejoras pendientes
+
+1. **Variantes lingüísticas en respuesta exacta.** Cada ejercicio obligatorio define una única cadena esperada. La comparación normaliza mayúsculas/espacios, pero no sinónimos, tildes opcionales ni paráfrasis. Una respuesta conceptualmente correcta puede quedar como no aprobada. Antes de ampliar el uso, conviene añadir un mecanismo explícito y probado de respuestas aceptadas/alias o una revisión humana para preguntas que admitan formulaciones equivalentes.
+2. **Validación del contrato editorial del evaluador.** La validación estructural comprueba que `evaluador` sea un objeto, pero el contrato interno (tipo, configuración, tipos booleanos y claves admitidas) se valida principalmente durante la importación. Además, el sincronizador convierte `permite_completar_leccion` con `bool(...)`; valores no booleanos como cadenas podrían convertirse silenciosamente en `True`. Conviene rechazar esos valores antes de iniciar escrituras y añadir pruebas negativas.
+3. **Separación entre ayuda y calificación.** La etiqueta `criterios_cumplidos` debe mostrarse como coincidencia de términos, nunca como nota, dominio conceptual o aprobación. La retroalimentación debe explicar que no se ha evaluado la calidad de la respuesta.
+4. **Cobertura de pruebas de integración.** Antes de activar el flujo para más módulos, añadir pruebas del comando editorial que cubran tipo de evaluador desconocido, configuración mal formada, booleano inválido, asociación por clave estable, reimportación idempotente y rollback total ante cualquier error.
+5. **Rúbrica aún no operativa.** La rúbrica documentada en la sección 10 sigue siendo una propuesta. No existe aquí evidencia de una cola de revisión humana, estados de corrección, identidad del revisor ni historial de calificación por criterio.
+
+### 11.3 Decisión editorial
+
+El diseño actual es aceptable como piloto limitado y no publicado si se comunica con precisión: los ejercicios exactos son comprobaciones cerradas de respuesta; los ejercicios abiertos son práctica formativa con comprobación de vocabulario; y los vídeos continúan pendientes. No se recomienda presentar estos ocho ejercicios como evaluación integral de competencias ni habilitar el cierre automático mediante coincidencias textuales.
+
+**Alcance de esta revisión:** inspección estática del código y de los documentos remotos de la rama. No equivale a ejecutar la suite Django ni a verificar el comportamiento en una base de datos real. Las mejoras de validación y las pruebas indicadas siguen pendientes.
