@@ -1,20 +1,30 @@
 # Changelog
 
+## [Unreleased] - fix/roadmap-prerequisite-reopening
+
+### Fixed
+- Reabrir un prerrequisito ya no bloquea retroactivamente el acceso a etapas posteriores que el estudiante ya aprobó. Las etapas posteriores incompletas siguen bloqueadas hasta cumplir sus dependencias.
+- La reapertura continúa afectando solo a la etapa solicitada; no reinicia progreso descendiente ni revoca recompensas históricas.
+
+### Tests
+- Añadida prueba de regresión para la preservación de acceso y progreso de etapas aprobadas. Ejecución pendiente en entorno Django.
+
+
 ## [Unreleased] - feature/learning-path-enrollments
 
 ### Added
 - Primera base de dominio para especializaciones y cursos independientes: catálogo de rutas, versiones, pasos que referencian recursos canónicos ASCENSO y matrículas por usuario/versión.
 - Restricciones para evitar pasos duplicados, referencias múltiples en un paso y más de una ruta principal activa por usuario.
-- Puerta editorial de publicación: cada lección incluida debe tener contenido legado completo publicado, versión editorial publicada o pertenecer a un paquete offline activo. Se rechazan pasos que solapen etapas, módulos y lecciones ya incluidas. Las rutas archivadas no se pueden publicar y cada ruta necesita al menos un paso obligatorio.
+- Puerta mínima de disponibilidad (no sustituye la revisión pedagógica integral): cada lección incluida debe tener contenido legado completo publicado, versión editorial publicada o pertenecer a un paquete offline activo. Se rechazan pasos que solapen etapas, módulos y lecciones ya incluidas. Las rutas archivadas no se pueden publicar y cada ruta necesita al menos un paso obligatorio.
 - Servicios transaccionales para publicar versiones, matricular/reactivar, pausar, cambiar la ruta principal y calcular el avance a partir de `Progreso` sin duplicarlo ni conceder recompensas.
 - Administración Django con publicación mediante el servicio de validación editorial y pruebas de integridad, versionado, matrículas y progreso compartido.
 - Explorador conectado al catálogo publicado, página de detalle de ruta, matrícula idempotente, pausa/reactivación y cambio de ruta principal. Las acciones se limitan al propietario de la matrícula y conservan versiones históricas.
-- El cierre de matrícula permanece reservado: no se marca una ruta como completada hasta resolver la política de reapertura de prerrequisitos (H-03), evitando estados históricos contradictorios.
+- El cierre automático de matrículas sigue reservado hasta definir cómo se representa una ruta ya completada cuando uno de sus recursos se reabre.
 
 ### Safety
 - Los pasos y metadatos de una versión publicada quedan protegidos contra edición/eliminación ordinaria; los cambios curriculares requieren una nueva versión. La administración no permite borrar rutas/versiones ni matrículas para conservar el historial.
-- No se cargan ni publican rutas de ejemplo. No se habilita todavía la inscripción desde la interfaz.
-- Migración y pruebas añadidas; ejecución pendiente en entorno Django con dependencias.
+- No se cargan ni publican rutas de ejemplo. La inscripción desde la interfaz está disponible únicamente para rutas que un editor haya publicado.
+- El workflow CI valida ahora PR apilados sobre ramas `feature/**`; el empaquetado Windows queda limitado a PR hacia `main`/`release`. Migración y pruebas añadidas; ejecución pendiente en entorno Django con dependencias.
 
 
 ## [Unreleased] - fix/academic-logros-observability

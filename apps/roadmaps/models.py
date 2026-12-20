@@ -133,7 +133,15 @@ class Etapa(models.Model):
         return Actividad.objects.filter(leccion__modulo__etapa=self).count()
 
     def esta_bloqueada_para(self, etapas_completadas: set[int]) -> bool:
-        """Devuelve True si algún prerrequisito no está completado."""
+        """Bloquea etapas nuevas, pero conserva el acceso a las ya aprobadas.
+
+        Reabrir un prerrequisito no invalida retroactivamente el dominio que el
+        estudiante ya demostró en una etapa posterior. Las etapas completadas
+        siguen accesibles; las etapas todavía no completadas continúan sujetas
+        a todos sus prerrequisitos.
+        """
+        if self.numero in etapas_completadas:
+            return False
         requeridas = self.prerrequisitos.values_list("etapa_requerida__numero", flat=True)
         return any(numero not in etapas_completadas for numero in requeridas)
 
