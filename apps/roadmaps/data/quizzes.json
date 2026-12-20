@@ -1,0 +1,457 @@
+{
+  "metadata": {
+    "descripcion": "Borrador de evaluación trazable del módulo 0.1 de ASCENSO 3.1.",
+    "nota": "Preguntas originales basadas en los conceptos y referencias bibliográficas registrados en contenido_academico_0_1.json. Estado borrador: requiere revisión pedagógica y editorial antes de publicar.",
+    "version_esquema": 1
+  },
+  "quizzes": [
+    {
+      "nombre": "Evaluación de estrategias de aprendizaje y pensamiento — Módulo 0.1",
+      "tipo": "quiz",
+      "etapa_numero": 0,
+      "modulo_numero": "0.1",
+      "version": 1,
+      "estado": "borrador",
+      "umbral_aprobacion": 70,
+      "objetivo_general": "Comprobar comprensión aplicada de aprendizaje activo, pensamiento crítico, autoexplicación, práctica espaciada y deliberada, resolución y descomposición de problemas, y aprendizaje basado en proyectos.",
+      "fuente": "Referencias de las ocho lecciones de apps/roadmaps/data/contenido_academico_0_1.json. Cada pregunta conserva objetivo, lección y referencia bibliográfica.",
+      "preguntas": [
+        {
+          "orden": 1,
+          "formato": "seleccion",
+          "enunciado": "¿Qué acción representa mejor la recuperación activa?",
+          "objetivo": "Evaluar el concepto de aprendizaje activo.",
+          "contenido": "Lección: Aprendizaje activo. Traer información desde la memoria sin consultar la fuente y verificarla después.",
+          "fuente": "Roediger y Karpicke (2006), https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Intentar responder de memoria y después comprobar la respuesta.",
+                "correcta": true
+              },
+              {
+                "texto": "Releer el mismo párrafo hasta que resulte familiar.",
+                "correcta": false
+              },
+              {
+                "texto": "Subrayar todas las frases de una página.",
+                "correcta": false
+              },
+              {
+                "texto": "Copiar el resumen sin intentar recordarlo.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "La recuperación activa exige producir una respuesta antes de consultar la fuente."
+        },
+        {
+          "orden": 2,
+          "formato": "seleccion",
+          "enunciado": "Una persona relee un capítulo y lo domina porque reconoce todas las ideas. ¿Qué riesgo existe?",
+          "objetivo": "Evaluar el concepto de aprendizaje activo.",
+          "contenido": "Lección: Aprendizaje activo. La fluidez ilusoria confunde facilidad de reconocimiento con capacidad de recordar o aplicar.",
+          "fuente": "Dunlosky et al. (2013), https://doi.org/10.1177/1529100612453266",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Confundir familiaridad con capacidad de recordar y aplicar.",
+                "correcta": true
+              },
+              {
+                "texto": "Usar una fuente primaria.",
+                "correcta": false
+              },
+              {
+                "texto": "Practicar de forma espaciada.",
+                "correcta": false
+              },
+              {
+                "texto": "Intercalar tipos de ejercicios.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Reconocer una idea al verla no demuestra que se pueda recuperar o aplicar sin ayuda."
+        },
+        {
+          "orden": 3,
+          "formato": "seleccion",
+          "enunciado": "Un argumento tiene premisas verdaderas y la conclusión se sigue necesariamente de ellas. ¿Qué se puede afirmar?",
+          "objetivo": "Evaluar el concepto de pensamiento crítico.",
+          "contenido": "Lección: Pensamiento crítico. Validez es la relación lógica entre premisas y conclusión; no garantiza por sí sola la verdad de las premisas.",
+          "fuente": "Facione (1990), https://eric.ed.gov/?id=ED315423",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Es válido y, con premisas verdaderas, también es sólido.",
+                "correcta": true
+              },
+              {
+                "texto": "Es inválido porque necesita una fuente secundaria.",
+                "correcta": false
+              },
+              {
+                "texto": "Es sesgado por definición.",
+                "correcta": false
+              },
+              {
+                "texto": "Es una analogía y no puede evaluarse.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Si la conclusión se sigue de premisas verdaderas, el argumento es sólido."
+        },
+        {
+          "orden": 4,
+          "formato": "seleccion",
+          "enunciado": "¿Cuál es una fuente primaria para evaluar una afirmación sobre un experimento?",
+          "objetivo": "Evaluar el concepto de pensamiento crítico.",
+          "contenido": "Lección: Pensamiento crítico. Una fuente primaria presenta el documento o dato original; una secundaria interpreta o sintetiza otras fuentes.",
+          "fuente": "Facione (1990), https://eric.ed.gov/?id=ED315423",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "El artículo original que describe método, datos y resultados.",
+                "correcta": true
+              },
+              {
+                "texto": "Una publicación que resume el experimento sin citarlo.",
+                "correcta": false
+              },
+              {
+                "texto": "Un comentario que repite la conclusión de otro autor.",
+                "correcta": false
+              },
+              {
+                "texto": "Una lista de opiniones sin acceso al estudio.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "La fuente primaria permite inspeccionar el trabajo original."
+        },
+        {
+          "orden": 5,
+          "formato": "seleccion",
+          "enunciado": "Al explicar un concepto, alguien se detiene porque no puede justificar un paso. ¿Qué detectó?",
+          "objetivo": "Evaluar el concepto de método feynman.",
+          "contenido": "Lección: Método Feynman. La autoexplicación revela puntos donde la explicación se detiene o depende de términos no comprendidos.",
+          "fuente": "Chi et al. (1989), https://doi.org/10.1207/s15516709cog1302_1",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Una laguna de conocimiento.",
+                "correcta": true
+              },
+              {
+                "texto": "Una prueba de que el concepto es sencillo.",
+                "correcta": false
+              },
+              {
+                "texto": "Una repetición espaciada completada.",
+                "correcta": false
+              },
+              {
+                "texto": "Una analogía técnicamente exacta.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "La laguna debe aclararse consultando una fuente fiable y revisando la explicación."
+        },
+        {
+          "orden": 6,
+          "formato": "seleccion",
+          "enunciado": "¿Qué condición debe cumplir una analogía usada para explicar un concepto técnico?",
+          "objetivo": "Evaluar el concepto de método feynman.",
+          "contenido": "Lección: Método Feynman. La analogía facilita la intuición, pero debe declarar sus límites.",
+          "fuente": "Chi et al. (1989), https://doi.org/10.1207/s15516709cog1302_1",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Indicar qué aclara y dónde deja de ser equivalente.",
+                "correcta": true
+              },
+              {
+                "texto": "Sustituir todos los términos técnicos sin declarar límites.",
+                "correcta": false
+              },
+              {
+                "texto": "Evitar contrastarla con una fuente técnica.",
+                "correcta": false
+              },
+              {
+                "texto": "Ser llamativa aunque contradiga el mecanismo real.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Una analogía no es una identidad; declarar sus límites evita errores."
+        },
+        {
+          "orden": 7,
+          "formato": "seleccion",
+          "enunciado": "¿Qué plan refleja mejor la repetición espaciada?",
+          "objetivo": "Evaluar el concepto de repetición espaciada.",
+          "contenido": "Lección: Repetición espaciada. El efecto del espaciado favorece distribuir la práctica y ajustar intervalos según la recuperación.",
+          "fuente": "Cepeda et al. (2006), https://doi.org/10.1037/0033-2909.132.3.354",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Repasar en sesiones separadas y ajustar intervalos según el desempeño.",
+                "correcta": true
+              },
+              {
+                "texto": "Concentrar todos los repasos en una sesión larga.",
+                "correcta": false
+              },
+              {
+                "texto": "Leer la respuesta antes de intentar recordarla.",
+                "correcta": false
+              },
+              {
+                "texto": "Mantener intervalos idénticos aunque cambie el desempeño.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "El espaciado distribuye la práctica en el tiempo y permite ajustar los intervalos."
+        },
+        {
+          "orden": 8,
+          "formato": "seleccion",
+          "enunciado": "¿Qué distingue el intercalado de repetir un único tipo de ejercicio?",
+          "objetivo": "Evaluar el concepto de repetición espaciada.",
+          "contenido": "Lección: Repetición espaciada. El intercalado alterna tipos de problemas para practicar la discriminación.",
+          "fuente": "Dunlosky et al. (2013), https://doi.org/10.1177/1529100612453266",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Alternar tipos de problemas y decidir qué estrategia corresponde.",
+                "correcta": true
+              },
+              {
+                "texto": "Repetir el mismo procedimiento sin variaciones.",
+                "correcta": false
+              },
+              {
+                "texto": "Estudiar varios temas solo leyendo.",
+                "correcta": false
+              },
+              {
+                "texto": "Evitar comparar métodos.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Intercalar obliga a reconocer el tipo de problema y elegir una estrategia."
+        },
+        {
+          "orden": 9,
+          "formato": "seleccion",
+          "enunciado": "¿Cuál es un ejemplo de práctica deliberada?",
+          "objetivo": "Evaluar el concepto de práctica deliberada.",
+          "contenido": "Lección: Práctica deliberada. Se centra en un aspecto concreto, un objetivo observable, feedback específico y repetición con ajuste.",
+          "fuente": "Ericsson et al. (1993), https://doi.org/10.1037/0033-295X.100.3.363",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Practicar una habilidad concreta, medirla, recibir feedback y ajustar el siguiente intento.",
+                "correcta": true
+              },
+              {
+                "texto": "Repetir una actividad completa sin identificar errores.",
+                "correcta": false
+              },
+              {
+                "texto": "Aumentar el tiempo sin medir resultados.",
+                "correcta": false
+              },
+              {
+                "texto": "Elegir siempre tareas fáciles para evitar feedback.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "La práctica deliberada dirige el esfuerzo a una debilidad concreta y ajusta el siguiente intento."
+        },
+        {
+          "orden": 10,
+          "formato": "seleccion",
+          "enunciado": "¿Qué afirmación evita exagerar el papel de la práctica deliberada?",
+          "objetivo": "Evaluar el concepto de práctica deliberada.",
+          "contenido": "Lección: Práctica deliberada. La práctica contribuye al rendimiento, pero su efecto varía y no explica por sí sola toda la variación.",
+          "fuente": "Macnamara et al. (2014), https://doi.org/10.1177/0956797614535810",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Es importante, pero no explica por sí sola todas las diferencias de rendimiento.",
+                "correcta": true
+              },
+              {
+                "texto": "Garantiza el mismo nivel para cualquiera que acumule horas.",
+                "correcta": false
+              },
+              {
+                "texto": "No influye si existe talento.",
+                "correcta": false
+              },
+              {
+                "texto": "Solo funciona en deporte y música.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "La evidencia matiza el alcance de la práctica; no es una garantía universal."
+        },
+        {
+          "orden": 11,
+          "formato": "seleccion",
+          "enunciado": "¿Cuál es la secuencia clásica de cuatro pasos de Polya?",
+          "objetivo": "Evaluar el concepto de resolución de problemas.",
+          "contenido": "Lección: Resolución de problemas. Los pasos son comprender el problema, elaborar un plan, ejecutarlo y revisar el resultado.",
+          "fuente": "Polya (1945), https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Comprender, planificar, ejecutar y verificar.",
+                "correcta": true
+              },
+              {
+                "texto": "Memorizar, copiar, repetir y entregar.",
+                "correcta": false
+              },
+              {
+                "texto": "Adivinar, programar, publicar y archivar.",
+                "correcta": false
+              },
+              {
+                "texto": "Dividir, delegar, ignorar y concluir.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "La secuencia separa comprensión, planificación, ejecución y revisión."
+        },
+        {
+          "orden": 12,
+          "formato": "seleccion",
+          "enunciado": "Tras obtener una solución que parece funcionar, ¿qué es verificarla?",
+          "objetivo": "Evaluar el concepto de resolución de problemas.",
+          "contenido": "Lección: Resolución de problemas. Verificar implica comprobar el resultado, el razonamiento y las condiciones relevantes.",
+          "fuente": "Polya (1945), https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Contrastar el objetivo, revisar los pasos y probar casos límite.",
+                "correcta": true
+              },
+              {
+                "texto": "Aceptar la primera salida sin errores.",
+                "correcta": false
+              },
+              {
+                "texto": "Eliminar los casos inesperados.",
+                "correcta": false
+              },
+              {
+                "texto": "Cambiar el objetivo para que coincida con la salida.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Una salida sin error no demuestra que el razonamiento sea correcto."
+        },
+        {
+          "orden": 13,
+          "formato": "seleccion",
+          "enunciado": "Al dividir un sistema en subproblemas, ¿qué define una interfaz?",
+          "objetivo": "Evaluar el concepto de descomposición de problemas complejos.",
+          "contenido": "Lección: Descomposición de problemas complejos. Una interfaz es el contrato entre partes: entradas, salidas, errores y garantías.",
+          "fuente": "Wing (2006), https://doi.org/10.1145/1118178.1118215",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Entradas, salidas, errores esperados y garantías.",
+                "correcta": true
+              },
+              {
+                "texto": "Solo el nombre de cada parte.",
+                "correcta": false
+              },
+              {
+                "texto": "La apariencia visual sin comportamiento.",
+                "correcta": false
+              },
+              {
+                "texto": "Tareas sin dependencias ni criterios.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Un contrato claro permite desarrollar y probar partes con menos acoplamiento."
+        },
+        {
+          "orden": 14,
+          "formato": "seleccion",
+          "enunciado": "¿Qué riesgo aparece cuando un problema se divide en demasiadas partes pequeñas sin una necesidad clara?",
+          "objetivo": "Reconocer los costes de la sobre-descomposición.",
+          "contenido": "Lección: Descomposición de problemas complejos. La sobre-descomposición crea demasiados fragmentos y aumenta la complejidad de coordinación e integración.",
+          "fuente": "Wing (2006), Computational Thinking, https://doi.org/10.1145/1118178.1118215",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Aumenta la coordinación y dificulta integrar las partes.",
+                "correcta": true
+              },
+              {
+                "texto": "Elimina todas las dependencias entre componentes.",
+                "correcta": false
+              },
+              {
+                "texto": "Garantiza que cada parte pueda probarse sin contratos.",
+                "correcta": false
+              },
+              {
+                "texto": "Reduce la necesidad de definir interfaces.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "Dividir ayuda a manejar la complejidad, pero crear demasiados fragmentos sin justificación aumenta la coordinación y hace más difícil integrar."
+        },
+        {
+          "orden": 15,
+          "formato": "seleccion",
+          "enunciado": "¿Qué combinación mantiene un proyecto de aprendizaje centrado en resultados verificables?",
+          "objetivo": "Evaluar el concepto de aprendizaje basado en proyectos.",
+          "contenido": "Lección: Aprendizaje basado en proyectos. Un proyecto incluye pregunta motriz, producto, hitos, rúbrica y reflexión; requiere guía adecuada.",
+          "fuente": "Blumenfeld et al. (1991), https://doi.org/10.1080/00461520.1991.9653139; Kirschner et al. (2006), https://doi.org/10.1207/s15326985ep4102_1",
+          "datos_respuesta": {
+            "opciones": [
+              {
+                "texto": "Pregunta motriz, producto verificable, hitos y rúbrica conocidos desde el inicio.",
+                "correcta": true
+              },
+              {
+                "texto": "Tema amplio y evaluación definida después.",
+                "correcta": false
+              },
+              {
+                "texto": "Producto llamativo sin objetivos ni evidencias.",
+                "correcta": false
+              },
+              {
+                "texto": "Trabajo sin guía ni retroalimentación.",
+                "correcta": false
+              }
+            ]
+          },
+          "retroalimentacion_base": "El ABP necesita criterios explícitos y andamiaje apropiado."
+        }
+      ]
+    }
+  ]
+}
