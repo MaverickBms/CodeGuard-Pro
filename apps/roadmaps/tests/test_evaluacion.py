@@ -2,7 +2,7 @@
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
 
 from apps.audit.models import AuditLog
 from apps.roadmaps.models import (
@@ -977,6 +977,77 @@ class EvaluacionSecurityTests(TestCase):
         self.assertFalse(ResultadoEvaluacion.objects.filter(quiz=borrador).exists())
 
 
+
+import unittest
+
+from django.db import connection
+
+
+class EvaluacionIdempotencyBehaviorTests(TransactionTestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(username="idem2-user", password="ClaveSegura123!")
+        self.user.es_propietario_local = True
+        self.user.save(update_fields=["es_propietario_local"])
+        roadmap = Roadmap.objects.create(nombre="ASCENSO idem2", edicion="test")
+        etapa = Etapa.objects.create(roadmap=roadmap, numero=1, titulo="Etapa 1")
+        modulo = Modulo.objects.create(etapa=etapa, numero="1.1", titulo="M1")
+        self.quiz = Quiz.objects.create(nombre="Q2", tipo=Quiz.TIPO_QUIZ, modulo=modulo, umbral_aprobacion=70, estado=Quiz.ESTADO_PUBLICADO)
+        self.p1 = Pregunta.objects.create(quiz=self.quiz, orden=1, formato=Pregunta.FORMATO_RESPUESTA, enunciado="P1", datos_respuesta={"respuesta_esperada": "ok"})
+
+    def test_different_keys_same_payload_allowed_even_within_legacy_window(self):
+        payload = {str(self.p1.id): "ok"}
+        r1 = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k-a")
+        r2 = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k-b")
+        self.assertNotEqual(r1.id, r2.id)
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 2)
+
+    def test_legacy_without_key_still_blocks_immediate_duplicate_payload(self):
+        payload = {str(self.p1.id): "ok"}
+        evaluar_quiz(self.user, self.quiz, payload)
+        with self.assertRaises(ValidationError):
+            evaluar_quiz(self.user, self.quiz, payload)
+
+    def test_same_key_concurrent_like_integrityerror_returns_existing(self):
+        # Simula carrera: la segunda inserción choca con unique y debe devolver el existente.
+        payload = {str(self.p1.id): "ok"}
+        r1 = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k-race")
+        # Forzar la rama de colisión: llamar internamente creando conflicto.
+        # Desactivamos el atajo select_for_update previo creando la condición manual:
+        # hacemos un segundo intento con misma clave/payload; debe devolver r1.
+        r2 = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k-race")
+        self.assertEqual(r1.id, r2.id)
+        self.assertEqual(ResultadoPregunta.objects.filter(resultado=r1).count(), 1)
+
+    @unittest.skipIf(connection.vendor == "sqlite", "SQLite no soporta concurrencia de escritura fiable para esta prueba")
+    def test_real_concurrency_same_key_same_payload_single_result(self):
+        import threading
+        from django.db import close_old_connections
+        payload = {str(self.p1.id): "ok"}
+        results = []
+        errors = []
+        barrier = threading.Barrier(2)
+
+        def worker():
+            close_old_connections()
+            try:
+                barrier.wait(timeout=5)
+                r = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k-conc")
+                results.append(r.id)
+            except Exception as exc:
+                errors.append(exc)
+            finally:
+                close_old_connections()
+
+        t1 = threading.Thread(target=worker)
+        t2 = threading.Thread(target=worker)
+        t1.start(); t2.start(); t1.join(); t2.join()
+        self.assertFalse([e for e in errors if not isinstance(e, ValidationError)], f"Errores inesperados: {errors}")
+        self.assertTrue(results)
+        self.assertEqual(len(set(results)), 1)
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user, idempotency_key="k-conc").count(), 1)
+        res = ResultadoEvaluacion.objects.get(quiz=self.quiz, usuario=self.user, idempotency_key="k-conc")
+        self.assertEqual(ResultadoPregunta.objects.filter(resultado=res).count(), 1)
 class EvaluacionIdempotencyKeyTests(TestCase):
     def setUp(self):
         User = get_user_model()

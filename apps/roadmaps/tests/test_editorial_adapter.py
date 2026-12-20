@@ -214,6 +214,155 @@ class EditorialAdapterPlanTests(TestCase):
             validate_authoring_structure(data, source_name="x.json")
 
 
+
+from apps.roadmaps.models import ConfiguracionEvaluacion, EjemploLeccion, EjercicioLeccion, RecursoAudiovisual
+
+
+class EditorialImportNoPublicationTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.staff = User.objects.create_user(username="editor-nopub", password="ClaveSegura123!", is_staff=True)
+        self.roadmap = Roadmap.objects.create(nombre="ASCENSO", edicion="3.1", activo=True)
+        self.etapa = Etapa.objects.create(roadmap=self.roadmap, numero=0, titulo="Etapa 0")
+        self.modulo = Modulo.objects.create(etapa=self.etapa, numero="0.1", titulo="Aprender a aprender", orden=1)
+        titles = [
+            "Aprendizaje activo.", "Pensamiento crítico.", "Método Feynman.", "Repetición espaciada.",
+            "Práctica deliberada.", "Resolución de problemas.", "Descomposición de problemas complejos.", "Aprendizaje basado en proyectos.",
+        ]
+        for i, title in enumerate(titles, start=1):
+            Leccion.objects.create(modulo=self.modulo, titulo=title, orden=i, tipo="concepto")
+
+    def test_import_creates_resources_as_not_published(self):
+        from io import StringIO
+        from django.core.management import call_command
+        out = StringIO()
+        call_command("contenido_editorial", str(DATA), "--importar", "--actor", "editor-nopub", stdout=out)
+        self.assertTrue(EjemploLeccion.objects.exists())
+        self.assertTrue(EjercicioLeccion.objects.exists())
+        self.assertFalse(EjemploLeccion.objects.filter(publicado=True).exists())
+        self.assertFalse(EjercicioLeccion.objects.filter(publicado=True).exists())
+        # videos importados como pendientes/no disponibles
+        self.assertTrue(RecursoAudiovisual.objects.exists())
+        self.assertFalse(RecursoAudiovisual.objects.filter(disponible=True).exists())
+        self.assertFalse(RecursoAudiovisual.objects.filter(estado_revision="aprobado").exists())
+        self.assertFalse(RecursoAudiovisual.objects.filter(estado_pedagogico="aprobado").exists())
+
+    def test_reimport_preserves_existing_review_states(self):
+        from io import StringIO
+        from django.core.management import call_command
+        call_command("contenido_editorial", str(DATA), "--importar", "--actor", "editor-nopub", stdout=StringIO())
+        # Simular revisión editorial previa
+        ej = EjemploLeccion.objects.first()
+        ej.publicado = True
+        ej.save(update_fields=["publicado"])
+        ex = EjercicioLeccion.objects.first()
+        ex.publicado = True
+        ex.save(update_fields=["publicado"])
+        vid = RecursoAudiovisual.objects.first()
+        from django.utils import timezone
+        vid.estado_revision = "aprobado"
+        vid.estado_pedagogico = "aprobado"
+        vid.disponible = True
+        vid.notas_verificacion = "verificado manualmente"
+        vid.verificado_en = timezone.now()
+        vid.revisado_pedagogicamente_en = timezone.now()
+        vid.notas_pedagogicas = "Aprobado manualmente en prueba."
+        vid.save()
+        # reimportar
+        call_command("contenido_editorial", str(DATA), "--importar", "--actor", "editor-nopub", stdout=StringIO())
+        ej.refresh_from_db()
+        ex.refresh_from_db()
+        vid.refresh_from_db()
+        self.assertTrue(ej.publicado, "reimport no debe despublicar ejemplo ya publicado")
+        self.assertTrue(ex.publicado, "reimport no debe despublicar ejercicio ya publicado")
+        self.assertEqual(vid.estado_revision, "aprobado")
+        self.assertEqual(vid.estado_pedagogico, "aprobado")
+        self.assertTrue(vid.disponible)
+        self.assertEqual(vid.notas_verificacion, "verificado manualmente")
+
+
+class EditorialEvaluatorAssociationTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.staff = User.objects.create_user(username="editor-eval", password="ClaveSegura123!", is_staff=True)
+        self.roadmap = Roadmap.objects.create(nombre="ASCENSO", edicion="3.1", activo=True)
+        self.etapa = Etapa.objects.create(roadmap=self.roadmap, numero=0, titulo="Etapa 0")
+        self.modulo = Modulo.objects.create(etapa=self.etapa, numero="0.1", titulo="Aprender a aprender", orden=1)
+        titles = [
+            "Aprendizaje activo.", "Pensamiento crítico.", "Método Feynman.", "Repetición espaciada.",
+            "Práctica deliberada.", "Resolución de problemas.", "Descomposición de problemas complejos.", "Aprendizaje basado en proyectos.",
+        ]
+        self.lessons = []
+        for i, title in enumerate(titles, start=1):
+            self.lessons.append(Leccion.objects.create(modulo=self.modulo, titulo=title, orden=i, tipo="concepto"))
+
+    def _one_lesson_data(self, ejercicios, leccion="1"):
+        base = _base_item(leccion=leccion)
+        base["ejercicios"] = ejercicios
+        base["ejemplos"] = [dict(base["ejemplos"][0])]
+        base["fuentes"] = [dict(base["fuentes"][0], url="https://example.com/eval-src")]
+        return {"schema_version": 1, "modulo": "0.1", "lecciones": [base]}
+
+    def test_evaluator_associated_by_deterministic_key_not_title(self):
+        from io import StringIO
+        from django.core.management import call_command
+        ejercicios = [
+            {"titulo": "Mismo", "enunciado": "E1", "instrucciones": "I1", "nivel": "basico", "obligatorio": True,
+             "evaluador": {"tipo": "respuesta_exacta", "configuracion": {"respuesta_esperada": "uno"}, "permite_completar_leccion": True}},
+            {"titulo": "Mismo", "enunciado": "E2", "instrucciones": "I2", "nivel": "basico", "obligatorio": True,
+             "evaluador": {"tipo": "respuesta_exacta", "configuracion": {"respuesta_esperada": "dos"}, "permite_completar_leccion": True}},
+        ]
+        data = self._one_lesson_data(ejercicios)
+        p = Path("/tmp/editorial-dup-title.json")
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        call_command("contenido_editorial", str(p), "--importar", "--actor", "editor-eval", stdout=StringIO())
+        lesson = self.lessons[0]
+        exs = list(EjercicioLeccion.objects.filter(leccion=lesson).order_by("orden", "id"))
+        self.assertEqual(len(exs), 2)
+        cfgs = {e.titulo + ":" + str(e.orden): e.configuraciones_evaluacion.get(version=1).configuracion["respuesta_esperada"] for e in exs}
+        self.assertIn("Mismo:0", cfgs)
+        self.assertIn("Mismo:1", cfgs)
+        self.assertEqual(cfgs["Mismo:0"], "uno")
+        self.assertEqual(cfgs["Mismo:1"], "dos")
+
+    def test_reimport_evaluator_idempotent_after_rename(self):
+        from io import StringIO
+        from django.core.management import call_command
+        ejercicios = [
+            {"id": "ex-a", "titulo": "Nombre original", "enunciado": "E1", "instrucciones": "I1", "nivel": "basico", "obligatorio": True,
+             "evaluador": {"tipo": "respuesta_exacta", "configuracion": {"respuesta_esperada": "ok"}, "permite_completar_leccion": True}},
+        ]
+        data = self._one_lesson_data(ejercicios)
+        p = Path("/tmp/editorial-rename.json")
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        call_command("contenido_editorial", str(p), "--importar", "--actor", "editor-eval", stdout=StringIO())
+        # Renombrar título en source (mismo id) y reimportar
+        data["lecciones"][0]["ejercicios"][0]["titulo"] = "Nombre renombrado"
+        data["lecciones"][0]["ejercicios"][0]["evaluador"]["configuracion"]["respuesta_esperada"] = "ok2"
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        call_command("contenido_editorial", str(p), "--importar", "--actor", "editor-eval", stdout=StringIO())
+        lesson = self.lessons[0]
+        self.assertEqual(EjercicioLeccion.objects.filter(leccion=lesson).count(), 1)
+        ex = EjercicioLeccion.objects.get(leccion=lesson)
+        cfg = ConfiguracionEvaluacion.objects.get(ejercicio=ex, version=1)
+        self.assertEqual(cfg.configuracion["respuesta_esperada"], "ok2")
+        self.assertEqual(ConfiguracionEvaluacion.objects.filter(ejercicio=ex).count(), 1)
+
+    def test_unsupported_evaluator_fails_without_partial_writes(self):
+        from io import StringIO
+        from django.core.management import call_command
+        ejercicios = [
+            {"titulo": "Ex", "enunciado": "E1", "instrucciones": "I1", "nivel": "basico", "obligatorio": True,
+             "evaluador": {"tipo": "ia_magica", "configuracion": {} , "permite_completar_leccion": True}},
+        ]
+        data = self._one_lesson_data(ejercicios)
+        p = Path("/tmp/editorial-bad-eval.json")
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        before_versions = VersionContenidoLeccion.objects.count()
+        with self.assertRaises(Exception):
+            call_command("contenido_editorial", str(p), "--importar", "--actor", "editor-eval", stdout=StringIO())
+        self.assertEqual(VersionContenidoLeccion.objects.count(), before_versions)
+        self.assertEqual(ConfiguracionEvaluacion.objects.count(), 0)
 class EditorialImportCommandTests(TestCase):
     def setUp(self):
         User = get_user_model()
