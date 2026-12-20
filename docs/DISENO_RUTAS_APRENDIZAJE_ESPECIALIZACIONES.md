@@ -1,6 +1,6 @@
 # Diseño funcional y técnico: rutas de aprendizaje y especializaciones
 
-**Estado:** arquitectura propuesta con primera base de dominio implementada; las rutas aún no están publicadas ni disponibles para matrícula desde la interfaz.  
+**Estado:** arquitectura y primera experiencia de matrícula implementadas; el catálogo no incluye rutas publicadas por defecto, pero el editor puede publicar rutas validadas desde administración.  
 **Ramas de trabajo:** diseño inicial en `feature/learning-paths-specializations`; primera implementación en `feature/learning-path-enrollments`.  
 **Fecha:** 2026-12-20.  
 **Alcance:** definir una capa de rutas flexibles sobre el currículo ASCENSO, sin reemplazarlo ni alterar su fuente oficial.
@@ -308,4 +308,4 @@ La siguiente entrega debe ser la **matriz de mapeo curricular ASCENSO → especi
 
 ---
 
-**Nota de estado:** la propuesta ya tiene modelos y servicios iniciales en una rama de trabajo, pero no implica que existan rutas curriculares publicadas, matrículas accesibles desde la interfaz, diagnósticos o recomendaciones implementadas.
+**Nota de estado:** existen modelos, servicios y una interfaz de matrícula para rutas publicadas. No se han cargado rutas curriculares reales por defecto; diagnósticos, recomendaciones y finalización automática siguen pendientes.

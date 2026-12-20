@@ -153,6 +153,32 @@ class ProgresoTest(TestCase):
         self.assertEqual(avance.porcentaje, 0)
         self.assertEqual(avance.estado, "no_iniciado")
 
+    def test_reabrir_prerrequisito_conserva_acceso_a_etapas_ya_aprobadas(self):
+        etapa9 = Etapa.objects.get(roadmap=self.roadmap, numero=9)
+        etapa10 = Etapa.objects.get(roadmap=self.roadmap, numero=10)
+        etapa11 = Etapa.objects.get(roadmap=self.roadmap, numero=11)
+        Progreso.objects.create(
+            usuario=self.usuario, etapa=etapa9, estado="completado"
+        )
+        Progreso.objects.create(
+            usuario=self.usuario, etapa=etapa10, estado="completado"
+        )
+        Prerrequisito.objects.create(
+            etapa=etapa11, etapa_requerida=etapa9
+        )
+
+        marcar_etapa(self.usuario, etapa9, completada=False)
+
+        completadas = etapas_completadas(self.usuario, self.roadmap)
+        self.assertNotIn(etapa9.numero, completadas)
+        self.assertIn(etapa10.numero, completadas)
+        self.assertFalse(etapa10.esta_bloqueada_para(completadas))
+        self.assertTrue(etapa11.esta_bloqueada_para(completadas))
+        progreso_posterior = Progreso.objects.get(
+            usuario=self.usuario, etapa=etapa10
+        )
+        self.assertEqual(progreso_posterior.estado, "completado")
+
     def test_progreso_general_no_cuenta_aprobaciones_manuales(self):
         etapa0 = Etapa.objects.get(roadmap=self.roadmap, numero=0)
         with self.assertRaises(ValueError):

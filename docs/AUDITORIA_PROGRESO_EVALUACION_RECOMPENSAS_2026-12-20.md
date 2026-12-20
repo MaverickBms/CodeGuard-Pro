@@ -90,21 +90,24 @@ Las consultas de módulos y etapas completadas están dentro de bloques `except 
 
 **Corrección implementada en `fix/academic-logros-observability`:** los errores de consulta ya no se convierten en cero; se propagan al límite de servicio para su registro. Se añadió una prueba de regresión que simula `DatabaseError` y comprueba que el fallo no se interpreta como ausencia de progreso. La ejecución de la prueba sigue pendiente.
 
-### H-03 — Reabrir una etapa no define qué ocurre con las etapas dependientes ya completadas
+### H-03 — Reapertura de prerrequisitos y acceso a etapas dependientes
 
-**Severidad:** media; requiere decisión funcional.  
+**Severidad:** media. **Estado:** política conservadora implementada; prueba añadida, ejecución pendiente.  
 **Ubicación:** `apps/roadmaps/services.py`, función `marcar_etapa`.
 
 La reapertura cambia el estado de la etapa seleccionada, pero no recalcula ni revierte el progreso de las etapas posteriores. A su vez, los accesos a etapas vuelven a comprobar los prerrequisitos actuales.
 
 **Impacto potencial:** una etapa posterior puede conservar un estado `completado` en los datos y, a la vez, resultar bloqueada al acceder porque su prerrequisito fue reabierto. No hay una política documentada de invalidación en cascada, conservación histórica o desbloqueo permanente.
 
-**Decisión requerida antes de implementar rutas:** definir si reabrir un prerrequisito:
-- conserva las aprobaciones posteriores como conocimiento ya demostrado y mantiene el acceso;
-- invalida explícitamente los hitos dependientes (con advertencia y auditoría); o
-- crea una nueva revisión/versión de progreso sin borrar el historial.
+**Política adoptada e implementada en `fix/roadmap-prerequisite-reopening`:**
 
-No ejecutar una cascada destructiva sin decisión de producto y migración/servicio auditables.
+- Reabrir una etapa cambia únicamente el progreso de esa etapa; no elimina ni reinicia las aprobaciones posteriores.
+- Una etapa posterior que ya está completada conserva su acceso aunque uno de sus prerrequisitos se haya reabierto. El conocimiento demostrado no se invalida retroactivamente.
+- Una etapa posterior que todavía no está completada sigue bloqueada hasta que todos sus prerrequisitos vuelvan a estar completados.
+- No se revocan monedas, logros ni recompensas históricas por reabrir una etapa.
+- Se añadió una prueba de regresión que comprueba que una etapa posterior aprobada permanece accesible y que una etapa nueva dependiente sigue bloqueada.
+
+Esta política evita cascadas destructivas y mantiene coherentes los estados visibles con el aprendizaje ya demostrado.
 
 ### H-04 — Las recompensas académicas actuales son monedas; la experiencia del mundo es otro estado
 
@@ -153,7 +156,7 @@ Estos valores proceden del código inspeccionado, no de una especificación de b
 
 | Prioridad | Trabajo | Criterio de cierre |
 |---|---|---|
-| P1 | Definir política de reapertura de prerrequisitos | Pruebas de reapertura con dependientes completados y estados coherentes |
+| P1 | Definir política de reapertura de prerrequisitos | Resuelto en `fix/roadmap-prerequisite-reopening`; prueba añadida, ejecución pendiente |
 | P1 | Registrar origen de finalización/homologación | Historial auditable y presentación inequívoca |
 | P2 | Registrar excepciones en recompensa de etapa | Error visible en logs; aprobación académica preservada |
 | P2 | Registrar fallos de consulta en logros | Implementado en `fix/academic-logros-observability`; prueba añadida, ejecución pendiente |
@@ -163,9 +166,9 @@ Estos valores proceden del código inspeccionado, no de una especificación de b
 ## 7. Límites de esta auditoría
 
 - Es una revisión estática del código de `feature/academic-experience-linux`.
-- No se ejecutó Django, Electron ni la suite de gamificación en este entorno.
+- No se ejecutó Django, Electron ni la suite de gamificación en este entorno. La prueba de reapertura añadida tampoco se ha ejecutado localmente ni en CI.
 - No se hizo prueba de concurrencia real ni análisis de datos de usuarios.
 - No se inspeccionó todo el subsistema del mundo virtual.
 - No se modificó código productivo como parte de este informe.
 
-**Conclusión:** la base de progreso y recompensas tiene protecciones útiles para construir especializaciones sin duplicar el avance. Antes de implementar matrículas y rutas, deben cerrarse las decisiones sobre reapertura, homologación y recompensas compartidas; además, corregir la pérdida silenciosa de errores de recompensa.
+**Conclusión:** la base de progreso y recompensas tiene protecciones útiles para construir especializaciones sin duplicar el avance. La política de reapertura ya está definida e implementada; permanecen pendientes el origen auditable de homologaciones, la economía de recompensas entre mundo y aprendizaje y las pruebas integradas ruta→recurso→recompensa. Las correcciones de observabilidad están implementadas en la rama apilada correspondiente, con pruebas aún por ejecutar.
