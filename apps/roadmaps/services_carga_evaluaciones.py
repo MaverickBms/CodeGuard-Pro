@@ -66,6 +66,7 @@ def cargar_quizzes(ruta: str | Path | None = None, *, roadmap: Roadmap | None = 
         if modulo is not None:
             # El quiz puede conservar la etapa asociada al módulo. Buscar por
             # módulo + versión evita que una segunda carga intente duplicarlo.
+            lookup["modulo"] = modulo
         elif etapa is not None and tipo == Quiz.TIPO_EXAMEN:
             lookup["etapa"] = etapa
             lookup["modulo"] = modulo  # puede ser None
