@@ -12,7 +12,7 @@ import logging
 from typing import Any
 
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Q
 
 from apps.audit.services import registrar_evento
@@ -156,7 +156,7 @@ def _evaluar_pregunta(pregunta: Pregunta, respuesta_usuario: Any) -> dict:
 
 
 @transaction.atomic
-def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict) -> ResultadoEvaluacion:
+def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict, *, idempotency_key: str | None = None) -> ResultadoEvaluacion:
     """Evalúa un quiz, crea la evidencia por pregunta y el resultado global.
 
     - Formatos objetivos (selección, respuesta): corrección determinista.
@@ -174,6 +174,13 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict) -> ResultadoEval
     if quiz.estado != Quiz.ESTADO_PUBLICADO:
         raise ValidationError("Solo se pueden enviar evaluaciones publicadas.")
 
+    if idempotency_key is not None:
+        if not isinstance(idempotency_key, str) or not idempotency_key.strip() or len(idempotency_key) > 64:
+            raise ValidationError("La clave de idempotencia no es válida.")
+        idempotency_key = idempotency_key.strip()
+    else:
+        idempotency_key = None
+
     etapa = quiz.modulo.etapa if quiz.modulo_id else quiz.etapa
     if etapa is not None and etapa.esta_bloqueada_para(
         etapas_completadas(usuario, etapa.roadmap)
@@ -181,6 +188,20 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict) -> ResultadoEval
         raise ValidationError(
             "No puedes enviar esta evaluación hasta completar los prerrequisitos de la etapa."
         )
+
+    # Idempotencia explícita por intento (cliente) con bloqueo en BD.
+    if idempotency_key:
+        existente = (
+            ResultadoEvaluacion.objects.select_for_update()
+            .filter(quiz=quiz, usuario=usuario, idempotency_key=idempotency_key)
+            .first()
+        )
+        if existente is not None:
+            if existente.respuestas == respuestas_usuario:
+                return existente
+            raise ValidationError(
+                "La clave de idempotencia ya fue usada con un envío diferente."
+            )
 
     # Protección ante doble envío accidental (doble clic/reintento de red).
     # No bloquea reintentos legítimos: solo rechaza payload idéntico muy reciente.
@@ -242,17 +263,29 @@ def evaluar_quiz(usuario, quiz: Quiz, respuestas_usuario: dict) -> ResultadoEval
     else:
         retroalimentacion = "Evaluación no aprobada. Revisa los temas señalados para repaso."
 
-    resultado = ResultadoEvaluacion.objects.create(
-        quiz=quiz,
-        usuario=usuario,
-        respuestas=respuestas_usuario,
-        puntuacion=puntuacion_total,
-        aprobado=aprobado,
-        umbral_aprobacion=umbral,
-        retroalimentacion=retroalimentacion,
-        temas_repaso=temas_repaso,
-        requiere_revision=requiere_revision_global,
-    )
+    try:
+        resultado = ResultadoEvaluacion.objects.create(
+            quiz=quiz,
+            usuario=usuario,
+            respuestas=respuestas_usuario,
+            puntuacion=puntuacion_total,
+            aprobado=aprobado,
+            umbral_aprobacion=umbral,
+            retroalimentacion=retroalimentacion,
+            temas_repaso=temas_repaso,
+            requiere_revision=requiere_revision_global,
+            idempotency_key=idempotency_key,
+        )
+    except IntegrityError:
+        if idempotency_key:
+            existente = ResultadoEvaluacion.objects.filter(
+                quiz=quiz, usuario=usuario, idempotency_key=idempotency_key
+            ).first()
+            if existente is not None:
+                if existente.respuestas == respuestas_usuario:
+                    return existente
+                raise ValidationError("La clave de idempotencia ya fue usada con un envío diferente.")
+        raise
 
     for detalle in detalles_preguntas:
         ResultadoPregunta.objects.create(

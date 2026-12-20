@@ -42,3 +42,10 @@
 ### Notes
 - Medición dashboard `_continuar_aprendizaje`: 21 consultas para 33 etapas / 66 módulos / 330 lecciones (sin escala por lección/módulo).
 - Campos no representados en snapshot v1 (videos, evaluador, pistas/criterio, nivel ejemplo) quedan documentados; integración segura diferida para no ampliar esquema sin migración controlada.
+
+### Added (iteration 6)
+- Sincronización editorial idempotente de videos (`RecursoAudiovisual`) y evaluadores (`ConfiguracionEvaluacion`) en `contenido_editorial --importar` (transaccional, sin publicar/aprobar automáticamente).
+- Clave de idempotencia opcional por intento de quiz (`ResultadoEvaluacion.idempotency_key`, restricción única por usuario+quiz+clave, migración 0024).
+
+### Security
+- `evaluar_quiz` soporta idempotencia por clave: misma clave+payload devuelve resultado existente; misma clave con payload distinto se rechaza. Compatibilidad con clientes sin clave (guarda ventana corta existente).

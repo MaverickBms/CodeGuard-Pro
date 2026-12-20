@@ -975,3 +975,35 @@ class EvaluacionSecurityTests(TestCase):
         resp = self.client.post(f"/roadmaps/quiz/{borrador.id}/", {"respuesta_1": "x"})
         self.assertEqual(resp.status_code, 404)
         self.assertFalse(ResultadoEvaluacion.objects.filter(quiz=borrador).exists())
+
+
+class EvaluacionIdempotencyKeyTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User.objects.create_user(username="idem-user", password="ClaveSegura123!")
+        self.user.es_propietario_local = True
+        self.user.save(update_fields=["es_propietario_local"])
+        roadmap = Roadmap.objects.create(nombre="ASCENSO idem", edicion="test")
+        etapa = Etapa.objects.create(roadmap=roadmap, numero=1, titulo="Etapa 1")
+        modulo = Modulo.objects.create(etapa=etapa, numero="1.1", titulo="M1")
+        self.quiz = Quiz.objects.create(nombre="Q", tipo=Quiz.TIPO_QUIZ, modulo=modulo, umbral_aprobacion=70, estado=Quiz.ESTADO_PUBLICADO)
+        self.p1 = Pregunta.objects.create(quiz=self.quiz, orden=1, formato=Pregunta.FORMATO_RESPUESTA, enunciado="P1", datos_respuesta={"respuesta_esperada": "ok"})
+
+    def test_same_key_same_payload_returns_same_result(self):
+        payload = {str(self.p1.id): "ok"}
+        r1 = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k1")
+        r2 = evaluar_quiz(self.user, self.quiz, payload, idempotency_key="k1")
+        self.assertEqual(r1.id, r2.id)
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 1)
+
+    def test_same_key_different_payload_rejected(self):
+        evaluar_quiz(self.user, self.quiz, {str(self.p1.id): "ok"}, idempotency_key="k2")
+        with self.assertRaisesMessage(ValidationError, "idempotencia"):
+            evaluar_quiz(self.user, self.quiz, {str(self.p1.id): "mal"}, idempotency_key="k2")
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 1)
+
+    def test_different_keys_create_separate_attempts(self):
+        r1 = evaluar_quiz(self.user, self.quiz, {str(self.p1.id): "ok"}, idempotency_key="k3")
+        r2 = evaluar_quiz(self.user, self.quiz, {str(self.p1.id): "mal"}, idempotency_key="k4")
+        self.assertNotEqual(r1.id, r2.id)
+        self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 2)

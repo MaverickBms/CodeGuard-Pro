@@ -249,6 +249,12 @@ class ResultadoEvaluacion(models.Model):
         default=False,
         verbose_name="requiere revisión",
     )
+    idempotency_key = models.CharField(
+        max_length=64,
+        null=True,
+        blank=True,
+        verbose_name="clave de idempotencia",
+    )
     creado_en = models.DateTimeField(auto_now_add=True, verbose_name="creado en")
 
     # Campos que componen la evidencia y no admiten cambios posteriores.
@@ -262,6 +268,7 @@ class ResultadoEvaluacion(models.Model):
         "retroalimentacion",
         "temas_repaso",
         "requiere_revision",
+        "idempotency_key",
     )
 
     class Meta:
@@ -275,6 +282,11 @@ class ResultadoEvaluacion(models.Model):
                     | models.Q(puntuacion__gte=0, puntuacion__lte=100)
                 ),
                 name="resultado_evaluacion_puntuacion_0_100",
+            ),
+            models.UniqueConstraint(
+                fields=["usuario", "quiz", "idempotency_key"],
+                condition=models.Q(idempotency_key__isnull=False),
+                name="resultado_eval_idempotency_unica",
             ),
         ]
 

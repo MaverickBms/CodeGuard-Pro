@@ -31,6 +31,7 @@
   <section class="cg-card" aria-label="Cuestionario">
     <form method="post" class="quiz-form" id="quizForm">
       {% csrf_token %}
+      {% if idempotency_key %}<input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">{% endif %}
       {% for pregunta in preguntas %}
         <fieldset class="cg-card" style="margin-bottom:1rem;" id="pregunta-{{ pregunta.id }}">
           <legend><strong>{{ pregunta.orden }}.</strong> {{ pregunta.enunciado }}</legend>

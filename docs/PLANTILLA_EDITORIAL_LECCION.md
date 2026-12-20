@@ -119,3 +119,17 @@ python manage.py contenido_editorial apps/roadmaps/data/contenido_academico_0_1.
 - **Evaluadores de ejercicios**: existen en authoring (`evaluador`) y en `ConfiguracionEvaluacion`/modelo de intentos; snapshot v1 no los incluye. Integración recomendada: materializar `ConfiguracionEvaluacion` por ejercicio (upsert idempotente por ejercicio) en fase de importación editorial explícita.
 - **Pistas/criterio_evaluacion**: no representadas en snapshot v1; pueden mapearse a campos del ejercicio (`pista_1..3` / notas) mediante importación editorial explícita.
 - **Nivel de ejemplo**: no existe en `EjemploLeccion` ni snapshot v1; requiere decisión de esquema (campo nuevo o metadata). Documentado; no implementado.
+
+## Sincronización de videos y evaluadores (iteración 6)
+
+- `contenido_editorial --importar` sincroniza también:
+  - **Videos** (`RecursoAudiovisual`) por `(lección, video_id YouTube)`: crea como `pendiente`/no aprobado pedagógicamente; en actualizaciones preserva estado de revisión/verificación/pedagógico existente. No publica automáticamente.
+  - **Evaluadores** soportados (`respuesta_exacta`, `codigo_contiene`) como `ConfiguracionEvaluacion` versión 1 por ejercicio (upsert idempotente). Evaluadores no soportados: error explícito.
+- La importación sigue siendo transaccional: si falla validación/materialización, no se dejan cambios parciales.
+
+## Idempotencia de evaluaciones (quiz)
+
+- `ResultadoEvaluacion.idempotency_key` (opcional) con unicidad `(usuario, quiz, idempotency_key)`.
+- Misma clave + mismo payload => devuelve el resultado ya registrado (sin duplicar).
+- Misma clave + payload distinto => rechazo.
+- Clientes sin clave: compatibilidad mantenida (guardia de doble envío idéntico reciente).

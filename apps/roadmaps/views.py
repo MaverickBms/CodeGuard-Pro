@@ -776,8 +776,9 @@ def quiz_detalle(request, quiz_id):
                 valor = request.POST.get(clave, "")
                 respuestas[str(pregunta.id)] = valor
 
+        idempotency_key = (request.POST.get("idempotency_key") or "").strip() or None
         try:
-            resultado = evaluar_quiz(usuario, quiz, respuestas)
+            resultado = evaluar_quiz(usuario, quiz, respuestas, idempotency_key=idempotency_key)
         except ValidationError as exc:
             mensaje = exc.messages[0] if getattr(exc, "messages", None) else str(exc)
             messages.error(request, mensaje)
@@ -797,6 +798,8 @@ def quiz_detalle(request, quiz_id):
             ResultadoEvaluacion.objects.filter(quiz=quiz, usuario=usuario).order_by("-creado_en")[:10]
         )
 
+    import uuid as _uuid
+    idempotency_key = _uuid.uuid4().hex
     etapa_quiz = quiz.modulo.etapa if quiz.modulo_id else quiz.etapa
     return render(
         request,
@@ -807,6 +810,7 @@ def quiz_detalle(request, quiz_id):
             "etapa": etapa_quiz,
             "preguntas": _preguntas_seguras(quiz),
             "resultados_usuario": resultados_usuario,
+            "idempotency_key": idempotency_key,
         },
     )
 
