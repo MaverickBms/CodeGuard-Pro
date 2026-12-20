@@ -19,9 +19,9 @@
     <div class="cg-command-welcome-copy">
       <span class="cg-command-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> CENTRO DE CONTROL</span>
       <h1 id="dashboard-title">Aprende. Construye. Avanza.</h1>
-      <p>Bienvenido, {{ usuario_nombre|default:"Usuario" }}. Tu formación técnica, organizada en un solo espacio privado. Retoma tu ruta ASCENSO y convierte cada sesión en progreso real.</p>
+      <p>Bienvenido, {{ usuario_nombre|default:"Usuario" }}. Tu formación técnica, organizada en un solo espacio privado. Elige una formación completa, una especialización o un tema concreto y avanza a tu ritmo.</p>
       <div class="cg-command-actions">
-        {% if roadmap_existe %}<a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:lista' %}"><i class="fa-solid fa-compass"></i>Explorar ASCENSO</a>{% endif %}
+        <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:explorar_aprendizaje' %}"><i class="fa-solid fa-compass"></i>Elegir cómo aprender</a>
         <button class="cg-command-button cg-command-button-secondary" type="button" id="btnAjustesDashboard"><i class="fa-solid fa-sliders"></i>Personalizar espacio</button>
       </div>
     </div>
