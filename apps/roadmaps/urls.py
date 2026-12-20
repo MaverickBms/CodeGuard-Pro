@@ -7,6 +7,7 @@ from . import editorial_views, views
 app_name = "roadmaps"
 
 urlpatterns = [
+    path("explorar/", views.explorar_aprendizaje, name="explorar_aprendizaje"),
     path("", views.lista, name="lista"),
     path("conocimiento/", views.conocimiento, name="conocimiento"),
     path("cobertura/", editorial_views.cobertura, name="cobertura"),
