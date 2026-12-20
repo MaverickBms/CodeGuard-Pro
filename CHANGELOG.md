@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] - fix/archived-learning-route-history-access
+
+### Fixed
+- Los estudiantes con matrículas existentes pueden consultar el detalle y la versión histórica de una ruta archivada; las rutas archivadas siguen fuera del catálogo público y no admiten nuevas matrículas.
+- Una matrícula pausada existente puede reanudarse en su misma versión aunque la ruta se haya archivado; las matrículas completadas conservan acceso de consulta.
+- El detalle de una ruta archivada informa de su estado y de que el progreso histórico se conserva.
+
+### Tests
+- Añadidas regresiones para acceso con matrícula activa/completada, ocultación para usuarios sin matrícula, bloqueo de nuevas matrículas y reanudación de una matrícula pausada. Ejecución pendiente en CI.
+
 ## [Unreleased] - feat/learning-path-editorial-quality-gate
 
 ### Changed

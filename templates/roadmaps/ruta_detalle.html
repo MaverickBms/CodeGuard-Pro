@@ -12,6 +12,10 @@
     </div>
   </section>
 
+  {% if ruta.estado == "archivada" %}
+    <p class="cg-route-version-note" role="status">Esta ruta está archivada y ya no admite nuevas matrículas. Puedes consultar el contenido y el historial de tu matrícula existente; tu progreso se conserva.</p>
+  {% endif %}
+
   <section class="cg-route-overview">
     <div>
       <span class="cg-learning-eyebrow">OBJETIVO FORMATIVO</span>
