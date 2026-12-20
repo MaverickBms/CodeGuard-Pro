@@ -2,6 +2,7 @@
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -23,16 +24,44 @@ def _url_detalle(slug):
 
 @requiere_acceso
 def ruta_detalle(request, slug):
-    """Muestra una ruta publicada y conserva la versión de una matrícula activa."""
+    """Muestra rutas publicadas y el historial de rutas archivadas del estudiante."""
     ruta = get_object_or_404(
         RutaAprendizaje.objects.select_related("version_activa"),
         slug=slug,
-        estado="publicada",
-        version_activa__estado="publicada",
     )
     usuario = get_usuario_actual(request)
     inscripcion = None
-    if usuario is not None:
+
+    if ruta.estado == "publicada":
+        if (
+            ruta.version_activa_id is None
+            or ruta.version_activa.estado != "publicada"
+        ):
+            raise Http404
+        if usuario is not None:
+            inscripcion = (
+                InscripcionRuta.objects.filter(
+                    usuario=usuario,
+                    version__ruta=ruta,
+                    estado__in=["activa", "pausada"],
+                )
+                .select_related("version")
+                .order_by("-actualizada_en", "-id")
+                .first()
+            )
+            if inscripcion is None:
+                inscripcion = (
+                    InscripcionRuta.objects.filter(
+                        usuario=usuario, version=ruta.version_activa
+                    )
+                    .select_related("version")
+                    .first()
+                )
+    elif ruta.estado == "archivada":
+        # Una ruta archivada no aparece como opción pública. Solo quien ya
+        # tiene matrícula puede consultar su versión e historial académico.
+        if usuario is None:
+            raise Http404
         inscripcion = (
             InscripcionRuta.objects.filter(
                 usuario=usuario,
@@ -46,17 +75,18 @@ def ruta_detalle(request, slug):
         if inscripcion is None:
             inscripcion = (
                 InscripcionRuta.objects.filter(
-                    usuario=usuario, version=ruta.version_activa
+                    usuario=usuario, version__ruta=ruta
                 )
                 .select_related("version")
+                .order_by("-actualizada_en", "-id")
                 .first()
             )
+        if inscripcion is None:
+            raise Http404
+    else:
+        raise Http404
 
-    version = (
-        inscripcion.version
-        if inscripcion and inscripcion.estado in {"activa", "pausada"}
-        else ruta.version_activa
-    )
+    version = inscripcion.version if inscripcion else ruta.version_activa
     pasos = list(
         version.pasos.select_related(
             "etapa", "modulo__etapa", "leccion__modulo__etapa"
@@ -77,7 +107,7 @@ def ruta_detalle(request, slug):
             "inscripcion": inscripcion,
             "progreso_ruta": progreso,
             "version_desactualizada": version.pk != ruta.version_activa_id,
-            "puede_matricular": usuario is not None,
+            "puede_matricular": usuario is not None and ruta.estado == "publicada",
         },
     )
 
@@ -88,8 +118,6 @@ def inscribirse_ruta(request, slug):
     ruta = get_object_or_404(
         RutaAprendizaje.objects.select_related("version_activa"),
         slug=slug,
-        estado="publicada",
-        version_activa__estado="publicada",
     )
     usuario = get_usuario_actual(request)
     if usuario is None:
@@ -105,10 +133,20 @@ def inscribirse_ruta(request, slug):
             version__ruta=ruta,
             estado__in=["activa", "pausada"],
         )
+        .select_related("version")
         .order_by("-actualizada_en", "-id")
         .first()
     )
-    version = existente.version if existente else ruta.version_activa
+
+    if ruta.estado == "publicada" and ruta.version_activa_id and ruta.version_activa.estado == "publicada":
+        version = existente.version if existente else ruta.version_activa
+    elif ruta.estado == "archivada" and existente and existente.estado == "pausada":
+        # Se permite reanudar una matrícula previa, nunca crear una nueva
+        # matrícula ni reabrir una matrícula completada/abandonada.
+        version = existente.version
+    else:
+        raise Http404
+
     try:
         inscribir_en_ruta(
             usuario,
