@@ -89,20 +89,22 @@
     </div>
 
     {% if siguiente_leccion %}
-      <div class="glass-card cg-card" style="margin-bottom:1rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap;">
-        <div>
-          <p class="muted" style="margin:0 0 .25rem 0; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em;">Continuar aprendizaje</p>
-          <strong style="display:block;">{{ siguiente_leccion.modulo.numero }}.{{ siguiente_leccion.orden }} · {{ siguiente_leccion.titulo }}</strong>
-          <p class="muted" style="margin:.25rem 0 0 0; font-size:.9rem;">{% if bloqueada %}Etapa bloqueada: puedes consultar la lección, pero las entregas se habilitarán al cumplir prerrequisitos.{% else %}Retoma la ruta desde la siguiente lección pendiente.{% endif %}</p>
+      <div class="glass-card cg-card cg-continue-card">
+        <div class="cg-continue-card-copy">
+          <p class="cg-continue-card-kicker">Continuar aprendizaje</p>
+          <strong class="cg-continue-card-title">{{ siguiente_leccion.modulo.numero }}.{{ siguiente_leccion.orden }} · {{ siguiente_leccion.titulo }}</strong>
+          <p class="muted cg-continue-card-text">{% if bloqueada %}Etapa bloqueada: puedes consultar la lección, pero las entregas se habilitarán al cumplir prerrequisitos.{% else %}Retoma la ruta desde la siguiente lección pendiente.{% endif %}</p>
         </div>
         <a class="btn-theme btn-theme-primary" href="{% url 'roadmaps:leccion_detalle' siguiente_leccion.id %}">
           <i class="fa-solid fa-play" aria-hidden="true"></i> {% if lecciones_completadas > 0 %}Continuar{% else %}Empezar{% endif %}
         </a>
       </div>
     {% elif total_lecciones > 0 %}
-      <div class="glass-card cg-card" style="margin-bottom:1rem;">
-        <strong><i class="fa-solid fa-circle-check" aria-hidden="true" style="color:var(--cg-color-success, #22c55e);"></i> Lecciones completadas</strong>
-        <p class="muted" style="margin:.25rem 0 0 0;">Has completado todas las lecciones de esta etapa. Revisa los criterios y evaluaciones para cerrar la etapa.</p>
+      <div class="glass-card cg-card cg-continue-card cg-continue-card-done">
+        <div class="cg-continue-card-copy">
+          <strong><i class="fa-solid fa-circle-check cg-continue-card-icon-success" aria-hidden="true"></i> Lecciones completadas</strong>
+          <p class="muted cg-continue-card-text">Has completado todas las lecciones de esta etapa. Revisa los criterios y evaluaciones para cerrar la etapa.</p>
+        </div>
       </div>
     {% endif %}
 

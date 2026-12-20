@@ -1147,3 +1147,11 @@ form.roadmap-filters {
   .lecciones-list .leccion-item { transition: none; }
   .lecciones-list .leccion-item:hover { transform: none; }
 }
+
+/* Continuidad de aprendizaje (etapa) */
+.cg-continue-card{margin-bottom:1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;}
+.cg-continue-card-copy{min-width:0;flex:1;}
+.cg-continue-card-kicker{margin:0 0 .25rem 0;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--cg-color-text-muted);}
+.cg-continue-card-title{display:block;}
+.cg-continue-card-text{margin:.25rem 0 0 0;font-size:.9rem;}
+.cg-continue-card-icon-success{color:var(--cg-color-success, #22c55e);}

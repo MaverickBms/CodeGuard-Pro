@@ -1,0 +1,74 @@
+{
+  "etapa": 0,
+  "modulo": "0.0",
+  "leccion": 1,
+  "nivel": "fundamentos",
+  "objetivos": [
+    "Describir ...",
+    "Aplicar ...",
+    "Identificar ..."
+  ],
+  "conocimientos_previos": [
+    "Concepto previo necesario"
+  ],
+  "introduccion": "Contexto real, problema que resuelve y por qué importa.",
+  "teoria_tecnica": "Explicación técnica precisa y progresiva.",
+  "explicacion_sencilla": "Versión clara y accesible sin perder corrección.",
+  "conceptos_fundamentales": [
+    "Concepto 1: definición breve.",
+    "Concepto 2: definición breve."
+  ],
+  "aplicaciones_practicas": [
+    "Aplicación real 1",
+    "Aplicación real 2"
+  ],
+  "errores_frecuentes": [
+    "Error común y cómo evitarlo."
+  ],
+  "evaluacion_aprendizaje": "Qué debe poder demostrar el estudiante al finalizar.",
+  "bibliografia_complementaria": [
+    "Autor/Organización. Título. Edición/Año. URL o localizador."
+  ],
+  "ejemplos": [
+    {
+      "titulo": "Ejemplo guiado",
+      "contexto": "Situación donde aplica.",
+      "lenguaje": "python",
+      "codigo": "# código",
+      "salida_esperada": "resultado esperado",
+      "explicacion": "Qué muestra el ejemplo y por qué.",
+      "nivel": "fundamentos"
+    }
+  ],
+  "ejercicios": [
+    {
+      "titulo": "Ejercicio práctico",
+      "enunciado": "Qué debe lograr el estudiante.",
+      "instrucciones": "Pasos concretos.",
+      "lenguaje": "python",
+      "nivel": "fundamentos",
+      "codigo_inicial": "",
+      "pista": "Pista opcional.",
+      "criterio_evaluacion": "Criterio observable de corrección."
+    }
+  ],
+  "fuentes": [
+    {
+      "titulo": "Título de la fuente",
+      "publicador": "Organización/Autor",
+      "edicion": "Año/edición",
+      "url": "https://...",
+      "localizador": "Capítulo/sección",
+      "licencia": "Tipo de licencia"
+    }
+  ],
+  "videos": [
+    {
+      "titulo": "Título del video",
+      "canal": "Canal",
+      "url": "https://...",
+      "idioma": "es",
+      "enfoque": "Qué refuerza este video"
+    }
+  ]
+}

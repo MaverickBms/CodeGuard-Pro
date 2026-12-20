@@ -16,6 +16,7 @@
 .cg-command-welcome h1{margin:12px 0 9px;color:var(--cg-text);font-size:clamp(2rem,3.6vw,3.35rem);font-weight:850;line-height:1.02;letter-spacing:-.065em}
 .cg-command-welcome p{max-width:57ch;margin:0;color:var(--cg-command-muted);font-size:.86rem;line-height:1.7}
 .cg-command-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.cg-command-actions-bottom{margin-top:auto}
 .cg-command-button{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:41px;padding:10px 15px;border:1px solid transparent;border-radius:11px;font:inherit;font-size:.72rem;font-weight:780;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .cg-command-button:hover{transform:translateY(-2px)}
 .cg-command-button-primary{background:var(--cg-primary);border-color:var(--cg-primary);color:var(--cg-on-primary,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--cg-primary) 22%,transparent)}

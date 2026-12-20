@@ -89,7 +89,7 @@
           <span class="cg-command-next-index">ETAPA {{ continuar.etapa.numero }} · MÓDULO {{ continuar.modulo.numero }}</span>
           <h4>{{ continuar.leccion.titulo }}</h4>
           <p>Retoma tu ruta desde la siguiente lección pendiente. El progreso mostrado corresponde a tus registros reales.</p>
-          <div class="cg-command-actions" style="margin-top:auto;">
+          <div class="cg-command-actions cg-command-actions-bottom">
             <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:leccion_detalle' continuar.leccion.id %}">Continuar lección <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a class="cg-command-text-link" href="{% url 'roadmaps:detalle' continuar.etapa.numero %}">Ver etapa</a>
           </div>
