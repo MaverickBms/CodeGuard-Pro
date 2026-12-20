@@ -10,12 +10,14 @@
 | `documentation` | `60a5bda7d918dde2e20552d0d2bb15e94718cfe4` | Documentación | PR #18 abierto, divergente y no fusionable |
 | `feature/arcane-tech-ui` | `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802` | Identidad visual | PR #22 abierto en borrador |
 | `docs/continuity-2026-12-20` | Creada desde `main` | Documentación de continuidad | PR #23 abierto hacia main |
+| `fix/security-dependencies-2026-12-20` | Creada desde `main` | Corrección de dependencias | PR #24 abierto; CI pendiente |
 
 Las ramas `release/1.0.0` y `release/1.0.0-final` no aparecen en el inventario remoto consultado. Las referencias históricas a PR #15–#17 y ramas antiguas no deben interpretarse como estado vigente.
 
 ## PRs revisados
 
 - [PR #22](https://github.com/MaverickBms/CodeGuard-Pro/pull/22): `feature/arcane-tech-ui` → `main`, abierto en borrador. CI run `46978311256`: Django, Electron, PyInstaller y Windows x64 automatizado en verde. Aún falta aceptación visual/manual y Windows físico.
+- [PR #24](https://github.com/MaverickBms/CodeGuard-Pro/pull/24): actualiza Django 5.2.20 y Bleach 6.4.0 tras hallazgos de pip-audit en main; no integrar hasta CI verde.
 - [PR #18](https://github.com/MaverickBms/CodeGuard-Pro/pull/18): `documentation` → `main`, abierto y no mergeable. La comparación indica 20 commits ahead y 245 behind. El diff elimina archivos de producto y raíz, incluidos código Django, tests, CI, LICENSE y configuración. No fusionar hasta reconstruir la documentación sobre el main actual.
 
 ## Reglas
