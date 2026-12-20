@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+### Estado de CI
+- Registrado el checkpoint de PR #22: Django, Electron y PyInstaller verdes; Windows x64 en construcción.
+- Registrados los bloqueos de PR #24/#26 por diferencias de base y el fallo Windows de preferencias en la rama sin PR #25.
+
 ### Evaluación académica
 - Preparado PR #26 con 15 preguntas trazables para módulo 0.1, mantenidas en borrador hasta revisión pedagógica/editorial.
 - Añadido `quizzes.json` en la ruta predeterminada y corregido el lookup de importación para permitir cargas idempotentes.
