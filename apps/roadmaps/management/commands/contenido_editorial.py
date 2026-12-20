@@ -317,8 +317,34 @@ class Command(BaseCommand):
                 config = evaluador.get("configuracion")
                 if not isinstance(config, dict):
                     raise CommandError(f"Configuración de evaluador inválida en '{ex_orig.get('titulo')}'.")
+                permite_raw = evaluador.get("permite_completar_leccion", True)
+                if type(permite_raw) is not bool:
+                    raise CommandError(
+                        f"'permite_completar_leccion' debe ser booleano en ejercicio '{ex_orig.get('titulo')}'."
+                    )
+                if tipo == "respuesta_exacta":
+                    required = {"respuesta_esperada"}
+                    optional = {"sensible_mayusculas", "normalizar_espacios"}
+                    if required - set(config) or set(config) - required - optional:
+                        raise CommandError(f"Configuración de respuesta_exacta inválida en '{ex_orig.get('titulo')}'.")
+                    if not isinstance(config.get("respuesta_esperada"), str) or not config["respuesta_esperada"].strip():
+                        raise CommandError(f"'respuesta_esperada' inválida en '{ex_orig.get('titulo')}'.")
+                    if any(type(config[key]) is not bool for key in optional if key in config):
+                        raise CommandError(f"Las opciones de respuesta_exacta deben ser booleanas en '{ex_orig.get('titulo')}'.")
+                elif tipo == "codigo_contiene":
+                    required = {"fragmentos_requeridos"}
+                    optional = {"fragmentos_prohibidos"}
+                    if required - set(config) or set(config) - required - optional:
+                        raise CommandError(f"Configuración de codigo_contiene inválida en '{ex_orig.get('titulo')}'.")
+                    if not isinstance(config.get("fragmentos_requeridos"), list) or not config["fragmentos_requeridos"]:
+                        raise CommandError(f"'fragmentos_requeridos' inválidos en '{ex_orig.get('titulo')}'.")
+                    for key in required | (optional & set(config)):
+                        if not isinstance(config[key], list) or any(
+                            not isinstance(value, str) or not value.strip() for value in config[key]
+                        ):
+                            raise CommandError(f"'{key}' inválido en '{ex_orig.get('titulo')}'.")
                 ejercicio = self._resolve_ejercicio_for_sync(lesson, ex_snap, ex_orig)
-                permite = bool(evaluador.get("permite_completar_leccion", True))
+                permite = permite_raw
                 obj = ConfiguracionEvaluacion.objects.filter(ejercicio=ejercicio, version=1).first()
                 if obj:
                     obj.tipo = tipo
