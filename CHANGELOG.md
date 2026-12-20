@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+### Evaluación académica
+- Preparado PR #26 con 15 preguntas trazables para módulo 0.1, mantenidas en borrador hasta revisión pedagógica/editorial.
+- Añadido `quizzes.json` en la ruta predeterminada y corregido el lookup de importación para permitir cargas idempotentes.
+
 ### Integración Arcane
 - PR #25 fusionado por squash en `feature/arcane-tech-ui` (commit `4403f1e5`): IPC fail-closed por frame, persistencia de tema segura, pruebas negativas y corrección de doble escritura CDP.
 - Django 5.2.20 incorporado en la rama feature; PR #22 recibió nuevo head y debe superar CI completa, incluido Windows x64.
