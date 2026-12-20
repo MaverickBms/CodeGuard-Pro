@@ -44,16 +44,34 @@
 
   <section class="cg-learning-specializations" aria-labelledby="specializations-title">
     <div class="cg-learning-section-heading">
-      <div><span class="cg-learning-eyebrow">RUTAS PROFESIONALES</span><h2 id="specializations-title">Especializaciones en preparación</h2></div>
-      <span class="cg-learning-status">No disponibles para matrícula</span>
+      <div>
+        <span class="cg-learning-eyebrow">RUTAS PROFESIONALES</span>
+        <h2 id="specializations-title">{% if rutas_publicadas %}Rutas de aprendizaje disponibles{% else %}Especializaciones en preparación{% endif %}</h2>
+      </div>
+      <span class="cg-learning-status">{% if rutas_publicadas %}Consulta cada ruta{% else %}No disponibles para matrícula{% endif %}</span>
     </div>
-    <div class="cg-learning-specialization-list">
-      <article><i class="fa-solid fa-code" aria-hidden="true"></i><div><h3>Frontend</h3><p>Interfaces web accesibles, adaptables e interactivas.</p></div><span>En diseño</span></article>
-      <article><i class="fa-solid fa-server" aria-hidden="true"></i><div><h3>Backend</h3><p>Servicios, APIs, bases de datos y seguridad de aplicaciones.</p></div><span>En diseño</span></article>
-      <article><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>Ciberseguridad</h3><p>Protección, evaluación y operación segura de sistemas.</p></div><span>En diseño</span></article>
-      <article><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><h3>Full Stack</h3><p>Integración de interfaces, servicios, datos y despliegue.</p></div><span>Planificada</span></article>
-    </div>
-    <p class="cg-learning-note">Estas especializaciones son propuestas de producto, no cursos disponibles. Su publicación dependerá de que cada contenido, práctica y evaluación supere la revisión académica.</p>
+    {% if rutas_publicadas %}
+      <div class="cg-learning-live-routes">
+        {% for ruta in rutas_publicadas %}
+          <article class="cg-learning-live-route">
+            <div>
+              <span class="cg-learning-route-meta">{% if ruta.tipo == "curso" %}CURSO INDEPENDIENTE{% else %}ESPECIALIZACIÓN{% endif %} · {{ ruta.get_nivel_display }}</span>
+              <h3>{{ ruta.titulo }}</h3>
+              <p>{{ ruta.resumen }}</p>
+            </div>
+            <a href="{% url 'roadmaps:ruta_detalle' ruta.slug %}">Ver ruta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="cg-learning-specialization-list">
+        <article><i class="fa-solid fa-code" aria-hidden="true"></i><div><h3>Frontend</h3><p>Interfaces web accesibles, adaptables e interactivas.</p></div><span>En diseño</span></article>
+        <article><i class="fa-solid fa-server" aria-hidden="true"></i><div><h3>Backend</h3><p>Servicios, APIs, bases de datos y seguridad de aplicaciones.</p></div><span>En diseño</span></article>
+        <article><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>Ciberseguridad</h3><p>Protección, evaluación y operación segura de sistemas.</p></div><span>En diseño</span></article>
+        <article><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><h3>Full Stack</h3><p>Integración de interfaces, servicios, datos y despliegue.</p></div><span>Planificada</span></article>
+      </div>
+      <p class="cg-learning-note">Estas especializaciones son propuestas de producto, no cursos disponibles. Su publicación dependerá de que cada contenido, práctica y evaluación supere la revisión académica.</p>
+    {% endif %}
   </section>
 
   <section class="cg-learning-catalog" id="catalogo" aria-labelledby="catalog-title">

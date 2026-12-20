@@ -2,12 +2,16 @@
 
 from django.urls import path
 
-from . import editorial_views, views
+from . import editorial_views, learning_path_views, views
 
 app_name = "roadmaps"
 
 urlpatterns = [
     path("explorar/", views.explorar_aprendizaje, name="explorar_aprendizaje"),
+    path("rutas/<slug:slug>/", learning_path_views.ruta_detalle, name="ruta_detalle"),
+    path("rutas/<slug:slug>/inscribirse/", learning_path_views.inscribirse_ruta, name="inscribirse_ruta"),
+    path("rutas/<slug:slug>/pausar/", learning_path_views.pausar_ruta, name="pausar_ruta"),
+    path("rutas/<slug:slug>/principal/", learning_path_views.hacer_ruta_principal, name="hacer_ruta_principal"),
     path("", views.lista, name="lista"),
     path("conocimiento/", views.conocimiento, name="conocimiento"),
     path("cobertura/", editorial_views.cobertura, name="cobertura"),

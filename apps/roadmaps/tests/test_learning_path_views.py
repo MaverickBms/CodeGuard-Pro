@@ -1,0 +1,194 @@
+from django.contrib.auth import get_user_model
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from apps.roadmaps.learning_paths import publicar_version_ruta
+from apps.roadmaps.models import (
+    ContenidoLeccion,
+    Etapa,
+    InscripcionRuta,
+    Leccion,
+    Modulo,
+    PasoRuta,
+    Roadmap,
+    RutaAprendizaje,
+    VersionRuta,
+)
+
+
+@override_settings(AUTH_DISABLED=False)
+class LearningPathViewsTests(TestCase):
+    def setUp(self):
+        self.usuario = get_user_model().objects.create_user(
+            username="path-view-student", password="ClaveSegura123!"
+        )
+        self.client.force_login(self.usuario)
+        self.roadmap = Roadmap.objects.create(
+            nombre="ASCENSO views", edicion="views-test"
+        )
+        self.etapa = Etapa.objects.create(
+            roadmap=self.roadmap, numero=0, titulo="Fundamentos web"
+        )
+        self.modulo = Modulo.objects.create(
+            etapa=self.etapa, numero="0.1", titulo="HTML"
+        )
+        self.leccion = Leccion.objects.create(
+            modulo=self.modulo, titulo="Estructura HTML"
+        )
+        ContenidoLeccion.objects.create(
+            leccion=self.leccion,
+            teoria_tecnica="HTML define la estructura semántica de un documento.",
+            explicacion_sencilla="HTML organiza el contenido de una página.",
+            publicado=True,
+        )
+        self.ruta = RutaAprendizaje.objects.create(
+            slug="frontend-views",
+            titulo="Frontend Developer",
+            resumen="Construye interfaces web.",
+            descripcion="Aprende a crear interfaces web.",
+            objetivo="Construir interfaces accesibles y mantenibles.",
+            roadmap=self.roadmap,
+            tipo="especializacion",
+            estado="planificada",
+        )
+        self.version = VersionRuta.objects.create(ruta=self.ruta, numero=1)
+        PasoRuta.objects.create(
+            version=self.version, orden=1, leccion=self.leccion, obligatorio=True
+        )
+        publicar_version_ruta(self.version)
+
+    def test_catalogo_muestra_rutas_publicadas_y_enlace_a_detalle(self):
+        response = self.client.get(reverse("roadmaps:explorar_aprendizaje"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Frontend Developer")
+        self.assertContains(
+            response,
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug}),
+        )
+        self.assertNotContains(response, "Especializaciones en preparación")
+
+    def test_detalle_solo_expone_ruta_publicada_y_sus_pasos(self):
+        response = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Frontend Developer")
+        self.assertContains(response, "Estructura HTML")
+        self.assertContains(response, "Comenzar esta ruta")
+        self.assertContains(response, "prerrequisitos oficiales de ASCENSO")
+
+    def test_inscripcion_web_crea_matricula_principal_sin_progreso_duplicado(self):
+        response = self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        self.assertRedirects(
+            response, reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        inscripcion = InscripcionRuta.objects.get(
+            usuario=self.usuario, version=self.version
+        )
+        self.assertEqual(inscripcion.estado, "activa")
+        self.assertTrue(inscripcion.principal)
+        self.assertEqual(self.usuario.progresos_roadmap.count(), 0)
+
+    def test_pausar_y_reanudar_matricula_desde_detalle(self):
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        response = self.client.post(
+            reverse("roadmaps:pausar_ruta", kwargs={"slug": self.ruta.slug})
+        )
+        self.assertRedirects(
+            response, reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        inscripcion = InscripcionRuta.objects.get(
+            usuario=self.usuario, version=self.version
+        )
+        self.assertEqual(inscripcion.estado, "pausada")
+        self.assertFalse(inscripcion.principal)
+
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        inscripcion.refresh_from_db()
+        self.assertEqual(inscripcion.estado, "activa")
+        self.assertTrue(inscripcion.principal)
+
+    def test_usuario_no_puede_pausar_matricula_de_otra_persona(self):
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        inscripcion = InscripcionRuta.objects.get(
+            usuario=self.usuario, version=self.version
+        )
+        otro_usuario = get_user_model().objects.create_user(
+            username="other-path-student", password="ClaveSegura123!"
+        )
+        self.client.force_login(otro_usuario)
+        response = self.client.post(
+            reverse("roadmaps:pausar_ruta", kwargs={"slug": self.ruta.slug}),
+            {"inscripcion_id": str(inscripcion.pk)},
+        )
+        self.assertEqual(response.status_code, 404)
+        inscripcion.refresh_from_db()
+        self.assertEqual(inscripcion.estado, "activa")
+
+    def test_ruta_no_publicada_no_es_accesible(self):
+        self.ruta.estado = "planificada"
+        self.ruta.version_activa = None
+        self.ruta.save()
+        response = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        self.assertEqual(response.status_code, 404)
+
+    def test_matricula_pausada_conserva_version_anterior_al_publicar_otra(self):
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        self.client.post(
+            reverse("roadmaps:pausar_ruta", kwargs={"slug": self.ruta.slug})
+        )
+
+        etapa2 = Etapa.objects.create(
+            roadmap=self.roadmap, numero=1, titulo="JavaScript"
+        )
+        modulo2 = Modulo.objects.create(
+            etapa=etapa2, numero="1.1", titulo="Fundamentos JS"
+        )
+        leccion2 = Leccion.objects.create(
+            modulo=modulo2, titulo="Variables JS"
+        )
+        ContenidoLeccion.objects.create(
+            leccion=leccion2,
+            teoria_tecnica="JavaScript define variables mediante declaraciones.",
+            explicacion_sencilla="Las variables guardan valores.",
+            publicado=True,
+        )
+        version2 = VersionRuta.objects.create(ruta=self.ruta, numero=2)
+        PasoRuta.objects.create(
+            version=version2, orden=1, leccion=leccion2, obligatorio=True
+        )
+        publicar_version_ruta(version2)
+
+        response = self.client.get(
+            reverse("roadmaps:ruta_detalle", kwargs={"slug": self.ruta.slug})
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Estructura HTML")
+        self.assertNotContains(response, "Variables JS")
+        self.assertContains(response, "versión anterior")
+
+        self.client.post(
+            reverse("roadmaps:inscribirse_ruta", kwargs={"slug": self.ruta.slug}),
+            {"principal": "1"},
+        )
+        inscripcion = InscripcionRuta.objects.get(
+            usuario=self.usuario, version=self.version
+        )
+        self.assertEqual(inscripcion.estado, "activa")

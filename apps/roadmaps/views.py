@@ -36,6 +36,7 @@ from .models import (
     PublicacionPaqueteConocimiento,
     Quiz,
     ResultadoEvaluacion,
+    RutaAprendizaje,
     VersionContenidoLeccion,
 )
 from .attempts import registrar_intento_ejercicio
@@ -972,11 +973,20 @@ def explorar_aprendizaje(request):
             "modulo__etapa__numero", "modulo__orden", "orden", "id"
         )[:100]
 
+    rutas_publicadas = (
+        RutaAprendizaje.objects.filter(
+            estado="publicada", version_activa__estado="publicada"
+        )
+        .select_related("version_activa")
+        .order_by("titulo")
+    )
+
     return render(
         request,
         "roadmaps/explorar_aprendizaje.html",
         {
             "roadmap": roadmap,
+            "rutas_publicadas": rutas_publicadas,
             "lecciones_disponibles": lecciones,
             "total_resultados": len(lecciones),
             "busqueda": termino,

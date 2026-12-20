@@ -11,6 +11,7 @@ on:
       - main
       - release/1.0.0
       - 'release/**'
+      - 'feature/**'
   workflow_dispatch:
 
 permissions:
@@ -113,7 +114,10 @@ jobs:
     # ejecutarlo en cada push de ramas de trabajo.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'pull_request' ||
+      (github.event_name == 'pull_request' && (
+        github.base_ref == 'main' ||
+        startsWith(github.base_ref, 'release/')
+      )) ||
       github.ref == 'refs/heads/release/1.0.0' ||
       github.ref == 'refs/heads/release/1.0.0-final'
     steps:
