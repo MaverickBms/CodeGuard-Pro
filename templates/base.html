@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="{% static 'css/dashboard-command-center.css' %}">
   <link rel="stylesheet" href="{% static 'css/theme-techniques.css' %}">
   <link rel="stylesheet" href="{% static 'css/arcane-tech.css' %}">
+  <link rel="stylesheet" href="{% static 'css/learning-hub.css' %}">
 
   <!-- Script de temas en el head con defer: aplica el tema guardado antes del primer paint -->
   <script src="{% static 'js/codeguard.js' %}" defer></script>
@@ -66,9 +67,13 @@
       </div>
       <div class="nav-section">
         <div class="nav-section-title">Academia</div>
-        <button class="nav-item cg-nav-item{% if request.resolver_match.app_name == 'roadmaps' and request.resolver_match.url_name != 'evaluaciones' and request.resolver_match.url_name != 'evidencias' and request.resolver_match.url_name != 'conocimiento' and request.resolver_match.url_name != 'quiz_detalle' and request.resolver_match.url_name != 'quiz_resultado' and request.resolver_match.url_name != 'quiz_historial' %} cg-nav-active{% endif %}" data-url="{% url 'roadmaps:lista' %}">
+        <button class="nav-item cg-nav-item{% if request.resolver_match.app_name == 'roadmaps' and request.resolver_match.url_name != 'explorar_aprendizaje' and request.resolver_match.url_name != 'evaluaciones' and request.resolver_match.url_name != 'evidencias' and request.resolver_match.url_name != 'conocimiento' and request.resolver_match.url_name != 'quiz_detalle' and request.resolver_match.url_name != 'quiz_resultado' and request.resolver_match.url_name != 'quiz_historial' %} cg-nav-active{% endif %}" data-url="{% url 'roadmaps:lista' %}">
           <span class="nav-icon"><i class="fa-solid fa-map"></i></span>
           <span class="nav-label">Roadmap ASCENSO</span>
+        </button>
+        <button class="nav-item cg-nav-item{% if request.resolver_match.url_name == 'explorar_aprendizaje' %} cg-nav-active{% endif %}" data-url="{% url 'roadmaps:explorar_aprendizaje' %}">
+          <span class="nav-icon"><i class="fa-solid fa-compass"></i></span>
+          <span class="nav-label">Explorar aprendizaje</span>
         </button>
         <button class="nav-item cg-nav-item{% if request.resolver_match.app_name == 'gamification' %} cg-nav-active{% endif %}" data-url="{% url 'gamification:lost_kingdom' %}">
           <span class="nav-icon"><i class="fa-solid fa-dragon"></i></span>
@@ -269,7 +274,10 @@
     <a href="{% url 'core:panel' %}"{% if request.resolver_match.url_name == 'panel' %} aria-current="page"{% endif %}>
       <i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span>
     </a>
-    <a href="{% url 'roadmaps:lista' %}"{% if request.resolver_match.app_name == 'roadmaps' %} aria-current="page"{% endif %}>
+    <a href="{% url 'roadmaps:explorar_aprendizaje' %}"{% if request.resolver_match.url_name == 'explorar_aprendizaje' %} aria-current="page"{% endif %}>
+      <i class="fa-solid fa-compass" aria-hidden="true"></i><span>Explorar</span>
+    </a>
+    <a href="{% url 'roadmaps:lista' %}"{% if request.resolver_match.app_name == 'roadmaps' and request.resolver_match.url_name != 'explorar_aprendizaje' %} aria-current="page"{% endif %}>
       <i class="fa-solid fa-route" aria-hidden="true"></i><span>ASCENSO</span>
     </a>
     <a href="{% url 'gamification:lost_kingdom' %}"{% if request.resolver_match.app_name == 'gamification' %} aria-current="page"{% endif %}>

@@ -38,6 +38,15 @@ class PanelTests(TestCase):
             self.assertEqual(respuesta.status_code, 200)
             self.assertContains(respuesta, "Panel principal")
 
+    def test_panel_prioriza_la_eleccion_del_camino_de_aprendizaje(self):
+        with override_settings(AUTH_DISABLED=True):
+            respuesta = self.client.get(reverse("core:panel"))
+            self.assertEqual(respuesta.status_code, 200)
+            self.assertContains(respuesta, "Elegir cómo aprender")
+            self.assertContains(
+                respuesta, reverse("roadmaps:explorar_aprendizaje")
+            )
+
     def test_panel_expone_los_doce_temas_y_el_panel_de_ajustes(self):
         """El catálogo completo de temas y el diálogo de ajustes están disponibles."""
         with override_settings(AUTH_DISABLED=True):

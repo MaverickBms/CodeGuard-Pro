@@ -8,6 +8,7 @@ implícita.
 
 from types import SimpleNamespace
 
+from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q
@@ -924,3 +925,60 @@ def registrar_criterio_view(request, numero, criterio_id):
         messages.success(request, f"Criterio registrado: {criterio.titulo}.")
 
     return redirect("roadmaps:detalle", numero=numero)
+
+
+@requiere_acceso
+def explorar_aprendizaje(request):
+    """Punto de entrada libre: ASCENSO, especializaciones y cursos publicados.
+
+    El catálogo puntual solo incluye lecciones con contenido legado publicado
+    y mínimamente completo o con una versión editorial publicada y activa.
+    Los títulos curriculares sin material publicado no se anuncian como cursos.
+    """
+    roadmap = roadmap_activo()
+    termino = (request.GET.get("q") or "").strip()[:100]
+    lecciones = Leccion.objects.none()
+
+    if roadmap is not None:
+        canal = getattr(settings, "CODEGUARD_KNOWLEDGE_CHANNEL", "stable")
+        paquetes_activos = EstadoSincronizacion.objects.filter(
+            channel=canal, active_package__estado="activo"
+        ).values_list("active_package_id", flat=True)
+        lecciones = (
+            Leccion.objects.filter(modulo__etapa__roadmap=roadmap)
+            .filter(
+                Q(
+                    contenido__publicado=True,
+                    contenido__teoria_tecnica__gt="",
+                    contenido__explicacion_sencilla__gt="",
+                )
+                | Q(contenido_activo__version__estado="publicada")
+                | Q(contenidos_paquete__paquete_id__in=paquetes_activos)
+            )
+            .select_related("modulo__etapa", "contenido")
+            .distinct()
+        )
+        if termino:
+            lecciones = lecciones.filter(
+                Q(titulo__icontains=termino)
+                | Q(descripcion__icontains=termino)
+                | Q(modulo__titulo__icontains=termino)
+                | Q(modulo__etapa__titulo__icontains=termino)
+                | Q(contenido__objetivos_aprendizaje__icontains=termino)
+                | Q(contenido__teoria_tecnica__icontains=termino)
+                | Q(contenido__explicacion_sencilla__icontains=termino)
+            )
+        lecciones = lecciones.order_by(
+            "modulo__etapa__numero", "modulo__orden", "orden", "id"
+        )[:100]
+
+    return render(
+        request,
+        "roadmaps/explorar_aprendizaje.html",
+        {
+            "roadmap": roadmap,
+            "lecciones_disponibles": lecciones,
+            "total_resultados": len(lecciones),
+            "busqueda": termino,
+        },
+    )
