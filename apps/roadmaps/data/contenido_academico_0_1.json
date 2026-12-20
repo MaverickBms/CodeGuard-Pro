@@ -181,6 +181,26 @@
           "evidencia": "https://eric.ed.gov/?id=ED315423",
           "nota": "Definición de consenso sobre pensamiento crítico; solo referencia.",
           "localizador": ""
+        },
+        {
+          "publicador": "Richard Zach y Aaron Thomas-Bolduc — Open Logic Project",
+          "titulo": "forall x: Calgary: An Introduction to Formal Logic, capítulo 2.4 «Sound arguments»",
+          "url": "https://forallx.openlogicproject.org/html/Ch2.html",
+          "edicion": "Fall 2025",
+          "licencia": "CC BY 4.0",
+          "evidencia": "https://forallx.openlogicproject.org/html/Ch2.html",
+          "nota": "Referencia para distinguir validez formal y solidez de un argumento; la solidez requiere validez y premisas verdaderas.",
+          "localizador": "Capítulo 2, sección 2.4"
+        },
+        {
+          "publicador": "University of Florida Libraries",
+          "titulo": "Introduction to Library Research: Primary & Secondary Sources",
+          "url": "https://guides.uflib.ufl.edu/libraryresearch/sources",
+          "edicion": "Consulta 2026-12-20",
+          "licencia": "Guía institucional web",
+          "evidencia": "https://guides.uflib.ufl.edu/libraryresearch/sources",
+          "nota": "Guía para distinguir fuentes primarias y secundarias; la clasificación depende del tema y del uso investigativo.",
+          "localizador": "Primary and Secondary Sources"
         }
       ],
       "videos": [
