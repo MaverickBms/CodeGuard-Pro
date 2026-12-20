@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] - feature/learning-paths-specializations
+
+### Added
+- Especificación de experiencia de elección: entrada libre a ASCENSO, especializaciones o aprendizaje puntual; microcopy, flujos de primera visita y retorno, búsqueda y estados editoriales, cambio de ruta, combinación de especializaciones y criterios de aceptación. Documento de diseño; no implica implementación funcional.
+- Documento de diseño de rutas de aprendizaje y especializaciones: modalidades ASCENSO integral, rutas profesionales y cursos independientes; versionado, matrículas, progreso canónico compartido, diagnóstico controlado, reglas de recompensas, criterios de aceptación y plan de implementación. La propuesta no activa rutas ni modifica el currículo o el progreso existente.
+- Matriz preliminar de mapeo de las 33 etapas ASCENSO 3.1 a 12 familias de especialización, con etapas compartidas, secuencias candidatas, brechas curriculares y rutas piloto recomendadas. No activa rutas ni declara contenido disponible.
+- Auditoría estática de progreso, evaluación y recompensas: confirma progreso canónico reutilizable e idempotencia monetaria; documenta reapertura de prerrequisitos, homologación por quiz, fallos de observabilidad y separación entre monedas y experiencia del mundo. No modifica lógica productiva.
+
+
 ## [Unreleased] - feature/academic-experience-linux
 
 ### Added
