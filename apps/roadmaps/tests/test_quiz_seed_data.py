@@ -6,7 +6,11 @@ sola presencia en el repositorio.
 import json
 from pathlib import Path
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
+
+from apps.roadmaps.models import Etapa, Modulo, Roadmap
+from apps.roadmaps.models_evaluacion import Pregunta, Quiz
+from apps.roadmaps.services_carga_evaluaciones import cargar_quizzes
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -53,3 +57,20 @@ class QuizModule01SeedTests(SimpleTestCase):
                 self.assertGreaterEqual(len(options), 4)
                 self.assertEqual(sum(bool(option.get("correcta")) for option in options), 1)
                 self.assertTrue(all(option.get("texto", "").strip() for option in options))
+
+
+class QuizModule01ImportTests(TestCase):
+    def test_default_quiz_load_is_idempotent(self):
+        roadmap = Roadmap.objects.create(nombre="ASCENSO quiz seed", edicion="test")
+        etapa = Etapa.objects.create(roadmap=roadmap, numero=0, titulo="Fundamentos del aprendizaje")
+        Modulo.objects.create(etapa=etapa, numero="0.1", titulo="Métodos de aprendizaje")
+
+        first = cargar_quizzes(ruta=QUIZ_FILE, roadmap=roadmap)
+        second = cargar_quizzes(ruta=QUIZ_FILE, roadmap=roadmap)
+
+        self.assertEqual(first["quizzes"], 1)
+        self.assertEqual(first["preguntas"], 15)
+        self.assertEqual(second["quizzes"], 1)
+        self.assertEqual(second["preguntas"], 15)
+        self.assertEqual(Quiz.objects.filter(modulo__numero="0.1", version=1).count(), 1)
+        self.assertEqual(Pregunta.objects.filter(quiz__modulo__numero="0.1").count(), 15)
