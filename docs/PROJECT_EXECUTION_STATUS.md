@@ -1,3 +1,13 @@
+## Última consulta de CI (2026-12-20, 16:37 UTC)
+
+- **PR #22 / run `50650835726`:** Django (420 tests), Electron IPC y PyInstaller completados en verde. Windows x64 está construyendo el instalador; la aceptación de instalación aún no ha comenzado.
+- **PR #26 / run `50651201158`:** el job Django se detuvo en `pip-audit` al heredar las versiones vulnerables de `main` (Django 5.2.19/Bleach 6.2.0), antes de ejecutar la suite. Electron pasó; empaquetado Linux y Windows seguían en curso. La corrección de dependencias está en PR #24 y también incluida en el head de PR #22.
+- **PR #24 / run `50650500124`:** pip-audit y migraciones pasan; Django falla en 2 pruebas/3 errores de contratos UI ausentes en main; Windows acceptance falla porque no aparece `ui-preferences.json` en esta rama que no incorpora PR #25. El candidato PR #22 ya incluye los cambios de PR #25 y es el lugar de verificación integrada.
+- No se fusiona a `main` hasta que el candidato combinado complete CI, incluido Windows.
+
+
+---
+
 ## Quiz inicial del módulo 0.1 (2026-12-20)
 
 - Se abrió [PR #26](https://github.com/MaverickBms/CodeGuard-Pro/pull/26) desde `content/quiz-modulo-0-1`.
