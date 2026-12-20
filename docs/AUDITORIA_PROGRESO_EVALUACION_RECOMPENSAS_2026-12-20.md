@@ -79,6 +79,8 @@ Tras completar una etapa, el servicio intenta conceder monedas y evaluar logros.
 
 **Corrección propuesta:** sustituir el silencio por `logger.exception`, conservando la regla de que un fallo cosmético no revierta una aprobación académica ya persistida. Añadir una prueba que provoque el fallo y compruebe simultáneamente el log y la permanencia de la aprobación.
 
+**Estado posterior de la auditoría:** esta corrección ya está implementada en la rama separada `fix/academic-reward-observability`; se añadió una prueba de regresión que verifica el log y la persistencia de la aprobación. La prueba todavía no se ha ejecutado localmente ni en CI.
+
 ### H-02 — El cálculo de logros convierte errores de consulta en cero sin registro
 
 **Severidad:** baja-media.  
