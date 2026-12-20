@@ -147,3 +147,16 @@ Se contrastó el authoring JSON con el adaptador editorial, el comando `contenid
 El diseño actual es aceptable como piloto limitado y no publicado si se comunica con precisión: los ejercicios exactos son comprobaciones cerradas de respuesta; los ejercicios abiertos son práctica formativa con comprobación de vocabulario; y los vídeos continúan pendientes. No se recomienda presentar estos ocho ejercicios como evaluación integral de competencias ni habilitar el cierre automático mediante coincidencias textuales.
 
 **Alcance de esta revisión:** inspección estática del código y de los documentos remotos de la rama. No equivale a ejecutar la suite Django ni a verificar el comportamiento en una base de datos real. Las mejoras de validación y las pruebas indicadas siguen pendientes.
+
+
+## 12. Segunda búsqueda de corroboración audiovisual
+
+Se repitió la búsqueda por identificador exacto de YouTube y se abrieron los enlaces disponibles. El resultado permite elevar la corroboración documental de algunos recursos, pero no certificar su contenido completo:
+
+- **Aprendizaje activo:** el identificador `oMPQNOD-2fo` aparece asociado al título «El método de aprendizaje activo» en una referencia bibliográfica de CEAAMER y está incrustado en un recurso educativo sobre aprendizaje activo. Esto corrobora título y pertinencia general, no la calidad ni cobertura completa del vídeo.
+- **Pensamiento crítico:** la página de YouTube accesible devuelve el título «5 consejos para mejorar su pensamiento crítico - Samantha Agoos», coherente con el objetivo general. No se obtuvo transcripción ni reproducción completa.
+- **Método Feynman:** el identificador `inZe9kW5djI` aparece citado en un fascículo de técnicas didácticas de la Universidad Abierta y a Distancia de México con el título «La Técnica de Feynman» y atribución a Sprouts Español.
+- **Resolución de problemas:** el identificador `odXMHOhcmQA` aparece en un recurso de CUAIEED-UNAM como «George Pólya - Estrategias de Resolución de Problemas», con descripción explícita de su relación con el método de Pólya.
+- **Aprendizaje basado en proyectos:** el identificador `yMl2qlc6Fjc` aparece en un documento de la Biblioteca del Congreso Nacional de Chile y en otras referencias educativas bajo el título «Aprendizaje basado en proyectos explicado por Common Craft».
+
+Para los enlaces de repetición espaciada, práctica deliberada y descomposición de problemas no se obtuvo corroboración documental independiente suficiente en esta búsqueda. Los ocho vídeos siguen pendientes de revisión audiovisual directa: no se verificaron íntegramente su secuencia, exactitud, idioma hablado/subtítulos, duración actual ni correspondencia con cada objetivo. No se cambia ningún estado de revisión o disponibilidad.
