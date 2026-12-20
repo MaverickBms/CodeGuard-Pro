@@ -46,6 +46,49 @@ def _etapa_siguiente(usuario, roadmap):
     return None
 
 
+def _continuar_aprendizaje(usuario, roadmap):
+    """Devuelve la siguiente lección pendiente real (o bloqueada si no hay disponible)."""
+    if roadmap is None or usuario is None:
+        return None
+    completadas_etapas = etapas_completadas(usuario, roadmap)
+    completadas_lecciones = set(
+        Progreso.objects.filter(
+            usuario=usuario,
+            etapa__roadmap=roadmap,
+            leccion__isnull=False,
+            estado="completado",
+        ).values_list("leccion_id", flat=True)
+    )
+    etapas = list(
+        roadmap.etapas.order_by("orden", "numero").prefetch_related(
+            "prerrequisitos__etapa_requerida",
+            "modulos__lecciones",
+        )
+    )
+    primera_bloqueada = None
+    for etapa in etapas:
+        if etapa.numero in completadas_etapas:
+            continue
+        bloqueada = etapa.esta_bloqueada_para(completadas_etapas)
+        modulos = sorted(etapa.modulos.all(), key=lambda m: (m.orden, str(m.numero)))
+        for modulo in modulos:
+            lecciones = sorted(modulo.lecciones.all(), key=lambda l: (l.orden, l.id))
+            for leccion in lecciones:
+                if leccion.id in completadas_lecciones:
+                    continue
+                item = {
+                    "etapa": etapa,
+                    "modulo": modulo,
+                    "leccion": leccion,
+                    "bloqueada": bloqueada,
+                }
+                if not bloqueada:
+                    return item
+                if primera_bloqueada is None:
+                    primera_bloqueada = item
+    return primera_bloqueada
+
+
 @requiere_acceso
 def panel(request):
     """Panel principal (dashboard).
@@ -101,6 +144,7 @@ def panel(request):
         proxima_actividad = None
 
     actividad_reciente = _progreso_reciente(usuario, roadmap)
+    continuar = _continuar_aprendizaje(usuario, roadmap) if roadmap_existe else None
 
     registrar_evento(
         "acceso_panel",
@@ -119,6 +163,7 @@ def panel(request):
         "core/panel.html",
         {
             "configuracion": configuracion,
+            "continuar": continuar,
             "modulos": [
                 {
                     "titulo": "Roadmap académico",

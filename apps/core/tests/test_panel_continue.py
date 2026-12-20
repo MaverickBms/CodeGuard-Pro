@@ -1,0 +1,33 @@
+from django.contrib.auth import get_user_model
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from apps.roadmaps.models import Etapa, Leccion, Modulo, Progreso, Roadmap
+
+User = get_user_model()
+
+
+class DashboardContinueTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='dash', password='ClaveSegura123!')
+        self.user.es_propietario_local = True
+        self.user.save(update_fields=['es_propietario_local'])
+        self.roadmap = Roadmap.objects.create(nombre='ASCENSO', edicion='3.1', activo=True)
+        self.etapa = Etapa.objects.create(roadmap=self.roadmap, numero=0, titulo='Fundamentos')
+        self.modulo = Modulo.objects.create(etapa=self.etapa, numero='0.1', titulo='M0', orden=1)
+        self.l1 = Leccion.objects.create(modulo=self.modulo, titulo='L1', orden=1)
+        self.l2 = Leccion.objects.create(modulo=self.modulo, titulo='L2', orden=2)
+
+    @override_settings(AUTH_DISABLED=True)
+    def test_panel_muestra_continuar_leccion(self):
+        resp = self.client.get(reverse('core:panel'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Continuar lección')
+        self.assertContains(resp, self.l1.titulo)
+
+    @override_settings(AUTH_DISABLED=True)
+    def test_panel_salta_leccion_completada(self):
+        Progreso.objects.create(usuario=self.user, etapa=self.etapa, modulo=self.modulo, leccion=self.l1, estado='completado', porcentaje=100)
+        resp = self.client.get(reverse('core:panel'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, self.l2.titulo)

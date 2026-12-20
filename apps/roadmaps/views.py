@@ -559,38 +559,52 @@ def leccion_detalle(request, leccion_id):
             actual and actual.configuraciones_evaluacion.filter(activo=True).exists()
         )
 
-    lecciones_ordenadas = list(
-        Leccion.objects.filter(modulo__etapa__roadmap=roadmap)
-        .select_related("modulo__etapa")
-        .only(
-            "id", "titulo", "orden",
-            "modulo__id", "modulo__numero", "modulo__titulo", "modulo__orden",
-            "modulo__etapa__id", "modulo__etapa__numero", "modulo__etapa__titulo",
-        )
-        .order_by("modulo__etapa__numero", "modulo__orden", "orden", "id")
+    e_num = leccion.modulo.etapa.numero
+    m_ord = leccion.modulo.orden
+    l_ord = leccion.orden
+    base_qs = Leccion.objects.filter(modulo__etapa__roadmap=roadmap).select_related("modulo__etapa")
+    cond_siguiente = (
+        Q(modulo__etapa__numero__gt=e_num)
+        | Q(modulo__etapa__numero=e_num, modulo__orden__gt=m_ord)
+        | Q(modulo__etapa__numero=e_num, modulo__orden=m_ord, orden__gt=l_ord)
+        | Q(modulo__etapa__numero=e_num, modulo__orden=m_ord, orden=l_ord, id__gt=leccion.id)
     )
-    indice_leccion = next((i for i, item in enumerate(lecciones_ordenadas) if item.id == leccion.id), None)
-    leccion_anterior = lecciones_ordenadas[indice_leccion - 1] if indice_leccion is not None and indice_leccion > 0 else None
+    cond_anterior = (
+        Q(modulo__etapa__numero__lt=e_num)
+        | Q(modulo__etapa__numero=e_num, modulo__orden__lt=m_ord)
+        | Q(modulo__etapa__numero=e_num, modulo__orden=m_ord, orden__lt=l_ord)
+        | Q(modulo__etapa__numero=e_num, modulo__orden=m_ord, orden=l_ord, id__lt=leccion.id)
+    )
+    nav_only = ("id", "titulo", "orden", "modulo__numero", "modulo__orden", "modulo__etapa__numero")
     leccion_siguiente = (
-        lecciones_ordenadas[indice_leccion + 1]
-        if indice_leccion is not None and indice_leccion + 1 < len(lecciones_ordenadas)
-        else None
+        base_qs.filter(cond_siguiente)
+        .order_by("modulo__etapa__numero", "modulo__orden", "orden", "id")
+        .only(*nav_only)
+        .first()
+    )
+    leccion_anterior = (
+        base_qs.filter(cond_anterior)
+        .order_by("-modulo__etapa__numero", "-modulo__orden", "-orden", "-id")
+        .only(*nav_only)
+        .first()
     )
     leccion_siguiente_incompleta = None
-    if usuario is not None and indice_leccion is not None:
-        siguientes_ids = [item.id for item in lecciones_ordenadas[indice_leccion + 1:]]
-        if siguientes_ids:
-            completadas_ids = set(
-                Progreso.objects.filter(
-                    usuario=usuario,
-                    leccion_id__in=siguientes_ids,
-                    estado="completado",
-                ).values_list("leccion_id", flat=True)
-            )
-            for item in lecciones_ordenadas[indice_leccion + 1:]:
-                if item.id not in completadas_ids:
-                    leccion_siguiente_incompleta = item
-                    break
+    if usuario is not None:
+        completadas_ids = set(
+            Progreso.objects.filter(
+                usuario=usuario,
+                etapa__roadmap=roadmap,
+                leccion__isnull=False,
+                estado="completado",
+            ).values_list("leccion_id", flat=True)
+        )
+        leccion_siguiente_incompleta = (
+            base_qs.filter(cond_siguiente)
+            .exclude(id__in=completadas_ids)
+            .order_by("modulo__etapa__numero", "modulo__orden", "orden", "id")
+            .only(*nav_only)
+            .first()
+        )
 
     return render(
         request,

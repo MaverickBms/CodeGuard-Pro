@@ -83,9 +83,22 @@
 
       <article class="cg-command-panel cg-command-next-panel">
         <div class="cg-command-panel-heading">
-          <div><span class="cg-command-overline">TU PRÓXIMO PASO</span><h3>Siguiente objetivo</h3></div>
+          <div><span class="cg-command-overline">TU PRÓXIMO PASO</span><h3>Continuar aprendizaje</h3></div>
         </div>
-        {% if proxima_etapa %}
+        {% if continuar and not continuar.bloqueada %}
+          <span class="cg-command-next-index">ETAPA {{ continuar.etapa.numero }} · MÓDULO {{ continuar.modulo.numero }}</span>
+          <h4>{{ continuar.leccion.titulo }}</h4>
+          <p>Retoma tu ruta desde la siguiente lección pendiente. El progreso mostrado corresponde a tus registros reales.</p>
+          <div class="cg-command-actions" style="margin-top:auto;">
+            <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:leccion_detalle' continuar.leccion.id %}">Continuar lección <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="cg-command-text-link" href="{% url 'roadmaps:detalle' continuar.etapa.numero %}">Ver etapa</a>
+          </div>
+        {% elif continuar and continuar.bloqueada %}
+          <span class="cg-command-next-index"><i class="fa-solid fa-lock" aria-hidden="true"></i> BLOQUEADO</span>
+          <h4>{{ continuar.leccion.titulo }}</h4>
+          <p>La siguiente lección pertenece a una etapa bloqueada. Completa los prerrequisitos para habilitarla.</p>
+          <a class="cg-command-button cg-command-button-primary" href="{% url 'roadmaps:detalle' continuar.etapa.numero %}">Ver prerrequisitos</a>
+        {% elif proxima_etapa %}
           <span class="cg-command-next-index">ETAPA {{ proxima_etapa.numero }}</span>
           <h4>{{ proxima_etapa.titulo }}</h4>
           {% if proxima_etapa.objetivo %}<p>{{ proxima_etapa.objetivo|truncatechars:180 }}</p>{% else %}<p>Continúa con la siguiente etapa disponible de tu ruta.</p>{% endif %}
