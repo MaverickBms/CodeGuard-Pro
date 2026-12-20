@@ -232,3 +232,17 @@ class GamificationTransactionConstraintTests(TestCase):
             ).count(),
             1,
         )
+
+
+class AcademicAchievementQueryFailureTests(TestCase):
+    def setUp(self):
+        self.usuario = get_user_model().objects.create_user(
+            username="gamification-query-fail", password="ClaveSegura123!"
+        )
+
+    @patch("django.db.models.query.QuerySet.count", side_effect=__import__("django").db.DatabaseError("fallo simulado"))
+    def test_fallo_al_consultar_progreso_no_se_interpreta_como_cero(self, _mock_count):
+        from django.db import DatabaseError
+
+        with self.assertRaises(DatabaseError):
+            evaluar_logros_academicos(self.usuario)
