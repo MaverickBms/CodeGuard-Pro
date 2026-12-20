@@ -160,3 +160,17 @@ Se repitió la búsqueda por identificador exacto de YouTube y se abrieron los e
 - **Aprendizaje basado en proyectos:** el identificador `yMl2qlc6Fjc` aparece en un documento de la Biblioteca del Congreso Nacional de Chile y en otras referencias educativas bajo el título «Aprendizaje basado en proyectos explicado por Common Craft».
 
 Para los enlaces de repetición espaciada, práctica deliberada y descomposición de problemas no se obtuvo corroboración documental independiente suficiente en esta búsqueda. Los ocho vídeos siguen pendientes de revisión audiovisual directa: no se verificaron íntegramente su secuencia, exactitud, idioma hablado/subtítulos, duración actual ni correspondencia con cada objetivo. No se cambia ningún estado de revisión o disponibilidad.
+
+
+## 13. Endurecimiento del contrato de evaluadores
+
+En la rama se implementó una primera corrección técnica:
+
+- El adaptador editorial ahora valida los tipos admitidos (`respuesta_exacta` y `codigo_contiene`) y rechaza propiedades/configuraciones desconocidas.
+- Los indicadores `permite_completar_leccion`, `sensible_mayusculas` y `normalizar_espacios` requieren booleanos reales; no se aceptan cadenas o enteros como sustitutos.
+- `respuesta_exacta` requiere una respuesta esperada de texto no vacío.
+- `codigo_contiene` requiere una lista no vacía de fragmentos requeridos y valida los fragmentos como texto.
+- El comando de importación repite las comprobaciones críticas antes de sincronizar configuraciones, y deja de convertir valores arbitrarios con `bool(...)`.
+- Se añadieron pruebas de esquema para contratos válidos, tipo desconocido/no textual, claves extra, booleanos inválidos, lista requerida vacía y fragmentos no textuales.
+
+**Pendiente de verificación:** los cambios están en la rama remota, pero esta sesión no dispone de un checkout ejecutable del proyecto. GitHub no reporta workflows ni checks para el HEAD actualizado. Por ello, las pruebas añadidas no se consideran ejecutadas y no se declara CI verde. Antes de ampliar la importación editorial a otros módulos debe ejecutarse la suite Django y revisar cualquier incompatibilidad detectada.
