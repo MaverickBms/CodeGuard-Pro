@@ -183,10 +183,10 @@
           "localizador": ""
         },
         {
-          "publicador": "Richard Zach y Aaron Thomas-Bolduc — Open Logic Project",
-          "titulo": "forall x: Calgary: An Introduction to Formal Logic, capítulo 2.4 «Sound arguments»",
+          "publicador": "P. D. Magnus, Tim Button, Robert Trueman y Richard Zach — Open Logic Project",
+          "titulo": "forall x: Calgary: An Introduction to Formal Logic, edición Fall 2025, capítulo 2.4 «Sound arguments»",
           "url": "https://forallx.openlogicproject.org/html/Ch2.html",
-          "edicion": "Fall 2025",
+          "edicion": "Fall 2025 (revisión 2026-10-22)",
           "licencia": "CC BY 4.0",
           "evidencia": "https://forallx.openlogicproject.org/html/Ch2.html",
           "nota": "Referencia para distinguir validez formal y solidez de un argumento; la solidez requiere validez y premisas verdaderas.",
