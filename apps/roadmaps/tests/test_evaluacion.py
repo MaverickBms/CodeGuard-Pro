@@ -3,6 +3,7 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase, TransactionTestCase
+from unittest.mock import patch
 
 from apps.audit.models import AuditLog
 from apps.roadmaps.models import (
@@ -17,7 +18,11 @@ from apps.roadmaps.models import (
     Prerrequisito,
     Roadmap,
 )
-from apps.roadmaps.services_evaluacion import evaluar_quiz, registrar_cumplimiento_criterio
+from apps.roadmaps.services_evaluacion import (
+    _intentar_completar_etapa,
+    evaluar_quiz,
+    registrar_cumplimiento_criterio,
+)
 
 
 class QuizPreguntaModelTests(TestCase):
@@ -1078,3 +1083,32 @@ class EvaluacionIdempotencyKeyTests(TestCase):
         r2 = evaluar_quiz(self.user, self.quiz, {str(self.p1.id): "mal"}, idempotency_key="k4")
         self.assertNotEqual(r1.id, r2.id)
         self.assertEqual(ResultadoEvaluacion.objects.filter(quiz=self.quiz, usuario=self.user).count(), 2)
+
+
+class RecompensaEtapaObservabilityTests(TestCase):
+    def setUp(self):
+        self.usuario = get_user_model().objects.create_user(
+            username="estudiante-recompensa-log", password="ClaveSegura123!"
+        )
+        roadmap = Roadmap.objects.create(
+            nombre="ASCENSO recompensa observabilidad", edicion="test"
+        )
+        self.etapa = Etapa.objects.create(
+            roadmap=roadmap, numero=0, titulo="Fundamentos"
+        )
+
+    def test_reward_failure_is_logged_without_undoing_stage_completion(self):
+        with patch(
+            "apps.gamification.services.recompensar_evento_academico",
+            side_effect=RuntimeError("fallo simulado de recompensa"),
+        ):
+            with self.assertLogs(
+                "apps.roadmaps.services_evaluacion", level="ERROR"
+            ) as captured:
+                progreso = _intentar_completar_etapa(self.usuario, self.etapa)
+
+        progreso.refresh_from_db()
+        self.assertEqual(progreso.estado, "completado")
+        self.assertTrue(
+            any("fallo simulado de recompensa" in line for line in captured.output)
+        )
