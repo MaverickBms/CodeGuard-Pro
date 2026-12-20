@@ -31,6 +31,7 @@ from .models import (
     Leccion,
     PaqueteConocimientoInstalado,
     Pregunta,
+    Progreso,
     PublicacionPaqueteConocimiento,
     Quiz,
     ResultadoEvaluacion,
@@ -303,6 +304,17 @@ def detalle(request, numero):
             criterio.cumplimiento_actual and criterio.cumplimiento_actual.satisfecho
         )
 
+    siguiente_leccion = None
+    total_lecciones = 0
+    lecciones_completadas = 0
+    for modulo in modulos:
+        for leccion in modulo.lecciones_lista:
+            total_lecciones += 1
+            if leccion.completada:
+                lecciones_completadas += 1
+            elif siguiente_leccion is None:
+                siguiente_leccion = leccion
+
     return render(
         request,
         "roadmaps/detalle.html",
@@ -320,6 +332,9 @@ def detalle(request, numero):
             "desbloquea": etapa.desbloquea.select_related("etapa"),
             "criterios": criterios,
             "examenes_etapa": examenes_etapa,
+            "siguiente_leccion": siguiente_leccion,
+            "total_lecciones": total_lecciones,
+            "lecciones_completadas": lecciones_completadas,
         },
     )
 
@@ -544,6 +559,39 @@ def leccion_detalle(request, leccion_id):
             actual and actual.configuraciones_evaluacion.filter(activo=True).exists()
         )
 
+    lecciones_ordenadas = list(
+        Leccion.objects.filter(modulo__etapa__roadmap=roadmap)
+        .select_related("modulo__etapa")
+        .only(
+            "id", "titulo", "orden",
+            "modulo__id", "modulo__numero", "modulo__titulo", "modulo__orden",
+            "modulo__etapa__id", "modulo__etapa__numero", "modulo__etapa__titulo",
+        )
+        .order_by("modulo__etapa__numero", "modulo__orden", "orden", "id")
+    )
+    indice_leccion = next((i for i, item in enumerate(lecciones_ordenadas) if item.id == leccion.id), None)
+    leccion_anterior = lecciones_ordenadas[indice_leccion - 1] if indice_leccion is not None and indice_leccion > 0 else None
+    leccion_siguiente = (
+        lecciones_ordenadas[indice_leccion + 1]
+        if indice_leccion is not None and indice_leccion + 1 < len(lecciones_ordenadas)
+        else None
+    )
+    leccion_siguiente_incompleta = None
+    if usuario is not None and indice_leccion is not None:
+        siguientes_ids = [item.id for item in lecciones_ordenadas[indice_leccion + 1:]]
+        if siguientes_ids:
+            completadas_ids = set(
+                Progreso.objects.filter(
+                    usuario=usuario,
+                    leccion_id__in=siguientes_ids,
+                    estado="completado",
+                ).values_list("leccion_id", flat=True)
+            )
+            for item in lecciones_ordenadas[indice_leccion + 1:]:
+                if item.id not in completadas_ids:
+                    leccion_siguiente_incompleta = item
+                    break
+
     return render(
         request,
         "roadmaps/leccion.html",
@@ -553,6 +601,9 @@ def leccion_detalle(request, leccion_id):
             "etapa_bloqueada": etapa_bloqueada,
             "modulo": leccion.modulo,
             "leccion": leccion,
+            "leccion_anterior": leccion_anterior,
+            "leccion_siguiente": leccion_siguiente,
+            "leccion_siguiente_incompleta": leccion_siguiente_incompleta,
             "contenido": contenido,
             "contenido_es_borrador": contenido_activo["es_borrador"],
             "estado_editorial": contenido_activo["estado_editorial"],

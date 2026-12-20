@@ -29,7 +29,7 @@
   </header>
 
   <section class="cg-card" aria-label="Cuestionario">
-    <form method="post" class="quiz-form">
+    <form method="post" class="quiz-form" id="quizForm">
       {% csrf_token %}
       {% for pregunta in preguntas %}
         <fieldset class="cg-card" style="margin-bottom:1rem;" id="pregunta-{{ pregunta.id }}">
@@ -61,7 +61,8 @@
 
       {% if preguntas %}
         <div style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap;">
-          <button type="submit" class="btn-theme btn-theme-primary"><i class="fa-solid fa-paper-plane"></i> Enviar respuestas</button>
+          <button type="submit" class="btn-theme btn-theme-primary" id="quizSubmitBtn"><i class="fa-solid fa-paper-plane"></i> Enviar respuestas</button>
+          <span class="muted" id="quizSubmitHint" style="display:none;">Enviando respuestas…</span>
           <a href="{% url 'roadmaps:quiz_historial' quiz.id %}" class="btn-theme btn-theme-ghost">Ver historial</a>
         </div>
       {% endif %}
@@ -83,4 +84,18 @@
     </section>
   {% endif %}
 </div>
+<script>
+  (function () {
+    const form = document.getElementById('quizForm');
+    const btn = document.getElementById('quizSubmitBtn');
+    const hint = document.getElementById('quizSubmitHint');
+    if (!form || !btn) return;
+    form.addEventListener('submit', function () {
+      if (btn.disabled) return false;
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      if (hint) hint.style.display = 'inline';
+    });
+  })();
+</script>
 {% endblock %}

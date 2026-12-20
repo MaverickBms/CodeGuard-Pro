@@ -289,8 +289,17 @@ html[data-theme="light"] .main-content:has(.lesson-page) {
   line-height: 1.6;
 }
 .lesson-tutor-notice i { flex: 0 0 auto; margin-top: 2px; color: var(--cg-info); }
-.lesson-footer-nav { display: flex; justify-content: flex-start; padding: 3px 0 22px; }
-.lesson-footer-nav .btn-theme { min-height: 42px; }
+.lesson-footer-nav { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: center; padding: 3px 0 22px; }
+.lesson-footer-nav-group { display: flex; min-width: 0; }
+.lesson-footer-nav-group-end { justify-content: flex-end; }
+.lesson-footer-nav-meta { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; min-width: 0; }
+.lesson-footer-nav .btn-theme { min-height: 42px; max-width: 100%; }
+.lesson-footer-nav .btn-theme span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) {
+  .lesson-footer-nav { grid-template-columns: 1fr; }
+  .lesson-footer-nav-group-end { justify-content: flex-start; }
+  .lesson-footer-nav-meta { justify-content: flex-start; }
+}
 .lesson-page :focus-visible { outline: 3px solid var(--cg-border-focus); outline-offset: 3px; }
 @media (max-width: 760px) {
   .lesson-hero { align-items: flex-start; }

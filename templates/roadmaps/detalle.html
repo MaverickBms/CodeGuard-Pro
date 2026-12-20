@@ -85,8 +85,26 @@
   <div class="detalle-main">
     <div class="detalle-section-head">
       <h2><i class="fa-solid fa-list-check"></i> Módulos y lecciones</h2>
-      <span class="detalle-count">{{ etapa.total_lecciones }} lecciones en {{ etapa.total_modulos }} módulos</span>
+      <span class="detalle-count">{{ lecciones_completadas }}/{{ total_lecciones }} lecciones completadas · {{ etapa.total_modulos }} módulos</span>
     </div>
+
+    {% if siguiente_leccion %}
+      <div class="glass-card cg-card" style="margin-bottom:1rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap;">
+        <div>
+          <p class="muted" style="margin:0 0 .25rem 0; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em;">Continuar aprendizaje</p>
+          <strong style="display:block;">{{ siguiente_leccion.modulo.numero }}.{{ siguiente_leccion.orden }} · {{ siguiente_leccion.titulo }}</strong>
+          <p class="muted" style="margin:.25rem 0 0 0; font-size:.9rem;">{% if bloqueada %}Etapa bloqueada: puedes consultar la lección, pero las entregas se habilitarán al cumplir prerrequisitos.{% else %}Retoma la ruta desde la siguiente lección pendiente.{% endif %}</p>
+        </div>
+        <a class="btn-theme btn-theme-primary" href="{% url 'roadmaps:leccion_detalle' siguiente_leccion.id %}">
+          <i class="fa-solid fa-play" aria-hidden="true"></i> {% if lecciones_completadas > 0 %}Continuar{% else %}Empezar{% endif %}
+        </a>
+      </div>
+    {% elif total_lecciones > 0 %}
+      <div class="glass-card cg-card" style="margin-bottom:1rem;">
+        <strong><i class="fa-solid fa-circle-check" aria-hidden="true" style="color:var(--cg-color-success, #22c55e);"></i> Lecciones completadas</strong>
+        <p class="muted" style="margin:.25rem 0 0 0;">Has completado todas las lecciones de esta etapa. Revisa los criterios y evaluaciones para cerrar la etapa.</p>
+      </div>
+    {% endif %}
 
     {% for modulo in modulos %}
       <section class="glass-card modulo-card cg-card">
