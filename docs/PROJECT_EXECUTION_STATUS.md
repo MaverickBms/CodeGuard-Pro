@@ -1,3 +1,18 @@
+## Auditoría de cobertura académica (2026-12-20)
+
+**Base:** `main` @ `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e`.
+
+- Inventario: 33 etapas, 212 módulos, 1.946 títulos.
+- El lote `contenido_academico_0_1.json` contiene 8 lecciones, todas coincidentes con títulos del módulo 0.1; cobertura global del inventario: 8/1.946 (0,41 %). Las otras 1.938 no están cubiertas por este lote.
+- Las 8 lecciones tienen 8 ejemplos, 16 ejercicios, 16 fuentes y 8 videos registrados. Esta comprobación estructural no certifica la vigencia de las fuentes ni la calidad pedagógica/audiovisual.
+- `quizzes_ejemplo.json` contiene un único quiz en borrador con dos preguntas placeholder. No se encontró `quizzes.json`, que es el nombre predeterminado usado por `cargar_quizzes.py`.
+- No se infiere el estado de una base de datos instalada: la publicación real requiere consulta de esa DB.
+- Informe completo: `docs/AUDITORIA_COBERTURA_ACADEMICA_1.0.0.md`.
+
+**Decisión:** contenido académico global y evaluaciones publicadas siguen siendo brechas de release. Priorizar quiz real de 0.1, aclarar el archivo por defecto del comando de carga y ampliar contenido por lotes con revisión editorial.
+
+---
+
 ## Revisión técnica detallada del PR #22 (2026-12-20)
 
 **PR:** https://github.com/MaverickBms/CodeGuard-Pro/pull/22  
