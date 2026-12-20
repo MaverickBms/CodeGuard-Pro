@@ -1801,3 +1801,328 @@ class RecursoAudiovisual(models.Model):
             return "Duración no verificada"
         minutos, segundos = divmod(int(self.duracion_segundos), 60)
         return f"{minutos}:{segundos:02d} min"
+
+
+class RutaAprendizaje(models.Model):
+    """Ruta profesional o curso independiente que compone recursos académicos canónicos."""
+
+    TIPOS = [
+        ("especializacion", "Especialización"),
+        ("curso", "Curso independiente"),
+    ]
+    ESTADOS = [
+        ("borrador", "Borrador"),
+        ("planificada", "Planificada"),
+        ("publicada", "Publicada"),
+        ("archivada", "Archivada"),
+    ]
+    NIVELES = [
+        ("inicial", "Inicial"),
+        ("intermedio", "Intermedio"),
+        ("avanzado", "Avanzado"),
+        ("mixto", "Progresivo"),
+    ]
+
+    slug = models.SlugField(max_length=100, unique=True)
+    titulo = models.CharField(max_length=180)
+    resumen = models.CharField(max_length=320)
+    descripcion = models.TextField(blank=True)
+    objetivo = models.TextField()
+    tipo = models.CharField(max_length=20, choices=TIPOS, default="especializacion")
+    estado = models.CharField(max_length=16, choices=ESTADOS, default="planificada")
+    nivel = models.CharField(max_length=16, choices=NIVELES, default="inicial")
+    roadmap = models.ForeignKey(
+        Roadmap,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="rutas_aprendizaje",
+    )
+    version_activa = models.ForeignKey(
+        "VersionRuta",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    creado_en = models.DateTimeField(auto_now_add=True)
+    actualizado_en = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "ruta de aprendizaje"
+        verbose_name_plural = "rutas de aprendizaje"
+        ordering = ["titulo"]
+
+    def clean(self):
+        super().clean()
+        if self.estado == "publicada" and not self.version_activa_id:
+            raise ValidationError(
+                {"version_activa": "Una ruta publicada debe tener una versión activa."}
+            )
+        if self.version_activa_id:
+            version = VersionRuta.objects.filter(pk=self.version_activa_id).first()
+            if version is None or version.ruta_id != self.pk:
+                raise ValidationError(
+                    {"version_activa": "La versión activa debe pertenecer a esta ruta."}
+                )
+            if version.estado != "publicada":
+                raise ValidationError(
+                    {"version_activa": "La versión activa debe estar publicada."}
+                )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        if self.versiones.exists():
+            raise ValidationError(
+                "No se puede eliminar una ruta que tenga versiones; conserva su historial."
+            )
+        return super().delete(*args, **kwargs)
+
+    def __str__(self):
+        return self.titulo
+
+
+class VersionRuta(models.Model):
+    """Composición versionada e inmutable una vez publicada."""
+
+    ESTADOS = [
+        ("borrador", "Borrador"),
+        ("publicada", "Publicada"),
+    ]
+
+    ruta = models.ForeignKey(
+        RutaAprendizaje, on_delete=models.PROTECT, related_name="versiones"
+    )
+    numero = models.PositiveSmallIntegerField()
+    estado = models.CharField(max_length=12, choices=ESTADOS, default="borrador")
+    notas_cambio = models.TextField(blank=True)
+    creada_en = models.DateTimeField(auto_now_add=True)
+    publicada_en = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "versión de ruta"
+        verbose_name_plural = "versiones de ruta"
+        ordering = ["ruta", "-numero"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["ruta", "numero"], name="version_ruta_numero_unico"
+            )
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.estado == "publicada" and not self.publicada_en:
+            raise ValidationError(
+                {"publicada_en": "Una versión publicada necesita fecha de publicación."}
+            )
+
+    def save(self, *args, **kwargs):
+        anterior = type(self).objects.filter(pk=self.pk).first() if self.pk else None
+        if self.estado == "publicada" and (
+            anterior is None or anterior.estado != "publicada"
+        ) and not getattr(self, "_publicacion_validada", False):
+            raise ValidationError(
+                "Las versiones solo se publican mediante publicar_version_ruta()."
+            )
+        if anterior is not None and anterior.estado == "publicada" and (
+            self.ruta_id != anterior.ruta_id
+            or self.numero != anterior.numero
+            or self.notas_cambio != anterior.notas_cambio
+            or self.publicada_en != anterior.publicada_en
+            or self.estado != anterior.estado
+        ):
+            raise ValidationError(
+                "Una versión publicada es inmutable; crea una versión nueva."
+            )
+        self.full_clean()
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        if VersionRuta.objects.filter(pk=self.pk, estado="publicada").exists() or self.inscripciones.exists():
+            raise ValidationError(
+                "No se puede eliminar una versión publicada o con matrículas."
+            )
+        return super().delete(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.ruta.slug} v{self.numero}"
+
+
+class PasoRuta(models.Model):
+    """Referencia ordenada a exactamente un recurso académico existente."""
+
+    version = models.ForeignKey(
+        VersionRuta, on_delete=models.PROTECT, related_name="pasos"
+    )
+    orden = models.PositiveSmallIntegerField()
+    titulo_contextual = models.CharField(max_length=180, blank=True)
+    objetivo = models.TextField(blank=True)
+    obligatorio = models.BooleanField(default=True)
+    etapa = models.ForeignKey(
+        Etapa, on_delete=models.PROTECT, null=True, blank=True, related_name="pasos_ruta"
+    )
+    modulo = models.ForeignKey(
+        Modulo, on_delete=models.PROTECT, null=True, blank=True, related_name="pasos_ruta"
+    )
+    leccion = models.ForeignKey(
+        Leccion, on_delete=models.PROTECT, null=True, blank=True, related_name="pasos_ruta"
+    )
+
+    class Meta:
+        verbose_name = "paso de ruta"
+        verbose_name_plural = "pasos de ruta"
+        ordering = ["orden", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["version", "orden"], name="paso_ruta_orden_unico"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(etapa__isnull=False, modulo__isnull=True, leccion__isnull=True)
+                    | models.Q(etapa__isnull=True, modulo__isnull=False, leccion__isnull=True)
+                    | models.Q(etapa__isnull=True, modulo__isnull=True, leccion__isnull=False)
+                ),
+                name="paso_ruta_exactamente_un_recurso",
+            ),
+            models.UniqueConstraint(
+                fields=["version", "etapa"],
+                condition=models.Q(etapa__isnull=False),
+                name="paso_ruta_etapa_sin_duplicar",
+            ),
+            models.UniqueConstraint(
+                fields=["version", "modulo"],
+                condition=models.Q(modulo__isnull=False),
+                name="paso_ruta_modulo_sin_duplicar",
+            ),
+            models.UniqueConstraint(
+                fields=["version", "leccion"],
+                condition=models.Q(leccion__isnull=False),
+                name="paso_ruta_leccion_sin_duplicar",
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        destinos = [self.etapa_id, self.modulo_id, self.leccion_id]
+        if sum(value is not None for value in destinos) != 1:
+            raise ValidationError(
+                "Cada paso debe referenciar exactamente una etapa, módulo o lección."
+            )
+        if not self.version_id:
+            return
+        ruta = self.version.ruta
+        if ruta.roadmap_id:
+            roadmap_id = None
+            if self.etapa_id:
+                roadmap_id = self.etapa.roadmap_id
+            elif self.modulo_id:
+                roadmap_id = self.modulo.etapa.roadmap_id
+            elif self.leccion_id:
+                roadmap_id = self.leccion.modulo.etapa.roadmap_id
+            if roadmap_id != ruta.roadmap_id:
+                raise ValidationError(
+                    "El recurso del paso debe pertenecer al roadmap asociado a la ruta."
+                )
+
+    def save(self, *args, **kwargs):
+        if self.version_id and VersionRuta.objects.filter(
+            pk=self.version_id, estado="publicada"
+        ).exists():
+            raise ValidationError(
+                "Los pasos de una versión publicada no se pueden modificar; crea una nueva versión."
+            )
+        self.full_clean()
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        if self.version_id and VersionRuta.objects.filter(
+            pk=self.version_id, estado="publicada"
+        ).exists():
+            raise ValidationError(
+                "Los pasos de una versión publicada no se pueden eliminar; crea una nueva versión."
+            )
+        return super().delete(*args, **kwargs)
+
+    def __str__(self):
+        recurso = self.etapa or self.modulo or self.leccion
+        return f"{self.version} · {self.orden}. {recurso}"
+
+
+class InscripcionRuta(models.Model):
+    """Matrícula del usuario en una versión publicada de una ruta."""
+
+    ESTADOS = [
+        ("activa", "Activa"),
+        ("pausada", "Pausada"),
+        ("completada", "Completada"),
+        ("abandonada", "Abandonada"),
+    ]
+
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="inscripciones_rutas",
+    )
+    version = models.ForeignKey(
+        VersionRuta, on_delete=models.PROTECT, related_name="inscripciones"
+    )
+    estado = models.CharField(max_length=12, choices=ESTADOS, default="activa")
+    principal = models.BooleanField(default=False)
+    inscrita_en = models.DateTimeField(auto_now_add=True)
+    actualizada_en = models.DateTimeField(auto_now=True)
+    completada_en = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "inscripción a ruta"
+        verbose_name_plural = "inscripciones a rutas"
+        ordering = ["-principal", "-actualizada_en"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["usuario", "version"], name="inscripcion_usuario_version_unica"
+            ),
+            models.UniqueConstraint(
+                fields=["usuario"],
+                condition=models.Q(principal=True, estado="activa"),
+                name="inscripcion_una_ruta_principal_activa",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(principal=False) | models.Q(estado="activa"),
+                name="inscripcion_principal_debe_estar_activa",
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.version_id and not VersionRuta.objects.filter(
+            pk=self.version_id, estado="publicada"
+        ).exists():
+            raise ValidationError(
+                {"version": "Solo se puede matricular en una versión publicada."}
+            )
+        if self.principal and self.estado != "activa":
+            raise ValidationError(
+                {"principal": "Solo una inscripción activa puede ser la ruta principal."}
+            )
+        if self.estado == "completada" and not self.completada_en:
+            raise ValidationError(
+                {"completada_en": "Una matrícula completada necesita fecha de finalización."}
+            )
+        if self.estado != "completada" and self.completada_en:
+            raise ValidationError(
+                {"completada_en": "Solo una matrícula completada puede tener fecha de finalización."}
+            )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError(
+            "Las matrículas forman parte del historial académico y no se pueden eliminar."
+        )
+
+    def __str__(self):
+        return f"{self.usuario} · {self.version} ({self.estado})"

@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased] - feature/learning-path-enrollments
+
+### Added
+- Primera base de dominio para especializaciones y cursos independientes: catálogo de rutas, versiones, pasos que referencian recursos canónicos ASCENSO y matrículas por usuario/versión.
+- Restricciones para evitar pasos duplicados, referencias múltiples en un paso y más de una ruta principal activa por usuario.
+- Puerta editorial de publicación: cada lección incluida debe tener contenido legado completo publicado, versión editorial publicada o pertenecer a un paquete offline activo. Se rechazan pasos que solapen etapas, módulos y lecciones ya incluidas. Las rutas archivadas no se pueden publicar y cada ruta necesita al menos un paso obligatorio.
+- Servicios transaccionales para publicar versiones, matricular/reactivar, pausar, cambiar la ruta principal y calcular el avance a partir de `Progreso` sin duplicarlo ni conceder recompensas.
+- Administración Django con publicación mediante el servicio de validación editorial y pruebas de integridad, versionado, matrículas y progreso compartido.
+- Explorador conectado al catálogo publicado, página de detalle de ruta, matrícula idempotente, pausa/reactivación y cambio de ruta principal. Las acciones se limitan al propietario de la matrícula y conservan versiones históricas.
+- El cierre de matrícula permanece reservado: no se marca una ruta como completada hasta resolver la política de reapertura de prerrequisitos (H-03), evitando estados históricos contradictorios.
+
+### Safety
+- Los pasos y metadatos de una versión publicada quedan protegidos contra edición/eliminación ordinaria; los cambios curriculares requieren una nueva versión. La administración no permite borrar rutas/versiones ni matrículas para conservar el historial.
+- No se cargan ni publican rutas de ejemplo. No se habilita todavía la inscripción desde la interfaz.
+- Migración y pruebas añadidas; ejecución pendiente en entorno Django con dependencias.
+
+
 ## [Unreleased] - fix/academic-logros-observability
 
 ### Fixed

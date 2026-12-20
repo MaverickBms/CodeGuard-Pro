@@ -1,9 +1,24 @@
 # Diseño funcional y técnico: rutas de aprendizaje y especializaciones
 
-**Estado:** propuesta de producto y arquitectura (no implementada).  
-**Rama de trabajo:** `feature/learning-paths-specializations`.  
+**Estado:** arquitectura propuesta con primera base de dominio implementada; las rutas aún no están publicadas ni disponibles para matrícula desde la interfaz.  
+**Ramas de trabajo:** diseño inicial en `feature/learning-paths-specializations`; primera implementación en `feature/learning-path-enrollments`.  
 **Fecha:** 2026-12-20.  
 **Alcance:** definir una capa de rutas flexibles sobre el currículo ASCENSO, sin reemplazarlo ni alterar su fuente oficial.
+
+## Estado de implementación al 20-12-2026
+
+La primera base de dominio está implementada en la rama `feature/learning-path-enrollments`:
+
+- `RutaAprendizaje`: catálogo de especializaciones y cursos independientes, con estado editorial y versión activa.
+- `VersionRuta`: versiones identificables de una ruta; una versión publicada no se puede reescribir desde el modelo.
+- `PasoRuta`: referencia a exactamente una etapa, módulo o lección canónica, con orden, obligatoriedad y restricciones contra duplicados.
+- `InscripcionRuta`: matrícula por usuario y versión, con estados activa/pausada/completada/abandonada y restricción de una sola ruta principal activa.
+- `apps.roadmaps.learning_paths`: publicación transaccional, matrícula idempotente, cambio de ruta principal, pausa/reactivación y cálculo derivado del progreso.
+- Administración Django con acción explícita de publicación validada y pruebas de dominio añadidas.
+- El explorador muestra rutas publicadas desde la base de datos. Cada ruta publicada tiene página de detalle, matrícula, pausa/reactivación y selección de ruta principal; las matrículas existentes conservan su versión al publicarse una nueva.
+- La publicación exige al menos un paso obligatorio y valida que cada lección incluida (directamente o dentro de una etapa/módulo) tenga contenido legado completo y publicado, versión editorial publicada o pertenezca a un paquete offline activo. No se publican contenedores con lecciones vacías ni pasos que se solapen.
+
+**Límites actuales:** no hay rutas cargadas/publicadas de forma predeterminada, importador de currículo ni diagnóstico. La interfaz de detalle e inscripción funciona cuando el catálogo editorial contiene una ruta publicada. Las pruebas se añadieron pero todavía no se han ejecutado. El cálculo de ruta solo lee `Progreso`; no crea progreso ni concede recompensas. El cierre automático de matrículas se mantiene pendiente hasta definir la política de reapertura de prerrequisitos (hallazgo H-03 de la auditoría), para no declarar completada una ruta que después pudiera quedar inconsistente. La puerta inicial comprueba disponibilidad, no certifica por sí sola la calidad pedagógica completa: reutiliza los estados de publicación del catálogo, exige contenido publicado para cada lección y rechaza pasos solapados. La revisión integral de ejercicios, evaluaciones, accesibilidad y calidad didáctica sigue siendo una responsabilidad editorial adicional.
 
 ## 1. Resumen ejecutivo
 
@@ -225,20 +240,20 @@ En la primera versión, limitar el diagnóstico a cuestionarios objetivos y ejer
 
 ### Fase B — Modelo y administración
 
-1. Crear entidades de ruta, versión, paso y matrícula.
-2. Crear restricciones de integridad y validadores de ciclos.
-3. Incorporar administración editorial con estados borrador/revisión/aprobada/publicada.
-4. Crear importador declarativo e idempotente de rutas.
-5. Añadir pruebas de aislamiento por usuario, integridad, versionado y preservación del progreso.
+1. **Implementado parcialmente:** entidades de ruta, versión, paso y matrícula.
+2. **Implementado parcialmente:** restricciones de unicidad, exactamente un recurso por paso, una ruta principal activa y validación de pertenencia al roadmap. Los ciclos y prerrequisitos entre pasos aún no están modelados.
+3. **Implementado parcialmente:** administración básica y estados borrador/planificada/publicada/archivada. Falta flujo editorial formal de revisión/aprobación y permisos específicos.
+4. Pendiente: importador declarativo e idempotente de rutas.
+5. **Pruebas añadidas, ejecución pendiente:** integridad, versionado, matrículas y lectura del progreso canónico. Faltan pruebas de aislamiento/permisos y concurrencia real.
 
 ### Fase C — Experiencia de usuario
 
-1. Selector de modalidad.
-2. Catálogo y detalle de especializaciones.
-3. Inscripción, pausa y cambio de ruta principal.
-4. Panel de ruta y pasos.
-5. Cursos independientes y rutas relacionadas.
-6. Accesibilidad, responsive y modo sin datos.
+1. **Implementado en PR #28:** selector de modalidad y entrada al catálogo.
+2. **Implementado parcialmente en PR #30:** el explorador muestra rutas publicadas y existe detalle de ruta.
+3. **Implementado en PR #30:** matrícula, pausa/reactivación y cambio de ruta principal, con control de propietario.
+4. **Implementado parcialmente en PR #30:** detalle con pasos y porcentaje derivado; falta una vista de progreso más rica y navegación contextual.
+5. **Base implementada:** el modelo distingue especializaciones y cursos independientes; faltan datos editoriales y relaciones de rutas.
+6. **Parcial:** estilos responsive y formularios con CSRF; falta auditoría completa de accesibilidad y pruebas de funcionamiento offline.
 
 ### Fase D — Diagnóstico y progreso
 
@@ -293,4 +308,4 @@ La siguiente entrega debe ser la **matriz de mapeo curricular ASCENSO → especi
 
 ---
 
-**Nota de estado:** este documento define una propuesta. No implica que existan ya modelos, pantallas, rutas activas, diagnósticos o recomendaciones implementadas.
+**Nota de estado:** la propuesta ya tiene modelos y servicios iniciales en una rama de trabajo, pero no implica que existan rutas curriculares publicadas, matrículas accesibles desde la interfaz, diagnósticos o recomendaciones implementadas.

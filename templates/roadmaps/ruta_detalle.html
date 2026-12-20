@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ ruta.titulo }} — CodeGuard Pro{% endblock %}
+{% block page_title %}{{ ruta.titulo }}{% endblock %}
+{% block page_subtitle %}{{ ruta.resumen }}{% endblock %}
+{% block content %}
+<div class="cg-learning-hub cg-route-detail">
+  <section class="cg-learning-intro" aria-labelledby="route-title">
+    <div class="cg-learning-intro-copy">
+      <span class="cg-learning-eyebrow">{% if ruta.tipo == "curso" %}CURSO INDEPENDIENTE{% else %}ESPECIALIZACIÓN PROFESIONAL{% endif %} · {{ ruta.get_nivel_display }}</span>
+      <h1 id="route-title">{{ ruta.titulo }}</h1>
+      <p>{{ ruta.descripcion|default:ruta.resumen }}</p>
+    </div>
+  </section>
+
+  <section class="cg-route-overview">
+    <div>
+      <span class="cg-learning-eyebrow">OBJETIVO FORMATIVO</span>
+      <p>{{ ruta.objetivo }}</p>
+      <span class="cg-route-version">Versión {{ version.numero }} · {{ pasos|length }} pasos</span>
+    </div>
+    <div class="cg-route-enrollment">
+      {% if inscripcion and inscripcion.estado == "activa" %}
+        <span class="cg-learning-status">Matrícula activa{% if inscripcion.principal %} · Ruta principal{% endif %}</span>
+        {% if progreso_ruta %}
+          <div class="cg-route-progress" role="group" aria-label="Progreso de la ruta">
+            <div class="cg-route-progress-heading"><strong>{{ progreso_ruta.porcentaje }}%</strong><span>{{ progreso_ruta.pasos_completados }} de {{ progreso_ruta.total_pasos_obligatorios }} pasos obligatorios</span></div>
+            <div class="cg-route-progress-track" role="progressbar" aria-valuenow="{{ progreso_ruta.porcentaje }}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de la ruta"><span style="width:{{ progreso_ruta.porcentaje }}%"></span></div>
+          </div>
+        {% endif %}
+        <form method="post" action="{% url 'roadmaps:pausar_ruta' ruta.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="inscripcion_id" value="{{ inscripcion.id }}">
+          <button class="cg-route-secondary-action" type="submit">Pausar ruta</button>
+        </form>
+        {% if not inscripcion.principal %}
+          <form method="post" action="{% url 'roadmaps:hacer_ruta_principal' ruta.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="inscripcion_id" value="{{ inscripcion.id }}">
+            <button class="cg-route-secondary-action" type="submit">Establecer como ruta principal</button>
+          </form>
+        {% endif %}
+      {% elif inscripcion and inscripcion.estado == "pausada" %}
+        <span class="cg-learning-status">Matrícula pausada</span>
+        <p>Tu avance se conserva. Puedes reanudar esta versión de la ruta.</p>
+        <form method="post" action="{% url 'roadmaps:inscribirse_ruta' ruta.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="principal" value="1">
+          <button class="cg-route-primary-action" type="submit">Reanudar ruta</button>
+        </form>
+      {% elif inscripcion and inscripcion.estado == "completada" %}
+        <span class="cg-learning-status">Ruta completada</span>
+        <p>Esta matrícula corresponde a la versión {{ inscripcion.version.numero }}.</p>
+      {% elif inscripcion and inscripcion.estado == "abandonada" %}
+        <span class="cg-learning-status">Matrícula cerrada</span>
+        <p>Esta matrícula ya fue cerrada. Consulta las rutas disponibles para continuar.</p>
+      {% elif puede_matricular %}
+        <p>Inscríbete para organizar tu avance y conservar tu progreso en esta ruta.</p>
+        <form method="post" action="{% url 'roadmaps:inscribirse_ruta' ruta.slug %}">
+          {% csrf_token %}
+          <input type="hidden" name="principal" value="1">
+          <button class="cg-route-primary-action" type="submit">Comenzar esta ruta</button>
+        </form>
+      {% else %}
+        <span class="cg-learning-status">Perfil local no disponible</span>
+        <p>No se encontró un perfil de estudiante para guardar la matrícula.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if version_desactualizada %}
+    <p class="cg-route-version-note">Esta matrícula conserva una versión anterior del currículo. Tu avance no se ha trasladado ni reiniciado automáticamente.</p>
+  {% endif %}
+
+  <p class="cg-route-prereq-note">Los prerrequisitos oficiales de ASCENSO siguen aplicándose. Incluir un recurso en esta ruta no desbloquea etapas ni sustituye sus evaluaciones.</p>
+
+  <section class="cg-learning-catalog" aria-labelledby="route-steps-title">
+    <div class="cg-learning-section-heading">
+      <div><span class="cg-learning-eyebrow">PLAN DE APRENDIZAJE</span><h2 id="route-steps-title">Contenido de la ruta</h2><p>Los recursos compartidos conservan un único progreso académico.</p></div>
+    </div>
+    <ol class="cg-route-steps">
+      {% for paso in pasos %}
+        <li>
+          <span class="cg-route-step-number">{{ forloop.counter }}</span>
+          <div class="cg-route-step-copy">
+            {% if paso.titulo_contextual %}<h3>{{ paso.titulo_contextual }}</h3>{% endif %}
+            {% if paso.leccion %}
+              <a href="{% url 'roadmaps:leccion_detalle' paso.leccion.id %}">{{ paso.leccion.titulo }}</a>
+              <span>Lección · Etapa {{ paso.leccion.modulo.etapa.numero }} · Módulo {{ paso.leccion.modulo.numero }}</span>
+            {% elif paso.modulo %}
+              <a href="{% url 'roadmaps:detalle' paso.modulo.etapa.numero %}">{{ paso.modulo.numero }} · {{ paso.modulo.titulo }}</a>
+              <span>Módulo · Etapa {{ paso.modulo.etapa.numero }}</span>
+            {% else %}
+              <a href="{% url 'roadmaps:detalle' paso.etapa.numero %}">Etapa {{ paso.etapa.numero }} · {{ paso.etapa.titulo }}</a>
+              <span>Etapa ASCENSO</span>
+            {% endif %}
+            {% if paso.objetivo %}<p>{{ paso.objetivo }}</p>{% endif %}
+          </div>
+          {% if paso.obligatorio %}<span class="cg-route-required">Obligatorio</span>{% else %}<span class="cg-route-optional">Complementario</span>{% endif %}
+        </li>
+      {% empty %}
+        <li class="cg-route-empty">Esta ruta todavía no tiene pasos publicados.</li>
+      {% endfor %}
+    </ol>
+  </section>
+  <a class="cg-learning-action" href="{% url 'roadmaps:explorar_aprendizaje' %}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a explorar aprendizaje</a>
+</div>
+{% endblock %}
