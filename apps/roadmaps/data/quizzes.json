@@ -80,7 +80,7 @@
           "enunciado": "Un argumento tiene premisas verdaderas y la conclusión se sigue necesariamente de ellas. ¿Qué se puede afirmar?",
           "objetivo": "Evaluar el concepto de pensamiento crítico.",
           "contenido": "Lección: Pensamiento crítico. Validez es la relación lógica entre premisas y conclusión; no garantiza por sí sola la verdad de las premisas.",
-          "fuente": "Facione (1990), https://eric.ed.gov/?id=ED315423",
+          "fuente": "Zach, R. y Thomas-Bolduc, A. (2023), forall x: Calgary, cap. 2.4 «Sound arguments». https://forallx.openlogicproject.org/html/Ch2.html",
           "datos_respuesta": {
             "opciones": [
               {
@@ -109,7 +109,7 @@
           "enunciado": "¿Cuál es una fuente primaria para evaluar una afirmación sobre un experimento?",
           "objetivo": "Evaluar el concepto de pensamiento crítico.",
           "contenido": "Lección: Pensamiento crítico. Una fuente primaria presenta el documento o dato original; una secundaria interpreta o sintetiza otras fuentes.",
-          "fuente": "Facione (1990), https://eric.ed.gov/?id=ED315423",
+          "fuente": "University of Florida Libraries, Introduction to Library Research: Primary & Secondary Sources. https://guides.uflib.ufl.edu/libraryresearch/sources (la clasificación depende del contexto de investigación).",
           "datos_respuesta": {
             "opciones": [
               {
@@ -167,7 +167,7 @@
           "enunciado": "¿Qué condición debe cumplir una analogía usada para explicar un concepto técnico?",
           "objetivo": "Evaluar el concepto de método feynman.",
           "contenido": "Lección: Método Feynman. La analogía facilita la intuición, pero debe declarar sus límites.",
-          "fuente": "Chi et al. (1989), https://doi.org/10.1207/s15516709cog1302_1",
+          "fuente": "Stanford Encyclopedia of Philosophy, «Analogy and Analogical Reasoning» (2019). https://plato.stanford.edu/entries/reasoning-analogy/",
           "datos_respuesta": {
             "opciones": [
               {
@@ -370,7 +370,7 @@
           "enunciado": "Al dividir un sistema en subproblemas, ¿qué define una interfaz?",
           "objetivo": "Evaluar el concepto de descomposición de problemas complejos.",
           "contenido": "Lección: Descomposición de problemas complejos. Una interfaz es el contrato entre partes: entradas, salidas, errores y garantías.",
-          "fuente": "Wing (2006), https://doi.org/10.1145/1118178.1118215",
+          "fuente": "Centers for Medicare & Medicaid Services, Technical Reference Architecture: Application Development — service interfaces and contracts. https://security.cms.gov/technical-reference-architecture/application-development",
           "datos_respuesta": {
             "opciones": [
               {
@@ -399,7 +399,7 @@
           "enunciado": "¿Qué riesgo aparece cuando un problema se divide en demasiadas partes pequeñas sin una necesidad clara?",
           "objetivo": "Reconocer los costes de la sobre-descomposición.",
           "contenido": "Lección: Descomposición de problemas complejos. La sobre-descomposición crea demasiados fragmentos y aumenta la complejidad de coordinación e integración.",
-          "fuente": "Wing (2006), Computational Thinking, https://doi.org/10.1145/1118178.1118215",
+          "fuente": "NASA Software Engineering Handbook, §3.2.3 «Interface Requirements». https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695669/5.09%2B-%2BSRS%2B-%2BSoftware%2BRequirements%2BSpecification",
           "datos_respuesta": {
             "opciones": [
               {
