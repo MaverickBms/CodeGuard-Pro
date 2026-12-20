@@ -17,6 +17,15 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
+trap {
+    Write-Host '=== DIAGNÓSTICO: logs de aceptación ==='
+    Get-ChildItem "$env:TEMP\cg-win-*.log" -ErrorAction SilentlyContinue | ForEach-Object {
+        Write-Host "--- $($_.Name) ---"
+        Get-Content $_.FullName -Tail 120 -ErrorAction SilentlyContinue
+    }
+    throw $_
+}
+
 function Assert-True([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw $Message }
 }
@@ -73,11 +82,15 @@ function Start-App([string]$Executable, [string]$DataDir, [int]$Port, [string]$L
     $env:CODEGUARD_DATA_DIR = $DataDir
     $stdout = Join-Path $env:TEMP "$LogPrefix-out.log"
     $stderr = Join-Path $env:TEMP "$LogPrefix-err.log"
+    # Pasar CODEGUARD_DATA_DIR explícitamente: en Windows el proceso Electron
+    # debe usar el mismo directorio que la aserción de aceptación. La herencia
+    # implícita de entorno no es suficiente garantía en todos los contextos.
     $process = Start-Process -FilePath $Executable `
         -ArgumentList "--remote-debugging-port=$Port" `
         -WorkingDirectory $WorkingDirectory `
         -RedirectStandardOutput $stdout `
         -RedirectStandardError $stderr `
+        -Environment @{ CODEGUARD_DATA_DIR = $DataDir } `
         -PassThru
     return $process
 }
@@ -104,7 +117,11 @@ function Wait-AppClosed([int]$ProcessId, [string]$Context) {
 
 function Assert-Preference([string]$DataDir, [string]$Expected) {
     $file = Join-Path $DataDir 'ui-preferences.json'
-    Assert-True (Test-Path $file) 'No se creó ui-preferences.json.'
+    if (-not (Test-Path $file)) {
+        $contents = @(Get-ChildItem -Path $DataDir -Force -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
+        $listing = if ($contents.Count -gt 0) { $contents -join ', ' } else { '(vacío)' }
+        throw "No se creó ui-preferences.json en '$DataDir'. Contenido: $listing"
+    }
     $preference = Get-Content $file -Raw | ConvertFrom-Json
     Assert-True ($preference.theme -eq $Expected) "Tema persistido inesperado: $($preference.theme)"
 }

@@ -108,13 +108,16 @@ async function main() {
 
   if (mode === 'set') {
     if (!THEMES.includes(expectedTheme)) throw new Error('Tema de prueba inválido.');
-    await evaluate(`(async () => {
+    const setResult = await evaluate(`(async () => {
       if (!window.codeguardAPI || typeof window.codeguardAPI.setTheme !== 'function') {
         throw new Error('API de tema de Electron no disponible.');
       }
-      await window.codeguardAPI.setTheme(${JSON.stringify(expectedTheme)});
+      return await window.codeguardAPI.setTheme(${JSON.stringify(expectedTheme)});
     })()`);
-    await new Promise(resolve => setTimeout(resolve, 1200));
+    if (setResult.result.value !== true) {
+      throw new Error(`setTheme devolvió ${JSON.stringify(setResult.result.value)}; se esperaba true.`);
+    }
+    await new Promise(resolve => setTimeout(resolve, 500));
     const persisted = await evaluate(`(async () => {
       if (window.codeguardAPI && typeof window.codeguardAPI.getTheme === 'function') {
         return await window.codeguardAPI.getTheme();
