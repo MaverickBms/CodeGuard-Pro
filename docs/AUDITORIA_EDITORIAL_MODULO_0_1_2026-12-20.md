@@ -97,3 +97,19 @@ En commits posteriores al informe inicial:
 ## 7. Verificación pendiente de esta actualización
 
 Los cambios de contenido se confirmaron en la rama remota, pero al momento de redactar esta sección GitHub no reportaba ejecuciones de workflow ni checks de estado asociados al commit `241c351`. Por tanto, estas modificaciones están publicadas en la rama, pero aún no se consideran validadas por CI.
+
+## 8. Ajustes de precisión en el texto de las lecciones
+
+- En «Aprendizaje activo», se moderó la afirmación sobre recuperar respuestas erróneas: ahora indica que, sin corrección, el error puede mantenerse o reforzarse, y enfatiza la comprobación y retroalimentación.
+- En «Método Feynman», se aclara que los cuatro pasos son una rutina didáctica usada en este curso, no un protocolo estandarizado validado como paquete por el estudio de Chi et al. (1989). Se añadieron referencias específicas para el razonamiento analógico y su aplicación didáctica.
+- En «Descomposición de problemas complejos», se añadieron referencias institucionales de CMS y NASA para respaldar la explicación de contratos, interfaces, entradas/salidas, errores e integración.
+
+## 9. Corroboración externa de algunos vídeos
+
+La búsqueda documental encontró referencias independientes que corroboran la correspondencia temática de:
+- «La Técnica de Feynman» (Sprouts Español): aparece citado con el mismo identificador de YouTube en un recurso de la Universidad Abierta y a Distancia de México.
+- «George Polya — Estrategias de Resolución de Problemas»: aparece identificado con ese título, autor y enlace en un recurso educativo de la UNAM.
+- «Aprendizaje basado en proyectos explicado por Common Craft»: aparece identificado con el mismo enlace en un documento educativo de la Biblioteca del Congreso Nacional de Chile.
+
+Estas referencias secundarias ayudan a corroborar identidad y pertinencia general, pero **no sustituyen la revisión directa del vídeo completo**. Los ocho recursos permanecen pendientes de revisión pedagógica audiovisual antes de publicarse.
+
