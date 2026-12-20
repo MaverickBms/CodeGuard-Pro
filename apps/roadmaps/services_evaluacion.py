@@ -518,7 +518,13 @@ def _intentar_completar_etapa(usuario, etapa, *, evaluacion_aprobada: bool = Fal
             )
             evaluar_logros_academicos(usuario)
         except Exception:
-            pass
+            # La aprobación académica ya quedó persistida; un fallo de recompensa
+            # no debe revertirla, pero tampoco puede quedar oculto.
+            logger.exception(
+                "Falló la recompensa o evaluación de logros de la etapa %s para el usuario %s",
+                etapa.pk,
+                usuario.pk,
+            )
     return progreso
 
 
