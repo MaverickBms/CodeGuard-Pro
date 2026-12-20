@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] - feature/learning-paths-specializations
+
+### Added
+- Documento de diseño de rutas de aprendizaje y especializaciones: modalidades ASCENSO integral, rutas profesionales y cursos independientes; versionado, matrículas, progreso canónico compartido, diagnóstico controlado, reglas de recompensas, criterios de aceptación y plan de implementación. La propuesta no activa rutas ni modifica el currículo o el progreso existente.
+
+
 ## [Unreleased] - feature/academic-experience-linux
 
 ### Added
