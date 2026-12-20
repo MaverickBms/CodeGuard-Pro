@@ -969,6 +969,7 @@ def explorar_aprendizaje(request):
                 | Q(contenido__teoria_tecnica__icontains=termino)
                 | Q(contenido__explicacion_sencilla__icontains=termino)
                 | Q(contenido_activo__version__snapshot__icontains=termino)
+                | Q(contenidos_paquete__documento__icontains=termino)
             )
         lecciones = lecciones.order_by(
             "modulo__etapa__numero", "modulo__orden", "orden", "id"
