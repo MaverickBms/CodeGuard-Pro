@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
+from django.db import DatabaseError
 from unittest.mock import patch
 from datetime import date
 
@@ -240,9 +241,7 @@ class AcademicAchievementQueryFailureTests(TestCase):
             username="gamification-query-fail", password="ClaveSegura123!"
         )
 
-    @patch("django.db.models.query.QuerySet.count", side_effect=__import__("django").db.DatabaseError("fallo simulado"))
+    @patch("django.db.models.query.QuerySet.count", side_effect=DatabaseError("fallo simulado"))
     def test_fallo_al_consultar_progreso_no_se_interpreta_como_cero(self, _mock_count):
-        from django.db import DatabaseError
-
         with self.assertRaises(DatabaseError):
             evaluar_logros_academicos(self.usuario)
