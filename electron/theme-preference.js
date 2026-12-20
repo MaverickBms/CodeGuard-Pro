@@ -6,6 +6,17 @@ const path = require('path');
 const FILE_NAME = 'ui-preferences.json';
 
 /**
+ * Resuelve el directorio de datos de la aplicación. La variable de entorno
+ * CODEGUARD_DATA_DIR tiene prioridad para permitir que pruebas y empaquetado
+ * usen un directorio controlado (por ejemplo, la aceptación Windows en CI).
+ */
+function resolveDataDir({ envDataDir, isPackaged, userDataDir, projectDataDir }) {
+  const explicit = typeof envDataDir === 'string' ? envDataDir.trim() : '';
+  if (explicit) return explicit;
+  return isPackaged ? userDataDir : projectDataDir;
+}
+
+/**
  * Lee el tema persistido en el perfil. Un archivo ausente, ilegible o con un
  * valor no permitido se degrada al tema claro sin bloquear el arranque.
  */
@@ -49,4 +60,4 @@ function writeTheme(filePath, theme, allowedThemes) {
   return theme;
 }
 
-module.exports = { FILE_NAME, readTheme, writeTheme };
+module.exports = { FILE_NAME, readTheme, writeTheme, resolveDataDir };

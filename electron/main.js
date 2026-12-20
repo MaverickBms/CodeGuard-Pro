@@ -17,7 +17,7 @@ const { performance } = require('perf_hooks');
 const { isTrustedIpcSender } = require('./ipc-security');
 const { getChildStartupFailure } = require('./process-health');
 const { resolveBackupPath } = require('./restore-backup');
-const { FILE_NAME: THEME_FILE, readTheme, writeTheme } = require('./theme-preference');
+const { FILE_NAME: THEME_FILE, readTheme, writeTheme, resolveDataDir } = require('./theme-preference');
 const { isAllowedExternalUrl } = require('./external-links');
 const {
   parseBootEvent,
@@ -128,10 +128,12 @@ function projectRoot() {
 }
 
 function dataDir() {
-  const dir = process.env.CODEGUARD_DATA_DIR
-    || (app.isPackaged
-      ? app.getPath('userData')
-      : path.join(projectRoot(), 'data'));
+  const dir = resolveDataDir({
+    envDataDir: process.env.CODEGUARD_DATA_DIR,
+    isPackaged: app.isPackaged,
+    userDataDir: app.getPath('userData'),
+    projectDataDir: path.join(projectRoot(), 'data'),
+  });
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -1332,6 +1334,10 @@ if (!gotLock) {
     if (process.platform === 'win32') {
       app.setAppUserModelId('com.codeguard.pro');
     }
+    const dataDirSource = process.env.CODEGUARD_DATA_DIR
+      ? 'env:CODEGUARD_DATA_DIR'
+      : (app.isPackaged ? 'app.getPath(userData)' : 'project:data');
+    console.log(`[Config] data_dir_source=${dataDirSource}`);
 
     createSplashWindow();
 
