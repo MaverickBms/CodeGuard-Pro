@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] - fix/academic-reward-observability
+
+### Fixed
+- La aprobación de etapa conserva su independencia de las recompensas, pero los fallos al acreditar monedas o evaluar logros ahora quedan registrados con contexto en lugar de descartarse silenciosamente.
+
+### Tests
+- Añadida regresión para verificar que un fallo simulado de recompensa queda en logs y no revierte la aprobación académica. La prueba está escrita, pendiente de ejecución local/CI.
+
+
 ## [Unreleased] - feature/academic-experience-linux
 
 ### Added
