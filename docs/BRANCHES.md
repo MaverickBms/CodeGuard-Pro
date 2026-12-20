@@ -1,28 +1,45 @@
 # Política de ramas — CodeGuard Pro
 
-## Ramas principales
+**Última revisión del inventario remoto:** 2026-12-20  
+**Repositorio:** https://github.com/MaverickBms/CodeGuard-Pro
 
-| Rama | Propósito | Contenido esperado |
-|---|---|---|
-| `main` | Aplicación / proyecto | Código fuente de la app (Electron + Django), scripts, tests, configuración de build. |
-| `documentation` | Documentación | Documentación técnica, auditorías, matrices, guías, informes y decisiones. |
-| `release/1.0.0-final` | Estabilización 1.0.0 | Rama activa de PR #17; correcciones y validación de release. No fusionar sin cierre de validación. |
-| `release/1.0.0` | Base de release 1.0.0 | Base estable de la línea 1.0.0. |
+## Inventario remoto observado
 
-## Ramas de trabajo / PR
+| Rama | SHA observado | Función | Estado |
+|---|---|---|---|
+| `main` | `2cabe8203dcfcc5ef8f7b327f520dcadfcff446e` | Aplicación y código fuente | Rama predeterminada |
+| `documentation` | `60a5bda7d918dde2e20552d0d2bb15e94718cfe4` antes de esta actualización | Documentación, matrices y decisiones | PR #18 abierto hacia `main` |
+| `feature/arcane-tech-ui` | `c21bc317f416d5eb0fe90e2e7ae8a8ddb2737802` | Identidad visual Arcane Tech | PR #22 abierto en borrador hacia `main` |
 
-| Rama | Estado | Nota |
-|---|---|---|
-| `feature/mundo-codeguard` | PR #15 abierto | No modificar desde tareas de 1.0.0. |
-| `assets/mundo-codeguard-character-library` | PR #16 abierto | No modificar desde tareas de 1.0.0. |
-| `content/ascenso-stage-0-learning-method` | Histórica/trabajo | Mantener hasta decidir merge/cierre. |
-| `test/phase-2-electron-integration` | Histórica/pruebas | Mantener hasta decidir archivo/cierre. |
+**Importante:** en el inventario consultado no aparecen `release/1.0.0-final` ni `release/1.0.0`. Tampoco aparecen las ramas históricas citadas en versiones anteriores de este documento. No recrear ni eliminar ramas por inferencia; primero recuperar sus PR/commits y comprobar si su trabajo fue integrado.
 
-## Reglas
+## Pull requests observados
 
-- No borrar ramas remotas con PR abierto o historial no evaluado.
-- No hacer force-push sobre ramas compartidas sin coordinación explícita.
-- `release/1.0.0-final` no se fusiona hasta completar validación.
-- PR #15 y #16 no se tocan desde trabajo de 1.0.0.
-- Los cambios de docs de release se reflejan en `documentation`; los cambios de app en `main`/rama de release correspondiente.
-- Limpiar refs remotas obsoletas con `git remote prune origin` cuando sea seguro.
+| PR | Rama origen → destino | Estado | Decisión |
+|---|---|---|---|
+| [#22](https://github.com/MaverickBms/CodeGuard-Pro/pull/22) | `feature/arcane-tech-ui` → `main` | Abierto, borrador; CI reciente verde | Mantener abierto hasta confirmar pruebas Django, aceptación visual y migración. |
+| [#18](https://github.com/MaverickBms/CodeGuard-Pro/pull/18) | `documentation` → `main` | Abierto; GitHub reporta no mergeable | No fusionar hasta revisar el diff completo. El diff observado incluye eliminaciones de archivos raíz como `.editorconfig`, `.env.example`, workflow CI, `.gitignore`, `CONTRIBUTING.md` y `CodeGuardServer.spec`; deben tratarse como riesgo de integración, no como limpieza aprobada. |
+
+## Política de trabajo
+
+1. `main` contiene código de producto, pruebas, configuración y workflows.
+2. `documentation` contiene documentación técnica y de producto. Los cambios deben limitarse a documentación, salvo que un cambio de estructura sea explícitamente necesario y revisado.
+3. Las ramas feature deben tener alcance acotado y PR hacia la rama destino acordada.
+4. No fusionar PRs por tener CI verde solamente: revisar diff, migraciones, checks, seguridad y aceptación funcional.
+5. No usar force-push, borrar ramas ni recrear ramas de release sin reconciliar historial y PRs.
+6. Los cambios de backend requieren pruebas relevantes, `manage.py check` y `makemigrations --check --dry-run`.
+7. Toda afirmación de validación debe indicar commit, entorno, fecha y comando/workflow.
+8. Si una validación depende de hardware físico o servicios no disponibles, mantenerla como pendiente y documentar el bloqueo.
+
+## Procedimiento de integración
+
+- Actualizar la rama de trabajo desde la base acordada.
+- Revisar `git diff --stat` y el diff completo; inspeccionar especialmente eliminaciones, migraciones y archivos de seguridad.
+- Ejecutar CI y pruebas locales aplicables.
+- Resolver conflictos sin descartar trabajo ajeno.
+- Actualizar `CHANGELOG.md`, estado de ejecución y matrices.
+- Solicitar revisión; fusionar solo cuando el alcance y la evidencia estén completos.
+
+## Historial
+
+Las referencias a PR #15, #16, #17 y ramas release de documentos anteriores corresponden a una instantánea histórica. Su estado actual debe consultarse directamente en GitHub antes de actuar.
