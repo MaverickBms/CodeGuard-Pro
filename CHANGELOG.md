@@ -3,6 +3,7 @@
 ## [Unreleased] - feature/learning-paths-specializations
 
 ### Added
+- Primera vista funcional de exploración de aprendizaje: acceso a ASCENSO, especializaciones claramente etiquetadas como en diseño/planificadas y búsqueda GET de lecciones con contenido legado publicado, versión editorial activa o paquete offline activo. Añadidos navegación lateral/móvil, estilos responsive y pruebas de visibilidad editorial/búsqueda; ejecución de pruebas pendiente.
 - Especificación de experiencia de elección: entrada libre a ASCENSO, especializaciones o aprendizaje puntual; microcopy, flujos de primera visita y retorno, búsqueda y estados editoriales, cambio de ruta, combinación de especializaciones y criterios de aceptación. Documento de diseño; no implica implementación funcional.
 - Documento de diseño de rutas de aprendizaje y especializaciones: modalidades ASCENSO integral, rutas profesionales y cursos independientes; versionado, matrículas, progreso canónico compartido, diagnóstico controlado, reglas de recompensas, criterios de aceptación y plan de implementación. La propuesta no activa rutas ni modifica el currículo o el progreso existente.
 - Matriz preliminar de mapeo de las 33 etapas ASCENSO 3.1 a 12 familias de especialización, con etapas compartidas, secuencias candidatas, brechas curriculares y rutas piloto recomendadas. No activa rutas ni declara contenido disponible.
