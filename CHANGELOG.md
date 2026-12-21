@@ -149,5 +149,5 @@
 
 ### Updated (ASCENSO stage 11 coverage, 2026-12-21)
 - Expanded the Frontend academic coverage report from 46 to 60 authored lessons across all five stage 11 modules: HTML 21/21, Accessibility 8/8, CSS 17/17, Interface Design 8/8, and SEO 6/6.
-- Recorded 60 guided examples, 120 exercises, and 184 source-reference entries. All remain draft authoring in open pull requests; none is counted as imported, approved, or published student content.
+- Recorded 60 guided examples, 120 exercises, and 183 source-reference entries. All remain draft authoring in open pull requests; none is counted as imported, approved, or published student content.
 - Updated the remaining Frontend gaps to focus on JavaScript, TypeScript/React, APIs, testing, architecture, performance, deployment, and later roadmap dependencies.
