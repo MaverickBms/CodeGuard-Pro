@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo, MDN para ejemplos y APIs, y W3C WAI/W3C para criterios de accesibilidad y estándares gráficos. Las referencias son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Tables.",
+      "objetivos": "- Identificar cuándo los datos requieren una tabla y cuándo una lista o layout es más adecuado.\n- Construir tablas con caption, thead, tbody, th y td.\n- Asociar encabezados con datos mediante scope.\n- Evaluar tablas complejas y alternativas accesibles.",
+      "conocimientos_previos": "Conocer elementos HTML, encabezados, listas y estructura semántica.",
+      "introduccion": "Las tablas permiten comparar datos relacionados organizados en filas y columnas: horarios, resultados, inventarios o estadísticas. No deben utilizarse para maquetar una página. Una tabla accesible necesita encabezados que expliquen el significado de las celdas, no solo bordes que separen visualmente la información.",
+      "teoria_tecnica": "table representa datos tabulares, es decir, información con relaciones entre filas y columnas. No es un sistema de layout general. tr representa una fila, th una celda de encabezado y td una celda de datos. caption proporciona un título o descripción breve que permite identificar el propósito de la tabla.\n\nLa estructura puede organizarse con thead, tbody y tfoot. Estos elementos agrupan filas por función y facilitan estilos y comprensión. El atributo scope en th indica si el encabezado se aplica a una columna o fila. En tablas sencillas, scope=col y scope=row suelen ser suficientes. En tablas complejas con varios niveles o relaciones no lineales, id y headers permiten asociar celdas de datos con varios encabezados; antes de recurrir a esa complejidad, considera simplificar o dividir la tabla.\n\nNo uses tablas para organizar columnas de una interfaz, tarjetas o navegación. CSS Grid y Flexbox son herramientas de layout. Las tablas de datos deben conservar su semántica al adaptarse a pantallas pequeñas; puede permitirse desplazamiento horizontal dentro de un contenedor con nombre accesible o transformar la presentación con cuidado, sin destruir relaciones entre encabezados y celdas.\n\nLos encabezados deben ser descriptivos y no depender del color, negrita o posición para comunicar significado. Para conjuntos grandes, considera resumen, filtros y paginación. Si el contenido no es verdaderamente tabular, utiliza listas o elementos semánticos más adecuados.",
+      "explicacion_sencilla": "Una tabla es una cuadrícula de datos relacionados. Los encabezados dicen qué significa cada columna o fila. Si quieres poner una barra lateral junto al contenido, eso no es una tabla: usa CSS Grid o Flexbox. La tabla sirve para comparar datos, no para dibujar el diseño de una página.",
+      "conceptos_fundamentales": "- **table:** estructura de datos tabulares.\n- **tr:** fila.\n- **th:** celda de encabezado.\n- **td:** celda de datos.\n- **caption:** título o descripción.\n- **thead/tbody/tfoot:** grupos de filas.\n- **scope:** relación de encabezado con fila o columna.\n- **headers/id:** asociación explícita para tablas complejas.",
+      "aplicaciones_practicas": "1. Crea una tabla de horarios con caption, encabezados y datos.\n2. Usa scope=col para encabezados de columna.\n3. Añade scope=row cuando exista encabezado de fila.\n4. Prueba la tabla con lector de pantalla o árbol de accesibilidad.\n5. Convierte un layout tabular ficticio en CSS Grid y compara semántica.\n6. Prueba una tabla ancha en móvil sin perder acceso a encabezados.\n7. Si hay varios niveles, evalúa id/headers o simplifica el diseño.",
+      "errores_frecuentes": "- Usar table para maquetación.\n- Omitir caption cuando el propósito no queda claro.\n- Usar td para encabezados.\n- Confiar en negrita o color en lugar de th.\n- Crear tablas complejas que podrían dividirse.\n- Romper relaciones entre encabezados y celdas al adaptar a móvil.",
+      "evaluacion_aprendizaje": "Entrega una tabla de datos con caption, thead/tbody, encabezados y scope apropiado. Justifica por qué los datos son tabulares y cómo se navegarían con tecnología de asistencia. La revisión debe comprobar relaciones reales entre encabezados y celdas y descartar uso de tablas como layout.",
+      "ejemplos": [
+        {
+          "titulo": "Tabla de horarios",
+          "contexto": "Una institución publica horarios por sede.",
+          "lenguaje": "HTML",
+          "codigo": "<table>\n  <caption>Horario de atención por sede</caption>\n  <thead><tr><th scope=\"col\">Sede</th><th scope=\"col\">Lunes</th><th scope=\"col\">Viernes</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\">Centro</th><td>8:00–17:00</td><td>8:00–16:00</td></tr>\n    <tr><th scope=\"row\">Norte</th><td>9:00–18:00</td><td>9:00–15:00</td></tr>\n  </tbody>\n</table>",
+          "salida_esperada": "La tabla identifica propósito, columnas y sedes. Cada dato se relaciona con encabezados de fila y columna.",
+          "explicacion": "caption nombra la tabla. th con scope comunica relaciones. CSS modifica presentación sin reemplazar semántica."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Celda de encabezado",
+          "enunciado": "¿Qué elemento HTML representa una celda de encabezado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "th",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir tabla accesible",
+          "enunciado": "Crea tabla de inventario con caption, thead, tbody, th scope=col y encabezados de fila scope=row. Explica por qué table no sirve para layout.",
+          "instrucciones": "Entrega el HTML y explica tus decisiones de estructura y accesibilidad. La coincidencia de fragmentos no acredita el resultado visual ni la accesibilidad; requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<table>",
+                "<caption>",
+                "<thead>",
+                "<tbody>",
+                "<th scope=\"col\"",
+                "<th scope=\"row\"",
+                "<td>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Tabular data",
+          "url": "https://html.spec.whatwg.org/multipage/tables.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/tables.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML table basics",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Tables Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/tables/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/tables/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo, MDN para ejemplos y APIs, y W3C WAI/W3C para criterios de accesibilidad y estándares gráficos. Las referencias son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Multimedia.",
+      "objetivos": "- Insertar audio y video con elementos nativos.\n- Proporcionar controles, fuentes alternativas y contenido de respaldo.\n- Explicar captions, subtítulos y transcripciones.\n- Evitar reproducción automática inesperada y contenido inaccesible.",
+      "conocimientos_previos": "Conocer elementos HTML, atributos, rutas de recursos y accesibilidad básica.",
+      "introduccion": "Audio y video pueden enriquecer una lección o producto, pero también excluir a personas si no ofrecen controles, subtítulos o alternativas. HTML incluye elementos nativos para reproducir medios. El desarrollador debe ofrecer una experiencia controlable, comprensible y compatible con distintos formatos.",
+      "teoria_tecnica": "audio y video incorporan medios en el documento. controls muestra controles nativos para reproducir, pausar y ajustar el medio. source permite declarar varias fuentes con tipos MIME distintos para que el navegador seleccione una compatible. Si ninguna fuente se reproduce, puede proporcionarse contenido alternativo entre las etiquetas.\n\nvideo admite width, height, poster, muted, loop y playsinline, entre otros atributos. autoplay puede provocar reproducción inesperada y debe evitarse salvo razón sólida y respeto a las preferencias del usuario. La reproducción automática con sonido suele bloquearse. muted no sustituye controles ni consentimiento.\n\ntrack asocia pistas de texto, por ejemplo subtítulos mediante kind=subtitles o captions mediante kind=captions. Captions incluyen diálogo y sonidos relevantes como música, efectos y hablantes; subtitles suelen representar diálogo, a menudo traducido. Una transcripción ofrece una alternativa textual más completa. Los subtítulos deben estar sincronizados y revisados: una transcripción automática sin corrección puede cambiar el significado.\n\nEl contenido multimedia debe tener contexto y alternativas adecuadas. No ocultes controles nativos sin una interfaz accesible equivalente. Asegura operación con teclado y tecnologías de asistencia. Si el video comunica visualmente información que no está en el audio, puede necesitar audiodescripción o alternativa equivalente.\n\nSirve los archivos con tipos MIME correctos. Considera tamaño, compresión, resolución, formatos compatibles y carga diferida cuando el medio no esté inmediatamente visible. La optimización no debe eliminar subtítulos ni reducir la calidad necesaria para comprender el contenido.",
+      "explicacion_sencilla": "audio y video son reproductores del navegador. controls permite que la persona decida cuándo reproducir y pausar. track puede añadir subtítulos y captions; una transcripción ofrece el contenido en texto. No hagas que un video empiece con sonido sin que la persona lo haya pedido.",
+      "conceptos_fundamentales": "- **audio/video:** elementos nativos para reproducir medios.\n- **controls:** muestra controles del navegador.\n- **source:** ofrece fuentes alternativas.\n- **track:** añade pistas de texto.\n- **captions:** incluyen diálogo y sonidos relevantes.\n- **transcripción:** alternativa textual del contenido hablado.\n- **poster:** imagen previa de video.\n- **autoplay:** intenta iniciar reproducción automáticamente.",
+      "aplicaciones_practicas": "1. Inserta video con controls, poster y source.\n2. Añade track de captions/subtítulos con idioma y label correctos.\n3. Publica transcripción accesible cerca del reproductor.\n4. Inserta audio con controles y alternativa textual.\n5. Prueba sin ratón, con teclado y lector de pantalla.\n6. Verifica sincronización y sonidos importantes.\n7. Mide tamaño y carga de medios y evita autoplay innecesario.",
+      "errores_frecuentes": "- Insertar video sin controles.\n- Omitir subtítulos o transcripción.\n- Confundir captions con subtítulos traducidos.\n- Usar autoplay sin necesidad.\n- Suponer que subtítulos automáticos siempre son correctos.\n- Ocultar controles sin reemplazo accesible.",
+      "evaluacion_aprendizaje": "Entrega un video con controles, poster, fuentes apropiadas y pista de captions/subtítulos; acompáñalo de transcripción. Justifica autoplay y verifica operación con teclado. La revisión debe comprobar sincronización, idioma, controles y alternativas.",
+      "ejemplos": [
+        {
+          "titulo": "Video educativo con subtítulos",
+          "contexto": "Una lección publica video explicativo y transcripción.",
+          "lenguaje": "HTML",
+          "codigo": "<video controls preload=\"metadata\" poster=\"/media/portada.jpg\" width=\"640\">\n  <source src=\"/media/introduccion.mp4\" type=\"video/mp4\">\n  <track src=\"/media/introduccion-es.vtt\" kind=\"captions\" srclang=\"es\" label=\"Español\" default>\n  Tu navegador no puede reproducir este video. <a href=\"/media/introduccion.mp4\">Descarga el archivo</a>.\n</video>\n<p><a href=\"/media/transcripcion.html\">Leer la transcripción</a></p>",
+          "salida_esperada": "El navegador muestra controles y utiliza una fuente compatible. Si no puede reproducir, ofrece enlace alternativo.",
+          "explicacion": "controls permite control del usuario; track añade texto sincronizado. La transcripción es una alternativa adicional."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Pista de texto",
+          "enunciado": "¿Qué elemento HTML asocia pistas de texto a audio o video?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "track",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear multimedia accesible",
+          "enunciado": "Construye video con controls, source, poster y track en español. Añade enlace a transcripción y explica por qué evitar autoplay.",
+          "instrucciones": "Entrega el HTML y explica tus decisiones de estructura y accesibilidad. La coincidencia de fragmentos no acredita el resultado visual ni la accesibilidad; requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<video",
+                "controls",
+                "<source",
+                "poster=",
+                "<track",
+                "kind=\"captions\"",
+                "transcripcion"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Embedded content",
+          "url": "https://html.spec.whatwg.org/multipage/embedded-content.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/embedded-content.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Audio and video content",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Captions/Subtitles",
+          "url": "https://www.w3.org/WAI/media/av/captions/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/media/av/captions/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo, MDN para ejemplos y APIs, y W3C WAI/W3C para criterios de accesibilidad y estándares gráficos. Las referencias son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "SVG.",
+      "objetivos": "- Explicar qué es SVG y cuándo utilizarlo frente a imágenes rasterizadas.\n- Insertar SVG externo e inline de forma apropiada.\n- Proporcionar nombre accesible o marcar gráficos decorativos.\n- Reconocer viewBox, formas básicas y límites de seguridad.",
+      "conocimientos_previos": "Conocer HTML, atributos, imágenes, CSS y conceptos básicos de accesibilidad.",
+      "introduccion": "Los iconos, logotipos e ilustraciones vectoriales pueden escalar sin perder nitidez. SVG describe gráficos mediante elementos y coordenadas, integrándose con HTML y CSS. Que un gráfico sea vectorial no lo hace automáticamente accesible: necesita una alternativa o un tratamiento decorativo explícito.",
+      "teoria_tecnica": "SVG (Scalable Vector Graphics) es un formato vectorial basado en XML para describir gráficos bidimensionales. Puede utilizarse como archivo externo mediante img o como marcado inline. viewBox define el sistema de coordenadas y la región que se adapta al tamaño del viewport. width y height determinan dimensiones de presentación cuando se especifican.\n\nLas formas incluyen rect, circle, ellipse, line, polyline, polygon y path. path describe trazados mediante comandos. fill y stroke controlan relleno y contorno. CSS puede modificar presentación de SVG inline; JavaScript puede interactuar con el DOM SVG, pero no debe manipular contenido no confiable.\n\nCuando SVG se usa como imagen informativa, proporciona un nombre accesible apropiado. En SVG inline puede utilizarse title y desc junto con un rol o nombre accesible según contexto; valida el patrón con tecnologías de asistencia. Si se inserta mediante img, alt proporciona alternativa textual. Si es decorativo, márcalo para que se ignore, por ejemplo alt vacío en img o aria-hidden=true en SVG inline no interactivo.\n\nNo conviertas texto importante en paths si debe ser seleccionable o accesible; conserva texto real cuando sea posible. Para gráficos complejos, proporciona explicación textual, tabla de datos o enlace a versión accesible. No dependas solo del color para comunicar categorías o estados.\n\nSVG puede incluir scripts, enlaces y referencias externas según el contexto. No insertes SVG no confiable como HTML inline ni lo trates como archivo inofensivo. Sanitiza o sirve recursos confiables, aplica políticas de seguridad y evita contenido activo controlado por usuarios.",
+      "explicacion_sencilla": "SVG es un dibujo descrito con instrucciones geométricas, no una cuadrícula fija de píxeles. Puede crecer o reducirse sin perder nitidez. Si comunica información, ofrece nombre o explicación; si solo decora, evita que interfiera con la lectura.",
+      "conceptos_fundamentales": "- **SVG:** formato vectorial de gráficos escalables.\n- **viewBox:** sistema de coordenadas y región de visualización.\n- **path:** trazado vectorial.\n- **fill/stroke:** relleno y contorno.\n- **SVG inline:** marcado SVG dentro del HTML.\n- **Alternativa textual:** nombre o descripción para gráficos informativos.\n- **Decorativo:** gráfico que no aporta información.",
+      "aplicaciones_practicas": "1. Inserta SVG externo como img con alt apropiado.\n2. Crea SVG inline con viewBox y forma básica.\n3. Marca icono decorativo como oculto a tecnologías de asistencia.\n4. Proporciona descripción y datos para gráfico complejo.\n5. Cambia tamaño con CSS y comprueba proporciones.\n6. Revisa contraste y significado sin depender solo del color.\n7. No insertes SVG desconocido sin sanitización.",
+      "errores_frecuentes": "- Creer que vectorial significa accesible.\n- Omitir alternativa en gráficos informativos.\n- Exponer iconos decorativos como ruido.\n- Usar gráfico complejo sin alternativa de datos.\n- Depender solo del color.\n- Insertar SVG no confiable como marcado activo.",
+      "evaluacion_aprendizaje": "Entrega un icono informativo y otro decorativo con tratamiento adecuado. Crea SVG inline con viewBox y explica cómo ofrecerías descripción para gráfico complejo. La revisión debe comprobar experiencia con lector de pantalla, no solo renderizado.",
+      "ejemplos": [
+        {
+          "titulo": "Icono vectorial con nombre",
+          "contexto": "Una interfaz muestra icono informativo de ubicación.",
+          "lenguaje": "HTML",
+          "codigo": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" role=\"img\" aria-labelledby=\"titulo-ubicacion\" xmlns=\"http://www.w3.org/2000/svg\">\n  <title id=\"titulo-ubicacion\">Ubicación</title>\n  <path d=\"M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <circle cx=\"12\" cy=\"9\" r=\"2\" fill=\"currentColor\"/>\n</svg>",
+          "salida_esperada": "El navegador representa icono vectorial escalable y la tecnología de asistencia recibe un nombre según el patrón probado.",
+          "explicacion": "viewBox define coordenadas. title aporta nombre y aria-labelledby lo asocia. Un gráfico complejo requiere descripción adicional."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Coordenadas SVG",
+          "enunciado": "¿Qué atributo define el sistema de coordenadas interno de SVG?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "viewBox",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "SVG informativo y decorativo",
+          "enunciado": "Crea SVG inline con viewBox, forma y nombre accesible; explica cómo ocultarías un icono decorativo y describirías un gráfico complejo.",
+          "instrucciones": "Entrega el HTML y explica tus decisiones de estructura y accesibilidad. La coincidencia de fragmentos no acredita el resultado visual ni la accesibilidad; requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<svg",
+                "viewBox=",
+                "<title",
+                "aria-labelledby=",
+                "<path"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "SVG: Scalable Vector Graphics",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Scalable Vector Graphics (SVG)",
+          "url": "https://www.w3.org/TR/SVG2/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/SVG2/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo, MDN para ejemplos y APIs, y W3C WAI/W3C para criterios de accesibilidad y estándares gráficos. Las referencias son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Canvas.",
+      "objetivos": "- Explicar canvas y la diferencia entre bitmap y DOM.\n- Crear lienzo con dimensiones y contexto 2D.\n- Proporcionar contenido alternativo y controles accesibles fuera del lienzo.\n- Gestionar escala, redimensionado y rendimiento.",
+      "conocimientos_previos": "Conocer HTML, JavaScript básico, DOM, eventos y coordenadas.",
+      "introduccion": "Canvas permite dibujar gráficos, visualizaciones, juegos y animaciones mediante JavaScript. A diferencia de los elementos HTML normales, el dibujo se representa como una superficie de píxeles y no como nodos DOM individuales. Esto ofrece flexibilidad, pero implica que el contenido dibujado no es accesible automáticamente.",
+      "teoria_tecnica": "canvas crea una superficie bitmap controlada mediante JavaScript. width y height establecen las dimensiones internas; CSS puede cambiar el tamaño visual, pero escalar sin ajustar resolución interna puede producir desenfoque o distorsión. getContext(\"2d\") obtiene el contexto 2D para dibujar formas, texto, imágenes y transformaciones.\n\nEl dibujo no crea nodos DOM separados para cada forma. Un lector de pantalla no puede recorrer automáticamente un botón o etiqueta dibujados como píxeles. El contenido alternativo entre las etiquetas canvas es importante, pero para experiencias interactivas complejas no basta una frase: proporciona controles HTML equivalentes, lista de datos, instrucciones o interfaz DOM paralela. No hagas que la única forma de operar una aplicación sea pulsar coordenadas dentro de un bitmap.\n\nEl contexto 2D utiliza coordenadas cuyo origen suele estar en la esquina superior izquierda. Las operaciones dependen del estado actual: fillStyle, strokeStyle, lineWidth, transformaciones y recortes. save y restore aíslan cambios. clearRect limpia una región; requestAnimationFrame programa actualizaciones alineadas con el ciclo de renderizado.\n\nEn pantallas de alta densidad, ajusta el bitmap con devicePixelRatio y escala el contexto para dibujar en unidades CSS. Cuando el contenedor cambia de tamaño, recalcula dimensiones y redibuja. Evita asignar width/height en cada frame si no hace falta, porque reinicia bitmap y estado.\n\nEl rendimiento depende de operaciones, tamaño del bitmap, imágenes y frecuencia. Agrupa dibujos, evita cálculos repetidos, libera recursos y cancela animaciones cuando el componente desaparece. No uses canvas para texto, formularios o controles comunes cuando HTML ofrece elementos semánticos, seleccionables y accesibles.",
+      "explicacion_sencilla": "canvas es una hoja de dibujo digital. JavaScript pinta píxeles sobre ella, pero cada figura no se convierte en botón o párrafo que el navegador reconozca. Si alguien necesita interactuar con el gráfico, ofrece controles y datos equivalentes en HTML.",
+      "conceptos_fundamentales": "- **canvas:** superficie bitmap de dibujo.\n- **width/height:** dimensiones internas.\n- **getContext(\"2d\"):** obtiene contexto 2D.\n- **Bitmap:** representación basada en píxeles.\n- **devicePixelRatio:** relación entre píxeles físicos y CSS.\n- **requestAnimationFrame:** programa actualización de animación.\n- **Contenido alternativo:** información cuando canvas no puede usarse o no es accesible.\n- **DOM paralelo:** controles y datos HTML equivalentes.",
+      "aplicaciones_practicas": "1. Crea canvas con dimensiones internas y contenido alternativo.\n2. Dibuja rectángulo y círculo con contexto 2D.\n3. Añade tabla HTML con datos representados.\n4. Si es interactivo, crea controles HTML operables por teclado.\n5. Ajusta resolución con devicePixelRatio y redibuja al cambiar tamaño.\n6. Programa animación y cancélala al terminar.\n7. Mide rendimiento y evita redibujos innecesarios.",
+      "errores_frecuentes": "- Creer que aria-label hace accesible todo el dibujo.\n- Usar canvas para controles que HTML resuelve.\n- Confundir dimensiones CSS e internas.\n- No redibujar al cambiar tamaño.\n- Reiniciar width/height en cada frame.\n- No cancelar animaciones ni liberar recursos.",
+      "evaluacion_aprendizaje": "Entrega canvas con dimensiones, dibujo 2D, contenido alternativo y representación HTML equivalente de datos. Si hay interacción, demuestra que puede operarse sin apuntar a píxeles. La revisión debe evaluar acceso a información y controles, no solo que aparezca el dibujo.",
+      "ejemplos": [
+        {
+          "titulo": "Gráfico con alternativa tabular",
+          "contexto": "Una página presenta ventas mensuales como gráfico y tabla.",
+          "lenguaje": "HTML",
+          "codigo": "<canvas id=\"ventas\" width=\"600\" height=\"300\">Gráfico de ventas mensuales. Los datos exactos se muestran en la tabla siguiente.</canvas>\n<table>\n  <caption>Ventas por mes</caption>\n  <thead><tr><th scope=\"col\">Mes</th><th scope=\"col\">Ventas</th></tr></thead>\n  <tbody><tr><th scope=\"row\">Enero</th><td>120</td></tr><tr><th scope=\"row\">Febrero</th><td>150</td></tr></tbody>\n</table>\n<script>\nconst canvas = document.querySelector('#ventas');\nconst ctx = canvas.getContext('2d');\nctx.fillStyle = '#2563eb';\nctx.fillRect(40, 220, 80, -120);\nctx.fillRect(160, 190, 80, -150);\n</script>",
+          "salida_esperada": "Se muestra dibujo y tabla con valores exactos para quienes no pueden interpretar el gráfico visual.",
+          "explicacion": "canvas no expone cada barra como nodo DOM. La tabla proporciona los datos en estructura accesible."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contexto de dibujo",
+          "enunciado": "¿Qué método obtiene el contexto de dibujo 2D de canvas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "getContext",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Canvas con alternativa",
+          "enunciado": "Crea canvas con width, height, contenido alternativo, contexto 2D y una forma. Añade alternativa HTML y explica por qué aria-label no basta.",
+          "instrucciones": "Entrega el HTML y explica tus decisiones de estructura y accesibilidad. La coincidencia de fragmentos no acredita el resultado visual ni la accesibilidad; requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<canvas",
+                "width=",
+                "height=",
+                "getContext(\"2d\")",
+                "<table",
+                "<caption>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Canvas API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — The canvas element",
+          "url": "https://html.spec.whatwg.org/multipage/canvas.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/canvas.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
