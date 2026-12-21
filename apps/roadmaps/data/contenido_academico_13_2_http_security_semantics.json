@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "RFC 9110 define semántica HTTP y RFC 9111 las reglas de caché. Utiliza OWASP para seguridad de APIs y documentación del proveedor para idempotency keys. Los ejemplos de autorización y caché deben adaptarse a la política de cada API.",
+      "leccion": "Content-Type.",
+      "objetivos": "- Explicar media types y parámetros de Content-Type.\n- Diferenciar Content-Type de Accept y Content-Encoding.\n- Reconocer JSON, URL-encoded, multipart y tipos binarios.\n- Aplicar validación de contenido y protección contra MIME sniffing.",
+      "conocimientos_previos": "Conocer HTTP headers, body, formularios y formatos de datos.",
+      "introduccion": "El servidor y el cliente necesitan interpretar correctamente el contenido que intercambian. Content-Type identifica el formato del body y permite seleccionar un parser adecuado. Declarar el tipo correcto es importante para interoperabilidad y seguridad.",
+      "teoria_tecnica": "Content-Type es un campo de representación que indica el media type del contenido transportado, opcionalmente con parámetros como charset o boundary. Un media type se compone de tipo y subtipo, por ejemplo application/json, text/html, text/plain, image/png o application/pdf. Los parámetros agregan información de interpretación.\n\nNo confundas Content-Type con Accept: Accept expresa formatos que el cliente puede procesar y Content-Type describe el contenido real enviado. Content-Encoding indica codificación aplicada, como gzip o br, y Content-Language puede indicar idioma. Son campos distintos con propósitos complementarios.\n\nFormatos habituales de request: application/json para JSON; application/x-www-form-urlencoded para campos codificados como pares; multipart/form-data para múltiples partes y archivos; text/plain para texto; formatos binarios como image/png o application/octet-stream. Cada formato requiere parser y límites adecuados en servidor.\n\nEn multipart/form-data, el boundary separa partes y se incluye como parámetro de Content-Type. Cuando se envía FormData desde navegador, el navegador genera boundary y establece header; no fijes manualmente Content-Type sin boundary correcto. Para JSON, serializa con JSON.stringify y define application/json.\n\nEl servidor no debe confiar únicamente en Content-Type declarado por cliente. Valida tamaño, estructura y contenido real; para archivos, comprueba extensión permitida, firma/magic bytes, decodificación segura y almacenamiento aislado. El tipo declarado puede ser falsificado.\n\nMIME sniffing ocurre cuando un navegador intenta inferir tipo de contenido. X-Content-Type-Options: nosniff reduce interpretación inesperada en contextos compatibles y ayuda a mitigar ciertos ataques. Configura Content-Type correcto, nosniff y políticas de descarga para archivos de usuario.",
+      "explicacion_sencilla": "Content-Type indica qué formato tiene el body, por ejemplo JSON, HTML o multipart. Accept indica qué formatos acepta el cliente. El servidor debe comprobar que el contenido real coincide con lo declarado.",
+      "conceptos_fundamentales": "- **Media type:** tipo/subtipo de contenido.\n- **Content-Type:** formato del body.\n- **Accept:** formatos aceptables para respuesta.\n- **Content-Encoding:** compresión/codificación.\n- **application/json:** formato JSON.\n- **multipart/form-data:** formulario por partes.\n- **boundary:** separador de partes multipart.\n- **nosniff:** header que limita MIME sniffing.",
+      "aplicaciones_practicas": "1. Envía JSON con Content-Type correcto.\n2. Envía formulario URL-encoded.\n3. Sube archivo con FormData.\n4. Inspecciona boundary generado por navegador.\n5. Prueba payload con Content-Type incorrecto.\n6. Valida archivo por contenido real.\n7. Añade X-Content-Type-Options: nosniff.",
+      "errores_frecuentes": "- Confundir Accept con Content-Type.\n- Declarar application/json y enviar texto no JSON.\n- Establecer manualmente boundary incorrecto en FormData.\n- Confiar en MIME declarado por el usuario.\n- Omitir límites de tamaño.\n- No configurar nosniff en respuestas apropiadas.",
+      "evaluacion_aprendizaje": "Entrega tres requests (JSON, URL-encoded y multipart), explica Content-Type y boundary y añade política de validación de archivos y nosniff.",
+      "ejemplos": [
+        {
+          "titulo": "Enviar JSON y multipart correctamente",
+          "contexto": "El frontend crea un curso y adjunta una imagen.",
+          "lenguaje": "HTTP / JavaScript",
+          "codigo": "// JSON\nawait fetch('/api/cursos', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ titulo: 'HTTP' })\n});\n\n// Multipart\nconst form = new FormData();\nform.append('titulo', 'HTTP');\nform.append('imagen', archivo);\nawait fetch('/api/cursos', { method: 'POST', body: form });",
+          "salida_esperada": "El primer request declara JSON. El segundo deja que el navegador establezca multipart/form-data con boundary.",
+          "explicacion": "El servidor valida estructura, tipo real y tamaño de la imagen; el Content-Type enviado por cliente no es prueba de seguridad."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Formato JSON",
+          "enunciado": "¿Qué media type se utiliza normalmente para representar datos JSON?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "application/json",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar tipos de contenido",
+          "enunciado": "Crea fetch JSON y fetch FormData. Explica por qué el segundo no debe establecer Content-Type manualmente y cómo validarías el archivo.",
+          "instrucciones": "Entrega un contrato o práctica HTTP reproducible y explica sus límites. La coincidencia de fragmentos no demuestra autorización, caché ni deduplicación correctas; valida comportamiento con pruebas de integración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "application/json",
+                "JSON.stringify(",
+                "new FormData()",
+                "append(",
+                "Content-Type"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "MIME types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "RFC 9110 define semántica HTTP y RFC 9111 las reglas de caché. Utiliza OWASP para seguridad de APIs y documentación del proveedor para idempotency keys. Los ejemplos de autorización y caché deben adaptarse a la política de cada API.",
+      "leccion": "Authorization.",
+      "objetivos": "- Explicar el propósito del header Authorization.\n- Diferenciar esquemas Basic y Bearer a nivel conceptual.\n- Distinguir autenticación y autorización.\n- Proteger tokens y aplicar permisos en servidor.",
+      "conocimientos_previos": "Conocer HTTP headers, TLS, autenticación, sesiones y APIs.",
+      "introduccion": "Las APIs suelen necesitar identificar al usuario o cliente que realiza una solicitud. Authorization permite enviar credenciales mediante un esquema definido. La presencia de un token no significa que la operación esté permitida: el servidor también debe verificar permisos y alcance.",
+      "teoria_tecnica": "Authorization es un header de solicitud que transporta credenciales según un esquema. En Basic, el cliente envía usuario/contraseña codificados en Base64; Base64 no es cifrado, por lo que Basic solo debe utilizarse sobre TLS y con credenciales gestionadas cuidadosamente. En Bearer, el poseedor del token puede presentarlo para acceder a recursos; quien obtiene el token puede actuar como su titular según permisos.\n\nUn servidor puede responder 401 si faltan credenciales o no son válidas y utilizar WWW-Authenticate para indicar un desafío. 403 indica que la identidad no tiene permiso para la operación. La autorización puede depender de roles, scopes, atributos, propiedad del recurso o políticas contextuales.\n\nLos tokens deben tener audiencia, expiración y alcance adecuados; verifica firma/issuer/audience cuando corresponda y rota/revoca según riesgo. No coloques tokens en query strings porque pueden filtrarse en logs, historial, referers y analítica. No registres Authorization en logs ni lo expongas en errores.\n\nEl frontend debe tratar tokens como secretos. Evita almacenarlos en localStorage cuando exista alternativa más segura, porque XSS puede leerlos. En aplicaciones web, una sesión en cookie HttpOnly puede reducir exposición directa al JavaScript, aunque requiere protección CSRF y diseño de SameSite/Origin. La elección depende de arquitectura.\n\nCORS no autentica ni autoriza. Permitir un origen no significa que el usuario tenga permiso. El servidor debe comprobar identidad y autorización en cada endpoint y operación sensible, incluso si la UI oculta controles.\n\nNo confíes en un token por su forma o contenido decodificado. Verifica criptográficamente tokens firmados y comprueba claims. Un JWT no es cifrado por defecto; su payload suele ser legible si no se cifra por separado.",
+      "explicacion_sencilla": "Authorization transporta credenciales o tokens en una solicitud. El servidor comprueba quién eres y después si tienes permiso para acceder al recurso. Un token debe mantenerse secreto y validarse correctamente.",
+      "conceptos_fundamentales": "- **Authorization:** header de credenciales.\n- **Basic:** esquema de usuario/contraseña codificados.\n- **Bearer:** esquema de token portador.\n- **WWW-Authenticate:** desafío asociado a 401.\n- **401:** credenciales ausentes/invalidas.\n- **403:** permiso denegado.\n- **Scope/role:** alcance o rol de autorización.\n- **JWT:** token firmado que no está cifrado por defecto.",
+      "aplicaciones_practicas": "1. Inspecciona Authorization en una API de prueba.\n2. Compara Basic y Bearer.\n3. Comprueba 401 y 403.\n4. Verifica token, issuer, audience y expiración.\n5. Evita token en URL y logs.\n6. Implementa autorización por propiedad de recurso.\n7. Prueba acceso directo aunque botón esté oculto.",
+      "errores_frecuentes": "- Creer que Base64 cifra credenciales.\n- Confundir autenticación con autorización.\n- Guardar token en URL o logs.\n- Confiar en payload JWT sin verificar firma.\n- Creer que CORS reemplaza permisos.\n- Suponer que ocultar un botón protege API.",
+      "evaluacion_aprendizaje": "Entrega flujo de API con Bearer token, validación de identidad y autorización por recurso. Demuestra 401 y 403 y explica dónde se protege el token y cómo se evitan logs sensibles.",
+      "ejemplos": [
+        {
+          "titulo": "Enviar Bearer token a una API",
+          "contexto": "Un cliente autorizado consulta un recurso protegido.",
+          "lenguaje": "HTTP / JavaScript",
+          "codigo": "curl https://api.example.com/perfil \\\n  -H 'Authorization: Bearer <token>' \\\n  -H 'Accept: application/json'",
+          "salida_esperada": "El servidor valida token y permisos antes de devolver el perfil.",
+          "explicacion": "El token es marcador ilustrativo. En producción debe protegerse, validarse y nunca registrarse."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Token portador",
+          "enunciado": "¿Qué esquema de Authorization utiliza la palabra Bearer seguida de un token?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Bearer",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Proteger API con token",
+          "enunciado": "Escribe request con Authorization Bearer y diseña validación de issuer/audience/expiración y permiso sobre recurso. Diferencia 401 y 403.",
+          "instrucciones": "Entrega un contrato o práctica HTTP reproducible y explica sus límites. La coincidencia de fragmentos no demuestra autorización, caché ni deduplicación correctas; valida comportamiento con pruebas de integración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Authorization: Bearer",
+                "issuer",
+                "audience",
+                "expiración",
+                "401",
+                "403"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Authorization",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Authorization",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Authorization",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "REST Security Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "RFC 9110 define semántica HTTP y RFC 9111 las reglas de caché. Utiliza OWASP para seguridad de APIs y documentación del proveedor para idempotency keys. Los ejemplos de autorización y caché deben adaptarse a la política de cada API.",
+      "leccion": "Caching.",
+      "objetivos": "- Explicar caché de navegador, proxy y CDN.\n- Aplicar Cache-Control y validadores ETag/Last-Modified.\n- Diferenciar no-cache y no-store.\n- Evitar exposición de datos personalizados mediante caché compartida.",
+      "conocimientos_previos": "Conocer HTTP responses, headers, status codes, CDN y privacidad.",
+      "introduccion": "La caché conserva copias de respuestas para reducir latencia, consumo de red y carga de servidores. Una política incorrecta puede servir datos desactualizados o revelar información privada a otros usuarios. Entender directivas y validadores permite diseñar caché segura y eficiente.",
+      "teoria_tecnica": "HTTP caching permite almacenar respuestas en cachés privadas (navegador) o compartidas (proxy/CDN) y reutilizarlas según directivas. Cache-Control define reglas como max-age, s-maxage, public, private, no-cache, no-store, must-revalidate y stale-while-revalidate según soporte. Los intermediarios pueden aplicar políticas adicionales.\n\n`no-store` indica que no se debe almacenar la respuesta en caché. `no-cache` permite almacenar, pero exige revalidar antes de reutilizarla. `private` restringe almacenamiento a cachés privadas; `public` permite cachés compartidas bajo condiciones. max-age define frescura para caché privada; s-maxage se aplica a cachés compartidas y prevalece en ellas cuando corresponde.\n\nETag es un validador de representación. El cliente puede enviar If-None-Match con la etiqueta previamente recibida; si no cambió, el servidor responde 304 Not Modified sin body y el cliente reutiliza su copia. Last-Modified/If-Modified-Since proporciona validación basada en fecha, con precisión y limitaciones temporales.\n\nVary indica qué headers de solicitud influyen en la selección de representación y forman parte de la clave de caché. Por ejemplo Vary: Accept-Encoding permite distinguir variantes comprimidas. Una configuración incorrecta de Vary puede mezclar idiomas, formatos o contenido personalizado.\n\nNo cachees datos sensibles o personalizados como públicos. Respuestas con cookies o Authorization requieren especial cuidado y reglas explícitas. Para paneles privados, utiliza private/no-store según sensibilidad y necesidad de almacenamiento. La política debe considerar CDN, reverse proxy y navegador, no solo el código de frontend.\n\nLa invalidación de caché puede realizarse por expiración, revalidación, purge o versionado de assets. Para archivos estáticos con hash, cache-control de larga duración immutable puede ser adecuado; HTML y datos que cambian requieren política distinta. Mide hit ratio y comportamiento real.",
+      "explicacion_sencilla": "La caché guarda respuestas para no pedirlas siempre al servidor. Cache-Control indica cuándo se pueden reutilizar y ETag permite comprobar si el contenido cambió. Las respuestas privadas no deben compartirse en una caché pública.",
+      "conceptos_fundamentales": "- **Private cache:** caché del navegador/usuario.\n- **Shared cache:** proxy o CDN.\n- **max-age/s-maxage:** duración de frescura.\n- **no-store:** no almacenar.\n- **no-cache:** revalidar antes de reutilizar.\n- **private/public:** alcance de almacenamiento.\n- **ETag/If-None-Match:** validación condicional.\n- **304 Not Modified:** reutilizar copia almacenada.\n- **Vary:** variación por headers.",
+      "aplicaciones_practicas": "1. Configura max-age para assets versionados.\n2. Añade ETag a recurso público.\n3. Prueba If-None-Match y 304.\n4. Compara no-cache y no-store.\n5. Configura private para perfil.\n6. Evalúa Vary: Accept-Encoding.\n7. Inspecciona CDN y navegador por separado.",
+      "errores_frecuentes": "- Confundir no-cache con no-store.\n- Cachear datos de usuario con public.\n- Olvidar Vary en representaciones diferentes.\n- No invalidar contenido tras publicar cambio.\n- Creer que 304 lleva body completo.\n- Aplicar max-age largo a HTML mutable sin versionado.",
+      "evaluacion_aprendizaje": "Entrega política de caché para assets versionados, catálogo público y perfil privado. Implementa ETag/If-None-Match y demuestra 304. Explica no-cache, no-store, private y Vary.",
+      "ejemplos": [
+        {
+          "titulo": "Validación condicional con ETag",
+          "contexto": "Un catálogo público cambia ocasionalmente y el cliente quiere evitar descargarlo si no cambió.",
+          "lenguaje": "HTTP / JavaScript",
+          "codigo": "# Primera respuesta\nHTTP/1.1 200 OK\nETag: \"catalogo-v7\"\nCache-Control: public, max-age=60\n\n{\"cursos\":[]}\n\n# Solicitud posterior\nIf-None-Match: \"catalogo-v7\"\n\n# Si no cambió\nHTTP/1.1 304 Not Modified",
+          "salida_esperada": "El cliente reutiliza la representación almacenada cuando el servidor confirma que la etiqueta sigue vigente.",
+          "explicacion": "304 evita reenviar body. La política public solo es adecuada si el catálogo es realmente público."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "No almacenar",
+          "enunciado": "¿Qué directiva Cache-Control indica que la respuesta no debe almacenarse?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "no-store",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar política de caché",
+          "enunciado": "Define Cache-Control para asset versionado, catálogo público y perfil privado. Añade ETag/If-None-Match y explica 304.",
+          "instrucciones": "Entrega un contrato o práctica HTTP reproducible y explica sus límites. La coincidencia de fragmentos no demuestra autorización, caché ni deduplicación correctas; valida comportamiento con pruebas de integración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Cache-Control:",
+                "immutable",
+                "private",
+                "no-store",
+                "ETag:",
+                "If-None-Match",
+                "304"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9111 — HTTP Caching",
+          "url": "https://www.rfc-editor.org/rfc/rfc9111",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9111",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Caching",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "RFC 9110 define semántica HTTP y RFC 9111 las reglas de caché. Utiliza OWASP para seguridad de APIs y documentación del proveedor para idempotency keys. Los ejemplos de autorización y caché deben adaptarse a la política de cada API.",
+      "leccion": "Idempotencia.",
+      "objetivos": "- Definir idempotencia en semántica HTTP.\n- Diferenciar idempotencia de seguridad y respuesta idéntica.\n- Diseñar reintentos para operaciones de red.\n- Implementar idempotency keys en operaciones no idempotentes cuando corresponda.",
+      "conocimientos_previos": "Conocer métodos HTTP, requests, respuestas, APIs y fallos de red.",
+      "introduccion": "Las redes pueden fallar después de que el servidor haya procesado una solicitud pero antes de que el cliente reciba la respuesta. Si el cliente reintenta, una operación podría ejecutarse dos veces. La idempotencia permite diseñar operaciones repetibles sin duplicar efectos.",
+      "teoria_tecnica": "Una operación es idempotente si repetir una o varias veces la misma solicitud tiene el mismo efecto previsto en el estado del servidor que ejecutarla una sola vez. La respuesta puede variar entre intentos. En HTTP, GET, HEAD, PUT, DELETE y OPTIONS se definen como idempotentes; POST no lo es por defecto y PATCH depende de su semántica.\n\nIdempotencia es distinta de safe. Un método safe no solicita modificación del estado del servidor; un método idempotente puede modificarlo pero deja el mismo estado previsto al repetirse. PUT puede reemplazar un recurso con una representación, y repetirlo conserva ese resultado. DELETE puede eliminar una asociación y los siguientes intentos no la restauran, aunque el status cambie de 204 a 404.\n\nUna falla de red puede ocurrir después de que el servidor ejecute una operación y antes de que el cliente reciba la respuesta. Para operaciones no idempotentes como pagos o creación de órdenes, un cliente puede enviar una idempotency key única por intención. El servidor guarda la clave, el resultado y el estado de procesamiento; una repetición con la misma clave devuelve el resultado anterior o informa que sigue en curso.\n\nUna implementación debe definir alcance de clave (usuario/endpoint), tiempo de retención, huella de parámetros y comportamiento cuando se reutiliza clave con payload distinto. La reserva de clave y ejecución deben ser atómicas para evitar dos procesos simultáneos. Las claves no sustituyen autenticación ni validación.\n\nNo reintentes automáticamente operaciones no idempotentes sin contrato. Las políticas de retry deben considerar errores transitorios, Retry-After, backoff exponencial, jitter y límites. Un error de timeout no revela si el servidor ejecutó la operación.\n\nIdempotency keys ofrecen deduplicación dentro del alcance/periodo definido, no una garantía universal de «exactamente una vez». Los sistemas distribuidos necesitan diseñar efectos secundarios, transacciones y reconciliación.",
+      "explicacion_sencilla": "Idempotencia significa que repetir una operación deja el mismo efecto final que ejecutarla una vez. Para acciones como crear un pago, una clave de idempotencia puede ayudar a evitar duplicados si se reintenta por un fallo de red.",
+      "conceptos_fundamentales": "- **Idempotent operation:** mismo efecto previsto al repetir.\n- **Safe method:** no solicita cambio de estado.\n- **Retry:** repetición tras fallo.\n- **Idempotency key:** clave para deduplicar una intención.\n- **Backoff/jitter:** espera progresiva con variación.\n- **Atomicity:** clave y operación deben coordinarse.\n- **At-most-once/effectively-once:** garantías acotadas por diseño.",
+      "aplicaciones_practicas": "1. Compara GET, PUT, DELETE y POST.\n2. Simula timeout después de procesar solicitud.\n3. Diseña endpoint de pago con idempotency key.\n4. Guarda clave y resultado en transacción.\n5. Rechaza misma clave con payload diferente.\n6. Añade backoff y Retry-After.\n7. Documenta expiración de claves y límites.",
+      "errores_frecuentes": "- Confundir idempotencia con respuesta idéntica.\n- Reintentar POST sin contrato de deduplicación.\n- Creer que timeout significa que servidor no procesó.\n- Guardar clave sin atomicidad.\n- Reutilizar clave con payload diferente.\n- Prometer exactly-once sin definir alcance.",
+      "evaluacion_aprendizaje": "Entrega diseño de endpoint de creación de pago con idempotency key, almacenamiento transaccional, resultado repetible y política de retry. Demuestra dos solicitudes concurrentes con misma clave.",
+      "ejemplos": [
+        {
+          "titulo": "Evitar duplicar una orden",
+          "contexto": "El cliente puede perder la respuesta después de que el servidor haya creado la orden.",
+          "lenguaje": "HTTP / JavaScript",
+          "codigo": "POST /api/ordenes\nIdempotency-Key: 4f3d... \nContent-Type: application/json\n\n{\"carritoId\":\"abc\"}\n\n# Reintento con la misma clave\nPOST /api/ordenes\nIdempotency-Key: 4f3d...\n\n# El servidor devuelve el resultado ya asociado a la clave",
+          "salida_esperada": "El servidor reconoce la misma intención y evita crear una segunda orden dentro del periodo de retención.",
+          "explicacion": "La clave debe asociarse a usuario/endpoint y hash del payload. La reserva y creación deben ser atómicas; la respuesta repetida puede ser la original."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Clave de deduplicación",
+          "enunciado": "¿Cómo se llama la clave que permite reconocer reintentos de una misma operación no idempotente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "idempotency key",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar deduplicación",
+          "enunciado": "Diseña endpoint POST con Idempotency-Key, almacenamiento atómico de resultado y validación de payload repetido. Explica backoff y por qué no garantiza exactly-once global.",
+          "instrucciones": "Entrega un contrato o práctica HTTP reproducible y explica sus límites. La coincidencia de fragmentos no demuestra autorización, caché ni deduplicación correctas; valida comportamiento con pruebas de integración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Idempotency-Key",
+                "transaction",
+                "payload",
+                "resultado",
+                "Retry-After",
+                "backoff"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "MIME types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Stripe",
+          "titulo": "Idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.stripe.com/api/idempotent_requests",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "RFC 9110 define semántica HTTP y RFC 9111 las reglas de caché. Utiliza OWASP para seguridad de APIs y documentación del proveedor para idempotency keys. Los ejemplos de autorización y caché deben adaptarse a la política de cada API.",
+      "leccion": "Statelessness.",
+      "objetivos": "- Explicar la naturaleza stateless de HTTP.\n- Diferenciar protocolo stateless y aplicaciones con estado de sesión.\n- Comparar sesiones de servidor y tokens autocontenidos.\n- Diseñar escalado horizontal sin perder coherencia de autenticación.",
+      "conocimientos_previos": "Conocer HTTP, cookies, sesiones, Authorization y cliente-servidor.",
+      "introduccion": "HTTP fue diseñado para que cada solicitud pueda interpretarse de forma independiente. Sin embargo, las aplicaciones necesitan recordar quién inició sesión, qué carrito tiene o qué operación está en curso. Comprender la diferencia entre protocolo stateless y estado de aplicación ayuda a diseñar sistemas escalables y seguros.",
+      "teoria_tecnica": "La semántica HTTP es stateless: cada solicitud contiene información suficiente para que el servidor entienda su intención sin depender de una memoria implícita del protocolo entre mensajes. Esto no significa que el servidor no tenga base de datos, sesiones, caché ni estado de negocio.\n\nLas aplicaciones mantienen contexto mediante cookies de sesión, tokens Bearer, identificadores de recursos, bases de datos y otros mecanismos. En el patrón de sesión, el cliente conserva un identificador opaco y el servidor consulta el estado asociado. El servidor mantiene estado de sesión aunque HTTP siga siendo stateless.\n\nUn token autocontenido como JWT puede transportar claims firmados para que un servicio valide identidad sin consultar un store en cada solicitud. No es automáticamente mejor: revocación, rotación, expiración, tamaño, exposición del token y cambios de permisos requieren diseño. El payload JWT no está cifrado por defecto y debe tratarse como información legible.\n\nLa escalabilidad horizontal requiere que cualquier instancia pueda procesar una solicitud válida. Si sesiones se guardan solo en memoria local, una solicitud siguiente puede llegar a otra instancia y perder contexto. Soluciones incluyen store compartido (Redis/database), sesiones firmadas/autocontenidas con controles, o afinidad de sesión con limitaciones operativas.\n\nNo confundas statelessness con ausencia de persistencia. Los datos de usuario, permisos, pedidos y progreso siguen almacenándose. El objetivo es que el protocolo no requiera que una conexión específica conserve todo el contexto entre solicitudes.\n\nLa seguridad exige validar cada solicitud: sesión/token, expiración, issuer/audience, permisos y acceso al recurso. No confíes en un cliente que afirma ser usuario X ni en datos enviados en headers/cookies sin verificación. CORS tampoco crea identidad.",
+      "explicacion_sencilla": "HTTP no recuerda automáticamente una solicitud anterior. Las aplicaciones agregan sesiones, cookies o tokens para mantener contexto. Por eso un protocolo stateless puede utilizar un servidor que sí almacena datos y sesiones.",
+      "conceptos_fundamentales": "- **Stateless protocol:** cada solicitud se interpreta independientemente.\n- **Session state:** contexto guardado en servidor.\n- **Bearer token:** credencial presentada en cada solicitud.\n- **JWT:** token autocontenido firmado, no cifrado por defecto.\n- **Shared session store:** almacenamiento común entre instancias.\n- **Horizontal scaling:** distribuir solicitudes entre instancias.\n- **Sticky session:** afinidad de cliente a una instancia.",
+      "aplicaciones_practicas": "1. Dibuja request HTTP sin estado implícito.\n2. Añade cookie de sesión y store servidor.\n3. Simula dos instancias backend.\n4. Comprueba fallo de sesión en memoria local.\n5. Implementa store compartido.\n6. Compara sesión opaca y JWT.\n7. Valida autorización en cada solicitud.",
+      "errores_frecuentes": "- Creer que stateless HTTP implica app sin estado.\n- Creer que JWT es cifrado o siempre más seguro.\n- Guardar sesión solo en memoria en despliegue multiinstancia.\n- No validar token/claims en cada solicitud.\n- Confundir CORS con autenticación.\n- Usar sticky sessions como única estrategia sin evaluar fallos.",
+      "evaluacion_aprendizaje": "Entrega arquitectura con dos instancias de backend y gestión de sesión. Compara store compartido, sticky sessions y JWT. Explica qué estado persiste y qué se valida en cada solicitud.",
+      "ejemplos": [
+        {
+          "titulo": "Compartir sesiones entre instancias",
+          "contexto": "Un balanceador distribuye solicitudes entre dos instancias de backend.",
+          "lenguaje": "HTTP / JavaScript",
+          "codigo": "Navegador --cookie sessionId--> Balanceador\n                                |          |\n                              App A      App B\n                                \\          /\n                                 Redis Session Store",
+          "salida_esperada": "Ambas instancias pueden consultar el mismo estado de sesión, aunque las solicitudes lleguen a servidores distintos.",
+          "explicacion": "HTTP sigue siendo stateless; el contexto de aplicación vive en un store compartido. El store debe protegerse y estar disponible."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Protocolo sin estado",
+          "enunciado": "¿Qué palabra describe el modelo HTTP en el que cada solicitud se interpreta independientemente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "stateless",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar escalado horizontal",
+          "enunciado": "Dibuja dos instancias detrás de balanceador y un store compartido. Explica cómo validas cookie/token y comparas sesiones con JWT.",
+          "instrucciones": "Entrega un contrato o práctica HTTP reproducible y explica sus límites. La coincidencia de fragmentos no demuestra autorización, caché ni deduplicación correctas; valida comportamiento con pruebas de integración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Balanceador",
+                "App A",
+                "App B",
+                "Redis",
+                "sessionId",
+                "JWT"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "MIME types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "REST Security Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
