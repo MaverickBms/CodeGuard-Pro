@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Cliente-servidor.",
+      "objetivos": "- Explicar el intercambio de solicitudes y respuestas entre cliente y servidor.\n- Distinguir cliente, servidor web, servidor de aplicación, proxy y almacenamiento.\n- Identificar validación y autorización que deben ejecutarse en el servidor.\n- Modelar estados de carga, éxito, vacío y error en una interfaz.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "Una aplicación web separa la interfaz que inicia una operación del servicio que la procesa. Este modelo permite distribuir responsabilidades, escalar componentes y diagnosticar fallos por capas. En frontend es esencial reconocer que el navegador solicita; no decide por sí solo qué datos puede consultar o modificar.",
+      "teoria_tecnica": "El cliente inicia una solicitud; el servidor recibe, valida, procesa y responde. El navegador suele ser cliente HTTP, pero también pueden serlo una app móvil, CLI u otro servidor. Una aplicación puede comunicarse con varios servicios. El servidor aplica reglas de negocio y autorización, consulta almacenamiento y devuelve HTML, JSON, imágenes u otros recursos. Proxies, balanceadores y CDN pueden intermediar.\n\nLa validación en navegador mejora experiencia, pero es manipulable. El servidor debe validar datos y autorizar cada operación protegida: ocultar un botón React no impide invocar directamente el endpoint. HTTP es stateless; cookies y sesiones pueden asociar solicitudes, pero requieren controles. La red introduce latencia, desconexiones y fallos parciales, así que el frontend debe modelar carga, éxito, vacío y error.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "Piensa en un restaurante: el cliente solicita un plato, la cocina procesa el pedido y devuelve el resultado. En una aplicación, el navegador hace la solicitud y el servidor procesa la operación. El cliente no debe decidir si tiene permiso para acceder a datos protegidos.",
+      "conceptos_fundamentales": "- **Cliente:** programa que inicia una solicitud; puede ser navegador, móvil, CLI u otro servidor.\n- **Servidor:** proceso que recibe solicitudes y ofrece recursos o ejecuta operaciones.\n- **Solicitud/respuesta:** intercambio de mensajes mediante un protocolo como HTTP.\n- **Proxy inverso:** intermediario que recibe tráfico y lo reenvía a servicios internos.\n- **Límite de confianza:** frontera donde los datos deben validarse y los permisos comprobarse.\n- **Fallo parcial:** una parte del sistema puede fallar aunque las demás sigan disponibles.",
+      "aplicaciones_practicas": "1. Dibuja el recorrido desde una acción del usuario hasta la respuesta de la API.\n2. Marca qué componente autentica, autoriza, valida y persiste datos.\n3. En DevTools > Network identifica solicitud, respuesta, método y estado.\n4. Define cómo se representa en la interfaz carga, éxito, resultado vacío y error.\n5. Explica qué ocurre si el navegador pierde conectividad después de enviar una solicitud.",
+      "errores_frecuentes": "- Suponer que el navegador y el servidor comparten memoria o estado automáticamente.\n- Tratar la validación visual del formulario como control de seguridad.\n- Creer que ocultar una opción impide llamar directamente a su endpoint.\n- Confundir un proxy o CDN con la lógica de negocio.\n- No contemplar latencia, timeout, reintentos ni respuestas parciales.",
+      "evaluacion_aprendizaje": "Entrega un diagrama de una operación de lectura y otra de escritura. Para cada una identifica cliente, servidor, almacenamiento, validación, autorización y posibles fallos. Justifica por qué el servidor debe volver a validar los datos y permisos recibidos.",
+      "ejemplos": [
+        {
+          "titulo": "Flujo de una solicitud de perfil",
+          "contexto": "Una persona abre su perfil. El navegador solicita los datos a una API; el servidor valida la sesión y consulta el almacenamiento antes de responder.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Browser -> HTTPS request -> API -> consulta de datos -> HTTPS response JSON -> renderizado",
+          "salida_esperada": "El navegador muestra el perfil solo después de recibir una respuesta autorizada. Si la sesión no es válida, la API responde con un estado de autenticación y la interfaz presenta el estado correspondiente.",
+          "explicacion": "El navegador presenta la experiencia, pero el servidor es responsable de comprobar identidad y permisos. La respuesta puede fallar y la interfaz debe tratarlo explícitamente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué componente aplica la autorización definitiva de una operación protegida?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "servidor",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Dibuja el flujo de registro desde navegador hasta almacenamiento. Identifica límites de confianza, validaciones que deben repetirse en servidor y estados de red.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "cliente",
+                "servidor",
+                "request",
+                "response"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Navegador.",
+      "objetivos": "- Describir a alto nivel cómo el navegador construye y actualiza una página.\n- Reconocer DOM, CSSOM, renderizado y ejecución de JavaScript.\n- Usar DevTools para inspeccionar red, consola, almacenamiento y rendimiento.\n- Distinguir políticas del navegador de controles de autorización del backend.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "El navegador es el entorno de ejecución de la aplicación frontend y el intermediario entre el usuario y numerosos recursos web. Comprender su ciclo de renderizado, almacenamiento, políticas de origen y herramientas de diagnóstico permite construir interfaces más rápidas y seguras.",
+      "teoria_tecnica": "El navegador solicita recursos, interpreta HTML para construir el DOM, procesa CSS para CSSOM y calcula estilos, layout y pintura. JavaScript puede modificar DOM, estilos y estado; esto puede provocar nuevos cálculos. El navegador administra origen, cookies, almacenamiento, permisos, caché y certificados.\n\nDevTools ofrece Network para solicitudes y tiempos, Console para errores, Elements para DOM/estilos, Application para almacenamiento y Performance para investigar trabajo costoso. CORS y same-origin policy limitan acceso entre orígenes, pero no son autorización de negocio del servidor. Las APIs de cámara, geolocalización y portapapeles pueden requerir contexto seguro y permisos. Service workers y caché pueden servir recursos sin contactar al servidor.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "El navegador descarga archivos, interpreta HTML y CSS, ejecuta JavaScript y dibuja la página. También aplica reglas de seguridad y administra almacenamiento y permisos. DevTools permite observar lo que ocurre, pero no reemplaza las pruebas ni los controles del servidor.",
+      "conceptos_fundamentales": "- **DOM:** representación estructurada del documento HTML.\n- **CSSOM:** representación de reglas CSS que el navegador utiliza para calcular estilos.\n- **Renderizado:** cálculo de estilos, layout, pintura y composición para mostrar la página.\n- **Origen:** combinación de esquema, host y puerto usada por políticas como same-origin.\n- **DevTools:** herramientas para inspeccionar DOM, consola, red, rendimiento y almacenamiento.\n- **Service worker:** script que puede interceptar solicitudes y habilitar experiencias offline.",
+      "aplicaciones_practicas": "1. Abre DevTools y localiza los paneles Elements, Console, Network, Application y Performance.\n2. Recarga una página con Network abierto y filtra documentos, scripts e imágenes.\n3. Modifica temporalmente un estilo desde Elements y observa el resultado.\n4. Inspecciona localStorage y cookies de una aplicación de prueba; no compartas sus valores.\n5. Identifica una operación lenta y formula una hipótesis antes de optimizar.",
+      "errores_frecuentes": "- Confundir DOM con el código fuente HTML original.\n- Asumir que JavaScript se ejecuta siempre antes del primer renderizado.\n- Guardar secretos de larga duración en almacenamiento accesible a JavaScript.\n- Interpretar CORS como un mecanismo de autenticación o autorización.\n- Compartir capturas de DevTools que revelen cookies, tokens o datos personales.",
+      "evaluacion_aprendizaje": "Registra un recorrido de carga en DevTools. Explica cómo se solicita el documento, qué recursos se descargan y cómo localizarías un error de consola, una respuesta HTTP fallida y un problema de rendimiento. Oculta cualquier dato sensible de la evidencia.",
+      "ejemplos": [
+        {
+          "titulo": "Diagnóstico de un recurso no encontrado",
+          "contexto": "Una imagen no aparece en la interfaz. El navegador informa que la solicitud de ese recurso terminó con un estado 404.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Network: GET /images/course.webp -> 404\nConsole: Failed to load resource",
+          "salida_esperada": "Network permite identificar la URL y el estado 404; Console muestra el fallo de carga. La causa puede ser una ruta incorrecta o un recurso ausente.",
+          "explicacion": "El navegador revela evidencia del fallo. La corrección debe realizarse en la ruta, el despliegue o el servidor que entrega el recurso."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué panel de DevTools muestra solicitudes y tiempos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "network",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Registra tres solicitudes en DevTools Network con método, status, tipo y tiempo. Identifica un problema y explica qué pestaña usarías para continuar.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Network",
+                "404",
+                "GET",
+                "response"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Servidor.",
+      "objetivos": "- Diferenciar servidor web, servidor de aplicación y servidor de base de datos.\n- Explicar escucha, dirección, puerto, rutas y configuración.\n- Reconocer el papel de proxy inverso y balanceador.\n- Identificar prácticas básicas de exposición y operación segura.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "Un servidor es un proceso que ofrece recursos o ejecuta operaciones para otros programas. En una aplicación web puede haber varias capas: entrega de archivos, terminación TLS, proxy, lógica de negocio y acceso a datos. Separarlas ayuda a entender despliegues y límites de seguridad.",
+      "teoria_tecnica": "Un servidor ofrece recursos o servicios a clientes. Un servidor web puede entregar archivos estáticos, terminar TLS y actuar como proxy inverso. Un servidor de aplicación ejecuta lógica de negocio, valida solicitudes y consulta bases de datos. Algunas plataformas combinan funciones y otras las separan.\n\nUn proceso escucha en una dirección y puerto. La configuración define rutas, hosts, límites y timeouts. Los puertos deben exponerse solo cuando corresponde; una base de datos normalmente no debe aceptar conexiones públicas. Los logs ayudan a investigar, pero no deben registrar contraseñas, tokens ni cookies completas. En producción aplica mínimo privilegio, actualizaciones, firewall, TLS, monitoreo y rollback.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "El servidor es el programa que espera solicitudes y responde. Puede entregar una página, procesar una operación o consultar una base de datos. No todo servidor es una máquina física distinta: varios servicios pueden ejecutarse en el mismo equipo o en infraestructura distribuida.",
+      "conceptos_fundamentales": "- **Proceso servidor:** programa que permanece disponible para recibir solicitudes.\n- **Socket de escucha:** combinación de dirección y puerto donde acepta conexiones.\n- **Servidor web:** entrega contenido y puede actuar como proxy inverso.\n- **Servidor de aplicación:** ejecuta lógica de negocio y aplica reglas de dominio.\n- **Balanceador:** distribuye solicitudes entre instancias disponibles.\n- **Observabilidad:** logs, métricas y trazas ayudan a detectar y explicar fallos.",
+      "aplicaciones_practicas": "1. Dibuja navegador, proxy inverso, servidor de aplicación y base de datos.\n2. Identifica qué puertos deberían ser accesibles desde Internet y cuáles solo internamente.\n3. Revisa logs de una aplicación de prueba sin exponer credenciales.\n4. Explica cómo un timeout del backend se reflejaría en el frontend.\n5. Describe una estrategia de actualización y reversión de despliegue.",
+      "errores_frecuentes": "- Exponer directamente servicios internos de base de datos.\n- Ejecutar procesos con privilegios innecesarios.\n- Registrar contraseñas, tokens o cabeceras sensibles.\n- Confundir servidor web con servidor de aplicación.\n- Considerar que un proceso activo garantiza que la aplicación funcione correctamente.",
+      "evaluacion_aprendizaje": "Diseña un esquema de despliegue para una SPA y una API. Indica qué componente entrega archivos estáticos, cuál ejecuta la lógica de negocio, dónde se almacenan los datos y qué controles limitan el acceso. Incluye una comprobación operativa segura.",
+      "ejemplos": [
+        {
+          "titulo": "Separación entre proxy y API",
+          "contexto": "Una SPA se publica mediante CDN y las solicitudes /api se reenvían a un servidor de aplicación interno.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Browser -> CDN -> assets\nBrowser -> HTTPS -> Reverse proxy -> API server -> Database",
+          "salida_esperada": "Los archivos estáticos se entregan desde CDN. Las solicitudes /api atraviesan el proxy y llegan al servicio de aplicación, que consulta la base de datos.",
+          "explicacion": "Separar entrega de recursos y lógica de negocio facilita despliegue, escalado y aplicación de controles en cada capa."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué componente ejecuta normalmente reglas de negocio de una API?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "servidor de aplicación",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Diseña un diagrama con servidor web, aplicación, base de datos y CDN. Indica puertos expuestos, límites de confianza, logs y secretos.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "CDN",
+                "Reverse proxy",
+                "API server",
+                "Database"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "DNS.",
+      "objetivos": "- Explicar resolución recursiva y autoritativa de nombres.\n- Reconocer registros A, AAAA, CNAME y TTL.\n- Utilizar herramientas para consultar DNS.\n- Separar fallos de resolución de fallos de conectividad y HTTP.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "El sistema de nombres de dominio (DNS) permite localizar servicios mediante nombres legibles. Cuando una aplicación utiliza un dominio, la resolución DNS es uno de los primeros pasos de conectividad; una respuesta DNS correcta no garantiza que el servidor esté disponible.",
+      "teoria_tecnica": "DNS es un sistema distribuido y jerárquico que consulta información asociada a nombres. Un resolver recursivo puede responder desde caché o consultar la jerarquía hasta obtener respuesta autoritativa. DNS no transporta la página ni garantiza que el servidor responda.\n\nA y AAAA asocian nombres con IPv4 e IPv6; CNAME establece un alias; MX indica servidores de correo; TXT almacena datos textuales. TTL determina cuánto puede conservarse una respuesta en caché, por lo que un cambio no se refleja instantáneamente. Dominio, DNS y hosting son piezas distintas. Diagnostica por separado DNS, conectividad, TLS y HTTP. DNSSEC autentica datos DNS mediante firmas, pero no cifra el tráfico web.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "DNS funciona como una agenda distribuida: traduce nombres como api.ejemplo.com en información de red. No descarga la página ni verifica que la aplicación responda; solo ayuda a encontrar el destino configurado.",
+      "conceptos_fundamentales": "- **Resolver recursivo:** busca una respuesta por cuenta del cliente y puede utilizar caché.\n- **Servidor autoritativo:** publica la información DNS oficial de una zona.\n- **A / AAAA:** asocian un nombre con direcciones IPv4 / IPv6.\n- **CNAME:** crea un alias hacia otro nombre DNS.\n- **TTL:** indica cuánto tiempo puede conservarse una respuesta en caché.\n- **NXDOMAIN:** indica que el nombre consultado no existe según la respuesta DNS.",
+      "aplicaciones_practicas": "1. Consulta un dominio de prueba con dig o nslookup.\n2. Compara registros A y AAAA y anota el TTL.\n3. Distingue una respuesta NXDOMAIN de una conexión rechazada.\n4. Explica por qué un cambio DNS puede tardar en reflejarse debido a cachés.\n5. Documenta el comando, la fecha y el resultado sin asumir que una IP es permanente.",
+      "errores_frecuentes": "- Creer que DNS convierte directamente un nombre en una página web.\n- Confundir DNS autoritativo con resolver recursivo.\n- Suponer que cambiar un registro elimina inmediatamente todas las cachés.\n- Interpretar una respuesta DNS como prueba de que el puerto está abierto.\n- Publicar registros que revelen infraestructura interna sin revisar el riesgo.",
+      "evaluacion_aprendizaje": "Investiga un dominio controlado o de laboratorio. Presenta consultas A, AAAA y CNAME cuando existan, explica el TTL y describe qué prueba adicional realizarías para comprobar conectividad y disponibilidad HTTP.",
+      "ejemplos": [
+        {
+          "titulo": "Consultar registros DNS",
+          "contexto": "Antes de investigar una API inaccesible, se comprueba si el nombre del host resuelve y qué registros publica.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "dig +noall +answer developer.mozilla.org A\n# Revisa tipo de registro y TTL",
+          "salida_esperada": "dig muestra los registros disponibles y sus TTL. Si no existe respuesta para el nombre, el diagnóstico debe continuar por DNS antes de probar HTTP.",
+          "explicacion": "La consulta permite aislar la capa de resolución. Una respuesta válida no demuestra que el destino acepte conexiones ni que la API esté operativa."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué registro DNS asocia un nombre con IPv4?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "a",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Consulta un dominio de laboratorio y documenta tipo de registro, valor y TTL. Explica qué capa investigarías si DNS responde pero HTTPS falla.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "dig",
+                " A",
+                "TTL"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cloudflare Learning Center",
+          "titulo": "What is DNS?",
+          "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "IP.",
+      "objetivos": "- Distinguir IPv4 e IPv6 por su tamaño y representación.\n- Explicar direccionamiento, interfaz, loopback y encaminamiento.\n- Reconocer direcciones privadas y públicas a nivel introductorio.\n- Evitar conclusiones erróneas al diagnosticar conectividad.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "El protocolo IP proporciona direccionamiento y encaminamiento para que los paquetes puedan viajar entre redes. El frontend normalmente no administra rutas IP, pero comprender direcciones, loopback y diferencias IPv4/IPv6 ayuda a diagnosticar servicios y entornos locales.",
+      "teoria_tecnica": "IP proporciona direccionamiento y encaminamiento de paquetes. IPv4 utiliza 32 bits; IPv6 utiliza 128 bits. Una IP identifica una interfaz en un contexto de red, no necesariamente una persona o equipo permanente. Los routers reenvían paquetes; IP ofrece entrega de mejor esfuerzo y no garantiza entrega ni orden.\n\nHay direcciones privadas y loopback, como 127.0.0.1 y ::1. NAT permite que varios dispositivos compartan dirección pública. Las IP pueden cambiar por DHCP, cloud o balanceadores; no codifiques IPs cambiantes en frontend. Un ping fallido no prueba que HTTP esté caído: ICMP puede estar filtrado mientras HTTPS funciona. Separa DNS, conectividad, puerto, TLS y HTTP.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "Una dirección IP identifica una interfaz dentro de una red y permite encaminar paquetes. No es necesariamente una identidad permanente de una persona o dispositivo. DNS puede asociar nombres con direcciones, pero IP es quien participa en el transporte de paquetes.",
+      "conceptos_fundamentales": "- **IPv4:** direcciones de 32 bits, normalmente representadas en cuatro octetos decimales.\n- **IPv6:** direcciones de 128 bits, representadas en grupos hexadecimales.\n- **Loopback:** dirección local usada para que un equipo se comunique consigo mismo.\n- **Dirección privada:** rango no encaminado globalmente en Internet.\n- **Router:** reenvía paquetes entre redes según sus rutas.\n- **NAT:** mecanismo que traduce direcciones entre espacios de red.",
+      "aplicaciones_practicas": "1. Identifica las direcciones loopback IPv4 e IPv6.\n2. Consulta las direcciones de tu interfaz con herramientas del sistema.\n3. Distingue una IP privada de una pública en un ejemplo documentado.\n4. Prueba conectividad hacia un servicio local y registra el resultado.\n5. Explica por qué una IP puede cambiar y por qué un dominio puede resolver a varias direcciones.",
+      "errores_frecuentes": "- Confundir una dirección IP con una URL completa.\n- Suponer que una IP identifica permanentemente a una persona.\n- Creer que ping prueba que un servicio HTTP funciona.\n- Confundir loopback con la dirección LAN del equipo.\n- Asumir que IPv4 e IPv6 siempre están habilitados de la misma forma.",
+      "evaluacion_aprendizaje": "Explica cómo se relacionan DNS, una dirección IP y una conexión hacia un servicio. Incluye una prueba local con loopback y otra observación de red, identifica la familia IP y aclara qué demuestra y qué no demuestra cada prueba.",
+      "ejemplos": [
+        {
+          "titulo": "Probar un servicio local",
+          "contexto": "Una API de desarrollo escucha en el equipo local. Se comprueba la conexión mediante loopback IPv4.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "127.0.0.1  # loopback IPv4\n::1        # loopback IPv6\ncurl -i http://127.0.0.1:3000/health",
+          "salida_esperada": "La solicitud solo tendrá éxito si existe un proceso escuchando en el puerto indicado y la ruta responde. Una dirección loopback por sí sola no crea el servicio.",
+          "explicacion": "El ejemplo separa direccionamiento local de disponibilidad de aplicación. La respuesta HTTP aporta evidencia adicional respecto a una simple dirección IP."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Cuántos bits tiene IPv6?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "128",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Diferencia un fallo DNS, timeout de conexión y respuesta HTTP 503. Registra herramienta, capa probada y conclusión.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "127.0.0.1",
+                "::1",
+                "curl",
+                "3000"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cloudflare Learning Center",
+          "titulo": "What is an IP address?",
+          "url": "https://www.cloudflare.com/learning/network-layer/internet-protocol/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/network-layer/internet-protocol/",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Puertos.",
+      "objetivos": "- Explicar el propósito de los puertos TCP y UDP.\n- Reconocer el rango numérico y los puertos de uso habitual.\n- Diferenciar puerto abierto, cerrado y filtrado de forma introductoria.\n- Relacionar puertos distintos con origen y configuración frontend.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "Los puertos permiten dirigir tráfico de transporte hacia servicios concretos dentro de un host. En desarrollo es habitual que frontend y API utilicen puertos diferentes; esa diferencia también afecta al origen web y puede activar controles como CORS.",
+      "teoria_tecnica": "Un puerto es un identificador numérico de 16 bits utilizado por TCP y UDP para dirigir datos a un servicio. IP localiza la interfaz; el puerto selecciona el servicio. 80 y 443 son convenciones habituales, no prueba de que un servicio esté activo.\n\nUn proceso debe enlazarse a una dirección y puerto. Enlazar a 127.0.0.1 suele aceptar conexiones locales; 0.0.0.0 puede exponer el servicio en todas las interfaces IPv4, sujeto al firewall. Abrir puertos innecesarios amplía superficie de ataque. El puerto forma parte del origen del navegador: localhost:3000 y localhost:5173 son orígenes distintos y pueden requerir CORS.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "La IP ayuda a localizar el equipo o interfaz; el puerto ayuda a seleccionar el servicio. Por eso localhost:5173 y localhost:8000 apuntan al mismo host local, pero a servicios distintos y a orígenes web distintos.",
+      "conceptos_fundamentales": "- **Puerto:** número de 16 bits utilizado por TCP o UDP para identificar un extremo de comunicación.\n- **TCP:** transporte orientado a conexión con entrega ordenada y fiable.\n- **UDP:** transporte basado en datagramas sin garantías de entrega u orden equivalentes a TCP.\n- **Puerto de destino:** indica el servicio al que se dirige el tráfico.\n- **Origen web:** esquema, host y puerto; cambiar cualquiera de ellos crea otro origen.\n- **Exposición:** un servicio debe escuchar solo en interfaces y redes necesarias.",
+      "aplicaciones_practicas": "1. Identifica los puertos usados por frontend y API en un entorno de desarrollo.\n2. Comprueba qué proceso escucha en un puerto con las herramientas del sistema.\n3. Compara http://localhost:5173 y http://localhost:8000 como orígenes.\n4. Explica por qué una API local puede requerir configuración CORS.\n5. Propón una regla de firewall de mínimo acceso para un servicio de laboratorio.",
+      "errores_frecuentes": "- Creer que un puerto abierto garantiza que la aplicación esté sana.\n- Confundir puerto con protocolo de aplicación.\n- Exponer servicios de desarrollo a todas las interfaces sin necesidad.\n- Suponer que dos URLs con el mismo host son el mismo origen aunque cambie el puerto.\n- Abrir rangos amplios de puertos para resolver un problema sin diagnosticarlo.",
+      "evaluacion_aprendizaje": "Documenta dos servicios locales con host, puerto y protocolo. Explica si comparten origen, cómo comprobarías el proceso que escucha y qué riesgo supone exponer un puerto de desarrollo a una red pública.",
+      "ejemplos": [
+        {
+          "titulo": "Dos servicios locales y dos orígenes",
+          "contexto": "El servidor de desarrollo frontend y la API se ejecutan en puertos diferentes del mismo equipo.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Frontend: http://localhost:5173\nAPI:      http://localhost:8000\n# Puertos distintos => orígenes distintos",
+          "salida_esperada": "El navegador considera diferentes los orígenes porque el puerto forma parte del origen. Una llamada entre ambos puede quedar sujeta a CORS.",
+          "explicacion": "El puerto no es solo un detalle operativo: interviene en el enrutamiento del servicio y en las políticas de seguridad del navegador."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué elemento forma parte del origen además de esquema y host?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "puerto",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Explica por qué localhost:5173 y localhost:8000 son orígenes distintos. Incluye esquema, host, puerto y configuración CORS segura.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "localhost:5173",
+                "localhost:8000",
+                "CORS",
+                "puerto"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IANA",
+          "titulo": "Service Name and Transport Protocol Port Number Registry",
+          "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "A typical HTTP session",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Hosting.",
+      "objetivos": "- Diferenciar dominio, DNS, hosting y plataforma de despliegue.\n- Comparar hosting estático y ejecución de aplicaciones.\n- Reconocer CDN, variables de entorno y procesos de build.\n- Identificar riesgos básicos de configuración y publicación.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "El hosting proporciona infraestructura para publicar recursos o ejecutar aplicaciones. La elección depende de si el proyecto es estático, necesita renderizado en servidor, ejecuta una API o requiere almacenamiento y procesos persistentes.",
+      "teoria_tecnica": "Hosting proporciona infraestructura para almacenar recursos o ejecutar aplicaciones. Un sitio estático puede publicarse como HTML, CSS, JavaScript e imágenes; una aplicación con renderizado de servidor necesita un runtime. Dominio es el nombre registrado; DNS publica registros; hosting proporciona infraestructura; despliegue entrega una versión al entorno.\n\nUna CDN distribuye contenido cacheable desde ubicaciones cercanas. Antes de desplegar fija versiones, ejecuta lint/tests/build, configura variables según su ámbito, verifica rutas y HTTPS. Secretos no deben formar parte del bundle ni del repositorio. Los assets versionados pueden cachearse más tiempo que HTML. La elección de hosting depende de runtime, tráfico, costos, región, seguridad y rollback.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "El dominio es el nombre que utiliza la persona; DNS ayuda a encontrar el destino; hosting es el servicio o infraestructura donde se entregan los archivos o se ejecuta la aplicación. Son piezas relacionadas, pero no son lo mismo.",
+      "conceptos_fundamentales": "- **Hosting estático:** sirve archivos ya generados, como HTML, CSS, JavaScript e imágenes.\n- **Hosting dinámico:** ejecuta código en servidor para generar respuestas o procesar operaciones.\n- **Build:** proceso que transforma el proyecto en artefactos desplegables.\n- **CDN:** red distribuida que acerca contenido a los usuarios y puede almacenarlo en caché.\n- **Variable de entorno:** configuración suministrada al proceso; no debe confundirse con secreto seguro si se expone al cliente.\n- **Rollback:** retorno controlado a una versión previamente desplegada.",
+      "aplicaciones_practicas": "1. Clasifica una SPA estática, una aplicación SSR y una API según sus necesidades de ejecución.\n2. Dibuja el flujo desde commit hasta build y despliegue.\n3. Identifica qué variables pueden ser públicas y cuáles deben permanecer en servidor.\n4. Explica el papel de DNS y CDN después de publicar una versión.\n5. Diseña una estrategia sencilla de rollback y verificación posterior al despliegue.",
+      "errores_frecuentes": "- Confundir registrar un dominio con contratar hosting.\n- Publicar secretos dentro del bundle JavaScript del navegador.\n- Suponer que un build correcto garantiza un despliegue funcional.\n- Ignorar caché de CDN al investigar una versión antigua.\n- No verificar rutas, variables, HTTPS y disponibilidad tras desplegar.",
+      "evaluacion_aprendizaje": "Propón dónde alojar una SPA, una API y su base de datos para un proyecto pequeño. Justifica qué componentes requieren runtime, cuáles pueden servirse estáticamente, dónde guardarías secretos y qué verificaciones ejecutarías después del despliegue.",
+      "ejemplos": [
+        {
+          "titulo": "Publicación de una aplicación frontend",
+          "contexto": "Un repositorio genera artefactos estáticos y los publica en un hosting conectado a una CDN.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Git commit -> CI (lint/tests/build) -> static artifact -> object storage/CDN -> DNS -> HTTPS browser",
+          "salida_esperada": "El pipeline ejecuta controles, genera el build y publica archivos. DNS dirige el dominio y HTTPS permite que el navegador acceda al sitio.",
+          "explicacion": "El despliegue no termina al copiar archivos: debe comprobarse la configuración real, la caché, las rutas y la disponibilidad desde el navegador."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué red distribuye assets desde ubicaciones geográficas cercanas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "cdn",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Entrega un plan de despliegue SPA: build, artefactos, dominio/DNS, HTTPS, caché, variables, pruebas posteriores y rollback.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "CI",
+                "build",
+                "CDN",
+                "DNS",
+                "HTTPS"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "Cloudflare Learning Center",
+          "titulo": "What is DNS?",
+          "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "HTTP.",
+      "objetivos": "- Describir el propósito de HTTP y el modelo request/response.\n- Reconocer método, destino, encabezados, cuerpo y estado.\n- Distinguir protocolo de transporte y protocolo de aplicación.\n- Interpretar una transacción HTTP sencilla desde DevTools o curl.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "HTTP es el protocolo de aplicación que permite intercambiar solicitudes y respuestas entre clientes y servidores web. El frontend lo utiliza para cargar documentos, imágenes y datos de APIs. Entender su modelo evita tratar una respuesta de red como si fuera una simple llamada local.",
+      "teoria_tecnica": "HTTP es un protocolo de capa de aplicación para transferir representaciones de recursos. Un cliente inicia una solicitud y el servidor devuelve una respuesta. Una solicitud contiene método, destino, encabezados y cuerpo opcional; una respuesta contiene estado, encabezados y cuerpo cuando corresponde.\n\nHTTP/1.1 suele explicarse con mensajes textuales; HTTP/2 usa framing binario y multiplexación; HTTP/3 utiliza QUIC sobre UDP. HTTP es stateless: no exige que el servidor recuerde una interacción entre solicitudes. Cookies y tokens pueden asociarlas a un usuario, pero requieren expiración, rotación e invalidación. Headers como Content-Type, Accept, Cache-Control y ETag comunican metadatos. HTTP no cifra tráfico; HTTPS usa TLS.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "HTTP define cómo pedir un recurso y cómo responde el servidor. La solicitud puede indicar un método y encabezados; la respuesta incluye un código de estado y, cuando corresponde, datos. El protocolo no garantiza que la operación de negocio haya tenido éxito solo porque hubo conexión.",
+      "conceptos_fundamentales": "- **Request:** mensaje del cliente con método, destino, encabezados y cuerpo opcional.\n- **Response:** mensaje del servidor con estado, encabezados y contenido opcional.\n- **Método:** indica la semántica de la operación solicitada.\n- **Header:** metadato que describe preferencias, formato, autenticación o caché.\n- **Status code:** clasifica el resultado HTTP en familias 1xx a 5xx.\n- **Stateless:** cada solicitud se interpreta independientemente; el estado de aplicación requiere mecanismos adicionales.",
+      "aplicaciones_practicas": "1. Inspecciona una solicitud GET y su respuesta en DevTools Network.\n2. Usa curl -i contra un endpoint público de documentación o laboratorio.\n3. Identifica método, ruta, encabezados y código de estado.\n4. Compara una respuesta 200 con una 404 y una 500.\n5. Explica qué información puede ir en encabezados y qué información en el cuerpo.",
+      "errores_frecuentes": "- Interpretar cualquier estado 2xx como prueba de que los datos son correctos.\n- Confundir HTTP con TCP o con TLS.\n- Enviar credenciales en URLs o query strings.\n- Ignorar encabezados de caché, tipo de contenido o autenticación.\n- Suponer que el cuerpo existe en todas las respuestas.",
+      "evaluacion_aprendizaje": "Captura una transacción HTTP de laboratorio y describe método, destino, encabezados relevantes, código de estado y cuerpo. Explica qué puede concluirse de la respuesta y qué validaciones de negocio o seguridad aún corresponden al servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Leer una solicitud y su respuesta",
+          "contexto": "Se consulta un endpoint de cursos que devuelve datos JSON y se inspecciona la transacción HTTP.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "GET /api/courses HTTP/1.1\nHost: api.example.test\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json",
+          "salida_esperada": "La respuesta 200 indica que la solicitud fue procesada según el servidor. Content-Type identifica JSON; el cuerpo contiene la representación de los cursos.",
+          "explicacion": "HTTP transporta metadatos y representaciones. El cliente debe interpretar el estado y el formato antes de actualizar la interfaz."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿HTTP mantiene automáticamente una sesión entre solicitudes?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "no",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Analiza una transacción HTTP y documenta URL, método, encabezados, status, tipo de contenido y tratamiento frontend para éxito y error.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "GET /api/courses",
+                "Accept: application/json",
+                "200 OK",
+                "Content-Type: application/json"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "A typical HTTP session",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "HTTPS.",
+      "objetivos": "- Explicar la relación entre HTTP, HTTPS y TLS.\n- Reconocer confidencialidad, integridad y autenticación del servidor.\n- Identificar errores comunes de certificados y contenido mixto.\n- Evitar atribuir a HTTPS garantías que no proporciona.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "HTTPS es HTTP protegido mediante TLS. Es el mecanismo habitual para proteger el intercambio entre navegador y servidor frente a observación o modificación durante el transporte, siempre que la conexión y los certificados se validen correctamente.",
+      "teoria_tecnica": "HTTPS es HTTP transportado mediante TLS. TLS busca aportar confidencialidad, integridad y autenticación del servidor según configuración y validación de certificados. No convierte una aplicación vulnerable en segura ni demuestra que la organización sea confiable.\n\nEl cliente negocia parámetros, valida certificado y establece claves de sesión. El navegador comprueba cadena de confianza, vigencia y nombre del host. HTTPS protege datos en tránsito, pero no evita XSS, registros indebidos en servidor ni fraude. Evita contenido mixto: scripts, imágenes, APIs y WebSockets deben usar esquemas seguros. HSTS puede indicar al navegador que use HTTPS, pero requiere planificar dominio y subdominios. No ignores errores de certificado.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "HTTPS crea un canal cifrado para hablar con el servidor. Ayuda a impedir que terceros lean o alteren el tráfico en tránsito, pero no garantiza que el sitio sea honesto, que no tenga vulnerabilidades ni que el usuario tenga permisos.",
+      "conceptos_fundamentales": "- **HTTPS:** HTTP transportado sobre una conexión TLS.\n- **Confidencialidad:** dificulta que terceros lean el contenido del canal.\n- **Integridad:** permite detectar modificaciones del tráfico protegido.\n- **Autenticación del servidor:** el cliente valida la identidad del servidor mediante certificados y nombres.\n- **Contenido mixto:** una página HTTPS carga recursos inseguros mediante HTTP.\n- **HSTS:** política que indica al navegador que utilice HTTPS para un host durante un periodo.",
+      "aplicaciones_practicas": "1. Comprueba que una aplicación de prueba utiliza HTTPS.\n2. Inspecciona el certificado y el nombre del host en el navegador.\n3. Identifica recursos HTTP cargados desde una página HTTPS.\n4. Explica qué protege HTTPS y qué riesgos de aplicación siguen existiendo.\n5. Documenta el error de certificado sin desactivar las validaciones del navegador.",
+      "errores_frecuentes": "- Creer que el candado demuestra legitimidad comercial o ausencia de malware.\n- Desactivar validación de certificados para hacer funcionar una integración.\n- Suponer que HTTPS sustituye autenticación, autorización o validación de entradas.\n- Exponer contenido sensible en logs del servidor aunque viaje cifrado.\n- Ignorar contenido mixto y redirecciones inseguras.",
+      "evaluacion_aprendizaje": "Explica qué propiedades aporta HTTPS y cuáles no. Describe cómo verificarías certificado, hostname y ausencia de contenido mixto. Incluye un ejemplo de vulnerabilidad de aplicación que seguiría existiendo aunque todo el tráfico utilice HTTPS.",
+      "ejemplos": [
+        {
+          "titulo": "Verificar HTTPS en una API",
+          "contexto": "El frontend consulta una API bajo HTTPS y el navegador valida la identidad del servidor antes de intercambiar datos.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Frontend: https://app.example.test\nAPI:      https://api.example.test\n# Evitar HTTP público desde página HTTPS",
+          "salida_esperada": "La conexión se establece solo si la negociación TLS y las validaciones requeridas tienen éxito. Un error de certificado debe investigarse, no ignorarse.",
+          "explicacion": "HTTPS protege el canal de transporte. La seguridad de la lógica, los datos y los permisos requiere controles adicionales."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué protocolo protege el tráfico HTTP en HTTPS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "tls",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Audita un sitio de laboratorio: certificado, hostname, recursos mixtos, redirección y cookies seguras. Explica qué protege TLS y qué riesgos siguen.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "https://app.example.test",
+                "https://api.example.test",
+                "TLS",
+                "certificate"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Transport Layer Security",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "TLS.",
+      "objetivos": "- Explicar el propósito general de TLS y su handshake.\n- Reconocer certificado, negociación criptográfica y claves de sesión.\n- Diferenciar TLS moderno de SSL obsoleto.\n- Interpretar errores de negociación sin debilitar la configuración.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "TLS es el protocolo criptográfico que protege un canal de comunicación. HTTPS lo utiliza para que HTTP viaje cifrado y autenticado. En frontend conviene comprender su función y los límites de la negociación, sin intentar implementar criptografía propia.",
+      "teoria_tecnica": "TLS protege comunicaciones mediante confidencialidad, integridad y autenticación del servidor. SSL es antiguo y está obsoleto; implementaciones actuales deben utilizar versiones TLS mantenidas.\n\nDurante el handshake, cliente y servidor negocian parámetros, el servidor presenta certificado y se establecen secretos compartidos para derivar claves de tráfico. Criptografía asimétrica y firmas ayudan a autenticar; cifrado simétrico protege datos después de establecer la sesión. El cliente verifica cadena, hostname y vigencia. TLS protege el canal, no los extremos: servidor puede leer datos recibidos y XSS sigue siendo posible.\n\nAnte un error revisa fecha del sistema, hostname, cadena, vencimiento, SNI y proxy. No desactives verificación en producción.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "TLS establece una conversación protegida entre cliente y servidor. Ambos acuerdan parámetros, el servidor demuestra su identidad mediante un certificado y se establecen claves para proteger los datos. La aplicación sigue necesitando seguridad en sus propias funciones.",
+      "conceptos_fundamentales": "- **Handshake:** intercambio inicial para negociar parámetros y establecer secretos compartidos.\n- **Certificado:** vincula una identidad de servidor con una clave pública y una firma verificable.\n- **Clave pública/privada:** par criptográfico; la privada debe mantenerse protegida.\n- **Clave de tráfico:** material utilizado para proteger los datos de la sesión.\n- **Versión TLS:** versión del protocolo; debe utilizarse una versión mantenida y segura.\n- **Cipher suite:** conjunto de algoritmos y parámetros negociados para proteger la conexión.",
+      "aplicaciones_practicas": "1. Inspecciona información de seguridad de una conexión HTTPS de laboratorio.\n2. Distingue un error de certificado de un error HTTP de aplicación.\n3. Consulta la configuración TLS de un servidor propio con herramientas de diagnóstico autorizadas.\n4. Explica por qué no debe implementarse criptografía propia en el frontend.\n5. Identifica dónde debe residir la clave privada del certificado.",
+      "errores_frecuentes": "- Llamar TLS y SSL como si fueran protocolos actuales equivalentes.\n- Compartir o incluir una clave privada en el código frontend.\n- Deshabilitar validación de certificados o aceptar cualquier certificado.\n- Creer que el cifrado del canal evita XSS o autorización incorrecta.\n- Confundir handshake TLS con una solicitud HTTP.",
+      "evaluacion_aprendizaje": "Describe a nivel conceptual las etapas del establecimiento de una conexión TLS y la función del certificado. Analiza un error de conexión de laboratorio y explica por qué no sería correcto solucionarlo desactivando la validación del certificado.",
+      "ejemplos": [
+        {
+          "titulo": "Etapas conceptuales del handshake",
+          "contexto": "Un navegador abre una conexión HTTPS hacia una API y necesita negociar un canal TLS antes de enviar HTTP protegido.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "ClientHello -> ServerHello + Certificate -> validación de cadena y hostname -> claves de tráfico -> HTTP protegido",
+          "salida_esperada": "Cliente y servidor negocian parámetros; el servidor presenta su certificado; el cliente valida la identidad y ambos establecen claves para proteger el tráfico.",
+          "explicacion": "El handshake establece el canal seguro antes del intercambio HTTP. La aplicación no debe gestionar manualmente las claves de transporte."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué protocolo criptográfico protege la conexión HTTPS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "tls",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Explica el handshake TLS, qué valida el navegador y qué riesgos permanecen después de establecer el canal seguro.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "ClientHello",
+                "Certificate",
+                "hostname",
+                "claves de tráfico"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Transport Layer Security",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "Let's Encrypt",
+          "titulo": "How it works",
+          "url": "https://letsencrypt.org/how-it-works/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://letsencrypt.org/how-it-works/",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Certificados.",
+      "objetivos": "- Identificar los datos esenciales de un certificado TLS.\n- Explicar cadena de confianza, autoridad certificadora y hostname.\n- Distinguir certificado público y clave privada.\n- Reconocer errores de expiración, nombre y cadena incompleta.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "Los certificados digitales permiten autenticar servidores durante conexiones TLS. El navegador comprueba que el certificado sea válido para el nombre solicitado y que la cadena de confianza pueda verificarse. La clave privada asociada no debe compartirse ni distribuirse al cliente.",
+      "teoria_tecnica": "Un certificado TLS suele seguir X.509. Incluye nombres DNS, clave pública, emisor, periodo de validez y firma de una autoridad certificadora. El certificado no contiene la clave privada: esta debe permanecer protegida en servidor o proveedor TLS.\n\nEl navegador valida la cadena hasta una raíz de confianza, comprueba que el nombre coincide con los nombres cubiertos y revisa vigencia y restricciones. Una autoridad certificadora verifica control del dominio o identidad según tipo de certificado. DV demuestra control del dominio, no que el sitio sea honesto. Let's Encrypt automatiza emisión y renovación mediante ACME. Protege la clave privada y nunca la subas al repositorio, frontend o ticket de soporte.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "Un certificado funciona como una credencial digital firmada que relaciona un nombre de servidor con una clave pública. El navegador verifica esa credencial y el nombre del sitio. La clave privada correspondiente permanece protegida en la infraestructura del servidor.",
+      "conceptos_fundamentales": "- **X.509:** formato ampliamente utilizado para certificados digitales.\n- **Subject Alternative Name (SAN):** lista de nombres para los que el certificado es válido.\n- **Autoridad certificadora (CA):** entidad que firma certificados y participa en una cadena de confianza.\n- **Cadena de certificados:** relación verificable desde el certificado del servidor hasta una raíz confiable.\n- **Validez:** periodo durante el cual el certificado puede aceptarse según sus reglas.\n- **Clave privada:** secreto criptográfico que corresponde a la clave pública y nunca debe publicarse.",
+      "aplicaciones_practicas": "1. Abre los detalles del certificado de un sitio de prueba.\n2. Identifica emisor, sujeto/SAN, periodo de validez y cadena.\n3. Explica qué ocurriría si el nombre solicitado no figura en SAN.\n4. Describe cómo se renueva un certificado sin exponer su clave privada.\n5. Documenta cómo supervisar expiración y errores de cadena.",
+      "errores_frecuentes": "- Confundir el certificado público con la clave privada.\n- Aceptar advertencias de hostname o cadena sin investigar.\n- Suponer que un certificado válido prueba que la organización sea confiable.\n- Olvidar renovar certificados antes de su vencimiento.\n- Copiar archivos de clave privada a repositorios o bundles frontend.",
+      "evaluacion_aprendizaje": "Analiza un certificado de laboratorio. Identifica hostname/SAN, emisor, vigencia y cadena de confianza. Explica qué validaciones realiza el navegador y dónde debe protegerse la clave privada.",
+      "ejemplos": [
+        {
+          "titulo": "Inspección de identidad del servidor",
+          "contexto": "Se verifica que el certificado presentado por api.example.test corresponde al nombre solicitado y tiene una cadena confiable.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Certificado público: api.example.test + clave pública + firma CA\nClave privada: almacenada solo en servidor/proveedor TLS",
+          "salida_esperada": "La conexión debe rechazarse o mostrar un error si el certificado no corresponde al hostname, está fuera de vigencia o no puede validarse según las políticas del cliente.",
+          "explicacion": "La confianza depende de varias comprobaciones; no basta con que el servidor envíe cualquier certificado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué parte del par criptográfico nunca debe publicarse?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "clave privada",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Entrega un checklist de certificado: dominio, SAN, emisor, cadena, fechas, renovación y protección de clave privada.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "api.example.test",
+                "clave pública",
+                "firma CA",
+                "Clave privada"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Let's Encrypt",
+          "titulo": "How it works",
+          "url": "https://letsencrypt.org/how-it-works/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://letsencrypt.org/how-it-works/",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Transport Layer Security",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Cookies.",
+      "objetivos": "- Explicar Set-Cookie y el envío automático de cookies.\n- Interpretar Domain, Path, Expires/Max-Age y atributos de seguridad.\n- Diferenciar Secure, HttpOnly y SameSite.\n- Reconocer riesgos de CSRF, XSS y exposición de identificadores.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "Las cookies son pequeños datos que el navegador almacena y envía automáticamente en solicitudes que coinciden con sus reglas. Se utilizan para preferencias y para transportar identificadores de sesión; su configuración influye directamente en seguridad y comportamiento entre sitios.",
+      "teoria_tecnica": "Una cookie suele establecerse con Set-Cookie. El navegador la almacena y la envía en solicitudes posteriores que coinciden con Domain, Path, Secure y otras restricciones. Secure limita el envío a HTTPS. HttpOnly impide que JavaScript lea la cookie mediante document.cookie, pero no elimina XSS ni evita que un script malicioso realice acciones autenticadas.\n\nSameSite controla el envío cross-site y ayuda a mitigar CSRF; Lax, Strict y None tienen comportamientos distintos, y None requiere Secure en navegadores modernos. Domain/Path delimitan alcance; Max-Age/Expires controlan duración. El prefijo __Host- exige Secure, Path=/ y ausencia de Domain en navegadores que lo implementan. SameSite no reemplaza todas las defensas CSRF. No combines CORS wildcard con credenciales.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "Una cookie es un dato que el servidor pide guardar en el navegador. Más adelante el navegador puede enviarla de vuelta. Por eso no conviene guardar secretos innecesarios y es importante limitar cuándo se envía y quién puede leerla.",
+      "conceptos_fundamentales": "- **Set-Cookie:** encabezado de respuesta con el que el servidor establece una cookie.\n- **Secure:** restringe el envío de la cookie a conexiones seguras HTTPS.\n- **HttpOnly:** impide que JavaScript acceda a la cookie mediante APIs como document.cookie.\n- **SameSite:** controla el envío en contextos de navegación entre sitios y ayuda a mitigar CSRF.\n- **Domain / Path:** limitan los hosts y rutas para los que aplica la cookie.\n- **Max-Age / Expires:** determinan la duración de almacenamiento de la cookie.",
+      "aplicaciones_practicas": "1. Inspecciona cookies de una aplicación de laboratorio desde DevTools Application.\n2. Identifica atributos Secure, HttpOnly y SameSite.\n3. Compara una cookie de sesión con una cookie persistente.\n4. Explica cómo una cookie viaja en una solicitud posterior.\n5. Propón una configuración segura para una cookie de sesión, justificando cada atributo.",
+      "errores_frecuentes": "- Guardar contraseñas o datos sensibles innecesarios en cookies.\n- Creer que HttpOnly elimina por completo el riesgo de XSS.\n- Omitir Secure en cookies de autenticación para producción HTTPS.\n- Configurar SameSite sin considerar el flujo legítimo de autenticación.\n- Compartir valores reales de cookies en capturas, logs o incidencias.",
+      "evaluacion_aprendizaje": "Diseña una cookie de sesión para una aplicación HTTPS. Indica los atributos y justifica cada uno. Explica qué riesgo reduce HttpOnly, cuál reduce SameSite y qué medidas adicionales necesita el servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Cookie de sesión con atributos restrictivos",
+          "contexto": "El servidor establece un identificador opaco de sesión y restringe su uso desde el navegador.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "Set-Cookie: __Host-session=opaque-id; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800",
+          "salida_esperada": "El navegador almacena la cookie y la envía según sus atributos. JavaScript no puede leerla cuando tiene HttpOnly y solo se transmite por HTTPS cuando Secure está presente.",
+          "explicacion": "Los atributos reducen exposición, pero no sustituyen autorización en servidor, protección frente a XSS ni una estrategia adecuada contra CSRF."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué atributo impide leer la cookie desde JavaScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "httponly",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Diseña una cookie de sesión HTTPS y explica cada atributo, controles CSRF adicionales e invalidación.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Set-Cookie",
+                "__Host-session",
+                "Secure",
+                "HttpOnly",
+                "SameSite=Lax"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Using HTTP cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para conceptos de Web y HTTP; complementa con registros IANA y documentación de DNS/TLS. Los ejemplos son ilustrativos y deben contrastarse con la configuración real.",
+      "leccion": "Sesiones.",
+      "objetivos": "- Explicar por qué HTTP se considera stateless.\n- Describir creación, uso, expiración y cierre de una sesión.\n- Distinguir identificador de sesión y datos de sesión del servidor.\n- Reconocer fijación, robo y revocación de sesiones.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, URL y fundamentos de cliente-servidor. Algunas lecciones requieren nociones básicas de redes y seguridad.",
+      "introduccion": "HTTP no conserva por sí mismo el estado de una interacción entre solicitudes. Las aplicaciones suelen implementar sesiones para asociar varias solicitudes a un mismo contexto autenticado. El servidor mantiene el estado y el navegador presenta un identificador que debe protegerse y poder revocarse.",
+      "teoria_tecnica": "HTTP no mantiene estado implícito. Una aplicación crea una sesión y la asocia a solicitudes mediante identificador opaco, normalmente en cookie. El servidor conserva datos en almacenamiento propio o servicio especializado; el navegador presenta el identificador.\n\nEl ciclo incluye autenticación, creación o rotación del identificador, emisión de cookie, validación en cada solicitud, renovación y logout. Después de autenticar, el servidor debe regenerar el identificador para reducir session fixation. Al cerrar sesión o cambiar privilegios, debe invalidarse según la política.\n\nEl identificador es un secreto bearer: quien lo posee puede actuar como usuario mientras sea válido. Debe ser impredecible y transmitirse por HTTPS. No lo incluyas en URLs, logs ni analítica. Define expiración por inactividad y absoluta. La API debe comprobar autenticación y autorización en cada endpoint; el estado React no es una barrera de seguridad.\n\nEn el trabajo frontend, este conocimiento se aplica al consumo de APIs, carga de recursos, gestión de errores y configuración de entornos. Separa siempre las responsabilidades del navegador, la red y el servidor. No incluyas credenciales reales en ejemplos ni confíes en validaciones que solo existen en el cliente.",
+      "explicacion_sencilla": "Cada solicitud HTTP llega de forma independiente. Una sesión permite que el servidor reconozca que varias solicitudes pertenecen a una misma interacción, normalmente usando un identificador guardado en una cookie. El identificador no debe considerarse prueba suficiente sin validarlo en servidor.",
+      "conceptos_fundamentales": "- **Sesión:** estado mantenido por la aplicación entre varias solicitudes.\n- **Session ID:** identificador opaco que referencia una sesión; no debe contener datos sensibles legibles.\n- **Almacenamiento de sesión:** componente servidor donde se conserva el estado o referencia de sesión.\n- **Rotación:** sustitución del identificador, especialmente tras autenticación o cambio de privilegios.\n- **Expiración:** invalidez por tiempo, inactividad o política de seguridad.\n- **Revocación:** invalidación explícita de una sesión, por ejemplo al cerrar sesión o ante un incidente.",
+      "aplicaciones_practicas": "1. Dibuja el flujo de login, consulta autenticada y logout.\n2. Identifica qué datos permanecen en el servidor y qué dato guarda el navegador.\n3. Explica por qué debe rotarse el identificador después de autenticar.\n4. Describe cómo invalidar sesiones al cerrar sesión o cambiar credenciales.\n5. Comprueba en un entorno de prueba qué ocurre al expirar o revocar una sesión.",
+      "errores_frecuentes": "- Guardar todos los datos sensibles de sesión en el navegador.\n- Reutilizar el mismo identificador antes y después de iniciar sesión.\n- No invalidar la sesión al cerrar sesión.\n- Creer que borrar la cookie siempre revoca la sesión del lado servidor.\n- No proteger el identificador frente a exposición en logs, URLs o scripts.",
+      "evaluacion_aprendizaje": "Entrega un diagrama de ciclo de vida de sesión con login, rotación de identificador, solicitud autenticada, expiración y logout. Explica qué valida el servidor en cada paso y cómo se revoca una sesión comprometida.",
+      "ejemplos": [
+        {
+          "titulo": "Ciclo de vida de una sesión autenticada",
+          "contexto": "Una persona inicia sesión, consulta su perfil y luego cierra sesión. El servidor administra el identificador y el estado asociado.",
+          "lenguaje": "Texto / HTTP / Shell",
+          "codigo": "POST /login -> valida credenciales -> crea session ID nuevo -> Set-Cookie HttpOnly/Secure -> GET /api/profile -> valida sesión -> POST /logout -> revoca sesión",
+          "salida_esperada": "El servidor crea una sesión nueva después de validar credenciales, entrega una cookie protegida, valida las siguientes solicitudes y revoca la sesión al cerrar sesión.",
+          "explicacion": "El identificador es solo una referencia. La identidad, los permisos y la vigencia deben comprobarse en servidor en cada operación protegida."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación conceptual",
+          "enunciado": "¿Qué acción reduce session fixation después de autenticar?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "rotarlo",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicación práctica",
+          "enunciado": "Diseña el ciclo de vida de sesión: login, rotación, solicitudes, expiración, logout y revocación. Distingue autenticación de autorización.",
+          "instrucciones": "Entrega un esquema, configuración o evidencia reproducible. La coincidencia de fragmentos es superficial; requiere revisión humana y no demuestra funcionamiento real.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "POST /login",
+                "Set-Cookie",
+                "HttpOnly",
+                "GET /api/profile",
+                "POST /logout",
+                "revoca"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "A typical HTTP session",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Using HTTP cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "nota": "Documentación de referencia; verificar vigencia antes de actualizar."
+        }
+      ]
+    }
+  ]
+}
