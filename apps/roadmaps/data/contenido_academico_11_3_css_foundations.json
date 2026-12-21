@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para explicaciones y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; prueba los estilos en los navegadores y contextos reales del proyecto.",
+      "leccion": "Selectores.",
+      "objetivos": "- Identificar selectores de tipo, clase, id y atributo.\n- Utilizar combinadores para expresar relaciones entre elementos.\n- Distinguir pseudoclases y pseudoelementos a nivel introductorio.\n- Escribir selectores claros sin acoplarse innecesariamente a la estructura.",
+      "conocimientos_previos": "Conocer HTML, atributos id/class, DOM y reglas CSS básicas.",
+      "introduccion": "CSS necesita una forma de indicar a qué elementos aplicar una regla. Los selectores describen patrones que coinciden con elementos del documento. Un selector demasiado general puede afectar partes inesperadas; uno demasiado específico puede dificultar mantenimiento. Aprender a seleccionar con intención es el primer paso para crear estilos predecibles.",
+      "teoria_tecnica": "Una regla CSS contiene un selector y un bloque de declaraciones. El selector determina qué elementos del árbol del documento coinciden. Los selectores básicos incluyen tipo (`p`), clase (`.tarjeta`), id (`#principal`), universal (`*`) y atributo (`[type=\"email\"]`). La lista separada por comas permite aplicar el mismo conjunto de declaraciones a varios selectores.\n\nLos combinadores expresan relaciones: espacio selecciona descendientes; `>` hijos directos; `+` hermano adyacente; `~` hermanos posteriores. Seleccionar por relación puede ser útil, pero una cadena larga de descendientes suele acoplar el CSS a una estructura HTML frágil. Prefiere clases con nombres que describan el componente o estado cuando la relación estructural no sea parte del contrato.\n\nLos selectores de atributo permiten filtrar por presencia o valor, por ejemplo `[required]` o `[type=\"email\"]`. Los selectores de estado y pseudoclases, como `:hover`, `:focus-visible`, `:checked`, `:disabled` y `:first-child`, seleccionan elementos según interacción, estado o posición. Los pseudoelementos como `::before`, `::after` y `::placeholder` seleccionan partes generadas o específicas de un elemento; no sustituyen contenido esencial que deba estar en HTML.\n\nSelectores modernos como `:is()`, `:where()`, `:not()` y `:has()` permiten expresar condiciones más complejas. `:where()` aporta especificidad cero; `:is()`, `:not()` y `:has()` toman la especificidad de su argumento más específico. Comprueba compatibilidad si el proyecto soporta navegadores antiguos. Evita usar `:has()` o combinadores complejos para resolver problemas que se expresan mejor con estructura o clases explícitas.\n\nLos selectores también se utilizan en JavaScript para consultar nodos, pero CSS y JS pueden tener necesidades distintas. No cambies el marcado solo para satisfacer un selector de presentación si puedes usar clases o atributos adecuados. Evita ids como selectores de estilo cuando una clase permite reutilización y menor especificidad.",
+      "explicacion_sencilla": "Un selector es una instrucción que identifica qué piezas HTML quieres pintar. Puedes elegir todos los párrafos, los elementos con una clase o los controles de correo. También puedes seleccionar un hijo o un elemento que esté enfocado. Cuanto más claro sea el selector, más fácil será mantener los estilos.",
+      "conceptos_fundamentales": "- **Selector de tipo:** selecciona por nombre de elemento.\n- **Clase:** selecciona elementos con una clase.\n- **ID:** selecciona un identificador del documento.\n- **Atributo:** selecciona por presencia o valor de atributo.\n- **Combinador:** expresa relación entre elementos.\n- **Pseudoclase:** selecciona por estado o condición.\n- **Pseudoelemento:** selecciona una parte o contenido generado.\n- **Especificidad:** peso del selector dentro del algoritmo de cascada.",
+      "aplicaciones_practicas": "1. Estiliza encabezados por tipo y tarjetas por clase.\n2. Selecciona controles requeridos con atributo.\n3. Aplica estilos a foco visible y estado disabled.\n4. Compara descendiente con hijo directo.\n5. Refactoriza selectores largos hacia clases semánticas.\n6. Usa DevTools para comprobar qué elementos coinciden.\n7. Prueba selectores modernos en navegadores objetivo.",
+      "errores_frecuentes": "- Usar ids como sistema general de estilos.\n- Encadenar selectores dependientes de demasiados niveles HTML.\n- Confundir pseudoclase con pseudoelemento.\n- Usar contenido generado para información esencial.\n- Suponer que un selector coincide sin inspeccionarlo.\n- Olvidar el efecto de especificidad al combinar selectores.",
+      "evaluacion_aprendizaje": "Entrega una hoja de estilos con selectores de tipo, clase, atributo, combinador y estado. Justifica cada selector y muestra en DevTools qué elementos coincide. La revisión debe valorar claridad, reutilización y acoplamiento razonable al HTML.",
+      "ejemplos": [
+        {
+          "titulo": "Selectores para una tarjeta",
+          "contexto": "Una tarjeta contiene título, texto y enlace de acción.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<article class=\"card\">\n  <h2 class=\"card__title\">Curso de CSS</h2>\n  <p>Aprende a construir interfaces.</p>\n  <a class=\"card__link\" href=\"/css\">Ver curso</a>\n</article>\n<style>\n.card { padding: 1rem; }\n.card > .card__title { margin-block-start: 0; }\n.card__link:hover, .card__link:focus-visible { text-decoration: underline; }\n</style>",
+          "salida_esperada": "La regla .card afecta al componente; el combinador > limita el encabezado a hijo directo; hover/focus-visible reflejan estados de interacción.",
+          "explicacion": "Las clases nombran partes del componente y evitan seleccionar toda la página por etiquetas. El foco visible mantiene una señal para teclado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Selector de clase",
+          "enunciado": "¿Qué símbolo inicia un selector CSS de clase?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": ".",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Escribir selectores intencionales",
+          "enunciado": "Crea estilos para una tarjeta usando clase, atributo required, combinador hijo y :focus-visible. Explica qué elementos coincide cada selector.",
+          "instrucciones": "Entrega HTML/CSS y explica las reglas aplicadas. La coincidencia de fragmentos no demuestra que el selector coincida o que el estilo final sea correcto; requiere revisión y prueba en navegador.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                ".tarjeta",
+                "[required]",
+                ">",
+                ":focus-visible"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "CSS selectors",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Selectors Level 4",
+          "url": "https://www.w3.org/TR/selectors-4/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/selectors-4/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para explicaciones y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; prueba los estilos en los navegadores y contextos reales del proyecto.",
+      "leccion": "Cascade.",
+      "objetivos": "- Explicar por qué varias declaraciones pueden competir por una propiedad.\n- Describir las etapas principales del algoritmo de cascada.\n- Reconocer origen, importancia y capas de cascada.\n- Resolver conflictos sin recurrir automáticamente a !important.",
+      "conocimientos_previos": "Conocer reglas CSS, selectores, declaraciones y especificidad básica.",
+      "introduccion": "Cuando dos hojas de estilo asignan colores distintos al mismo elemento, el navegador necesita decidir qué valor aplicar. Ese proceso se llama cascada. Entenderlo evita acumular reglas contradictorias, subir especificidad sin control o llenar el proyecto de !important.",
+      "teoria_tecnica": "La cascada es el algoritmo que decide qué declaración aporta el valor de una propiedad cuando varias reglas coinciden con el mismo elemento. No se reduce a «gana el selector más específico» ni a «gana lo último». Primero se consideran relevancia y coincidencia, origen e importancia, capas de cascada, especificidad, proximidad de ámbito cuando aplica y orden de aparición.\n\nLos orígenes principales incluyen estilos del navegador (user-agent), estilos del usuario y estilos del autor. La importancia distingue declaraciones normales e importantes. Las declaraciones !important modifican el orden de precedencia; no deben utilizarse como mecanismo habitual para corregir arquitectura de CSS. Las transiciones activas tienen una precedencia particular y pueden superar incluso declaraciones importantes.\n\nLas cascade layers (`@layer`) permiten definir prioridades explícitas entre grupos de estilos, por ejemplo reset, base, componentes y utilidades. Para declaraciones normales del mismo origen, las capas posteriores tienen mayor prioridad que las anteriores, y las declaraciones no asignadas a una capa tienen precedencia sobre las capas normales. Para declaraciones importantes, el orden de capas se invierte. Por eso hay que diseñar capas deliberadamente y no asumir que la última regla siempre gana.\n\nLa especificidad se compara después de origen/importancia y capa. Si dos reglas tienen misma especificidad y ámbito, el orden de aparición decide. `@scope` puede introducir proximidad de ámbito antes del orden final. Una regla más específica no vence necesariamente a otra si esta pertenece a un origen o capa de mayor precedencia.\n\nCuando una propiedad no recibe valor directo, pueden intervenir herencia, valor inicial o palabras clave globales como inherit, initial, unset, revert y revert-layer. DevTools muestra reglas ganadoras y tachadas; úsalo para encontrar el punto real del conflicto en vez de añadir otra regla al final.",
+      "explicacion_sencilla": "La cascada es el árbitro que decide qué estilo gana cuando varias reglas quieren controlar la misma propiedad. Primero mira de dónde viene la regla y su importancia; después las capas y la especificidad; al final puede decidir el orden. No siempre gana la regla escrita más abajo.",
+      "conceptos_fundamentales": "- **Cascada:** algoritmo de resolución de declaraciones CSS.\n- **Origen:** navegador, usuario o autor.\n- **Importancia:** declaración normal o marcada important.\n- **Cascade layer:** capa que ordena grupos de estilos.\n- **Especificidad:** peso del selector cuando las etapas anteriores empatan.\n- **Orden de aparición:** desempate final cuando corresponda.\n- **DevTools:** herramienta para inspeccionar reglas ganadoras y descartadas.",
+      "aplicaciones_practicas": "1. Crea dos reglas que asignen color al mismo elemento.\n2. Cambia origen/capa/especificidad y observa la regla ganadora.\n3. Organiza reset, base y componentes con @layer.\n4. Compara una regla dentro de capa con una regla normal sin capa.\n5. Usa DevTools para localizar la declaración efectiva.\n6. Elimina !important innecesarios y documenta excepciones reales.",
+      "errores_frecuentes": "- Creer que siempre gana la última regla.\n- Creer que especificidad se evalúa antes del origen y la importancia.\n- Usar !important para solucionar todos los conflictos.\n- No entender que las capas invierten orden para important.\n- Duplicar reglas sin inspeccionar DevTools.\n- Confundir herencia con cascada.",
+      "evaluacion_aprendizaje": "Entrega un ejemplo con reglas de distintas capas y especificidad. Predice qué valor gana y compruébalo en DevTools. Explica por qué la regla ganadora lo es y refactoriza el conflicto sin añadir !important innecesarios.",
+      "ejemplos": [
+        {
+          "titulo": "Capas para organizar estilos",
+          "contexto": "Un proyecto separa normalización, fundamentos y componentes.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "@layer reset, base, components;\n\n@layer reset {\n  h1 { margin: 0; }\n}\n\n@layer base {\n  h1 { color: #1f2937; }\n}\n\n@layer components {\n  .page-title { color: #1d4ed8; }\n}\n\n<h1 class=\"page-title\">Panel</h1>",
+          "salida_esperada": "La declaración de componentes puede establecer el color por encima de la capa base para el mismo origen e importancia, según el orden declarado.",
+          "explicacion": "Las capas permiten expresar prioridad arquitectónica sin aumentar selectores. En declaraciones important, el orden de capas se invierte."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Algoritmo CSS",
+          "enunciado": "¿Cómo se llama el algoritmo que decide qué declaración CSS se aplica cuando varias compiten?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "cascada",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Organizar capas CSS",
+          "enunciado": "Define capas reset, base y components y asigna una regla a cada una. Explica cómo resolverías una declaración contradictoria usando DevTools.",
+          "instrucciones": "Entrega HTML/CSS y explica las reglas aplicadas. La coincidencia de fragmentos no demuestra que el selector coincida o que el estilo final sea correcto; requiere revisión y prueba en navegador.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "@layer reset",
+                "@layer base",
+                "@layer components",
+                "color:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Introduction to the CSS cascade",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Specificity",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para explicaciones y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; prueba los estilos en los navegadores y contextos reales del proyecto.",
+      "leccion": "Specificity.",
+      "objetivos": "- Calcular especificidad de selectores simples y combinados.\n- Diferenciar ID, clase/atributo/pseudoclase y tipo/pseudoelemento.\n- Explicar excepciones de :where(), :is(), :not() y :has().\n- Reducir especificidad para facilitar mantenimiento.",
+      "conocimientos_previos": "Conocer selectores CSS y orden general de la cascada.",
+      "introduccion": "A veces una regla no cambia aunque escribas otra más abajo. Puede ocurrir porque el selector anterior tiene mayor especificidad. Comprender cómo se calcula permite resolver conflictos sin crear selectores cada vez más largos ni depender de !important.",
+      "teoria_tecnica": "La especificidad es un peso que se compara entre declaraciones que ya han superado las etapas anteriores de la cascada, como origen, importancia y capa. Se representa habitualmente en tres columnas: ID, CLASS y TYPE. Los selectores de ID suman en la primera columna; clases, atributos y pseudoclases suman en la segunda; selectores de tipo y pseudoelementos suman en la tercera. Se comparan de izquierda a derecha, no sumando todo como un número decimal.\n\nPor ejemplo, `#panel .item p` tiene especificidad 1-1-1; `.menu .item` tiene 0-2-0. La primera gana en el primer componente, aunque la segunda tenga dos clases. El selector universal, combinadores y `:where()` aportan cero. `:is()`, `:not()` y `:has()` toman la especificidad del argumento más específico de su lista; la pseudoclase en sí no suma por separado.\n\nEl estilo inline tiene precedencia sobre reglas normales de hojas del autor dentro del mismo contexto de origen, pero el modelo completo de cascada e importancia sigue aplicando. !important no aumenta especificidad; cambia la prioridad de importancia y puede hacer más difícil controlar el sistema. No uses duplicación de ids ni selectores artificiales para «ganar».\n\nUna buena arquitectura mantiene la especificidad baja y consistente. Clases de componente y `:where()` pueden ayudar a limitar el peso. Las capas resuelven prioridades entre grupos antes de comparar especificidad. Cuando dos selectores empatan en especificidad, se consideran proximidad de ámbito y luego orden de aparición. No confundas proximidad visual o cercanía DOM con especificidad.",
+      "explicacion_sencilla": "La especificidad es el peso de un selector. Un ID pesa más que una clase, y una clase pesa más que un nombre de etiqueta. Se comparan por columnas: primero IDs, luego clases y finalmente etiquetas. No sumes todos los números como si fueran puntos intercambiables.",
+      "conceptos_fundamentales": "- **ID (1.ª columna):** selectores #id.\n- **CLASS (2.ª columna):** clases, atributos y pseudoclases.\n- **TYPE (3.ª columna):** elementos y pseudoelementos.\n- **:where():** especificidad cero.\n- **:is/:not/:has:** toman el peso más alto de sus argumentos.\n- **Empate:** proximidad de ámbito y orden de aparición pueden decidir.\n- **Baja especificidad:** facilita sobreescritura y mantenimiento.",
+      "aplicaciones_practicas": "1. Calcula el peso de cinco selectores.\n2. Compara un selector con ID y otro con varias clases.\n3. Comprueba que combinadores no suman especificidad.\n4. Prueba :where() y :is() con varios argumentos.\n5. Reduce selectores con IDs a clases cuando sea apropiado.\n6. Usa DevTools para ver qué declaración gana y por qué.",
+      "errores_frecuentes": "- Sumar columnas como un único número decimal.\n- Creer que dos clases vencen a un ID.\n- Contar combinadores como peso.\n- Creer que :where() añade especificidad.\n- Creer que !important aumenta el peso del selector.\n- Ignorar origen y capas antes de calcular especificidad.",
+      "evaluacion_aprendizaje": "Entrega una tabla con al menos cinco selectores y su especificidad correcta. Predice qué regla gana en dos conflictos y compruébalo en navegador. Refactoriza una regla excesivamente específica y explica cómo las capas influyen antes de comparar pesos.",
+      "ejemplos": [
+        {
+          "titulo": "Comparar especificidad",
+          "contexto": "Dos reglas coinciden con el mismo encabezado.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<h2 id=\"titulo\" class=\"card-title\">Cursos</h2>\n<style>\n.card-title { color: green; }       /* 0-1-0 */\n#titulo { color: navy; }             /* 1-0-0 */\nmain h2.card-title { color: red; }  /* 0-1-2 */\n</style>",
+          "salida_esperada": "El texto queda navy porque el selector con ID tiene mayor especificidad que las otras reglas, suponiendo mismo origen, capa e importancia.",
+          "explicacion": "La comparación se realiza por columnas: 1-0-0 vence a 0-1-2. La regla no se decide por el total de componentes."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Especificidad de ID",
+          "enunciado": "¿En qué columna de especificidad se cuentan los selectores #id?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "primera",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Calcular y refactorizar",
+          "enunciado": "Escribe tres reglas que compitan por color usando ID, clase y tipo. Añade comentario con pesos y refactoriza el ID a clase de componente.",
+          "instrucciones": "Entrega HTML/CSS y explica las reglas aplicadas. La coincidencia de fragmentos no demuestra que el selector coincida o que el estilo final sea correcto; requiere revisión y prueba en navegador.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "#",
+                " .",
+                "color:",
+                "/* 1-0-0",
+                "/* 0-1-0"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Specificity",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para explicaciones y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; prueba los estilos en los navegadores y contextos reales del proyecto.",
+      "leccion": "Inheritance.",
+      "objetivos": "- Diferenciar propiedades heredadas y no heredadas.\n- Explicar inherit, initial, unset, revert y revert-layer.\n- Diagnosticar valores heredados desde ancestros.\n- Utilizar herencia y custom properties de forma deliberada.",
+      "conocimientos_previos": "Conocer CSS, cascada, selectores y propiedades comunes.",
+      "introduccion": "Algunas propiedades aplicadas a un contenedor parecen afectar automáticamente a sus hijos. Otras no. Este comportamiento se llama herencia. Comprender qué propiedades heredan permite escribir menos reglas, evitar sorpresas y decidir dónde establecer valores globales de tipografía, color y variables.",
+      "teoria_tecnica": "La herencia es el mecanismo por el cual algunas propiedades toman el valor calculado del elemento padre cuando el elemento hijo no recibe un valor directo ni un valor inicial distinto. Propiedades como color, font-family y line-height suelen heredarse. Otras como margin, padding, border, width y display normalmente no se heredan. La herencia se define por propiedad; no es una regla general de que todos los estilos pasan a los hijos.\n\nLa cascada determina primero si existe una declaración aplicable. Si no hay una declaración ganadora, el comportamiento de defaulting puede utilizar herencia o valor inicial según la propiedad. Las palabras clave globales permiten controlar esto: inherit fuerza el valor heredado; initial usa el valor inicial definido por la especificación; unset actúa como inherit para propiedades heredadas y como initial para las demás; revert vuelve a un valor según origen anterior; revert-layer revierte la declaración dentro del contexto de capas.\n\nLas custom properties declaradas con `--nombre` se heredan normalmente y pueden definir tokens compartidos. Se consumen mediante var(), con valor de respaldo opcional. Una variable declarada en :root está disponible en descendientes salvo que se sobrescriba en un ámbito más cercano. El valor puede depender del contexto y no todas las propiedades se heredan por defecto.\n\nUn valor aplicado directamente al hijo gana frente a uno heredado del padre, aunque la regla del padre tenga un selector muy específico. Esto se debe a que la declaración directa del hijo compite para ese elemento; el valor heredado es un mecanismo de defaulting. Usa DevTools para ver si el valor viene de una regla directa, herencia o valor inicial.",
+      "explicacion_sencilla": "La herencia es como recibir una configuración del contenedor. Si el contenedor define la familia tipográfica, sus textos suelen usarla. Pero no significa que todos los márgenes y bordes pasen a los hijos. Cada propiedad decide si se hereda.",
+      "conceptos_fundamentales": "- **Propiedad heredada:** suele transmitir su valor calculado a descendientes.\n- **Propiedad no heredada:** usa su valor inicial u otra declaración directa.\n- **inherit:** fuerza el valor del padre.\n- **initial:** fuerza el valor inicial.\n- **unset:** hereda si la propiedad hereda; de lo contrario usa initial.\n- **revert/revert-layer:** revierten a valores de origen o capa anterior.\n- **Custom property:** variable CSS con nombre `--...`.",
+      "aplicaciones_practicas": "1. Define font-family y color en body y observa los descendientes.\n2. Define margin en un contenedor y comprueba que no pasa al hijo.\n3. Prueba inherit, initial y unset en una propiedad.\n4. Crea tokens de color en :root y consúmelos con var().\n5. Sobrescribe una variable en un componente y revisa su ámbito.\n6. Inspecciona en DevTools si un valor es directo o heredado.",
+      "errores_frecuentes": "- Creer que todas las propiedades se heredan.\n- Confundir herencia con cascada.\n- Usar inherit para copiar propiedades de layout sin necesidad.\n- Definir variables en un selector que no alcanza al componente.\n- Creer que una regla muy específica del padre vence una declaración directa del hijo.",
+      "evaluacion_aprendizaje": "Entrega un ejemplo que muestre una propiedad heredada, otra no heredada y una custom property. Predice los valores y compruébalos en DevTools. Explica la diferencia entre inherit, initial y unset con un caso concreto.",
+      "ejemplos": [
+        {
+          "titulo": "Tipografía heredada y margen no heredado",
+          "contexto": "Un panel define tipografía y espacio interno.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<section class=\"panel\">\n  <h2>Cuenta</h2>\n  <p>Datos del perfil</p>\n</section>\n<style>\n.panel { color: #243047; font-family: system-ui, sans-serif; padding: 1rem; }\n.panel h2 { margin-block-start: 0; }\n.panel p { margin-block-end: 0; }\n</style>",
+          "salida_esperada": "El texto de los descendientes hereda color y font-family. padding pertenece al panel y no se copia a cada hijo.",
+          "explicacion": "La herencia aplica a propiedades concretas. El margen del encabezado se controla con una regla directa, no se hereda desde section."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Propiedad heredada",
+          "enunciado": "¿Cuál de estas propiedades suele heredarse: color o margin? Escribe la propiedad heredada.",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "color",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Demostrar herencia",
+          "enunciado": "Crea contenedor que defina color y font-family, un hijo con margin propio y una custom property --espacio usada con var(). Explica qué se hereda.",
+          "instrucciones": "Entrega HTML/CSS y explica las reglas aplicadas. La coincidencia de fragmentos no demuestra que el selector coincida o que el estilo final sea correcto; requiere revisión y prueba en navegador.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "color:",
+                "font-family:",
+                "margin:",
+                "--espacio:",
+                "var(--espacio)"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "CSS cascading and inheritance",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Cascading and Inheritance Level 5",
+          "url": "https://www.w3.org/TR/css-cascade-5/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-cascade-5/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para explicaciones y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; prueba los estilos en los navegadores y contextos reales del proyecto.",
+      "leccion": "Box Model.",
+      "objetivos": "- Describir las cuatro áreas del modelo de caja.\n- Calcular dimensiones con content-box y border-box.\n- Diferenciar margin, padding y border.\n- Diagnosticar desbordamientos y márgenes colapsados.",
+      "conocimientos_previos": "Conocer HTML, CSS básico, width, height y unidades.",
+      "introduccion": "Cada elemento que participa en el layout genera una caja. El tamaño que percibes no depende solo de width y height: también intervienen padding, border y margin. Entender el modelo de caja evita componentes que se desbordan, columnas que no caben y cálculos de ancho inesperados.",
+      "teoria_tecnica": "El modelo de caja CSS describe las áreas de contenido, padding, border y margin. El contenido contiene texto, imágenes u otros descendientes. padding crea espacio interno entre contenido y borde; border rodea el padding y contenido; margin crea separación externa entre la caja y otras cajas. El fondo se pinta normalmente hasta el borde del padding, mientras que el margen es transparente.\n\nCon `box-sizing: content-box`, width y height describen el área de contenido; padding y border se suman al tamaño exterior. Por ejemplo, width 200px, padding 20px a ambos lados y border 2px a ambos lados producen 244px de ancho exterior, sin contar margin. Con `box-sizing: border-box`, width y height incluyen contenido, padding y border; el área de contenido se reduce para mantener el tamaño exterior declarado.\n\nUna regla habitual es aplicar `box-sizing: border-box` globalmente para que los cálculos de componentes sean más previsibles. El patrón `*, *::before, *::after { box-sizing: inherit; }` junto con `html { box-sizing: border-box; }` permite que los pseudoelementos compartan el modelo. No resuelve por sí solo todos los problemas de layout: aún pueden existir min-width, contenido intrínseco, flex/grid y overflow.\n\nLos márgenes verticales de bloques en flujo normal pueden colapsar en ciertas condiciones; no siempre se suman. Padding y border no colapsan como margin. Los elementos inline no generan todas las dimensiones de caja de la misma forma que los bloques; width y height normalmente no se aplican a inline no reemplazados. display y el contexto de formato modifican el comportamiento de caja.\n\nUsa DevTools para inspeccionar content, padding, border y margin. Cuando una caja se desborda, verifica box-sizing, ancho disponible, min-width, contenido no divisible y márgenes. No añadas width arbitrario o overflow hidden sin comprender el origen del problema.",
+      "explicacion_sencilla": "Imagina una caja de regalo: el contenido es lo que hay dentro; padding es el acolchado; border es la pared de la caja; margin es el espacio que dejas alrededor. Con content-box, el ancho se suma a acolchado y borde. Con border-box, el ancho ya incluye esas partes.",
+      "conceptos_fundamentales": "- **Content:** área de contenido.\n- **Padding:** espacio interno.\n- **Border:** borde de la caja.\n- **Margin:** espacio externo.\n- **content-box:** width/height se aplican al contenido.\n- **border-box:** width/height incluyen contenido, padding y border.\n- **Colapso de márgenes:** combinación de ciertos márgenes verticales en flujo normal.\n- **Overflow:** contenido que excede el área disponible.",
+      "aplicaciones_practicas": "1. Crea dos cajas con igual width y distintos box-sizing.\n2. Calcula el tamaño exterior de content-box.\n3. Aplica border-box global y compara medidas.\n4. Inspecciona el diagrama de caja en DevTools.\n5. Prueba márgenes verticales entre bloques y observa colapso.\n6. Diagnostica un desbordamiento sin ocultarlo automáticamente.\n7. Comprueba cómo display cambia el comportamiento de width/height.",
+      "errores_frecuentes": "- Creer que width siempre representa el tamaño exterior.\n- Confundir padding con margin.\n- Sumar márgenes verticales sin considerar colapso.\n- Aplicar width/height a inline y esperar comportamiento de bloque.\n- Usar overflow hidden para tapar un problema de layout.\n- Olvidar pseudoelementos al configurar box-sizing global.",
+      "evaluacion_aprendizaje": "Entrega dos cajas con dimensiones conocidas, calcula el tamaño exterior con content-box y border-box y compruébalo en DevTools. Explica padding, border y margin y diagnostica un caso de desbordamiento.",
+      "ejemplos": [
+        {
+          "titulo": "Comparar modelos de caja",
+          "contexto": "Dos tarjetas deben medir 240px de ancho exterior.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<div class=\"content-box\">Content box</div>\n<div class=\"border-box\">Border box</div>\n<style>\n.content-box { box-sizing: content-box; width: 200px; padding: 18px; border: 2px solid; }\n.border-box { box-sizing: border-box; width: 240px; padding: 18px; border: 2px solid; }\n</style>",
+          "salida_esperada": "La primera tarjeta mide 240px de ancho exterior: 200 + 36 de padding + 4 de borde. La segunda mide 240px en total porque border-box incluye padding y borde.",
+          "explicacion": "El valor width se interpreta según box-sizing. Margin queda fuera del tamaño calculado y debe considerarse por separado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Área interna",
+          "enunciado": "¿Qué parte del modelo de caja crea espacio entre contenido y borde?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "padding",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Calcular cajas",
+          "enunciado": "Crea una caja content-box de 180px, padding 12px por lado y border 3px por lado. Calcula el ancho exterior y crea otra caja border-box de 210px. Incluye ambos modelos.",
+          "instrucciones": "Entrega HTML/CSS y explica las reglas aplicadas. La coincidencia de fragmentos no demuestra que el selector coincida o que el estilo final sea correcto; requiere revisión y prueba en navegador.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "box-sizing: content-box",
+                "width: 180px",
+                "padding: 12px",
+                "border: 3px",
+                "box-sizing: border-box",
+                "width: 210px"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Introduction to the CSS box model",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Introduction_to_the_CSS_box_model",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Introduction_to_the_CSS_box_model",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Box Model Module Level 3",
+          "url": "https://www.w3.org/TR/css-box-3/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-box-3/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
