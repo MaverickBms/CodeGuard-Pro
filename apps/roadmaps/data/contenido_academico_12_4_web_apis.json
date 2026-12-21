@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "Fetch API.",
+      "objetivos": "- Realizar solicitudes HTTP con fetch y configurar método, headers y body.\n- Procesar Response y comprobar response.ok/status.\n- Manejar errores de red, HTTP, parseo y cancelación.\n- Explicar CORS y el consumo de cuerpos de respuesta.",
+      "conocimientos_previos": "Conocer HTTP básico, Promises, async/await, JSON y manejo de errores.",
+      "introduccion": "Una aplicación frontend suele necesitar consultar o enviar datos a un servidor. Fetch API proporciona una interfaz basada en promesas para realizar solicitudes y procesar respuestas. Utilizarla correctamente exige comprender HTTP, CORS, estados de respuesta, cuerpos y cancelación.",
+      "teoria_tecnica": "fetch(input, init) realiza una solicitud y devuelve una Promise que normalmente se cumple con un objeto Response cuando se reciben las cabeceras. La promesa no se rechaza por un estado HTTP como 404 o 500; debes comprobar response.ok o response.status. La promesa puede rechazarse por errores de red, problemas de configuración, CORS o abortos.\n\nResponse ofrece métodos como json(), text(), blob(), arrayBuffer() y formData() para leer el cuerpo. El cuerpo es un stream y normalmente solo puede consumirse una vez. Si necesitas leerlo más de una vez, Response.clone() debe utilizarse antes de consumirlo. json() también es asíncrono y puede fallar si el cuerpo no contiene JSON válido.\n\nEl objeto init permite configurar method, headers, body, credentials, mode, cache, redirect, signal y otras opciones. GET y HEAD no deben llevar body. Para JSON en POST, serializa con JSON.stringify y establece Content-Type: application/json. Para FormData, no establezcas manualmente multipart/form-data porque el navegador debe incluir el boundary.\n\nCORS es un mecanismo del navegador que controla si una página puede leer respuestas de otro origen. El servidor debe devolver encabezados CORS apropiados; configurar mode:no-cors no permite leer una respuesta normal y no es una solución para evitar CORS. Las solicitudes con credenciales requieren configuración explícita y restricciones de origen/credentials en el servidor.\n\nAbortController permite cancelar una solicitud compatible mediante signal. Utilízalo cuando la pantalla deja de necesitar la respuesta o el usuario cambia de contexto. Maneja AbortError de forma distinta a un fallo inesperado cuando corresponda. No asumas que abortar una solicitud revierte una operación que el servidor ya recibió.\n\nNunca construyas una URL desde texto no validado sin codificar parámetros. URL y URLSearchParams ayudan a formar query strings. No envíes secretos en query strings; pueden quedar en logs, historial y referers. Usa HTTPS y valida autorización en el servidor.",
+      "explicacion_sencilla": "fetch permite pedir datos a un servidor. Devuelve una promesa con Response. Aunque el servidor responda 404, debes comprobar response.ok; el error HTTP no hace que fetch rechace automáticamente.",
+      "conceptos_fundamentales": "- **fetch():** inicia solicitud y devuelve Promise<Response>.\n- **Request:** configuración de la solicitud.\n- **Response:** respuesta HTTP y su cuerpo.\n- **response.ok/status:** resultado HTTP.\n- **Headers:** metadatos HTTP.\n- **CORS:** política de lectura de recursos entre orígenes.\n- **AbortController:** cancela solicitudes compatibles.\n- **Body stream:** cuerpo que normalmente se consume una vez.",
+      "aplicaciones_practicas": "1. Realiza GET y comprueba response.ok.\n2. Procesa JSON y maneja error de parseo.\n3. Envía POST JSON con headers/body.\n4. Envía FormData sin fijar Content-Type manualmente.\n5. Construye query con URLSearchParams.\n6. Cancela solicitud con AbortController.\n7. Distingue error HTTP, red y aborto.",
+      "errores_frecuentes": "- Creer que fetch rechaza automáticamente con 404/500.\n- Consumir el body dos veces.\n- Enviar GET con body.\n- Establecer multipart Content-Type manualmente con FormData.\n- Usar no-cors como solución a CORS.\n- Enviar secretos en URL/query string.\n- No manejar abortos ni errores de red.",
+      "evaluacion_aprendizaje": "Entrega función async que realice GET y POST, compruebe status, procese JSON, gestione errores y permita cancelación. Explica qué hace CORS y por qué response.ok es necesario.",
+      "ejemplos": [
+        {
+          "titulo": "Consultar catálogo de cursos",
+          "contexto": "Una pantalla necesita descargar una lista de cursos desde una API.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "async function cargarCursos(signal) {\n  const response = await fetch('/api/cursos', { signal });\n  if (!response.ok) {\n    throw new Error(`HTTP ${response.status}`);\n  }\n  return response.json();\n}\n\nconst controller = new AbortController();\ncargarCursos(controller.signal)\n  .then(cursos => console.log(cursos))\n  .catch(error => {\n    if (error.name !== 'AbortError') console.error(error);\n  });",
+          "salida_esperada": "Si el servidor responde correctamente, se procesa JSON. Si la solicitud se aborta, el error AbortError se distingue de otros fallos.",
+          "explicacion": "fetch devuelve Response incluso para HTTP no exitoso; response.ok permite convertirlo en error de aplicación. signal permite cancelar la solicitud."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Respuesta HTTP exitosa",
+          "enunciado": "¿Qué propiedad de Response indica si el estado HTTP está en el rango exitoso?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ok",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir cliente Fetch robusto",
+          "enunciado": "Implementa función async con fetch, signal, comprobación response.ok y lectura JSON. Maneja AbortError y otro error por separado.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "fetch(",
+                "signal",
+                "response.ok",
+                "response.json()",
+                "AbortError"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using the Fetch API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "Fetch Standard",
+          "url": "https://fetch.spec.whatwg.org/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://fetch.spec.whatwg.org/",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "LocalStorage.",
+      "objetivos": "- Guardar y recuperar valores con localStorage.\n- Explicar que Storage almacena strings y requiere serialización.\n- Manejar errores de acceso y cuota.\n- Evaluar riesgos de privacidad y XSS antes de guardar datos.",
+      "conocimientos_previos": "Conocer objetos, JSON, DOM y APIs del navegador.",
+      "introduccion": "Una aplicación puede recordar preferencias después de cerrar y volver a abrir el navegador. localStorage ofrece almacenamiento clave-valor asociado al origen. Es sencillo, pero no debe utilizarse para guardar secretos ni sustituye una base de datos del servidor.",
+      "teoria_tecnica": "localStorage es una propiedad de Window que devuelve un objeto Storage asociado al origen del documento. Los datos se mantienen entre sesiones del navegador y están separados por origen, incluyendo esquema, host y puerto. El almacenamiento es síncrono: leer o escribir puede bloquear el hilo si se realizan operaciones grandes o frecuentes.\n\nStorage almacena claves y valores como strings. Para guardar objetos, utiliza JSON.stringify y JSON.parse; controla errores de parseo y valores ausentes. setItem guarda, getItem recupera o devuelve null, removeItem elimina una clave y clear borra todo el almacenamiento del origen. length y key(index) permiten inspeccionar claves.\n\nEl acceso puede lanzar SecurityError según origen, políticas del navegador o configuración de privacidad; las escrituras pueden fallar por cuota o restricciones. No asumas que el almacenamiento siempre está disponible ni que tiene capacidad ilimitada. Maneja excepciones y ofrece valores por defecto.\n\nlocalStorage es accesible desde JavaScript del mismo origen. Si ocurre XSS, un script malicioso puede leer o modificar los datos. No almacenes contraseñas, tokens de sesión, secretos ni información sensible. Para sesiones, considera cookies Secure/HttpOnly/SameSite gestionadas por servidor u otras estrategias seguras. localStorage es apropiado para preferencias no sensibles, como tema visual o configuración de interfaz.\n\nEl evento storage se dispara en otros documentos del mismo origen cuando el almacenamiento cambia; no se dispara en la misma ventana que realizó el cambio. Esto permite sincronizar preferencias entre pestañas, pero no es un sistema de mensajería confiable ni una base de datos transaccional.",
+      "explicacion_sencilla": "localStorage guarda pares clave-valor y conserva los datos entre sesiones del navegador. Solo almacena strings, así que los objetos se convierten a JSON. No guardes tokens o secretos porque JavaScript puede leerlos.",
+      "conceptos_fundamentales": "- **localStorage:** almacenamiento persistente asociado al origen.\n- **Storage:** interfaz clave-valor.\n- **setItem/getItem:** guardar y recuperar strings.\n- **removeItem/clear:** eliminar clave o todo el almacenamiento.\n- **JSON.stringify/parse:** serializar y recuperar estructuras.\n- **storage event:** notifica cambios a otros documentos del mismo origen.\n- **XSS:** riesgo de ejecución de scripts que pueden leer almacenamiento.",
+      "aplicaciones_practicas": "1. Guarda preferencia de tema.\n2. Recupera preferencia al iniciar.\n3. Serializa objeto con JSON.stringify.\n4. Maneja JSON.parse inválido.\n5. Captura SecurityError o cuota al guardar.\n6. Escucha storage en otra pestaña.\n7. Revisa si el dato es sensible antes de persistirlo.",
+      "errores_frecuentes": "- Guardar objetos sin JSON.stringify.\n- Asumir que localStorage almacena cualquier tipo nativo.\n- Guardar tokens o secretos accesibles a JavaScript.\n- No manejar errores de cuota o privacidad.\n- Usar localStorage para datos grandes o escrituras frecuentes.\n- Esperar que storage event se dispare en la misma ventana.",
+      "evaluacion_aprendizaje": "Entrega sistema que guarde y recupere una preferencia no sensible, maneje errores y sincronice cambios entre pestañas. Justifica por qué no almacenarías tokens de sesión en localStorage.",
+      "ejemplos": [
+        {
+          "titulo": "Recordar tema visual",
+          "contexto": "La aplicación conserva el tema elegido por la persona.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "function guardarTema(tema) {\n  try {\n    localStorage.setItem('preferencia-tema', tema);\n  } catch (error) {\n    console.warn('No se pudo guardar la preferencia', error);\n  }\n}\n\nfunction leerTema() {\n  try {\n    return localStorage.getItem('preferencia-tema') ?? 'claro';\n  } catch {\n    return 'claro';\n  }\n}",
+          "salida_esperada": "El tema se guarda y se recupera entre sesiones. Si el almacenamiento no está disponible, se utiliza claro como valor por defecto.",
+          "explicacion": "localStorage almacena strings y puede fallar por políticas del navegador. La preferencia no es un secreto y el código contempla errores."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Persistencia entre sesiones",
+          "enunciado": "¿Qué almacenamiento web mantiene datos después de cerrar y volver a abrir el navegador, mientras el origen y los datos sigan disponibles?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "localStorage",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Guardar preferencias seguras",
+          "enunciado": "Guarda y recupera un tema visual con localStorage, maneja excepciones y explica por qué no almacenarías tokens o secretos.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "localStorage.setItem",
+                "localStorage.getItem",
+                "try {",
+                "catch",
+                "preferencia-tema"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Web Storage API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Window.localStorage",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "SessionStorage.",
+      "objetivos": "- Utilizar sessionStorage para datos temporales de una pestaña.\n- Diferenciar su ciclo de vida del de localStorage.\n- Serializar datos y manejar errores.\n- Evitar almacenar información sensible o asumir sincronización entre pestañas.",
+      "conocimientos_previos": "Conocer localStorage, Storage, JSON y ciclo de vida de pestañas.",
+      "introduccion": "No todos los datos deben conservarse indefinidamente. sessionStorage permite mantener valores durante la sesión de una pestaña, incluso al recargar la página. Es útil para estados temporales, pero su ciclo de vida y aislamiento son diferentes a localStorage.",
+      "teoria_tecnica": "sessionStorage proporciona un objeto Storage asociado al origen y al contexto de navegación de nivel superior. Sus datos sobreviven a recargas y restauraciones de la página dentro de esa sesión de pestaña, pero normalmente se eliminan cuando se cierra la pestaña o ventana que inició la sesión. No es equivalente a una sesión autenticada del servidor.\n\nLas operaciones son similares a localStorage: setItem, getItem, removeItem y clear. Los valores se guardan como strings; para estructuras se utiliza JSON.stringify/parse. El acceso puede fallar por políticas del navegador, por lo que conviene manejar excepciones y proporcionar valores por defecto.\n\nEl almacenamiento se separa por origen y contexto de navegación. Dos pestañas independientes normalmente tienen sessionStorage independiente; una pestaña abierta mediante window.open puede recibir inicialmente una copia del sessionStorage del opener, pero después ambas sesiones evolucionan separadamente. No utilices sessionStorage como canal de comunicación entre pestañas.\n\nEs adecuado para estado temporal como un paso de formulario o filtros durante una sesión. No almacenes credenciales, tokens o datos sensibles: cualquier script ejecutado en el origen puede acceder. Para datos críticos, utiliza almacenamiento y controles del servidor. Recuerda que la persona puede cerrar la pestaña o limpiar los datos; no dependas de sessionStorage como única fuente de información importante.\n\nEl evento storage tiene particularidades: para sessionStorage, se comunica con otros documentos del mismo origen dentro del mismo contexto de navegación de nivel superior, como iframes del mismo tab, pero no entre pestañas independientes. Para coordinación entre pestañas existen otras APIs como BroadcastChannel, según el caso.",
+      "explicacion_sencilla": "sessionStorage guarda datos para una sesión de pestaña. Si recargas, normalmente siguen ahí; cuando termina esa sesión al cerrar la pestaña, se eliminan. No es lo mismo que una sesión de usuario autenticado.",
+      "conceptos_fundamentales": "- **sessionStorage:** almacenamiento por origen y contexto de pestaña.\n- **Sesión de navegación:** ciclo de vida asociado a una pestaña/ventana.\n- **Recarga:** normalmente conserva datos de sessionStorage.\n- **Cierre de pestaña:** termina la sesión de almacenamiento.\n- **Storage API:** setItem/getItem/removeItem/clear.\n- **Aislamiento:** pestañas independientes no comparten normalmente sessionStorage.",
+      "aplicaciones_practicas": "1. Guarda el paso actual de un formulario.\n2. Recarga y comprueba que se conserva.\n3. Abre otra pestaña y compara valores.\n4. Serializa un objeto de progreso temporal.\n5. Maneja error de acceso.\n6. Elimina clave al completar el flujo.\n7. Explica por qué no guardarías tokens.",
+      "errores_frecuentes": "- Confundir sessionStorage con sesión de autenticación.\n- Esperar que dos pestañas independientes compartan datos.\n- Creer que cerrar sesión del servidor borra automáticamente sessionStorage.\n- Guardar secretos accesibles a JavaScript.\n- No serializar objetos.\n- Depender de sessionStorage como única copia de datos importantes.",
+      "evaluacion_aprendizaje": "Entrega un flujo de formulario de varios pasos que guarde el paso actual en sessionStorage. Demuestra persistencia tras recarga y diferencia frente a localStorage y una pestaña independiente.",
+      "ejemplos": [
+        {
+          "titulo": "Recordar paso de formulario",
+          "contexto": "Un formulario de registro se divide en varios pasos dentro de una pestaña.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "sessionStorage.setItem('paso-registro', '2');\n\nconst paso = Number(sessionStorage.getItem('paso-registro') ?? '1');\nconsole.log(`Continuar en el paso ${paso}`);\n\nsessionStorage.removeItem('paso-registro');",
+          "salida_esperada": "Se lee el paso guardado y luego se elimina al completar o abandonar el flujo.",
+          "explicacion": "sessionStorage persiste durante la sesión de la pestaña y sus valores son strings. Number convierte el paso a valor numérico."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Almacenamiento temporal",
+          "enunciado": "¿Qué API de almacenamiento se asocia al contexto de una pestaña y su sesión de navegación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "sessionStorage",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Guardar estado temporal",
+          "enunciado": "Guarda el paso de un formulario en sessionStorage, recupéralo tras recarga y elimina la clave al completar. Explica el aislamiento entre pestañas.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "sessionStorage.setItem",
+                "sessionStorage.getItem",
+                "removeItem",
+                "paso-registro"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Web Storage API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Window.localStorage",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Window.sessionStorage",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "Cookies.",
+      "objetivos": "- Explicar cómo se utilizan cookies entre navegador y servidor.\n- Diferenciar atributos Secure, HttpOnly, SameSite, Path, Domain y Max-Age.\n- Reconocer riesgos de XSS y CSRF.\n- Evitar almacenar secretos en cookies accesibles a JavaScript.",
+      "conocimientos_previos": "Conocer HTTP, requests/responses, almacenamiento web y seguridad básica.",
+      "introduccion": "Las cookies permiten que un servidor mantenga contexto entre solicitudes HTTP. Se utilizan para sesiones, preferencias y otros estados. A diferencia de localStorage, el navegador puede enviarlas automáticamente en solicitudes que coinciden con sus reglas; por eso sus atributos de seguridad son especialmente importantes.",
+      "teoria_tecnica": "Una cookie es un pequeño par nombre-valor que el servidor puede establecer mediante el encabezado Set-Cookie. El navegador la almacena y la envía en solicitudes posteriores cuando coinciden Domain, Path, expiración y políticas de SameSite. El encabezado Cookie enviado al servidor no incluye los atributos; esos atributos controlan el comportamiento del navegador.\n\nSecure indica que la cookie solo debe enviarse por conexiones seguras HTTPS, con excepciones definidas por el estándar para localhost. HttpOnly impide que JavaScript acceda a la cookie mediante document.cookie; solo el servidor puede establecer este atributo en Set-Cookie. SameSite controla el envío en contextos cross-site y ayuda a mitigar CSRF: Strict, Lax y None tienen comportamientos distintos; SameSite=None requiere Secure en navegadores modernos.\n\nPath y Domain determinan el alcance de la cookie; Max-Age o Expires controlan duración. Las cookies de sesión normalmente se eliminan al finalizar la sesión del navegador, aunque restauración de sesión puede cambiar expectativas. El prefijo __Host- exige condiciones como Secure, Path=/ y ausencia de Domain en navegadores compatibles, y ayuda a restringir alcance.\n\ndocument.cookie permite leer cookies no HttpOnly y establecer cookies mediante asignaciones; no es una API de almacenamiento simple: cada asignación agrega o actualiza una cookie, no reemplaza toda la cadena. JavaScript no puede establecer HttpOnly. Para cookies de autenticación, el servidor debe establecer atributos adecuados y proteger operaciones contra CSRF según la arquitectura.\n\nLas cookies se adjuntan automáticamente a solicitudes, por lo que pueden participar en CSRF. SameSite es una defensa útil, pero no sustituye necesariamente tokens CSRF u otras medidas. XSS puede leer cookies no HttpOnly y realizar acciones como el usuario incluso si la cookie es HttpOnly, porque el script puede operar desde la sesión del navegador. No guardes contraseñas o secretos en cookies visibles a JavaScript.",
+      "explicacion_sencilla": "Una cookie es un dato pequeño que el navegador puede enviar automáticamente al servidor en solicitudes posteriores. Secure, HttpOnly y SameSite controlan aspectos importantes de seguridad. No todas las cookies pueden leerse desde JavaScript.",
+      "conceptos_fundamentales": "- **Set-Cookie:** encabezado HTTP para establecer cookie.\n- **Cookie:** encabezado de solicitud que envía cookies aplicables.\n- **Secure:** limita envío a conexiones seguras.\n- **HttpOnly:** impide lectura mediante JavaScript.\n- **SameSite:** controla envío en contextos cross-site.\n- **Path/Domain:** delimitan alcance.\n- **Max-Age/Expires:** controlan duración.\n- **CSRF/XSS:** riesgos diferentes que requieren defensas complementarias.",
+      "aplicaciones_practicas": "1. Inspecciona Set-Cookie en DevTools.\n2. Identifica Secure, HttpOnly y SameSite.\n3. Compara cookies de sesión y persistentes.\n4. Crea cookie de preferencia no sensible con document.cookie.\n5. Comprueba que JavaScript no puede leer HttpOnly.\n6. Revisa alcance Path/Domain.\n7. Explica cómo se previene CSRF en una aplicación.",
+      "errores_frecuentes": "- Creer que JavaScript puede establecer HttpOnly.\n- Guardar tokens sensibles en cookies no HttpOnly.\n- Usar SameSite=None sin Secure.\n- Confundir CSRF y XSS.\n- Pensar que document.cookie reemplaza todas las cookies.\n- Creer que HttpOnly impide que un XSS realice acciones autenticadas.",
+      "evaluacion_aprendizaje": "Entrega configuración de cookie de sesión desde servidor con Secure, HttpOnly, SameSite y alcance apropiado. Explica por qué JavaScript no puede establecer HttpOnly y qué defensas adicionales necesita la aplicación contra CSRF y XSS.",
+      "ejemplos": [
+        {
+          "titulo": "Preferencia no sensible en cookie",
+          "contexto": "Una página recuerda una preferencia de idioma que no es información de autenticación.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "document.cookie = 'idioma=es; Path=/; Max-Age=2592000; SameSite=Lax; Secure';\n\nconsole.log(document.cookie);",
+          "salida_esperada": "El navegador almacena una cookie de preferencia y document.cookie puede mostrarla si es accesible para JavaScript y coincide con el contexto.",
+          "explicacion": "El ejemplo es solo para una preferencia no sensible. Cookies de sesión deben configurarse desde servidor y utilizar HttpOnly cuando corresponda."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Protección contra JavaScript",
+          "enunciado": "¿Qué atributo impide que JavaScript lea directamente una cookie mediante document.cookie?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "httponly",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar cookie de sesión segura",
+          "enunciado": "Describe y ejemplifica Set-Cookie con Secure, HttpOnly, SameSite y Path. Explica por qué document.cookie no puede establecer HttpOnly y qué riesgo mitiga SameSite.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Set-Cookie",
+                "Secure",
+                "HttpOnly",
+                "SameSite",
+                "Path=/"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "Geolocation.",
+      "objetivos": "- Solicitar ubicación con Geolocation API.\n- Manejar permisos, errores, precisión y timeout.\n- Explicar requisitos de contexto seguro.\n- Diseñar consentimiento y minimización de datos de ubicación.",
+      "conocimientos_previos": "Conocer APIs del navegador, Promises/callbacks y privacidad de datos.",
+      "introduccion": "La Geolocation API permite solicitar la ubicación aproximada o precisa del dispositivo cuando el navegador y la persona lo permiten. Es una capacidad sensible: debe solicitarse solo cuando aporte valor, explicando el propósito y ofreciendo una alternativa si el permiso se deniega.",
+      "teoria_tecnica": "navigator.geolocation proporciona métodos getCurrentPosition(), watchPosition() y clearWatch(). getCurrentPosition solicita una posición una vez; watchPosition registra actualizaciones y devuelve un identificador que debe pasarse a clearWatch cuando ya no se necesita. Los métodos utilizan callbacks de éxito y error y aceptan opciones como enableHighAccuracy, timeout y maximumAge.\n\nLa API requiere un contexto seguro HTTPS en navegadores modernos, con excepciones de desarrollo como localhost. El navegador solicita permiso al usuario y puede aplicar políticas de Permissions Policy que restringen el acceso en documentos embebidos. No puedes asumir que el permiso se concederá ni que la posición estará disponible.\n\nEl objeto Position incluye coords con latitude, longitude, accuracy y, cuando están disponibles, altitude, heading y speed, además de timestamp. La precisión se expresa en metros; enableHighAccuracy es una preferencia, no garantía de GPS ni de exactitud. timeout limita cuánto espera la solicitud y maximumAge permite aceptar una posición almacenada recientemente.\n\nLos errores incluyen PERMISSION_DENIED, POSITION_UNAVAILABLE y TIMEOUT. Ofrece un flujo alternativo, por ejemplo selección manual de ciudad o dirección. No bloquees el producto si la ubicación no es esencial. Explica por qué se solicita y cuándo se comparte o almacena.\n\nLa ubicación es dato personal sensible desde la perspectiva de privacidad aunque no sea una categoría legal uniforme en todos los países. Minimiza precisión y retención, evita enviar coordenadas sin necesidad y protege la transmisión. No recolectes ubicación en segundo plano sin consentimiento y cumplimiento de políticas aplicables.",
+      "explicacion_sencilla": "Geolocation permite pedir la ubicación del dispositivo, pero el navegador solicita permiso y puede no obtenerla. Debes explicar por qué la necesitas, manejar errores y ofrecer otra forma de continuar.",
+      "conceptos_fundamentales": "- **navigator.geolocation:** interfaz de ubicación.\n- **getCurrentPosition:** obtiene una posición.\n- **watchPosition:** observa cambios de ubicación.\n- **clearWatch:** detiene observación.\n- **enableHighAccuracy:** solicita mayor precisión, sin garantizarla.\n- **timeout/maximumAge:** controlan espera y antigüedad aceptada.\n- **Permissions Policy:** puede restringir API en documentos embebidos.",
+      "aplicaciones_practicas": "1. Comprueba disponibilidad de navigator.geolocation.\n2. Solicita ubicación con getCurrentPosition.\n3. Muestra latitud, longitud y precisión.\n4. Maneja permiso denegado y timeout.\n5. Usa watchPosition y luego clearWatch.\n6. Añade alternativa de selección manual.\n7. Evita almacenar o enviar coordenadas innecesarias.",
+      "errores_frecuentes": "- Solicitar ubicación sin explicar propósito.\n- Suponer que el permiso será concedido.\n- Creer que enableHighAccuracy garantiza GPS preciso.\n- No llamar clearWatch cuando termina el seguimiento.\n- Usar la API en contexto no seguro.\n- Bloquear la experiencia si la persona deniega permiso.",
+      "evaluacion_aprendizaje": "Entrega función que solicite ubicación una vez, maneje los tres errores principales y muestre precisión. Diseña alternativa manual y explica cómo minimizarías recolección y retención de coordenadas.",
+      "ejemplos": [
+        {
+          "titulo": "Solicitar ubicación bajo demanda",
+          "contexto": "Una aplicación de mapas solicita ubicación cuando la persona pulsa un botón.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "function localizar() {\n  if (!('geolocation' in navigator)) {\n    mostrarMensaje('Ubicación no disponible. Puedes elegir tu ciudad.');\n    return;\n  }\n  navigator.geolocation.getCurrentPosition(\n    position => {\n      const { latitude, longitude, accuracy } = position.coords;\n      mostrarUbicacion({ latitude, longitude, accuracy });\n    },\n    error => mostrarMensaje(`No se pudo obtener ubicación: ${error.message}`),\n    { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }\n  );\n}",
+          "salida_esperada": "Si hay permiso y ubicación disponible, se muestran coordenadas y precisión. Si no, se informa y se ofrece una alternativa.",
+          "explicacion": "La solicitud se realiza bajo demanda, con timeout y precisión moderada. El producto debe definir mostrarMensaje/mostrarUbicacion y no enviar coordenadas sin necesidad."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Detener seguimiento",
+          "enunciado": "¿Qué método detiene una observación iniciada con watchPosition?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "clearWatch",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear flujo de geolocalización responsable",
+          "enunciado": "Solicita ubicación bajo demanda, maneja permiso denegado, timeout y disponibilidad. Añade alternativa manual y explica minimización de datos.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "navigator.geolocation",
+                "getCurrentPosition(",
+                "watchPosition(",
+                "clearWatch(",
+                "PERMISSION_DENIED",
+                "TIMEOUT"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Geolocation API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "Clipboard.",
+      "objetivos": "- Copiar texto con Clipboard API.\n- Explicar requisitos de contexto seguro y activación del usuario.\n- Manejar permisos y errores de lectura/escritura.\n- Evitar leer o copiar información sin intención explícita.",
+      "conocimientos_previos": "Conocer APIs del navegador, eventos de usuario, Promises y seguridad web.",
+      "introduccion": "La Clipboard API permite copiar y leer contenido del portapapeles del sistema. Es útil para botones como «Copiar enlace» o «Copiar código», pero está protegida por permisos y políticas del navegador para evitar accesos inesperados a información privada.",
+      "teoria_tecnica": "navigator.clipboard expone métodos para interactuar con el portapapeles. writeText(text) escribe texto y devuelve una Promise; readText() intenta leer texto y también devuelve Promise. La disponibilidad depende del contexto seguro, políticas del navegador, permisos y activación del usuario. En muchos navegadores, escritura requiere una acción reciente del usuario y lectura puede requerir permiso o una interacción explícita.\n\nLa API de Clipboard puede admitir formatos mediante write() y read() con ClipboardItem en entornos compatibles. El soporte y los permisos varían; para texto simple, writeText/readText son más directos. No asumas que la API está disponible en todos los contextos ni que el permiso siempre se concede.\n\nManeja errores como NotAllowedError y fallos de contexto. Informa cuando la copia se completa o falla. No leas el portapapeles al cargar una página ni sin una acción clara; el contenido puede contener información privada. Copiar datos sensibles también requiere intención explícita y comunicación.\n\nLos botones de copiar deben ser controles nativos con nombre accesible y feedback visible. Si el texto cambia, asegúrate de copiar el valor correcto y evitar copiar etiquetas de interfaz o contenido oculto accidentalmente. No uses Clipboard API para sobrescribir contenido de forma inesperada.\n\nLa Clipboard API no es una herramienta para exfiltrar datos. El navegador aplica restricciones por seguridad; no intentes eludirlas mediante métodos obsoletos o eventos sintéticos. Prueba en HTTPS y en navegadores objetivo.",
+      "explicacion_sencilla": "Clipboard API permite copiar o leer texto del portapapeles. El navegador pone límites porque el portapapeles puede contener información privada. Lo correcto es copiar cuando la persona pulsa un botón y mostrar confirmación.",
+      "conceptos_fundamentales": "- **navigator.clipboard:** interfaz de portapapeles.\n- **writeText():** escribe texto.\n- **readText():** lee texto.\n- **Secure context:** contexto HTTPS o excepción local.\n- **User activation:** interacción reciente del usuario.\n- **NotAllowedError:** acceso no permitido.\n- **ClipboardItem:** representa datos en formatos de portapapeles.",
+      "aplicaciones_practicas": "1. Crea botón copiar enlace.\n2. Ejecuta writeText desde click.\n3. Muestra feedback de éxito/error.\n4. Maneja ausencia de navigator.clipboard.\n5. Prueba readText solo con acción explícita y permisos.\n6. Comprueba HTTPS y navegador objetivo.\n7. No leas el portapapeles al cargar la página.",
+      "errores_frecuentes": "- Intentar copiar sin activación del usuario.\n- Asumir que clipboard existe en HTTP no seguro.\n- Leer portapapeles sin explicar ni solicitar acción.\n- No manejar NotAllowedError.\n- Usar métodos obsoletos para eludir permisos.\n- Copiar datos sensibles sin confirmación.",
+      "evaluacion_aprendizaje": "Entrega botón que copie un enlace al hacer clic, compruebe disponibilidad, maneje errores y anuncie el resultado. Explica los requisitos de contexto seguro y activación del usuario.",
+      "ejemplos": [
+        {
+          "titulo": "Botón copiar enlace",
+          "contexto": "Una página ofrece copiar la URL actual para compartirla.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "<button id=\"copiar-enlace\" type=\"button\">Copiar enlace</button>\n<p id=\"estado\" role=\"status\"></p>\n<script>\ndocument.querySelector('#copiar-enlace')?.addEventListener('click', async () => {\n  const estado = document.querySelector('#estado');\n  try {\n    await navigator.clipboard.writeText(location.href);\n    estado.textContent = 'Enlace copiado';\n  } catch {\n    estado.textContent = 'No se pudo copiar. Selecciona la URL manualmente.';\n  }\n});\n</script>",
+          "salida_esperada": "Al pulsar el botón, el navegador intenta copiar la URL y muestra un estado accesible. Si el permiso falla, ofrece una alternativa manual.",
+          "explicacion": "writeText se ejecuta desde una acción explícita del usuario. El mensaje de estado informa el resultado sin asumir que el permiso será concedido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Escritura de texto",
+          "enunciado": "¿Qué método de Clipboard API permite copiar una cadena de texto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "writeText",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar copiar con feedback",
+          "enunciado": "Crea botón que ejecute navigator.clipboard.writeText desde click, compruebe disponibilidad y muestre éxito o error en role=status.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "navigator.clipboard",
+                "writeText(",
+                "addEventListener('click'",
+                "role=\"status\"",
+                "catch"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Clipboard API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Estas son APIs de plataforma web, no sintaxis del lenguaje JavaScript. Revisa permisos, contexto seguro, compatibilidad, privacidad y políticas de seguridad. No almacenes secretos en almacenamiento accesible a JavaScript y valida los archivos también en el servidor.",
+      "leccion": "File API.",
+      "objetivos": "- Acceder a archivos seleccionados mediante input type=file.\n- Diferenciar File, Blob, FileList y URL.createObjectURL.\n- Leer contenido de forma asíncrona y liberar URLs temporales.\n- Explicar por qué accept y validación cliente no garantizan seguridad.",
+      "conocimientos_previos": "Conocer HTML forms, DOM, Promises, arrays y tipos de datos.",
+      "introduccion": "Las aplicaciones web permiten seleccionar archivos para previsualizar imágenes, importar datos o enviarlos a un servidor. File API ofrece acceso controlado a los archivos que la persona selecciona o entrega mediante arrastrar y soltar. No permite leer libremente el sistema de archivos del dispositivo.",
+      "teoria_tecnica": "Un input type=file expone los archivos seleccionados mediante la propiedad files, que contiene un FileList. Cada File hereda de Blob y proporciona metadatos como name, size, type y lastModified. El navegador no entrega la ruta real del archivo local; la propiedad value puede mostrar una ruta ficticia por privacidad.\n\nBlob representa datos binarios inmutables. File agrega metadatos de archivo. Métodos como file.text() y file.arrayBuffer() permiten leer contenido de forma asíncrona; FileReader ofrece eventos para leer datos en formatos como text, data URL o ArrayBuffer. Elige método según el tipo y tamaño del archivo.\n\nURL.createObjectURL(file) crea una URL temporal que apunta al objeto Blob/File y puede utilizarse como src de una imagen o enlace. Debe liberarse con URL.revokeObjectURL cuando ya no se necesita, por ejemplo al reemplazar la previsualización o destruir el componente. No confundas object URL con una URL pública que pueda compartirse fuera de la sesión.\n\nEl atributo accept sugiere tipos de archivo en el selector, pero no es validación de seguridad: puede modificarse o eludirse. Comprueba tamaño y tipo en cliente para experiencia, pero el servidor debe validar extensión, MIME real, contenido, tamaño, permisos y almacenamiento seguro. No confíes únicamente en filename o Content-Type enviado por el cliente.\n\nLos archivos pueden ser grandes y consumir memoria. Evita leer todo un archivo grande cuando solo necesitas una previsualización. Libera object URLs, cancela lectores si corresponde y muestra estados de progreso. No insertes contenido de archivo como HTML activo sin sanitización y aislamiento. Para archivos sensibles, informa dónde se enviarán y con qué propósito.",
+      "explicacion_sencilla": "File API permite trabajar con archivos que la persona selecciona. Puedes leer su contenido o crear una URL temporal para previsualizar una imagen. El navegador no te da acceso libre a las carpetas del dispositivo.",
+      "conceptos_fundamentales": "- **File:** objeto que representa archivo seleccionado.\n- **Blob:** datos binarios inmutables.\n- **FileList:** colección de archivos seleccionados.\n- **input type=file:** control para seleccionar archivos.\n- **FileReader:** API basada en eventos para leer archivos.\n- **URL.createObjectURL:** crea URL temporal para Blob/File.\n- **URL.revokeObjectURL:** libera URL temporal.\n- **accept:** sugerencia de tipos, no validación de seguridad.",
+      "aplicaciones_practicas": "1. Selecciona imagen con input type=file.\n2. Lee name, size y type.\n3. Crea object URL para previsualizar.\n4. Revoca URL al reemplazar archivo.\n5. Lee un archivo de texto con file.text().\n6. Comprueba tamaño y tipo en cliente.\n7. Describe validación de servidor para archivos subidos.",
+      "errores_frecuentes": "- Creer que accept garantiza el tipo de archivo.\n- Confiar en MIME o extensión del cliente como seguridad.\n- Intentar leer ruta real del dispositivo.\n- No revocar object URLs.\n- Cargar archivos grandes completos sin necesidad.\n- Insertar contenido de archivo como HTML activo.",
+      "evaluacion_aprendizaje": "Entrega selector de imagen que muestre nombre, tamaño y previsualización con createObjectURL. Revoca la URL anterior al cambiar archivo y explica qué validaciones debe repetir el servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Previsualizar una imagen seleccionada",
+          "contexto": "Una persona selecciona una imagen de perfil antes de subirla.",
+          "lenguaje": "JavaScript + HTML",
+          "codigo": "<label for=\"foto\">Selecciona una imagen</label>\n<input id=\"foto\" type=\"file\" accept=\"image/*\">\n<img id=\"vista-previa\" alt=\"Vista previa de la imagen seleccionada\">\n<script>\nconst entrada = document.querySelector('#foto');\nconst vista = document.querySelector('#vista-previa');\nlet urlAnterior;\n\nentrada?.addEventListener('change', () => {\n  const archivo = entrada.files?.[0];\n  if (!archivo) return;\n  if (urlAnterior) URL.revokeObjectURL(urlAnterior);\n  urlAnterior = URL.createObjectURL(archivo);\n  vista.src = urlAnterior;\n});\n</script>",
+          "salida_esperada": "Al seleccionar una imagen, se crea una URL temporal y se muestra en el elemento img. Al seleccionar otra, se revoca la URL anterior.",
+          "explicacion": "accept solo orienta el selector. El servidor debe validar el contenido real, tamaño y permisos. Al desmontar el componente también debe revocarse urlAnterior."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Liberar URL temporal",
+          "enunciado": "¿Qué método libera una URL creada con URL.createObjectURL?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "revokeObjectURL",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear previsualizador seguro",
+          "enunciado": "Crea input type=file, lee FileList, valida tamaño en cliente, genera previsualización con createObjectURL y revoca URL anterior. Explica por qué el servidor debe validar.",
+          "instrucciones": "Entrega HTML/JavaScript y explica permisos, errores, seguridad y ciclo de vida del dato. La coincidencia de fragmentos no demuestra privacidad ni seguridad; prueba en el navegador y valida también el lado servidor cuando corresponda.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type=\"file\"",
+                "files",
+                "createObjectURL(",
+                "revokeObjectURL(",
+                "size"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "File API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/File_API",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
