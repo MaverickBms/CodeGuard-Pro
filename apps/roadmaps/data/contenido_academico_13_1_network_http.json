@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el registro oficial IANA para números de puerto y los RFC del IETF para semántica de protocolos. Las cifras de puertos comunes son convenciones, no mecanismos de seguridad. La infraestructura de hosting varía entre proveedores.",
+      "leccion": "Puertos.",
+      "objetivos": "- Explicar la función de los puertos TCP y UDP.\n- Diferenciar dirección IP y puerto.\n- Reconocer rangos de puertos y servicios habituales.\n- Diagnosticar conexiones y evitar tratar el número de puerto como medida de seguridad.",
+      "conocimientos_previos": "Conocer IP, cliente-servidor, TCP/UDP y conceptos de red.",
+      "introduccion": "Una dirección IP identifica una interfaz de red, pero un equipo puede ejecutar muchos servicios al mismo tiempo. Los puertos permiten dirigir el tráfico al servicio o proceso correcto. Comprenderlos ayuda a configurar servidores, firewalls y conexiones locales.",
+      "teoria_tecnica": "Un puerto es un identificador numérico de 16 bits utilizado por protocolos de transporte como TCP y UDP para multiplexar comunicaciones entre aplicaciones. Una conexión TCP se identifica por protocolo, dirección IP y puerto de origen/destino. UDP utiliza datagramas y puertos, pero no establece una conexión fiable como TCP.\n\nIANA organiza números de puerto en rangos: System Ports (0–1023), User Ports (1024–49151) y Dynamic/Private Ports (49152–65535). Los sistemas operativos pueden utilizar puertos efímeros para conexiones salientes. El rango y asignaciones oficiales se consultan en el registro IANA; la disponibilidad real depende del host y servicios activos.\n\nPuertos conocidos incluyen 80/TCP para HTTP, 443/TCP para HTTPS, 22/TCP para SSH, 53 para DNS (UDP y TCP según operación), 25/TCP para SMTP y 3306/TCP como puerto habitual de MySQL. Son asignaciones/convenciones, no garantías de que un servicio esté escuchando ni de que utilice exclusivamente ese puerto.\n\nUn socket representa un endpoint de comunicación y suele combinar protocolo, IP y puerto. Un servidor escucha en una dirección/puerto; un cliente utiliza un puerto de origen, a menudo efímero. NAT y firewalls pueden traducir o filtrar puertos. Un reverse proxy puede recibir en 443 y reenviar a una aplicación en 8000 dentro de una red privada.\n\nCambiar un servicio a un puerto no estándar no lo vuelve seguro. La seguridad depende de autenticación, autorización, cifrado, actualizaciones, segmentación y firewall. No expongas puertos de administración o base de datos a Internet sin controles adecuados.\n\nHerramientas como ss, netstat, lsof, nc y curl ayudan a inspeccionar sockets y probar conexiones. Un puerto cerrado puede indicar que no hay proceso escuchando, firewall bloqueando o ruta incorrecta; interpreta mensajes junto con reglas de red.",
+      "explicacion_sencilla": "La IP identifica el equipo o interfaz; el puerto identifica el servicio que recibe el tráfico. TCP y UDP usan puertos para que varias aplicaciones compartan una misma dirección de red.",
+      "conceptos_fundamentales": "- **Puerto:** número de transporte de 16 bits.\n- **TCP:** transporte orientado a conexión.\n- **UDP:** datagramas sin garantía de entrega.\n- **Socket:** endpoint de comunicación.\n- **Puerto efímero:** puerto temporal de origen.\n- **IANA registry:** registro oficial de asignaciones.\n- **Firewall/NAT:** filtra o traduce tráfico/puertos.",
+      "aplicaciones_practicas": "1. Consulta puertos escuchando con ss o netstat.\n2. Identifica puerto de un servidor local.\n3. Prueba conexión con nc.\n4. Inspecciona tráfico HTTP/HTTPS en DevTools.\n5. Configura reverse proxy a puerto interno.\n6. Revisa firewall y puertos expuestos.\n7. Consulta asignación oficial IANA.",
+      "errores_frecuentes": "- Confundir IP con puerto.\n- Creer que puerto 443 garantiza seguridad sin TLS.\n- Suponer que un puerto registrado siempre tiene servicio activo.\n- Exponer base de datos a Internet.\n- Creer que cambiar puerto reemplaza autenticación.\n- Olvidar diferencias entre TCP y UDP.",
+      "evaluacion_aprendizaje": "Entrega inventario de puertos de un entorno de desarrollo y diagrama de cliente, servidor y proxy. Explica TCP/UDP, puerto efímero y por qué no debe exponerse una base de datos públicamente.",
+      "ejemplos": [
+        {
+          "titulo": "Inspeccionar puertos de un servidor",
+          "contexto": "Un desarrollador verifica qué proceso escucha en los puertos locales.",
+          "lenguaje": "Shell / HTTP",
+          "codigo": "# Linux\nss -lntup\n\n# Consultar conexión TCP\nnc -vz 127.0.0.1 8000\n\n# Verificar servicio HTTP\ncurl -I http://127.0.0.1:8000/health",
+          "salida_esperada": "ss lista sockets; nc prueba conectividad y curl consulta una ruta HTTP. El resultado depende de servicios y reglas locales.",
+          "explicacion": "Un puerto abierto indica un endpoint que acepta tráfico, no que la aplicación esté segura ni correctamente autorizada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Puerto HTTPS habitual",
+          "enunciado": "¿Qué puerto TCP se utiliza habitualmente para HTTPS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "443",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar un puerto",
+          "enunciado": "Utiliza ss o netstat para listar puertos escuchando y prueba uno con nc/curl. Explica diferencia entre puerto abierto, servicio y firewall.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica las capas de red/servicio. La coincidencia de fragmentos no demuestra que la conexión o el despliegue funcionen; prueba con herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "ss -lntup",
+                "nc -vz",
+                "curl -I",
+                "443",
+                "8000"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IANA",
+          "titulo": "Service Name and Transport Protocol Port Number Registry",
+          "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Cloudflare Learning",
+          "titulo": "What is a computer port?",
+          "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el registro oficial IANA para números de puerto y los RFC del IETF para semántica de protocolos. Las cifras de puertos comunes son convenciones, no mecanismos de seguridad. La infraestructura de hosting varía entre proveedores.",
+      "leccion": "Hosting.",
+      "objetivos": "- Explicar qué ofrece un servicio de hosting web.\n- Diferenciar hosting compartido, VPS, servidor dedicado, PaaS y static hosting.\n- Reconocer funciones de DNS, TLS, CDN, backups y monitoreo.\n- Seleccionar un modelo de hosting según requisitos de aplicación.",
+      "conocimientos_previos": "Conocer cliente-servidor, DNS, IP, puertos y HTTP.",
+      "introduccion": "Una aplicación web necesita estar disponible desde Internet o una red privada. Hosting es el conjunto de infraestructura y servicios que permiten almacenar, ejecutar y entregar el sitio. Elegir una modalidad afecta costo, escalabilidad, seguridad, mantenimiento y capacidades disponibles.",
+      "teoria_tecnica": "Web hosting es el servicio que proporciona almacenamiento, procesamiento, conectividad y configuración para que un sitio o aplicación sea accesible. En hosting compartido, varios sitios utilizan recursos de una misma plataforma administrada. Un VPS ofrece una máquina virtual con recursos y sistema más controlables; un servidor dedicado reserva hardware; cloud y PaaS abstraen parte de la infraestructura; static hosting distribuye archivos sin ejecutar backend tradicional.\n\nUna aplicación estática puede publicarse en CDN o hosting de archivos. Una aplicación dinámica necesita runtime, funciones serverless, contenedores o servidor administrado. Next.js, APIs, WebSockets, jobs y almacenamiento persistente pueden requerir capacidades que un hosting estático no ofrece.\n\nEl hosting suele combinar DNS, certificados TLS, balanceadores, reverse proxies, CDN, almacenamiento de objetos, bases de datos, logs, métricas y backups. No todos los proveedores incluyen cada función. Verifica límites de ancho de banda, CPU, memoria, almacenamiento, conexiones, ejecución, cuotas y política de uso.\n\nLa CDN distribuye recursos desde puntos cercanos al usuario y puede cachear contenido público. No caches datos privados por error. Las políticas de cache-control, invalidación y contenido dinámico deben definirse según la aplicación. La disponibilidad depende de redundancia, salud de origen y configuración.\n\nLa seguridad requiere HTTPS, secretos protegidos, actualizaciones, firewall, permisos mínimos, backups probados y monitoreo. Un backup que nunca se ha restaurado no demuestra capacidad de recuperación. Define RPO/RTO y estrategia de recuperación cuando el servicio lo requiera.\n\nNo elijas hosting solo por precio o popularidad. Evalúa runtime requerido, tráfico, datos, cumplimiento, soporte, región, costos de salida, observabilidad y facilidad de despliegue. El proveedor no sustituye arquitectura ni mantenimiento del equipo.",
+      "explicacion_sencilla": "Hosting es la infraestructura que permite que tu sitio o aplicación esté disponible. Puede servir archivos estáticos o ejecutar un backend. La opción correcta depende de las funciones, tráfico, seguridad y mantenimiento que necesitas.",
+      "conceptos_fundamentales": "- **Shared hosting:** recursos compartidos.\n- **VPS:** servidor virtual con control mayor.\n- **Dedicated server:** hardware dedicado.\n- **PaaS:** plataforma que administra parte del runtime.\n- **Static hosting:** distribución de archivos estáticos.\n- **CDN:** red de distribución y caché.\n- **Backup/RPO/RTO:** respaldo y objetivos de recuperación.",
+      "aplicaciones_practicas": "1. Clasifica una SPA estática y una app con backend.\n2. Compara VPS, PaaS y static hosting.\n3. Configura dominio y DNS.\n4. Habilita TLS.\n5. Define cache-control para recursos públicos.\n6. Configura backups y prueba restauración.\n7. Documenta límites y costos del proveedor.",
+      "errores_frecuentes": "- Elegir hosting estático para funciones que requieren servidor.\n- Cachear contenido privado públicamente.\n- Creer que hosting administra toda la seguridad de la aplicación.\n- No probar restauración de backups.\n- Ignorar costos de tráfico/egress y límites.\n- No configurar monitoreo ni renovación de certificados.",
+      "evaluacion_aprendizaje": "Entrega una matriz de requisitos y selecciona hosting para una web estática y una app dinámica con API y base de datos. Justifica runtime, CDN, backups, TLS, seguridad y costos.",
+      "ejemplos": [
+        {
+          "titulo": "Elegir hosting según arquitectura",
+          "contexto": "Un portafolio estático y una aplicación con autenticación requieren despliegues diferentes.",
+          "lenguaje": "Shell / HTTP",
+          "codigo": "Portafolio estático:\n- Build HTML/CSS/JS\n- CDN/static hosting\n- Dominio + TLS\n\nAplicación dinámica:\n- Frontend + runtime/API\n- Base de datos privada\n- Secretos server-side\n- Backups + monitoreo\n- CDN solo para contenido cacheable",
+          "salida_esperada": "El portafolio puede servirse como archivos estáticos; la aplicación dinámica necesita servicios de backend y persistencia.",
+          "explicacion": "La selección parte de capacidades necesarias. No se debe elegir static hosting si la aplicación necesita ejecución por solicitud."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Red de distribución",
+          "enunciado": "¿Qué infraestructura distribuye contenido desde ubicaciones cercanas a los usuarios para reducir latencia?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "CDN",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar despliegue de aplicación",
+          "enunciado": "Compara hosting estático y PaaS/VPS para app con login y base de datos. Incluye dominio, TLS, secretos, backups y monitoreo.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica las capas de red/servicio. La coincidencia de fragmentos no demuestra que la conexión o el despliegue funcionen; prueba con herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "static hosting",
+                "CDN",
+                "PaaS",
+                "TLS",
+                "backups",
+                "monitoreo"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cloudflare Learning",
+          "titulo": "What is hosting?",
+          "url": "https://www.cloudflare.com/learning/performance/what-is-web-hosting/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/performance/what-is-web-hosting/",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el registro oficial IANA para números de puerto y los RFC del IETF para semántica de protocolos. Las cifras de puertos comunes son convenciones, no mecanismos de seguridad. La infraestructura de hosting varía entre proveedores.",
+      "leccion": "HTTP.",
+      "objetivos": "- Explicar HTTP como protocolo de aplicación cliente-servidor.\n- Identificar request, response, métodos, headers y body.\n- Reconocer evolución de HTTP/1.1, HTTP/2 y HTTP/3.\n- Diferenciar semántica HTTP de los detalles del transporte.",
+      "conocimientos_previos": "Conocer cliente-servidor, DNS, IP, puertos y navegador.",
+      "introduccion": "HTTP es el protocolo principal utilizado por navegadores y servicios web para solicitar recursos y enviar datos. Define cómo se expresan solicitudes y respuestas, qué significan métodos y códigos de estado, y cómo se transporta información. Entenderlo es esencial para desarrollar frontend y consumir APIs.",
+      "teoria_tecnica": "HTTP (Hypertext Transfer Protocol) es un protocolo de aplicación con semántica de request/response. Un cliente envía una solicitud a un servidor y recibe una respuesta. HTTP define métodos, campos de encabezado, códigos de estado y reglas de representación de mensajes; no define la lógica de negocio de cada API.\n\nUna solicitud contiene método, target (ruta y query), versión/protocolo y headers; puede incluir body. Una respuesta incluye status code, headers y opcionalmente body. HTTP/1.1 utiliza una representación textual de mensajes y conexiones persistentes; HTTP/2 introduce framing binario y multiplexación de streams sobre una conexión TCP; HTTP/3 utiliza QUIC sobre UDP y mantiene semántica HTTP.\n\nHTTP es stateless en su semántica básica: cada solicitud se interpreta de forma independiente. Cookies, autenticación y sesiones pueden asociar varias solicitudes a un contexto. No confundas el protocolo sin estado con aplicaciones que no conservan datos.\n\nHTTP puede operar sobre TCP o QUIC y utilizar TLS para seguridad. HTTPS es HTTP protegido mediante TLS. El protocolo admite intermediarios como proxies y caches, que pueden reenviar o responder solicitudes según reglas. Headers como Host, Accept, Content-Type, Authorization, Cache-Control y ETag comunican metadatos y políticas.\n\nLa semántica de métodos y códigos de estado es importante para interoperabilidad. GET recupera representación; POST procesa o crea recursos según contrato; PUT reemplaza estado de recurso; PATCH aplica modificaciones parciales; DELETE solicita eliminación; HEAD devuelve metadatos sin body de respuesta. El comportamiento debe respetar idempotencia y seguridad del método.\n\nNo interpretes HTTP como «solo texto» ni asumas que HTTP/2/3 cambian el significado de GET o 404. Las versiones cambian transporte y framing, pero conservan semántica central. Consulta RFC 9110 para semántica y RFC específicos para versiones.",
+      "explicacion_sencilla": "HTTP define cómo un cliente solicita recursos y cómo un servidor responde. Una solicitud tiene método, ruta, headers y a veces body; una respuesta tiene estado, headers y contenido.",
+      "conceptos_fundamentales": "- **HTTP:** protocolo de aplicación request/response.\n- **Request:** solicitud del cliente.\n- **Response:** respuesta del servidor.\n- **Method:** intención de la operación.\n- **Header:** metadato de mensaje.\n- **Body:** contenido transportado.\n- **HTTP/1.1:** protocolo con conexiones persistentes.\n- **HTTP/2:** multiplexación y framing binario.\n- **HTTP/3:** HTTP sobre QUIC.",
+      "aplicaciones_practicas": "1. Inspecciona solicitud y respuesta en DevTools.\n2. Identifica método, ruta, headers y body.\n3. Compara HTTP/1.1, HTTP/2 y HTTP/3.\n4. Utiliza curl -v para inspeccionar intercambio.\n5. Comprueba código de estado.\n6. Identifica proxy y caché intermedia.\n7. Explica por qué HTTPS añade TLS.",
+      "errores_frecuentes": "- Creer que HTTP/2 cambia semántica de métodos.\n- Confundir headers de request y response.\n- Creer que stateless implica ausencia de sesión.\n- Pensar que todo método lleva body.\n- Confundir HTTP con TCP.\n- Suponer que un código 200 garantiza datos correctos para la aplicación.",
+      "evaluacion_aprendizaje": "Entrega captura/registro de una solicitud HTTP y etiqueta método, target, headers, body, status y response body. Compara la función de HTTP/1.1, HTTP/2 y HTTP/3.",
+      "ejemplos": [
+        {
+          "titulo": "Inspeccionar una respuesta HTTP",
+          "contexto": "Un desarrollador revisa los encabezados y el estado de un endpoint.",
+          "lenguaje": "Shell / HTTP",
+          "codigo": "curl -i -X GET https://example.com/api/cursos \\\n  -H 'Accept: application/json'\n\n# La salida puede incluir:\n# HTTP/2 200\n# content-type: application/json\n# cache-control: ...\n# [JSON body]",
+          "salida_esperada": "curl muestra status, headers y cuerpo de respuesta, según servidor y conexión negociada.",
+          "explicacion": "-i incluye headers de respuesta; -X define método. La versión negociada depende del cliente, servidor y TLS/ALPN."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Protocolo de aplicación",
+          "enunciado": "¿Qué protocolo define métodos, headers y códigos de estado para la comunicación web?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "HTTP",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar intercambio HTTP",
+          "enunciado": "Utiliza curl -i o DevTools para documentar método, ruta, Accept, status y Content-Type de una solicitud real.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica las capas de red/servicio. La coincidencia de fragmentos no demuestra que la conexión o el despliegue funcionen; prueba con herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "curl -i",
+                "GET",
+                "Accept:",
+                "HTTP/",
+                "Content-Type:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el registro oficial IANA para números de puerto y los RFC del IETF para semántica de protocolos. Las cifras de puertos comunes son convenciones, no mecanismos de seguridad. La infraestructura de hosting varía entre proveedores.",
+      "leccion": "HTTPS.",
+      "objetivos": "- Explicar cómo HTTPS protege HTTP mediante TLS.\n- Diferenciar confidencialidad, integridad y autenticación del servidor.\n- Reconocer certificados, validación de hostname y cadena de confianza.\n- Identificar mixed content, HSTS y errores de certificado.",
+      "conocimientos_previos": "Conocer HTTP, DNS, puertos, TLS introductorio y certificados.",
+      "introduccion": "Cuando una aplicación envía credenciales o datos personales, HTTP sin cifrar permite que intermediarios de red observen o modifiquen el tráfico. HTTPS utiliza TLS para proteger la comunicación y autenticar al servidor. No es un sello de que el sitio sea honesto, pero sí una protección esencial del canal.",
+      "teoria_tecnica": "HTTPS es HTTP transportado sobre TLS. TLS establece un canal cifrado que proporciona confidencialidad e integridad y autentica al servidor mediante certificados. El navegador valida que el certificado sea confiable, vigente y corresponda al hostname solicitado, según políticas del cliente.\n\nDurante el handshake TLS, cliente y servidor negocian parámetros, autentican el servidor y establecen secretos de sesión. En TLS moderno se utiliza criptografía asimétrica para autenticación/intercambio y cifrado simétrico para proteger datos de forma eficiente. El detalle varía entre versiones; TLS 1.3 simplifica y fortalece el handshake respecto a versiones anteriores.\n\nEl certificado contiene una clave pública y nombres cubiertos, normalmente mediante Subject Alternative Name (SAN), además de emisor, validez y firma. El navegador valida cadena hasta una autoridad de certificación confiable y comprueba el hostname. Un certificado expirado, autofirmado no confiable o emitido para otro dominio genera advertencias.\n\nHTTPS protege el canal, pero no garantiza que el sitio sea legítimo, que el backend esté seguro o que los datos se manejen correctamente. Phishing también puede utilizar HTTPS. La aplicación sigue necesitando autenticación, autorización, validación y protección contra XSS/CSRF.\n\nMixed content ocurre cuando una página HTTPS carga ciertos recursos HTTP inseguros. El navegador puede bloquearlos o degradar seguridad. HSTS permite que un sitio indique al navegador que utilice HTTPS durante un periodo y puede prevenir downgrade; debe configurarse con cuidado.\n\nNo ignores advertencias de certificados ni desactives validación TLS en producción. Los errores deben resolverse con certificados correctos, cadena completa, hostname y reloj del sistema. Utiliza HTTPS también en APIs y entornos de despliegue, con excepciones locales controladas.",
+      "explicacion_sencilla": "HTTPS es HTTP protegido por TLS. Cifra la comunicación, detecta modificaciones y permite verificar la identidad del servidor mediante un certificado. No garantiza que el sitio sea honesto ni que la aplicación esté libre de vulnerabilidades.",
+      "conceptos_fundamentales": "- **HTTPS:** HTTP sobre TLS.\n- **Confidencialidad:** terceros no leen contenido cifrado.\n- **Integridad:** se detectan modificaciones del tráfico.\n- **Autenticación del servidor:** certificado y hostname.\n- **Certificate chain:** cadena de confianza.\n- **SAN:** nombres de dominio cubiertos.\n- **Mixed content:** recursos HTTP dentro de página HTTPS.\n- **HSTS:** política que fuerza HTTPS en navegadores.",
+      "aplicaciones_practicas": "1. Inspecciona certificado de un sitio.\n2. Comprueba hostname, vigencia y emisor.\n3. Observa negociación TLS desde DevTools.\n4. Identifica recursos mixed content.\n5. Revisa encabezado Strict-Transport-Security.\n6. Configura redirección HTTP→HTTPS.\n7. Evita desactivar verificación de certificados.",
+      "errores_frecuentes": "- Creer que HTTPS garantiza legitimidad del sitio.\n- Ignorar hostname mismatch o certificado expirado.\n- Desactivar validación TLS en producción.\n- Cargar recursos inseguros desde HTTP.\n- Confundir cifrado con autorización.\n- Suponer que HSTS reemplaza TLS/certificados correctos.",
+      "evaluacion_aprendizaje": "Entrega análisis de certificado de un dominio, identifica SAN, emisor y vigencia. Explica confidencialidad/integridad/autenticación y documenta cómo corregirías un error de certificado o mixed content.",
+      "ejemplos": [
+        {
+          "titulo": "Verificar certificado y protocolo",
+          "contexto": "Se comprueba el estado TLS de un sitio desde terminal.",
+          "lenguaje": "Shell / HTTP",
+          "codigo": "curl -Iv https://example.com\n\n# Inspección del certificado\nopenssl s_client -connect example.com:443 -servername example.com </dev/null",
+          "salida_esperada": "curl y openssl muestran detalles de conexión, certificado y negociación TLS, según el servidor y herramientas disponibles.",
+          "explicacion": "-I consulta headers; -v/-V? curl -v muestra detalles. openssl s_client permite inspeccionar certificado y SNI; la salida debe interpretarse."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Protocolo de cifrado",
+          "enunciado": "¿Qué protocolo proporciona el canal cifrado que utiliza HTTPS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "TLS",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar HTTPS",
+          "enunciado": "Inspecciona certificado con navegador u openssl. Registra SAN, emisor, vigencia y explica cómo verificarías hostname y cadena de confianza.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica las capas de red/servicio. La coincidencia de fragmentos no demuestra que la conexión o el despliegue funcionen; prueba con herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "openssl s_client",
+                "-servername",
+                "SAN",
+                "certificado",
+                "hostname",
+                "TLS"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTPS",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}

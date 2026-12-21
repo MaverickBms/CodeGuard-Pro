@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta RFC 8446 para TLS 1.3, RFC 6265 para cookies y OWASP para gestión de sesiones. Aplica las recomendaciones según arquitectura, navegador y requisitos regulatorios. Las sesiones y cookies deben diseñarse conjuntamente con autenticación, autorización y protección CSRF.",
+      "leccion": "TLS.",
+      "objetivos": "- Explicar el propósito de TLS y su relación con HTTPS.\n- Describir a alto nivel el handshake y la negociación de claves.\n- Diferenciar criptografía asimétrica y simétrica en una conexión.\n- Reconocer SNI, ALPN, forward secrecy y errores de configuración.",
+      "conocimientos_previos": "Conocer HTTP/HTTPS, certificados, criptografía básica, DNS y puertos.",
+      "introduccion": "TLS protege comunicaciones entre aplicaciones sobre redes no confiables. Es la base de HTTPS y permite cifrar datos, detectar alteraciones y autenticar al servidor. Comprender sus funciones ayuda a diagnosticar errores de conexión y evitar configuraciones criptográficas inseguras.",
+      "teoria_tecnica": "Transport Layer Security (TLS) es un protocolo criptográfico que establece un canal seguro sobre un transporte, normalmente TCP en TLS 1.2/1.3. HTTPS utiliza HTTP sobre TLS. TLS proporciona confidencialidad, integridad y autenticación del servidor mediante certificados; la autenticación del cliente es opcional y requiere configuración adicional.\n\nDurante el handshake, cliente y servidor negocian versión, suites/parámetros criptográficos y claves de sesión. El servidor presenta un certificado y demuestra posesión de la clave privada asociada. En TLS 1.3 se utiliza un intercambio efímero de claves para derivar secretos compartidos y después cifrado simétrico autenticado (AEAD) para proteger registros. Los detalles exactos están definidos en RFC 8446; no es necesario memorizar cada mensaje para utilizar HTTPS correctamente.\n\nLa criptografía asimétrica permite autenticación/intercambio de claves y la simétrica protege grandes volúmenes de datos con eficiencia. Forward secrecy significa que comprometer una clave privada a largo plazo no debería permitir descifrar sesiones pasadas capturadas cuando se utilizaron intercambios efímeros adecuados.\n\nSNI (Server Name Indication) permite que un cliente indique el hostname durante handshake TLS, para que un servidor que aloja varios dominios seleccione certificado/configuración. ALPN negocia protocolo de aplicación, por ejemplo HTTP/2 o HTTP/1.1. Estas extensiones ayudan a servir múltiples sitios y versiones HTTP sobre infraestructura compartida.\n\nTLS no protege datos antes de cifrarse ni después de descifrarse en extremos. Un XSS puede leer información dentro del navegador y un servidor comprometido puede acceder a datos en claro. TLS tampoco valida que el contenido del sitio sea legítimo; solo autentica el endpoint según certificado y cadena de confianza.\n\nUtiliza versiones y configuraciones modernas soportadas, deshabilita protocolos/cifrados obsoletos, protege claves privadas, automatiza renovación y monitorea expiración. No desactives verificación de certificado en clientes de producción. La terminación TLS en un reverse proxy requiere proteger también el tramo interno según modelo de amenaza.",
+      "explicacion_sencilla": "TLS crea un canal cifrado entre cliente y servidor. Durante el handshake negocian cómo proteger la comunicación y el servidor demuestra su identidad con un certificado. Después se utiliza cifrado simétrico para intercambiar datos eficientemente.",
+      "conceptos_fundamentales": "- **TLS:** protocolo para proteger comunicaciones.\n- **Handshake:** negociación inicial de parámetros y claves.\n- **Certificado:** vincula identidad/hostname con clave pública.\n- **Criptografía asimétrica:** claves pública y privada.\n- **Cifrado simétrico AEAD:** protege datos y detecta alteraciones.\n- **Forward secrecy:** protege sesiones pasadas ante compromiso posterior de clave.\n- **SNI:** hostname indicado durante handshake.\n- **ALPN:** negociación de protocolo de aplicación.",
+      "aplicaciones_practicas": "1. Inspecciona handshake TLS desde DevTools.\n2. Consulta versión TLS negociada.\n3. Comprueba certificado y hostname.\n4. Identifica SNI/ALPN con herramientas adecuadas.\n5. Compara TLS 1.2 y 1.3 a nivel conceptual.\n6. Verifica renovación y permisos de clave privada.\n7. Revisa TLS también entre proxy y backend cuando corresponda.",
+      "errores_frecuentes": "- Confundir TLS con HTTP.\n- Creer que TLS cifra datos dentro de navegador/servidor en todo momento.\n- Desactivar verificación de certificados.\n- Utilizar protocolos/cifrados obsoletos.\n- Exponer claves privadas.\n- Suponer que HTTPS evita XSS o phishing.",
+      "evaluacion_aprendizaje": "Entrega un informe de conexión TLS de un dominio, identificando versión, certificado, hostname y ALPN. Explica handshake, cifrado simétrico/asimétrico y qué amenazas quedan fuera de TLS.",
+      "ejemplos": [
+        {
+          "titulo": "Inspeccionar negociación TLS",
+          "contexto": "Se verifica qué certificado y protocolo utiliza un servidor HTTPS.",
+          "lenguaje": "TLS / HTTP / JavaScript",
+          "codigo": "openssl s_client -connect example.com:443 \\\n  -servername example.com \\\n  -alpn h2,http/1.1 </dev/null\n\n# En la salida revisa:\n# Protocol / Cipher\n# Certificate chain\n# ALPN protocol",
+          "salida_esperada": "La herramienta muestra versión/cipher negociados, cadena presentada y protocolo de aplicación acordado, si el servidor lo soporta.",
+          "explicacion": "SNI se especifica con -servername y ALPN con -alpn. La salida real depende del servidor y de la versión de OpenSSL."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Negociación de protocolo",
+          "enunciado": "¿Qué extensión TLS permite negociar el protocolo de aplicación, por ejemplo HTTP/2?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ALPN",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar TLS",
+          "enunciado": "Utiliza openssl s_client con SNI y ALPN. Registra versión, cipher, certificado y protocolo negociado. Explica el papel del handshake.",
+          "instrucciones": "Entrega una configuración o flujo reproducible y explica los controles de seguridad. La coincidencia de fragmentos no demuestra que TLS, cookies o sesiones estén configurados correctamente; verifica en navegador, servidor y herramientas de inspección.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "openssl s_client",
+                "-servername",
+                "-alpn",
+                "Certificate chain",
+                "Protocol",
+                "Cipher"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc8446",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Transport Layer Security (TLS)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta RFC 8446 para TLS 1.3, RFC 6265 para cookies y OWASP para gestión de sesiones. Aplica las recomendaciones según arquitectura, navegador y requisitos regulatorios. Las sesiones y cookies deben diseñarse conjuntamente con autenticación, autorización y protección CSRF.",
+      "leccion": "Certificados.",
+      "objetivos": "- Explicar la función de certificados X.509 y autoridades de certificación.\n- Validar hostname, SAN, vigencia y cadena de confianza.\n- Reconocer renovación, ACME y protección de claves privadas.\n- Diferenciar certificados de servidor, certificados autofirmados y confianza del navegador.",
+      "conocimientos_previos": "Conocer TLS, HTTPS, criptografía asimétrica y DNS.",
+      "introduccion": "TLS necesita una forma de vincular una clave pública con el dominio al que se conecta el navegador. Los certificados digitales permiten realizar esa asociación mediante firmas de autoridades de certificación. Saber inspeccionarlos y renovarlos evita interrupciones y advertencias de seguridad.",
+      "teoria_tecnica": "Un certificado X.509 contiene información sobre una entidad, clave pública, emisor, periodo de validez, usos permitidos y firma digital. En HTTPS, el certificado de servidor debe incluir el hostname solicitado en Subject Alternative Name (SAN). El Common Name histórico no debe utilizarse como sustituto de SAN en validaciones modernas.\n\nUna autoridad de certificación (CA) firma certificados y permite construir una cadena de confianza desde el certificado de servidor hasta una raíz confiable instalada en el sistema/navegador. El cliente verifica firmas, vigencia, hostname, usos y políticas aplicables. Un certificado válido para otro dominio no autentica el dominio solicitado.\n\nLos certificados pueden ser de dominio único, wildcard o multidominio, según SAN y políticas. Wildcard cubre un nivel de subdominio según reglas del nombre; no cubre arbitrariamente todos los niveles. Los certificados autofirmados pueden ser útiles en desarrollo controlado, pero los navegadores no confían en ellos por defecto salvo que la CA se instale explícitamente.\n\nLet's Encrypt y otras CAs pueden emitir certificados automatizados mediante ACME. ACME permite demostrar control del dominio mediante desafíos HTTP-01, DNS-01 o TLS-ALPN-01, según configuración. La automatización debe incluir renovación y recarga del servidor; un certificado expirado interrumpe conexiones confiables.\n\nLa clave privada asociada al certificado debe permanecer protegida en servidor o infraestructura segura. No la publiques en repositorios, frontend, imágenes públicas o logs. Limita permisos, controla acceso y rota si se compromete. El certificado público sí puede distribuirse y el navegador lo recibe durante handshake.\n\nLa revocación puede comprobarse mediante OCSP/CRL y políticas del cliente, pero los mecanismos y comportamiento varían. No asumas que todos los navegadores consultan revocación en tiempo real. La prevención principal es proteger claves, renovar a tiempo y monitorear certificados.",
+      "explicacion_sencilla": "Un certificado demuestra que una clave pública corresponde a un dominio, según una autoridad de confianza. El navegador comprueba hostname, vigencia y cadena de firmas antes de aceptar la conexión.",
+      "conceptos_fundamentales": "- **X.509:** formato común de certificado.\n- **CA:** autoridad que firma certificados.\n- **SAN:** nombres de dominio cubiertos.\n- **Certificate chain:** cadena hasta raíz confiable.\n- **Wildcard:** certificado para patrón de subdominio.\n- **ACME:** protocolo para automatizar emisión/renovación.\n- **OCSP/CRL:** mecanismos relacionados con revocación.\n- **Private key:** secreto que debe protegerse.",
+      "aplicaciones_practicas": "1. Inspecciona certificado desde navegador.\n2. Comprueba SAN, emisor y vigencia.\n3. Identifica cadena de confianza.\n4. Genera certificado de desarrollo y explica por qué no es confiable públicamente.\n5. Configura renovación ACME en entorno controlado.\n6. Protege clave privada con permisos mínimos.\n7. Crea alerta de expiración.",
+      "errores_frecuentes": "- Validar solo Common Name y no SAN.\n- Ignorar hostname mismatch.\n- Publicar clave privada.\n- Usar certificado autofirmado en producción pública sin distribuir confianza.\n- No automatizar renovación.\n- Creer que revocación se comprueba igual en todos los navegadores.",
+      "evaluacion_aprendizaje": "Entrega análisis de certificado con SAN, issuer, vigencia y cadena. Diseña un flujo de emisión/renovación ACME y explica dónde guardarías la clave privada.",
+      "ejemplos": [
+        {
+          "titulo": "Inspeccionar un certificado",
+          "contexto": "Se revisa la información del certificado de un dominio.",
+          "lenguaje": "TLS / HTTP / JavaScript",
+          "codigo": "openssl s_client -connect example.com:443 \\\n  -servername example.com </dev/null 2>/dev/null \\\n  | openssl x509 -noout -subject -issuer -dates -ext subjectAltName",
+          "salida_esperada": "Se muestran sujeto, emisor, fechas de validez y nombres SAN del certificado presentado.",
+          "explicacion": "El certificado debe cubrir el hostname exacto. La cadena completa y validación del cliente deben comprobarse por separado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Nombre alternativo",
+          "enunciado": "¿Qué extensión del certificado X.509 lista los nombres de dominio cubiertos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "SAN",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Revisar certificado TLS",
+          "enunciado": "Inspecciona subject, issuer, dates y SAN con openssl. Explica cadena de confianza, renovación ACME y protección de clave privada.",
+          "instrucciones": "Entrega una configuración o flujo reproducible y explica los controles de seguridad. La coincidencia de fragmentos no demuestra que TLS, cookies o sesiones estén configurados correctamente; verifica en navegador, servidor y herramientas de inspección.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "openssl x509",
+                "-issuer",
+                "-dates",
+                "subjectAltName",
+                "ACME",
+                "private key"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Let's Encrypt",
+          "titulo": "How HTTPS works",
+          "url": "https://letsencrypt.org/how-it-works/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://letsencrypt.org/how-it-works/",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Let's Encrypt",
+          "titulo": "Certificates",
+          "url": "https://letsencrypt.org/docs/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://letsencrypt.org/docs/",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta RFC 8446 para TLS 1.3, RFC 6265 para cookies y OWASP para gestión de sesiones. Aplica las recomendaciones según arquitectura, navegador y requisitos regulatorios. Las sesiones y cookies deben diseñarse conjuntamente con autenticación, autorización y protección CSRF.",
+      "leccion": "Cookies.",
+      "objetivos": "- Explicar cómo el navegador almacena y envía cookies HTTP.\n- Configurar atributos Secure, HttpOnly, SameSite, Path, Domain y duración.\n- Diferenciar cookies de sesión y persistentes.\n- Reconocer riesgos de CSRF, XSS y exposición de datos.",
+      "conocimientos_previos": "Conocer HTTP, HTTPS, TLS, navegador, almacenamiento web y seguridad básica.",
+      "introduccion": "Las cookies permiten mantener información pequeña entre solicitudes HTTP. Se utilizan para sesiones, preferencias y otras necesidades. Como el navegador puede enviarlas automáticamente, sus atributos influyen directamente en la seguridad y privacidad de una aplicación.",
+      "teoria_tecnica": "Una cookie se establece habitualmente mediante el encabezado Set-Cookie de una respuesta HTTP. El navegador la almacena y la envía en solicitudes posteriores cuando coinciden dominio, path, expiración y políticas SameSite. El encabezado Cookie de la solicitud contiene pares nombre/valor; no incluye atributos de configuración.\n\nSecure indica que la cookie se envía por conexiones seguras HTTPS (con excepciones de desarrollo definidas por el navegador). HttpOnly impide que JavaScript la lea mediante document.cookie; solo el servidor puede establecer este atributo. SameSite controla envío en solicitudes cross-site: Strict limita más, Lax permite ciertos top-level navigations y None permite contexto cross-site pero requiere Secure en navegadores modernos.\n\nPath y Domain delimitan alcance. Max-Age o Expires determinan duración; una cookie sin esos atributos suele ser de sesión, aunque la restauración del navegador puede conservar sesiones en algunos casos. Los prefijos __Host- y __Secure- añaden restricciones de seguridad en navegadores compatibles. __Host- requiere Secure, Path=/ y ausencia de Domain.\n\ndocument.cookie permite leer cookies accesibles a JavaScript y establecer cookies mediante asignación. No permite crear HttpOnly. Cada asignación modifica una cookie, no reemplaza todas. La API no expone cookies HttpOnly ni atributos de forma completa.\n\nCookies se envían automáticamente y pueden participar en CSRF. SameSite ayuda, pero no reemplaza siempre tokens CSRF, comprobación de Origin u otras defensas. HttpOnly reduce lectura de cookie mediante XSS, pero un XSS aún puede realizar acciones autenticadas desde la página. Protege la aplicación contra XSS mediante escape, sanitización y CSP.\n\nNo guardes contraseñas ni datos sensibles en cookies accesibles a JavaScript. Para sesión de autenticación, utiliza identificador opaco con atributos adecuados, rotación, expiración e invalidación del lado servidor. Minimiza datos y evita cookies de terceros innecesarias.",
+      "explicacion_sencilla": "Una cookie es un dato pequeño que el navegador puede enviar automáticamente al servidor. Secure, HttpOnly y SameSite controlan cómo se transmite y quién puede acceder a ella.",
+      "conceptos_fundamentales": "- **Set-Cookie:** encabezado de respuesta para establecer cookie.\n- **Cookie:** encabezado de solicitud que envía cookies aplicables.\n- **Secure:** restringe envío a HTTPS.\n- **HttpOnly:** bloquea lectura desde JavaScript.\n- **SameSite:** controla contexto cross-site.\n- **Path/Domain:** alcance.\n- **Max-Age/Expires:** duración.\n- **CSRF/XSS:** amenazas diferentes con defensas complementarias.",
+      "aplicaciones_practicas": "1. Inspecciona Set-Cookie en Network.\n2. Compara Strict, Lax y None.\n3. Configura Secure/HttpOnly/SameSite en servidor.\n4. Comprueba que document.cookie no muestra HttpOnly.\n5. Define Path y duración.\n6. Diseña protección CSRF.\n7. Evita almacenar secretos en cookies accesibles a JS.",
+      "errores_frecuentes": "- Creer que JavaScript puede establecer HttpOnly.\n- Usar SameSite=None sin Secure.\n- Confundir CSRF con XSS.\n- Suponer que HttpOnly evita cualquier acción de XSS.\n- Guardar contraseñas o tokens sensibles en cookies JS.\n- Pensar que document.cookie reemplaza toda la colección.",
+      "evaluacion_aprendizaje": "Entrega configuración Set-Cookie para sesión con Secure, HttpOnly, SameSite, Path y duración. Explica CSRF/XSS y demuestra qué puede y qué no puede leer JavaScript.",
+      "ejemplos": [
+        {
+          "titulo": "Configurar cookie de sesión",
+          "contexto": "El backend establece una cookie de sesión opaca para un usuario autenticado.",
+          "lenguaje": "TLS / HTTP / JavaScript",
+          "codigo": "Set-Cookie: __Host-sesion=valor-opaco; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800",
+          "salida_esperada": "El navegador almacena la cookie y la envía en solicitudes HTTPS al mismo host según política SameSite y Path.",
+          "explicacion": "El servidor establece HttpOnly. __Host- exige Secure, Path=/ y sin Domain. El valor debe ser opaco y validarse en servidor."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Atributo inaccesible desde JavaScript",
+          "enunciado": "¿Qué atributo impide que document.cookie lea una cookie?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "HttpOnly",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar cookie segura",
+          "enunciado": "Escribe Set-Cookie para sesión con prefijo __Host-, Secure, HttpOnly, SameSite=Lax, Path=/ y Max-Age. Explica defensa CSRF adicional.",
+          "instrucciones": "Entrega una configuración o flujo reproducible y explica los controles de seguridad. La coincidencia de fragmentos no demuestra que TLS, cookies o sesiones estén configurados correctamente; verifica en navegador, servidor y herramientas de inspección.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "__Host-",
+                "Secure",
+                "HttpOnly",
+                "SameSite=Lax",
+                "Path=/",
+                "Max-Age"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 6265 — HTTP State Management Mechanism",
+          "url": "https://www.rfc-editor.org/rfc/rfc6265",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc6265",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta RFC 8446 para TLS 1.3, RFC 6265 para cookies y OWASP para gestión de sesiones. Aplica las recomendaciones según arquitectura, navegador y requisitos regulatorios. Las sesiones y cookies deben diseñarse conjuntamente con autenticación, autorización y protección CSRF.",
+      "leccion": "Sesiones.",
+      "objetivos": "- Explicar cómo una sesión mantiene contexto entre solicitudes HTTP.\n- Diseñar identificadores de sesión aleatorios y protegidos.\n- Aplicar rotación, expiración, invalidación y almacenamiento seguro.\n- Reconocer fijación, secuestro y reutilización de sesión.",
+      "conocimientos_previos": "Conocer HTTP stateless, cookies, autenticación, TLS y almacenamiento servidor.",
+      "introduccion": "HTTP no mantiene por sí solo una memoria de usuario entre solicitudes. Las sesiones permiten asociar varias solicitudes a un contexto autenticado. Una sesión mal diseñada puede permitir suplantación, por lo que necesita identificadores difíciles de adivinar, protección de transporte y controles de ciclo de vida.",
+      "teoria_tecnica": "Una sesión es un mecanismo para asociar múltiples solicitudes a un contexto de usuario o proceso. En el patrón tradicional, el servidor genera un identificador aleatorio de alta entropía y lo entrega en una cookie; el navegador lo envía en solicitudes posteriores y el servidor busca el estado asociado en un almacén de sesiones. El ID no debe contener datos sensibles ni información de usuario legible.\n\nEl identificador debe generarse con un generador criptográficamente seguro, tener entropía suficiente y transmitirse solo mediante HTTPS. La cookie debe utilizar Secure, HttpOnly, SameSite y alcance apropiado. No envíes session IDs en URLs porque pueden filtrarse en historial, logs, referers y capturas.\n\nRota el identificador después de autenticar al usuario, elevar privilegios o cambiar de contexto sensible para mitigar session fixation. La sesión debe tener expiración por inactividad y, cuando corresponda, duración absoluta. Logout debe invalidar la sesión en servidor y borrar la cookie; borrar solo el valor del navegador no invalida copias robadas.\n\nSession hijacking ocurre cuando un atacante obtiene un ID válido y lo reutiliza. Defensas incluyen TLS, cookies seguras, XSS/CSRF protections, rotación, expiración, invalidación, detección de anomalías y protección de almacenamiento. Vincular sesión rígidamente a IP puede romper usuarios móviles y no sustituye controles criptográficos.\n\nEn despliegues con múltiples instancias, el almacén de sesiones debe compartirse o utilizar estrategia compatible: Redis, base de datos u otro store. Las sesiones en memoria de un proceso pueden perderse al reiniciar o no estar disponibles en otra instancia. Protege el store con red privada y permisos mínimos.\n\nJWT y tokens autocontenidos pueden reducir consultas a un store, pero complican revocación, rotación y tamaño de tokens. No son automáticamente más seguros que sesiones. Elige según arquitectura y requisitos; valida firma, issuer, audience, expiración y claims. Nunca confíes en un token solo porque el cliente lo presenta.",
+      "explicacion_sencilla": "Una sesión permite reconocer solicitudes sucesivas de un mismo usuario. El navegador envía un identificador opaco en una cookie y el servidor consulta el estado. Ese identificador debe protegerse, rotarse y poder invalidarse.",
+      "conceptos_fundamentales": "- **Session:** contexto asociado a varias solicitudes.\n- **Session ID:** identificador opaco y aleatorio.\n- **Session store:** almacenamiento del estado de sesión.\n- **Rotation:** cambio de ID tras login o elevación de privilegios.\n- **Idle/absolute timeout:** expiración por inactividad o duración total.\n- **Session fixation:** atacante fuerza/anticipa un ID.\n- **Session hijacking:** reutilización de ID robado.\n- **Revocation:** invalidación del lado servidor.",
+      "aplicaciones_practicas": "1. Implementa sesión con cookie segura.\n2. Rota ID al iniciar sesión.\n3. Configura expiración idle y absoluta.\n4. Invalida sesión en servidor al cerrar sesión.\n5. Usa store compartido para múltiples instancias.\n6. Prueba ID anterior tras login.\n7. Compara sesión opaca y JWT para requisitos de revocación.",
+      "errores_frecuentes": "- Reutilizar ID previo al login.\n- Enviar session ID en URL.\n- Borrar cookie sin invalidar sesión en servidor.\n- Guardar sesiones solo en memoria con varias instancias.\n- No establecer expiración.\n- Creer que JWT es siempre más seguro que sesiones.",
+      "evaluacion_aprendizaje": "Entrega un flujo de sesión con login, rotación de ID, cookie segura, expiración y logout que invalide en servidor. Demuestra que el ID anterior deja de funcionar y explica protección contra fixation/hijacking.",
+      "ejemplos": [
+        {
+          "titulo": "Rotar y cerrar una sesión",
+          "contexto": "El backend debe invalidar el ID anterior después del login y cerrar la sesión al salir.",
+          "lenguaje": "TLS / HTTP / JavaScript",
+          "codigo": "// Pseudocódigo del servidor\nasync function iniciarSesion(usuario) {\n  await sessionStore.destroy(sessionIdAnterior);\n  const id = generarIdAleatorioSeguro();\n  await sessionStore.create(id, { userId: usuario.id, createdAt: Date.now() });\n  setCookie('__Host-sesion', id, {\n    secure: true, httpOnly: true, sameSite: 'lax', path: '/', maxAge: 1800\n  });\n}\n\nasync function cerrarSesion(id) {\n  await sessionStore.destroy(id);\n  clearCookie('__Host-sesion');\n}",
+          "salida_esperada": "Tras login se genera un ID nuevo y se destruye el anterior. Logout invalida el estado en servidor y elimina la cookie.",
+          "explicacion": "Es pseudocódigo: funciones de store/cookies dependen del framework. El ID debe generarse criptográficamente y las operaciones deben manejar fallos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cambio de identificador",
+          "enunciado": "¿Cómo se llama la práctica de cambiar el ID de sesión después de autenticarse?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "rotation",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar ciclo de sesión",
+          "enunciado": "Implementa pseudocódigo de login/logout con generación aleatoria, rotación, store, cookie HttpOnly/Secure y expiración. Explica fixation e invalidación.",
+          "instrucciones": "Entrega una configuración o flujo reproducible y explica los controles de seguridad. La coincidencia de fragmentos no demuestra que TLS, cookies o sesiones estén configurados correctamente; verifica en navegador, servidor y herramientas de inspección.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "generarIdAleatorioSeguro",
+                "sessionStore.destroy",
+                "HttpOnly",
+                "Secure",
+                "SameSite",
+                "clearCookie"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OWASP",
+          "titulo": "Session Management Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "Session Fixation",
+          "url": "https://owasp.org/www-community/attacks/Session_fixation",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://owasp.org/www-community/attacks/Session_fixation",
+          "nota": "Estándar o guía de seguridad oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
