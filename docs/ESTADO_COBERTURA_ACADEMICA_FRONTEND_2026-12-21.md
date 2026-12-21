@@ -130,13 +130,44 @@ Archivos:
 
 Cobertura: cliente-servidor, navegador, servidores, DNS/IP/puertos, hosting, HTTP/HTTPS/TLS, certificados, cookies/sesiones, requests/responses, métodos/headers/status, content types, autorización, caché, idempotencia, APIs REST, recursos, JSON/XML, serialización, CRUD, paginación, filtrado, versionado, Fetch/Axios, clientes de API, OAuth/PKCE, JWT, refresh tokens, CORS, rate limiting, GraphQL, WebSockets, gRPC, webhooks, SSE, OpenAPI, Swagger y Postman Collections.
 
-## 2.3. Inventario combinado de authoring
+## 2.3. Etapa 17 — Testing y calidad de software
 
-En los 40 archivos de las etapas 11, 12 y 13 hay **212 lecciones, 212 ejemplos guiados, 424 ejercicios y 471 entradas de fuentes**. Las fuentes son referencias atribuidas, no documentos únicos ni una revisión legal de licencias. Desglose: etapa 11 (60 lecciones, 183 referencias), etapa 12 (89 lecciones, 149 referencias) y etapa 13 (63 lecciones, 139 referencias).
+Se completó el authoring de los nueve módulos de la etapa 17:
+
+| Módulo ASCENSO | Lecciones del manifiesto | Lecciones con authoring | Estado |
+|---|---:|---:|---|
+| 17.1 Fundamentos | 7 | 7 | Completo |
+| 17.2 Testing funcional | 7 | 7 | Completo |
+| 17.3 Testing de usuario | 4 | 4 | Completo |
+| 17.4 Testing de rendimiento | 8 | 8 | Completo |
+| 17.5 Técnicas de testing | 7 | 7 | Completo |
+| 17.6 Metodologías | 4 | 4 | Completo |
+| 17.7 Herramientas | 8 | 8 | Completo |
+| 17.8 Análisis de calidad | 6 | 6 | Completo |
+| 17.9 Normas y modelos de calidad | 10 | 10 | Completo |
+| **Total etapa 17** | **61** | **61** | **Completo** |
+
+Archivos:
+
+- contenido_academico_17_1_qa_fundamentals.json
+- contenido_academico_17_2_functional_testing.json
+- contenido_academico_17_3_user_testing.json
+- contenido_academico_17_4_performance_testing.json
+- contenido_academico_17_5_test_engineering.json
+- contenido_academico_17_6_testing_methodologies.json
+- contenido_academico_17_7_testing_tools.json
+- contenido_academico_17_8_quality_analysis.json
+- contenido_academico_17_9_quality_standards.json
+
+Cobertura: QA/QC, verificación/validación, defectos y casos de prueba; unit/integration/E2E/regression/smoke/sanity/API; usabilidad, accesibilidad, exploratorio y UAT; load/stress/spike/endurance, latencia, throughput y bottlenecks; assertions, mocks, fixtures, doubles, coverage e isolation; TDD/BDD/AAA/pirámide; JUnit, Mockito, Jest, Vitest, Playwright, Cypress, Postman y JMeter; análisis estático, ESLint, Prettier, SonarQube, code smells; ISO/IEC 25010:2023, ISO/IEC/IEEE 12207:2026, CMMI, SLI/SLO, mantenibilidad, fiabilidad, seguridad, rendimiento y usabilidad.
+
+## 2.4. Inventario combinado de authoring
+
+En los 49 archivos de las etapas 11, 12, 13 y 17 hay **273 lecciones, 273 ejemplos guiados, 546 ejercicios y 586 entradas de fuentes**. Las fuentes son referencias atribuidas, no documentos únicos ni una revisión legal de licencias. Desglose: etapa 11 (60 lecciones, 183 referencias), etapa 12 (89 lecciones, 149 referencias), etapa 13 (63 lecciones, 139 referencias) y etapa 17 (61 lecciones, 115 referencias).
 
 ## 3. Calidad y límites de evaluación
 
-- Los títulos de las 212 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
+- Los títulos de las 273 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
 - Se verificaron los campos obligatorios y los mínimos de longitud académica definidos por el proyecto.
 - Cada lección contiene al menos una fuente HTTPS, un ejemplo guiado y dos ejercicios.
 - Las preguntas de respuesta exacta se reservan para conceptos cerrados.
@@ -154,26 +185,26 @@ El workflow `.github/workflows/ci.yml` ejecuta además:
 2. `python manage.py cargar_contenido_academico --ruta <archivo> --dry-run` para cada lote.
 3. La suite Django, las comprobaciones de migraciones, auditorías de dependencias, pruebas Electron y empaquetado Linux.
 
-Las ejecuciones completas de los PR #41, #42, #43, #44, #46, #48, #49, #51, #52, #53, #54, #56, #57, #58, #59, #60, #63, #64, #65, #66, #67 y #68 finalizaron correctamente. El PR #55 y el PR #62 son actualizaciones documentales sin ejecución CI asociada. Al último corte, el PR #69 tenía ejecución pendiente y el PR #70 seguía en ejecución. En los PR #56–#60 y #63–#68 finalizaron correctamente Django, Electron y PyInstaller/smoke; Windows x64 se omitió en ramas de trabajo y queda reservado para integración/release. Cada lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente.
+Las ejecuciones completas de los PR #63–#70 y #73–#80 finalizaron correctamente. El PR #81 seguía en ejecución al corte. Los PR #71–#72 son solicitudes separadas y no se incluyen en esta comprobación agregada. En los PR #63–#70 y #73–#80 finalizaron correctamente los trabajos Django, Electron y PyInstaller/smoke; Windows x64 se omitió en ramas de trabajo y queda reservado para integración/release. Cada lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente.
 
 El modo `--dry-run` valida el contrato del importador sin escribir en la base de datos, crear versiones ni publicar contenido.
 
 ## 5. Estado de integración y publicación
 
-Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #70. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
+Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #81. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
 
-El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 212 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
+El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 273 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
 
 ## 6. Qué falta para una especialización Frontend profesional
 
-Completar las etapas 11, 12 y 13 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. El mapeo curricular inicial también contempla fundamentos (etapas 0, 2–5), testing/calidad (17), arquitectura (18), operación y entrega (19) y proyecto profesional (32). Continúan pendientes, entre otros:
+Completar las etapas 11, 12, 13 y 17 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. El mapeo curricular inicial también contempla fundamentos (etapas 0, 2–5), arquitectura (18), operación y entrega (19) y proyecto profesional (32). Continúan pendientes, entre otros:
 
 - Auditar y producir los pasos concretos de las etapas 0 y 2–5 que se incluyan en la ruta; la etapa 0 tiene authoring parcial, no una cobertura completa.
 - Testing unitario, integración y E2E, pruebas reales de accesibilidad, compatibilidad entre navegadores y rendimiento web (etapa 17).
 - Arquitectura frontend, diseño de componentes a escala, requerimientos, diagramas y patrones pertinentes (etapa 18).
 - CI/CD, despliegue, hosting, observabilidad y operación (etapa 19).
 - Proyecto frontend publicado, documentado, probado y revisado dentro de la etapa 32.
-- Proyectos integradores, rúbricas prácticas y revisión humana de los 212 ejemplos/424 ejercicios; las coincidencias de fragmentos no certifican competencia.
+- Proyectos integradores, rúbricas prácticas y revisión humana de los 273 ejemplos/546 ejercicios; las coincidencias de fragmentos no certifican competencia.
 - Curación de videos por lección: idioma, vigencia, autoría y correspondencia exacta con el objetivo pedagógico.
 
 La ruta solo podrá publicarse cuando sus pasos obligatorios tengan contenido aprobado, evaluación válida, fuentes y licencias revisadas, dependencias coherentes y proyectos verificables. ASCENSO integral permanece intacto; las especializaciones deben reutilizar competencias compartidas sin fingir equivalencias entre tecnologías distintas.

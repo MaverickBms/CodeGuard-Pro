@@ -172,3 +172,11 @@
 - Combined stage 11–13 inventory: 212 authored lessons, 212 guided examples, 424 exercises, and 471 source-reference entries across 40 JSON authoring files.
 - Full CI completed successfully on PRs #63–#68. PR #69 was pending and PR #70 was in progress at the report cut; documentation-only PR #62 has no CI run. Windows x64 packaging remains skipped on feature branches.
 - Remaining Frontend roadmap work is now focused on the mapped foundations (stages 0 and 2–5), testing/quality (17), architecture (18), DevOps/delivery (19), and the professional project (32). All curricular additions remain draft authoring, not imported, approved, or published student content.
+
+
+### Updated (Frontend curriculum stage 17 completed, 2026-12-21)
+- Completed draft authoring for all nine ASCENSO 3.1 stage 17 modules: foundations (7), functional testing (7), user testing (4), performance testing (8), testing techniques (7), methodologies (4), tools (8), quality analysis (6), and standards/models (10), totaling 61/61 lessons.
+- Combined stage 11, 12, 13 and 17 inventory: 273 lessons, 273 guided examples, 546 exercises, and 586 source-reference entries across 49 JSON authoring files.
+- CI completed successfully for content PRs #63–#70 and #73–#80. PR #81 was still running at the report cut. PRs #71–#72 are separate requests and are not part of this aggregate CI statement. Windows x64 package remains skipped on feature branches.
+- Updated normative references: ISO/IEC 25010:2023 product quality model, ISO/IEC 25019:2023 quality-in-use model, ISO/IEC 25002:2024 model overview, and ISO/IEC/IEEE 12207:2026 lifecycle processes.
+- Remaining Frontend roadmap work is focused on ASCENSO foundations (stages 0 and 2–5), architecture (18), operations/delivery (19), and professional project (32). All curricular additions remain draft authoring, not imported, approved, or published student content.
