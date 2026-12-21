@@ -88,7 +88,7 @@
         },
         {
           "publicador": "OWASP",
-          "titulo": "Static Application Security Testing",
+          "titulo": "Source Code Analysis Tools",
           "url": "https://owasp.org/www-community/Source_Code_Analysis_Tools",
           "edicion": "Consultado 2026-12-21",
           "licencia": "Solo referencia",
