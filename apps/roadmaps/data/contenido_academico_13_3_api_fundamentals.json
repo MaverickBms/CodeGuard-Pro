@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "Qué es una API.",
+      "objetivos": "- Definir API como contrato de interacción entre componentes.\n- Diferenciar API de interfaz visual, protocolo e implementación.\n- Identificar consumidores, proveedores, operaciones y contratos.\n- Reconocer APIs de bibliotecas, sistemas operativos, servicios y web.",
+      "conocimientos_previos": "Conocer programación, funciones, HTTP básico, cliente-servidor y JSON.",
+      "introduccion": "Una API permite que un programa utilice capacidades o datos ofrecidos por otro componente sin conocer todos sus detalles internos. En frontend, una API web suele permitir consultar o modificar recursos desde una aplicación. Comprender el contrato evita depender de supuestos sobre la implementación.",
+      "teoria_tecnica": "API significa Application Programming Interface: un conjunto definido de operaciones, estructuras y reglas que permiten a un software interactuar con otro. Una API puede pertenecer a una biblioteca local, sistema operativo, navegador, servicio remoto, hardware o plataforma. No todas las APIs son HTTP ni todas las APIs web utilizan REST.\n\nUna API tiene proveedor y consumidor. El proveedor expone operaciones o recursos y define entradas, salidas, errores, autenticación, límites y compatibilidad. El consumidor utiliza ese contrato y debe respetar sus reglas. El contrato puede estar documentado mediante especificación, tipos, SDK, ejemplos o documentación interactiva.\n\nEn una API HTTP, el contrato incluye rutas, métodos, parámetros, headers, formatos de body, códigos de estado, esquemas de respuesta, autenticación, paginación y comportamiento ante errores. OpenAPI es una especificación para describir APIs HTTP de forma legible por personas y herramientas; permite generar documentación, clientes y validadores.\n\nNo confundas API con implementación. Una API puede cambiar internamente de lenguaje, base de datos o proveedor mientras conserva el contrato externo. Esta separación reduce acoplamiento y permite evolucionar sistemas. También implica que un contrato debe ser estable, explícito y probado.\n\nUna API no es necesariamente pública. Puede ser interna, privada, partner o pública, y cualquiera puede requerir autenticación. «Pública» describe disponibilidad o audiencia, no ausencia de control de acceso. La autorización debe aplicarse en proveedor.\n\nLas APIs tienen límites y errores: rate limits, timeouts, versiones, cambios de esquema y fallos parciales. El consumidor debe manejar respuestas y no asumir que la red siempre funciona. El proveedor debe documentar cambios incompatibles y deprecaciones.",
+      "explicacion_sencilla": "Una API es un contrato que permite que dos programas se comuniquen. Define qué se puede pedir, qué datos se deben enviar y qué respuesta se recibirá.",
+      "conceptos_fundamentales": "- **API:** interfaz de programación.\n- **Provider:** sistema que ofrece operaciones.\n- **Consumer:** sistema que utiliza la API.\n- **Contract:** reglas de entradas, salidas y errores.\n- **Endpoint:** punto de acceso de una API HTTP.\n- **Schema:** estructura de datos.\n- **OpenAPI:** formato para describir APIs HTTP.",
+      "aplicaciones_practicas": "1. Identifica API en una biblioteca JavaScript.\n2. Inspecciona API de navegador como fetch.\n3. Consume API HTTP pública documentada.\n4. Lee un contrato OpenAPI.\n5. Enumera request/response y errores.\n6. Diferencia interfaz, protocolo e implementación.\n7. Documenta límites y autenticación.",
+      "errores_frecuentes": "- Creer que toda API es REST.\n- Confundir API con interfaz gráfica.\n- Suponer que API pública significa sin autenticación.\n- Depender de detalles internos del proveedor.\n- No documentar errores ni límites.\n- Tratar la red como operación infalible.",
+      "evaluacion_aprendizaje": "Entrega descripción de una API con proveedor, consumidor, operaciones, parámetros, respuesta, errores y autenticación. Explica qué parte es contrato y qué parte es implementación.",
+      "ejemplos": [
+        {
+          "titulo": "Describir contrato de API de cursos",
+          "contexto": "Un frontend necesita consultar el catálogo y crear una inscripción.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "API: Cursos\nProveedor: servicio académico\nConsumidor: aplicación web\nOperaciones:\n- GET /api/cursos -> lista de cursos\n- GET /api/cursos/{id} -> detalle\n- POST /api/inscripciones -> crea inscripción\nContrato:\n- JSON\n- autenticación para inscribirse\n- errores 400, 401, 404, 409",
+          "salida_esperada": "El contrato describe operaciones y comportamiento observable sin revelar la base de datos ni el lenguaje del backend.",
+          "explicacion": "Una API define el límite entre proveedor y consumidor. El contrato debe incluir errores, permisos y formatos, no solo rutas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Interfaz entre programas",
+          "enunciado": "¿Qué significan las siglas API?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Application Programming Interface",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Definir contrato de API",
+          "enunciado": "Diseña API de cursos con proveedor, consumidor, tres operaciones, JSON, errores y autenticación. Explica qué detalles de implementación deben permanecer ocultos.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "GET /api/cursos",
+                "POST /api/inscripciones",
+                "JSON",
+                "401",
+                "404",
+                "Contrato"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OpenAPI Initiative",
+          "titulo": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.openapis.org/oas/latest.html",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "API pública.",
+      "objetivos": "- Explicar características de una API pública.\n- Diferenciar disponibilidad pública de acceso anónimo.\n- Reconocer documentación, cuotas, claves, términos y versionado.\n- Consumir APIs públicas sin exponer credenciales privadas.",
+      "conocimientos_previos": "Conocer APIs, HTTP, JSON, Authorization y CORS.",
+      "introduccion": "Una API pública está diseñada para ser utilizada por desarrolladores o sistemas fuera del equipo que la construye. Puede permitir acceso abierto o requerir registro, autenticación y cuotas. Antes de integrarla, hay que revisar contrato, condiciones, límites y tratamiento de credenciales.",
+      "teoria_tecnica": "Una API pública ofrece una interfaz documentada para consumidores externos o un conjunto amplio de desarrolladores. «Pública» se refiere a su disponibilidad/alcance, no implica que todos los endpoints sean anónimos, gratuitos o ilimitados. Puede existir API key, OAuth, suscripción, cuota o aprobación de acceso.\n\nLa documentación debe describir endpoints, parámetros, esquemas, errores, autenticación, límites de uso, versionado y política de cambios. Un portal para desarrolladores puede ofrecer sandbox, claves de prueba, SDK y ejemplos. Revisa términos de servicio, licencias de datos, privacidad, atribución y restricciones de almacenamiento antes de integrar.\n\nLas API keys identifican una aplicación o proyecto, pero no siempre identifican al usuario final ni proporcionan autorización fina. Una clave incrustada en JavaScript cliente puede extraerse del bundle y no debe considerarse secreta. Si la API requiere secreto, realiza la llamada desde backend o utiliza flujo público diseñado para navegador con restricciones de origen y cuota.\n\nCORS determina qué orígenes de navegador pueden leer respuestas; no impide que otros clientes llamen a la API ni sustituye autenticación. Una API pública puede permitir CORS solo a dominios concretos y seguir requiriendo token.\n\nRespeta rate limits y encabezados de cuota; maneja 429 y Retry-After, backoff y caching según contrato. No hagas polling agresivo ni descargues conjuntos masivos si la API limita consumo. Implementa timeouts y fallback para caídas.\n\nAntes de producción, valida que la API ofrece estabilidad, soporte, SLA cuando aplique, política de deprecación y calidad de datos. No dependas de endpoints no documentados o scraping si existe API oficial.",
+      "explicacion_sencilla": "Una API pública está disponible para desarrolladores externos, pero puede exigir cuenta, token o pago. Revisa documentación, límites y condiciones antes de usarla.",
+      "conceptos_fundamentales": "- **Public API:** interfaz disponible a consumidores externos.\n- **API key:** clave para identificar proyecto/aplicación.\n- **OAuth:** marco de autorización delegado.\n- **Rate limit:** límite de solicitudes.\n- **CORS:** política de acceso desde navegadores.\n- **SLA:** compromiso de disponibilidad/servicio.\n- **Deprecation:** retiro anunciado de una API.",
+      "aplicaciones_practicas": "1. Lee documentación de una API pública.\n2. Identifica autenticación y cuotas.\n3. Usa sandbox o clave de prueba.\n4. Inspecciona respuesta 429 y Retry-After.\n5. Comprueba CORS desde navegador.\n6. Mantén claves privadas en backend.\n7. Revisa términos y atribución de datos.",
+      "errores_frecuentes": "- Creer que API pública significa sin autenticación.\n- Exponer API key secreta en frontend.\n- Confundir CORS con protección de API.\n- Ignorar rate limits y términos de uso.\n- Depender de endpoints no documentados.\n- No manejar indisponibilidad del proveedor.",
+      "evaluacion_aprendizaje": "Entrega ficha de integración de una API pública: documentación, autenticación, cuotas, CORS, errores, licencia/condiciones y estrategia de fallback. Explica qué credenciales pueden exponerse al navegador.",
+      "ejemplos": [
+        {
+          "titulo": "Consumir un catálogo público con límites",
+          "contexto": "El frontend consulta un catálogo abierto que limita solicitudes.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "async function cargarCatalogo() {\n  const respuesta = await fetch('https://api.example.com/catalogo');\n  if (respuesta.status === 429) {\n    const espera = respuesta.headers.get('Retry-After');\n    throw new Error(`Límite alcanzado. Reintenta después de ${espera ?? 'un momento'}.`);\n  }\n  if (!respuesta.ok) throw new Error('No fue posible cargar el catálogo');\n  return respuesta.json();\n}",
+          "salida_esperada": "El cliente detecta rate limit, comunica el tiempo sugerido y no trata toda respuesta como éxito.",
+          "explicacion": "El ejemplo no incluye clave privada. El consumidor debe respetar Retry-After y contrato de cuota."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Límite de solicitudes",
+          "enunciado": "¿Cómo se llama el límite que restringe cuántas solicitudes puede realizar un consumidor en un periodo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "rate limit",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Evaluar API pública",
+          "enunciado": "Documenta una API pública y registra autenticación, cuota, CORS, status 429, Retry-After y condiciones de uso.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "429",
+                "Retry-After",
+                "CORS",
+                "API key",
+                "rate limit"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OpenAPI Initiative",
+          "titulo": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.openapis.org/oas/latest.html",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Roy Fielding",
+          "titulo": "Architectural Styles and the Design of Network-based Software Architectures",
+          "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "API Security Top 10",
+          "url": "https://owasp.org/API-Security/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://owasp.org/API-Security/",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "API privada.",
+      "objetivos": "- Explicar el propósito de APIs privadas o internas.\n- Aplicar autenticación, autorización y segmentación de red.\n- Diferenciar acceso privado de confianza implícita.\n- Diseñar contratos internos con control de cambios y observabilidad.",
+      "conocimientos_previos": "Conocer APIs, HTTP, autenticación, autorización, redes y seguridad.",
+      "introduccion": "Las APIs privadas se utilizan dentro de una organización, producto o ecosistema controlado. Aunque no estén expuestas públicamente, pueden ser alcanzadas por servicios comprometidos, usuarios internos o configuraciones erróneas. Por eso deben tener controles de acceso y contratos explícitos.",
+      "teoria_tecnica": "Una API privada está destinada a un conjunto limitado de consumidores: servicios internos, aplicaciones de una organización, partners autorizados o componentes de un producto. Puede estar en una red privada, detrás de gateway o disponible solo mediante autenticación. La ubicación interna no es prueba suficiente de confianza.\n\nLas APIs privadas deben autenticar consumidores y autorizar operaciones. En arquitectura de microservicios puede utilizar identidad de servicio, mTLS, tokens de corta duración o políticas de gateway. Aplica principio de mínimo privilegio: cada servicio accede solo a operaciones y datos necesarios.\n\nLa segmentación de red reduce superficie expuesta, pero no sustituye autenticación/autorización. Un servicio interno puede verse comprometido o recibir tráfico desde un componente vulnerable. Valida inputs, limita tamaños, controla rate, registra actividad y protege secretos.\n\nLos contratos internos también necesitan versionado y compatibilidad. Un cambio en respuesta puede romper consumidores aunque no exista público externo. Usa OpenAPI, schemas, contract testing y política de deprecación. Mantén ownership claro para saber quién mantiene la API y cómo se comunica una ruptura.\n\nNo expongas endpoints administrativos internos por error a Internet. Revisa ingress, firewall, DNS interno, gateways y configuración de entornos. Asegura que las credenciales de desarrollo no se reutilicen en producción.\n\nLa observabilidad permite detectar llamadas anómalas, latencia y errores entre servicios. Utiliza trazas correlacionadas y logs sin datos sensibles. Define límites de timeout/retry para evitar cascadas de fallos.",
+      "explicacion_sencilla": "Una API privada está destinada a consumidores autorizados. Que funcione dentro de una red privada no significa que sea segura sin autenticación, permisos y validación.",
+      "conceptos_fundamentales": "- **Private API:** interfaz restringida a consumidores definidos.\n- **Service identity:** identidad de servicio.\n- **mTLS:** autenticación mutua mediante certificados.\n- **Least privilege:** permisos mínimos.\n- **Network segmentation:** separación de redes.\n- **Contract testing:** pruebas de compatibilidad proveedor/consumidor.\n- **Observability:** logs, métricas y trazas.",
+      "aplicaciones_practicas": "1. Dibuja API interna entre frontend backend y servicio de usuarios.\n2. Define identidad de servicio.\n3. Aplica permisos mínimos.\n4. Restringe red y gateway.\n5. Documenta contrato OpenAPI.\n6. Añade contract tests.\n7. Revisa logs y trazas sin secretos.",
+      "errores_frecuentes": "- Creer que red privada equivale a autenticación.\n- Compartir credenciales entre servicios.\n- Dar permisos administrativos a todos los consumidores.\n- No versionar APIs internas.\n- Exponer endpoint interno mediante ingress accidental.\n- Registrar tokens o datos sensibles.",
+      "evaluacion_aprendizaje": "Entrega arquitectura de API privada entre tres servicios con identidad, autorización, segmentación, contrato, pruebas y observabilidad. Demuestra que un consumidor no autorizado recibe rechazo.",
+      "ejemplos": [
+        {
+          "titulo": "API interna con identidad de servicio",
+          "contexto": "El frontend no accede directamente al servicio de facturación; el backend autorizado lo consulta.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "Frontend -> Backend de aplicación\nBackend -- token de servicio --> API privada de facturación\nAPI privada -> valida identidad y scope -> datos mínimos",
+          "salida_esperada": "La API privada solo acepta solicitudes del backend autorizado y aplica scopes antes de devolver datos.",
+          "explicacion": "La red interna reduce exposición, pero la API sigue validando identidad, autorización y datos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Permiso mínimo",
+          "enunciado": "¿Qué principio de seguridad limita cada servicio a los permisos estrictamente necesarios?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "least privilege",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar API privada",
+          "enunciado": "Dibuja tres servicios y una API privada. Define identidad de servicio, scope, segmentación de red y contrato OpenAPI.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "API privada",
+                "service identity",
+                "scope",
+                "least privilege",
+                "OpenAPI"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "API Security Top 10",
+          "url": "https://owasp.org/API-Security/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://owasp.org/API-Security/",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "API REST.",
+      "objetivos": "- Explicar REST como estilo arquitectónico.\n- Reconocer restricciones principales: cliente-servidor, stateless, cacheable, interfaz uniforme, sistema por capas y código bajo demanda opcional.\n- Diferenciar REST de una API HTTP que solo usa JSON.\n- Evaluar recursos, representaciones e hipermedia en un diseño.",
+      "conocimientos_previos": "Conocer APIs, HTTP, recursos, métodos, headers y status codes.",
+      "introduccion": "REST es un estilo arquitectónico para sistemas distribuidos, no una lista de nombres de rutas. Muchas APIs se llaman REST porque utilizan HTTP y recursos, pero no cumplen todas las restricciones del estilo. Comprender la definición evita aplicar el término como sinónimo de CRUD sobre JSON.",
+      "teoria_tecnica": "REST (Representational State Transfer) es un estilo arquitectónico descrito por Roy Fielding para sistemas hipermedia distribuidos. Sus restricciones incluyen cliente-servidor, stateless, cacheable, interfaz uniforme y sistema por capas; code-on-demand es una restricción opcional. La interfaz uniforme incluye identificación de recursos, manipulación mediante representaciones, mensajes autodescriptivos e hipermedia como motor del estado de aplicación (HATEOAS).\n\nUn recurso es una abstracción identificable; una representación es una forma concreta de transferir su estado, como JSON o XML. URI identifica recursos y métodos HTTP expresan semántica de operaciones. El recurso no es idéntico al objeto interno de base de datos ni a una tabla.\n\nUna API HTTP que utiliza rutas `/users`, métodos GET/POST y JSON puede ser «REST-like» o una API orientada a recursos, pero no necesariamente satisface todas las restricciones REST, especialmente hipermedia. Usa el término con precisión y documenta el nivel de conformidad.\n\nStateless significa que cada solicitud contiene contexto necesario para procesarse sin depender de estado de sesión conversacional en el servidor; no impide persistencia de recursos. Cacheable significa que las respuestas indican explícitamente si pueden almacenarse y reutilizarse. La interfaz uniforme reduce acoplamiento entre clientes y servidores.\n\nEl sistema por capas permite intermediarios como gateways y proxies sin que el cliente necesite conocerlos. Code-on-demand permite descargar código ejecutable, pero es opcional y no suele ser central en APIs JSON actuales.\n\nNo diseñes API «REST» solo por pluralizar rutas. Define recursos, representaciones, métodos, status, caché, errores y enlaces. Evalúa si REST aporta valor frente a RPC, GraphQL o eventos; diferentes estilos resuelven necesidades distintas.",
+      "explicacion_sencilla": "REST es un estilo arquitectónico para sistemas distribuidos. No significa simplemente usar HTTP y JSON; define restricciones sobre clientes, servidores, estado, caché, capas e interfaz uniforme.",
+      "conceptos_fundamentales": "- **REST:** Representational State Transfer.\n- **Resource:** concepto identificable.\n- **Representation:** forma transferida del recurso.\n- **Stateless:** cada solicitud lleva contexto necesario.\n- **Cacheable:** respuesta indica política de caché.\n- **Uniform interface:** interfaz uniforme.\n- **HATEOAS:** hipermedia como motor del estado de aplicación.\n- **Layered system:** intermediarios por capas.",
+      "aplicaciones_practicas": "1. Lee resumen de restricciones REST.\n2. Diseña recursos y representaciones.\n3. Mapea métodos HTTP con semántica.\n4. Define caché y errores.\n5. Añade enlaces relacionados en respuesta.\n6. Evalúa si API es REST o REST-like.\n7. Compara REST con RPC y GraphQL.",
+      "errores_frecuentes": "- Definir REST como JSON sobre HTTP.\n- Confundir recurso con tabla de base de datos.\n- Ignorar stateless o cacheability.\n- Creer que cualquier CRUD cumple HATEOAS.\n- Utilizar métodos HTTP sin respetar semántica.\n- Forzar REST cuando RPC/GraphQL encaja mejor.",
+      "evaluacion_aprendizaje": "Entrega diseño de API orientada a recursos y evalúa explícitamente cada restricción REST. Indica cuáles cumple, cuáles no y por qué la llamarías REST o REST-like.",
+      "ejemplos": [
+        {
+          "titulo": "Representar recursos y enlaces",
+          "contexto": "Un cliente consulta un curso y recibe una representación con enlaces de acciones relacionadas.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "{\n  \"id\": \"curso-42\",\n  \"titulo\": \"HTTP\",\n  \"_links\": {\n    \"self\": { \"href\": \"/api/cursos/42\" },\n    \"inscripciones\": { \"href\": \"/api/cursos/42/inscripciones\" }\n  }\n}",
+          "salida_esperada": "La respuesta representa el recurso y ofrece enlaces a sí mismo y a una colección relacionada.",
+          "explicacion": "Los enlaces ilustran hipermedia; una API que los omite puede seguir siendo HTTP orientada a recursos, pero no demuestra HATEOAS."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Identificación de recurso",
+          "enunciado": "En REST, ¿qué concepto representa una entidad o abstracción identificable mediante URI?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "resource",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Evaluar diseño REST",
+          "enunciado": "Diseña recurso curso con representación JSON, métodos HTTP, caché y enlaces. Evalúa cliente-servidor, stateless, cacheable, capas e interfaz uniforme.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "_links",
+                "self",
+                "GET",
+                "POST",
+                "Cache-Control",
+                "stateless"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Roy Fielding",
+          "titulo": "Architectural Styles and the Design of Network-based Software Architectures",
+          "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "Endpoints.",
+      "objetivos": "- Definir endpoint como punto de interacción de una API.\n- Diseñar rutas, parámetros de path y query.\n- Diferenciar recurso, operación y endpoint.\n- Documentar método, entradas, salidas y errores.",
+      "conocimientos_previos": "Conocer API REST, HTTP requests, recursos y URL.",
+      "introduccion": "Un endpoint representa un punto de acceso concreto de una API, normalmente una combinación de URL y método HTTP. Un buen diseño permite que el consumidor comprenda qué recurso consulta o modifica, qué parámetros necesita y qué respuesta puede esperar.",
+      "teoria_tecnica": "En APIs HTTP, endpoint suele referirse a una URL o ruta accesible mediante uno o varios métodos. La combinación método + ruta define una operación concreta; por ejemplo GET /api/cursos/{cursoId} consulta un curso y DELETE /api/cursos/{cursoId} solicita eliminarlo. Un mismo path puede exponer operaciones distintas.\n\nLos path parameters identifican segmentos del recurso, como cursoId. Query parameters suelen expresar filtros, orden, paginación o proyección, por ejemplo `?pageSize=20&estado=publicado`. El body transporta datos de creación/actualización. Headers pueden aportar autenticación, negociación y metadatos.\n\nDiseña rutas centradas en recursos y evita verbos redundantes cuando el método HTTP expresa la acción. Hay excepciones para acciones de dominio que no encajan como CRUD simple; documéntalas de forma clara. Usa nombres consistentes, pluralización estable y jerarquía moderada.\n\nCada endpoint debe documentar método, path, parámetros, headers, body, respuestas, errores, autenticación, autorización, límites y ejemplos. OpenAPI puede describirlo de forma estructurada. La documentación debe mantenerse sincronizada con implementación y pruebas.\n\nLos parámetros de ruta y query son datos no confiables. Valida formato, longitud, valores permitidos y autorización. Evita concatenar entradas en consultas SQL o filtros sin parametrización. Limita tamaño y frecuencia para evitar abuso.\n\nNo confundas endpoint con recurso: `/api/cursos/42` identifica un recurso; GET y DELETE son operaciones distintas sobre ese endpoint. Tampoco confundas un endpoint con el servidor completo o con una URL base.",
+      "explicacion_sencilla": "Un endpoint es un punto de acceso de la API. Se define mediante ruta y método, y especifica qué datos acepta y qué respuesta devuelve.",
+      "conceptos_fundamentales": "- **Endpoint:** punto de acceso de una API.\n- **Path parameter:** variable dentro de la ruta.\n- **Query parameter:** parámetro de consulta.\n- **HTTP method:** operación semántica.\n- **Request body:** datos enviados.\n- **Response schema:** estructura devuelta.\n- **OpenAPI operation:** descripción de método y ruta.",
+      "aplicaciones_practicas": "1. Diseña endpoint de colección y detalle.\n2. Utiliza path param para id.\n3. Utiliza query para filtros.\n4. Define body y response schema.\n5. Documenta status/errores.\n6. Valida parámetros y permisos.\n7. Genera documentación OpenAPI.",
+      "errores_frecuentes": "- Confundir endpoint y recurso.\n- Utilizar verbos innecesarios en todas las rutas.\n- Poner filtros en path cuando son query.\n- No documentar errores y permisos.\n- Confiar en parámetros sin validar.\n- Concatenar entradas en consultas sin parametrización.",
+      "evaluacion_aprendizaje": "Entrega tres endpoints para cursos y define método, path, path/query params, body, response, errores y autorización. Documenta el contrato en OpenAPI.",
+      "ejemplos": [
+        {
+          "titulo": "Definir endpoint de detalle",
+          "contexto": "El consumidor consulta un curso por identificador.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "GET /api/cursos/42\n\nPath parameter:\n- cursoId: 42\n\nResponse 200:\n{\n  \"id\": 42,\n  \"titulo\": \"HTTP\"\n}\n\nResponse 404: recurso inexistente",
+          "salida_esperada": "El endpoint combina método GET y path con identificador; define representación y error esperado.",
+          "explicacion": "El endpoint no es solo el path: su operación incluye método y contrato de request/response."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Parámetro de ruta",
+          "enunciado": "¿Cómo se llama el parámetro que forma parte de un segmento de la URL, como /cursos/{id}?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "path parameter",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Documentar endpoint",
+          "enunciado": "Define GET /api/cursos/{id} con path parameter, respuesta JSON 200 y error 404 en OpenAPI o formato estructurado.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "GET /api/cursos/{id}",
+                "path",
+                "200",
+                "404",
+                "application/json"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OpenAPI Initiative",
+          "titulo": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.openapis.org/oas/latest.html",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "Resources.",
+      "objetivos": "- Explicar recursos y representaciones en diseño de API.\n- Modelar colecciones, elementos y relaciones.\n- Elegir identificadores y URIs estables.\n- Evitar exponer estructura interna de base de datos como contrato público.",
+      "conocimientos_previos": "Conocer API REST, endpoints, JSON y modelos de datos.",
+      "introduccion": "Las APIs orientadas a recursos representan conceptos del dominio mediante identificadores y operaciones. Un recurso puede ser un curso, usuario, inscripción o factura, y su representación puede incluir campos y enlaces. Diseñar bien los recursos permite que la API evolucione sin filtrar detalles internos.",
+      "teoria_tecnica": "En REST, un recurso es una abstracción conceptual identificable mediante URI. Puede representar una entidad individual, una colección, una relación o un concepto virtual. La representación es la forma transferida del estado del recurso en un momento determinado; puede ser JSON, XML u otro formato.\n\nUna colección suele representarse con una URI como `/api/cursos`; un elemento con `/api/cursos/42`. Las relaciones pueden modelarse mediante subrecursos (`/cursos/42/lecciones`) o enlaces de representación. Evita jerarquías excesivamente profundas que obliguen al cliente a conocer toda la estructura interna.\n\nLos identificadores deben ser estables y no revelar datos sensibles. Pueden ser enteros, UUID o identificadores opacos. No asumas que un ID difícil de adivinar sustituye autorización; verifica que el usuario tiene permiso sobre cada recurso (protección frente a BOLA/IDOR).\n\nLa representación pública no debe reflejar automáticamente todas las columnas de la base de datos. Diseña DTOs/schemas que incluyan solo campos necesarios y permitan evolución. Campos internos, secretos, hashes y relaciones privadas deben excluirse. Versiona cambios incompatibles y documenta campos opcionales.\n\nUna URI identifica el recurso, pero no necesariamente la ubicación física de datos ni el proceso que lo almacena. El servidor puede cambiar la base de datos o dividir servicios manteniendo URIs y contratos estables.\n\nModela relaciones con criterio: enlaces, identificadores relacionados o recursos anidados. No dupliques datos derivados sin necesidad. Para grandes colecciones, usa paginación y filtros, no devuelvas miles de recursos en una respuesta.",
+      "explicacion_sencilla": "Un recurso es un concepto identificable de la API, como un curso o una inscripción. La representación muestra los datos que el consumidor puede utilizar, sin tener que revelar cómo se almacenan internamente.",
+      "conceptos_fundamentales": "- **Resource:** abstracción identificable.\n- **Representation:** datos transferidos del recurso.\n- **Collection:** conjunto de recursos.\n- **URI:** identificador del recurso.\n- **Subresource:** recurso relacionado/anidado.\n- **DTO:** estructura diseñada para intercambio.\n- **BOLA/IDOR:** acceso indebido a objetos por falta de autorización.",
+      "aplicaciones_practicas": "1. Modela recursos curso y lección.\n2. Diseña URIs de colección y detalle.\n3. Define identificadores estables.\n4. Crea DTO público que excluya campos internos.\n5. Comprueba permisos por recurso.\n6. Modela relaciones con enlaces o ids.\n7. Añade paginación a colecciones.",
+      "errores_frecuentes": "- Confundir recurso con tabla de base de datos.\n- Exponer todas las columnas del modelo.\n- Creer que UUID elimina necesidad de autorización.\n- Crear rutas profundamente anidadas.\n- Duplicar relaciones y datos sin estrategia.\n- Devolver colecciones ilimitadas.",
+      "evaluacion_aprendizaje": "Entrega modelo de recursos para cursos, lecciones e inscripciones. Define URIs, representaciones y relaciones. Demuestra autorización por recurso y DTO que no expone campos internos.",
+      "ejemplos": [
+        {
+          "titulo": "Representar colección y recurso individual",
+          "contexto": "Una API expone catálogo de cursos y detalle de uno de ellos.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "GET /api/cursos\nGET /api/cursos/42\n\nRepresentación pública:\n{\n  \"id\": \"42\",\n  \"titulo\": \"HTTP\",\n  \"nivel\": \"intermedio\"\n}",
+          "salida_esperada": "La colección agrupa recursos y la ruta individual identifica un curso. La representación solo expone campos necesarios.",
+          "explicacion": "El recurso es una abstracción de dominio; el DTO público no debe filtrar campos internos de persistencia."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Forma de un recurso",
+          "enunciado": "¿Qué concepto representa los datos concretos transferidos de un recurso en una respuesta?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "representation",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Modelar recursos API",
+          "enunciado": "Diseña URIs y DTOs para cursos/lecciones. Excluye campos privados y explica autorización por objeto.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "/api/cursos",
+                "/api/cursos/",
+                "titulo",
+                "nivel",
+                "DTO",
+                "autorización"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Roy Fielding",
+          "titulo": "Architectural Styles and the Design of Network-based Software Architectures",
+          "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Una API es un contrato entre sistemas. Utiliza OpenAPI para describir contratos HTTP, RFC 9110 para semántica y la disertación de Fielding como referencia arquitectónica REST. No reduzcas REST a «JSON sobre HTTP» ni asumas que todas las APIs públicas son anónimas.",
+      "leccion": "JSON.",
+      "objetivos": "- Explicar sintaxis y tipos permitidos por JSON.\n- Serializar y parsear datos desde JavaScript.\n- Reconocer límites de JSON frente a tipos JavaScript.\n- Validar datos JSON no confiables antes de utilizarlos.",
+      "conocimientos_previos": "Conocer JavaScript, objetos, arrays, strings y APIs HTTP.",
+      "introduccion": "JSON es un formato ligero de intercambio de datos ampliamente utilizado en APIs web. Su sintaxis representa objetos, arrays, cadenas, números, booleanos y null. Aunque se parece a objetos JavaScript, JSON es un formato textual con reglas más estrictas.",
+      "teoria_tecnica": "JSON (JavaScript Object Notation) es un formato de texto independiente del lenguaje para serializar estructuras de datos. Sus valores pueden ser objeto, array, string, number, true, false o null. Los nombres de propiedades deben ser strings entre comillas dobles; no admite comentarios, undefined, funciones, símbolos ni referencias circulares.\n\nJSON.stringify convierte valores JavaScript compatibles en texto JSON. JSON.parse analiza texto JSON y devuelve valores JavaScript; lanza SyntaxError si el texto no es JSON válido. JSON.stringify puede omitir propiedades undefined de objetos y convertir undefined en arrays a null; Date suele serializarse mediante toJSON como cadena ISO. BigInt no se serializa por defecto sin tratamiento.\n\nLos números JSON siguen la gramática numérica del estándar, pero los consumidores JavaScript utilizan Number IEEE-754 y pueden perder precisión en enteros grandes. Para identificadores o valores monetarios de alta precisión, considera strings decimales o formatos explícitos. No confíes en float binario para cálculos monetarios.\n\nJSON no incluye esquema ni validación. Que JSON.parse tenga éxito solo demuestra sintaxis válida, no que el objeto tenga campos esperados, tipos correctos o permisos. Valida con esquemas (por ejemplo JSON Schema) o validadores runtime antes de utilizar datos externos.\n\nContent-Type application/json indica representación JSON. Las APIs deben definir charset cuando corresponda y manejar errores de parseo. No utilices eval para interpretar JSON: JSON.parse es el parser seguro y específico.\n\nAl exponer JSON, filtra datos sensibles, controla tamaño y profundidad, y considera ataques de denegación por payloads grandes o estructuras anidadas. Escapa correctamente al insertar datos en HTML; no confundas JSON con HTML seguro.",
+      "explicacion_sencilla": "JSON es texto estructurado para intercambiar datos. Puede contener objetos, arrays, cadenas, números, booleanos y null. JSON.parse lo convierte en datos JavaScript, pero después debes validar su estructura.",
+      "conceptos_fundamentales": "- **JSON:** formato textual de intercambio.\n- **Object/Array:** estructuras compuestas.\n- **JSON.stringify:** serializa a texto.\n- **JSON.parse:** analiza texto JSON.\n- **SyntaxError:** error de sintaxis.\n- **JSON Schema:** contrato para validar estructura.\n- **Number precision:** límite de precisión de Number.\n- **application/json:** media type habitual.",
+      "aplicaciones_practicas": "1. Serializa objeto con JSON.stringify.\n2. Analiza JSON con JSON.parse.\n3. Prueba JSON inválido.\n4. Observa tratamiento de undefined y Date.\n5. Comprueba entero grande y precisión.\n6. Valida estructura con schema runtime.\n7. Maneja errores de parseo y payload.",
+      "errores_frecuentes": "- Utilizar comillas simples en JSON.\n- Añadir comentarios o trailing commas.\n- Confundir JSON.parse con validación de esquema.\n- Usar eval para interpretar JSON.\n- Perder precisión de enteros grandes.\n- Suponer que JSON transporta funciones o undefined.",
+      "evaluacion_aprendizaje": "Entrega flujo que reciba JSON externo, maneje SyntaxError y valide un schema con campos obligatorios y tipos. Explica límites de Number y diferencia entre sintaxis y validez de negocio.",
+      "ejemplos": [
+        {
+          "titulo": "Parsear y validar respuesta JSON",
+          "contexto": "El frontend recibe datos de un curso desde una API.",
+          "lenguaje": "HTTP / JSON / YAML",
+          "codigo": "const texto = '{\"id\":\"42\",\"titulo\":\"HTTP\",\"publicado\":true}';\nconst dato = JSON.parse(texto);\n\nif (typeof dato.id !== 'string' || typeof dato.titulo !== 'string' || typeof dato.publicado !== 'boolean') {\n  throw new Error('Respuesta de curso inválida');\n}\nconsole.log(dato.titulo);",
+          "salida_esperada": "JSON.parse crea un objeto y las comprobaciones verifican tipos mínimos antes de utilizarlo.",
+          "explicacion": "Parsear solo valida sintaxis. La validación runtime comprueba la forma requerida; en producción utiliza schema validator y maneja errores."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Parser JSON",
+          "enunciado": "¿Qué método JavaScript analiza texto JSON y lo convierte en un valor?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "JSON.parse",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Validar respuesta JSON",
+          "enunciado": "Crea JSON.parse con try/catch y valida id, titulo y publicado antes de usar el objeto. Explica por qué parsear no valida el contrato.",
+          "instrucciones": "Entrega un contrato o diseño de API y justifica recursos, operaciones, seguridad y compatibilidad. La coincidencia de fragmentos no demuestra que el contrato sea completo; valida con OpenAPI linting, pruebas y revisión de consumidores.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "JSON.parse(",
+                "try",
+                "catch",
+                "typeof dato.id",
+                "typeof dato.titulo",
+                "typeof dato.publicado"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "JSON",
+          "titulo": "RFC 8259 — The JavaScript Object Notation (JSON) Data Interchange Format",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc8259",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Working with JSON",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
