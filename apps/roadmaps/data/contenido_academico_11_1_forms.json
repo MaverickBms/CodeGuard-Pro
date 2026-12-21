@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Forms.",
+      "nivel": "basico",
+      "objetivos": "- Explicar el papel de form en la agrupación y envío de controles.\n- Diferenciar action, method, name, id y value.\n- Construir un formulario etiquetado con botones y grupos.\n- Describir qué valida el navegador y qué debe validar el servidor.",
+      "conocimientos_previos": "Estructura básica HTML; elementos, atributos y asociación label/id.",
+      "introduccion": "Los formularios conectan la interfaz con acciones reales: buscar, registrarse, iniciar sesión o enviar una consulta. No son solo cajas visuales. Cada control debe tener un propósito, un nombre y una relación clara con la pregunta que se hace a la persona. También hay que decidir a dónde se envían los datos y cómo se comprueban.",
+      "teoria_tecnica": "form representa una sección con controles interactivos cuyos datos pueden enviarse para su procesamiento. action identifica el destino y method determina el método HTTP. GET suele ser apropiado para consultas que pueden representarse en la URL; POST envía datos en el cuerpo de la solicitud y se utiliza para operaciones que modifican estado o transportan entradas. La elección depende del contrato del servidor; POST no cifra los datos.\n\nLos controles que participan en el envío necesitan name. Ese atributo define la clave del dato enviado; id identifica el nodo y puede asociarse con label, pero no sustituye name. value define el valor del control. Los controles sin nombre, deshabilitados o no seleccionados según su tipo pueden no formar parte del envío.\n\nlabel proporciona nombre visible y accesible. Puede envolver el control o asociarse mediante for e id coincidentes. fieldset y legend agrupan controles relacionados y nombran el grupo. Placeholder no reemplaza label porque desaparece al escribir y no siempre comunica de forma suficiente el propósito.\n\nbutton type=submit solicita el envío. Dentro de form, un button sin type explícito puede actuar como submit; especifica submit, reset o button para evitar acciones accidentales. autocomplete ofrece pistas semánticas al navegador. La validación nativa puede usar required, type, minlength, maxlength, min, max y pattern cuando el tipo lo admite.\n\nLa validación del cliente mejora la experiencia, pero no es una frontera de seguridad: el DOM puede alterarse y las solicitudes pueden enviarse fuera del navegador. El servidor debe validar nuevamente, autorizar la operación, normalizar datos y aplicar las protecciones pertinentes, como CSRF en arquitecturas basadas en cookies. HTTPS protege el transporte; method=POST por sí solo no lo hace. Los errores deben identificar el campo y explicar cómo corregirlo, no depender solo del color.",
+      "explicacion_sencilla": "Un formulario es como un sobre: los controles son respuestas, label explica cada pregunta, name identifica cada respuesta y action indica el destino. method describe cómo se transmite. El navegador puede detectar errores comunes, pero el servidor debe comprobar los datos otra vez porque no puede confiar en lo que recibe.",
+      "conceptos_fundamentales": "- **form:** agrupa controles y define el envío.\n- **action:** destino de la solicitud.\n- **method:** método HTTP usado.\n- **name:** clave del control en los datos enviados.\n- **id:** identificador del elemento en el documento.\n- **value:** valor asociado al control.\n- **label:** nombre visible y accesible.\n- **fieldset/legend:** agrupación y nombre del grupo.\n- **Validación cliente:** ayuda de interfaz que no reemplaza validación de servidor.",
+      "aplicaciones_practicas": "1. Crea un formulario de contacto con nombre, correo y mensaje.\n2. Define action y method según un endpoint de ejemplo documentado.\n3. Asocia labels y usa name para los datos enviados.\n4. Agrupa controles relacionados con fieldset/legend.\n5. Añade restricciones nativas justificadas e instrucciones persistentes.\n6. Prueba teclado, valores inválidos y respuesta de servidor simulada.\n7. Inspecciona la solicitud en DevTools y diferencia id de name.",
+      "errores_frecuentes": "- Confundir id con name.\n- Creer que POST cifra datos; se necesita HTTPS.\n- Usar placeholder como única etiqueta.\n- Confiar solo en validación del navegador.\n- Dejar botones sin type en formularios complejos.\n- No explicar errores ni cómo corregirlos.",
+      "evaluacion_aprendizaje": "Construye un formulario de contacto y justifica asociación de etiquetas, name, action/method, tipos de botón y restricciones. Explica qué validaciones y controles de seguridad deben repetirse en el servidor. La evaluación debe inspeccionar el flujo y no aprobar por presencia de etiquetas aisladas.",
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo, MDN para ejemplos y W3C WAI para patrones accesibles. Las fuentes se ofrecen para consulta y atribución; no se reproduce su contenido.",
+      "ejemplos": [
+        {
+          "titulo": "Formulario de contacto",
+          "contexto": "Una página de soporte solicita datos mínimos.",
+          "lenguaje": "HTML",
+          "codigo": "<form action=\"/contacto\" method=\"post\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" name=\"nombre\" autocomplete=\"name\" required>\n  <label for=\"correo\">Correo</label>\n  <input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\" required>\n  <label for=\"mensaje\">Consulta</label>\n  <textarea id=\"mensaje\" name=\"mensaje\" required></textarea>\n  <button type=\"submit\">Enviar consulta</button>\n</form>",
+          "salida_esperada": "El navegador muestra controles etiquetados. Al enviar, los controles con name y valores válidos forman parte de una solicitud POST a /contacto. El servidor debe validar y procesar la petición.",
+          "explicacion": "id conecta label; name define la clave enviada. type=email y required aportan validación básica. El ejemplo no implementa un backend real."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Clave enviada",
+          "enunciado": "¿Qué atributo define el nombre de la clave enviada por un control?",
+          "instrucciones": "Escribe la respuesta solicitada, sin explicación adicional.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "name",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar formulario",
+          "enunciado": "Crea un formulario de nombre y correo con action, method, labels, name, required, autocomplete y botón submit. Explica la validación de servidor.",
+          "instrucciones": "Entrega el HTML y justifica tus decisiones. La coincidencia de fragmentos no demuestra funcionamiento, accesibilidad ni seguridad; la aprobación requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<form",
+                "action=",
+                "method=",
+                "<label",
+                "name=",
+                "required",
+                "autocomplete=",
+                "type=\"submit\""
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Forms",
+          "url": "https://html.spec.whatwg.org/multipage/forms.html",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/forms.html",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The form element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Forms Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/forms/",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Inputs.",
+      "nivel": "basico",
+      "objetivos": "- Distinguir tipos comunes de input por el dato esperado.\n- Elegir tipos semánticos para correo, teléfono, fecha, número y opciones.\n- Aplicar atributos de nombre, valor, autocompletado y restricciones.\n- Explicar límites de validación y seguridad.",
+      "conocimientos_previos": "Conocer form, label, id, name y validación cliente/servidor.",
+      "introduccion": "input representa controles muy distintos: texto, correo, contraseña, casillas, opciones, fechas o números. Elegir el tipo adecuado ayuda al navegador a ofrecer teclados, validación básica y una semántica más clara. Elegir mal el tipo puede frustrar a la persona o permitir datos que no corresponden al propósito.",
+      "teoria_tecnica": "El comportamiento de input depende de type; si se omite, el tipo es text. Tipos habituales: text, email, password, tel, search, number, date, checkbox, radio, file y url. La presentación de algunos controles varía entre navegadores y dispositivos. El tipo debe expresar el significado del dato, no solo su apariencia.\n\nemail comprueba una sintaxis básica, pero no confirma que el buzón exista. tel no impone un formato internacional único. number es para cantidades, no para identificadores como códigos postales o números de documento. date permite introducir una fecha, pero su interfaz puede variar.\n\ncheckbox representa una selección independiente. radio representa una elección exclusiva dentro de un grupo cuyos controles comparten name y tienen value distintos. Cada opción necesita label; los grupos relacionados pueden usar fieldset y legend. Los id deben ser únicos.\n\nrequired, min, max y step aplican restricciones en tipos compatibles. pattern se aplica a ciertos controles de texto y no es universal. readonly y disabled son diferentes: readonly normalmente conserva el valor para el envío; disabled vuelve inactivo el control y suele excluirlo de los datos enviados. autocomplete expresa el propósito del dato y puede facilitar el autocompletado.\n\ntype=password oculta visualmente el texto, pero no cifra ni protege el dato. Las cargas de archivos requieren validación del servidor: accept solo orienta el selector. El servidor verifica tipo real, tamaño, autorización y almacenamiento. Ninguna restricción del navegador reemplaza las reglas de negocio o la seguridad.",
+      "explicacion_sencilla": "input es una familia de herramientas. Una casilla marca una preferencia; radio elige una opción; email ayuda a introducir un correo; date captura una fecha. Elige la herramienta por el dato. El navegador puede advertir errores, pero no garantiza que el dato sea verdadero ni que el usuario tenga permiso.",
+      "conceptos_fundamentales": "- **type:** define comportamiento y semántica.\n- **email/tel/search:** campos con propósito específico.\n- **number/date:** cantidad o fecha.\n- **checkbox:** selección independiente.\n- **radio:** elección exclusiva dentro de un grupo.\n- **required/min/max/step/pattern:** restricciones compatibles.\n- **readonly:** valor no editable que puede enviarse.\n- **disabled:** control inactivo normalmente excluido del envío.\n- **autocomplete:** pista de propósito para autocompletado.",
+      "aplicaciones_practicas": "1. Crea perfil con nombre, correo, teléfono y fecha.\n2. Añade un grupo radio y varias casillas.\n3. Usa name común en radios, valores distintos e ids únicos.\n4. Decide por qué un código postal no es number.\n5. Prueba required, min/max, step y pattern.\n6. Compara readonly y disabled al enviar.\n7. Prueba teclado, móvil y mensajes de error.",
+      "errores_frecuentes": "- Usar number para teléfono o códigos.\n- Dar name distinto a cada radio del mismo grupo.\n- Reutilizar id.\n- Creer que email confirma existencia.\n- Creer que password cifra.\n- Confiar en accept para validar archivos.\n- Deshabilitar valores que el servidor necesita recibir.",
+      "evaluacion_aprendizaje": "Entrega un formulario con email, tel, date, radio y checkbox. Justifica el tipo, asociación label/id, name, valores y restricciones. Prueba entradas válidas e inválidas y distingue la validación de interfaz de la validación de servidor.",
+      "bibliografia_complementaria": "WHATWG define los tipos de input; MDN documenta sus atributos y API de validación. W3C WAI orienta sobre instrucciones y nombres accesibles. Consulta las fuentes para compatibilidad y casos límite.",
+      "ejemplos": [
+        {
+          "titulo": "Perfil con opciones",
+          "contexto": "Un sitio solicita correo, teléfono y preferencias.",
+          "lenguaje": "HTML",
+          "codigo": "<form action=\"/perfil\" method=\"post\">\n  <label for=\"correo\">Correo</label>\n  <input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\" required>\n  <label for=\"telefono\">Teléfono</label>\n  <input id=\"telefono\" name=\"telefono\" type=\"tel\" autocomplete=\"tel\">\n  <fieldset><legend>Plan</legend>\n    <label><input type=\"radio\" name=\"plan\" value=\"basico\" required> Básico</label>\n    <label><input type=\"radio\" name=\"plan\" value=\"pro\"> Profesional</label>\n  </fieldset>\n  <fieldset><legend>Avisos</legend>\n    <label><input type=\"checkbox\" name=\"avisos\" value=\"correo\"> Correo</label>\n    <label><input type=\"checkbox\" name=\"avisos\" value=\"novedades\"> Novedades</label>\n  </fieldset>\n  <button type=\"submit\">Guardar</button>\n</form>",
+          "salida_esperada": "Radio permite una elección de plan; checkbox permite varias preferencias.",
+          "explicacion": "El tipo se elige por el significado. Radios comparten name; casillas pueden enviar varios valores. El servidor debe comprobar los valores permitidos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Tipo de correo",
+          "enunciado": "¿Qué valor de type expresa una dirección de correo?",
+          "instrucciones": "Escribe la respuesta solicitada, sin explicación adicional.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "email",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar controles",
+          "enunciado": "Crea tres opciones exclusivas y dos preferencias independientes con labels, ids únicos, name, value, fieldset y legend. Explica por qué un código postal no debe ser number.",
+          "instrucciones": "Entrega el HTML y justifica tus decisiones. La coincidencia de fragmentos no demuestra funcionamiento, accesibilidad ni seguridad; la aprobación requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type=\"radio\"",
+                "type=\"checkbox\"",
+                "<label",
+                "name=",
+                "value=",
+                "<fieldset",
+                "<legend"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Input",
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/input.html",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The input element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Constraint validation",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Form Instructions",
+          "url": "https://www.w3.org/WAI/tutorials/forms/instructions/",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/instructions/",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Selects.",
+      "nivel": "basico",
+      "objetivos": "- Explicar cuándo select es adecuado frente a radios.\n- Construir opciones con option y grupos optgroup.\n- Definir valores explícitos y una opción inicial clara.\n- Asociar etiqueta y probar navegación por teclado.",
+      "conocimientos_previos": "Conocer form, label, id, name e input.",
+      "introduccion": "Una lista desplegable puede ahorrar espacio cuando hay muchas alternativas, pero oculta las opciones hasta que se abre. El reto es elegir el control que permita comparar y seleccionar con menos esfuerzo y sin barreras de acceso.",
+      "teoria_tecnica": "select crea un control formado por option y, opcionalmente, optgroup. name identifica el dato enviado. Cada option debe tener value explícito y texto visible comprensible. Si se omite value, el valor enviado deriva del texto, lo que puede ser frágil al cambiar o traducir etiquetas.\n\nmultiple permite seleccionar varias opciones y cambia la interacción y los datos enviados. size puede mostrar varias alternativas. Si se necesita una instrucción inicial, crea una opción explícita con value vacío y required cuando corresponda. optgroup agrupa opciones y requiere label; no reemplaza la etiqueta principal del select.\n\nLa asociación accesible se hace con label envolvente o con for e id coincidentes. La decisión entre select, radio o checkbox depende del número de opciones, la comparación, selección única/múltiple, espacio y contexto. Si hay pocas opciones y conviene verlas todas, radios pueden ser más claros. En listas grandes, una búsqueda puede ayudar, pero un widget personalizado añade obligaciones de teclado y accesibilidad.\n\nNo envíes automáticamente al cambiar el valor: puede sorprender a quienes navegan con teclado o lector de pantalla. Proporciona acción explícita. El servidor debe validar que el valor recibido pertenece al catálogo permitido; el usuario puede manipular la petición.",
+      "explicacion_sencilla": "select es una lista; option representa cada alternativa y optgroup organiza opciones en categorías. La etiqueta nombra el control. Para pocas opciones, radios pueden ser mejores porque muestran todas las alternativas. Para listas grandes, el selector ahorra espacio, pero requiere buena navegación.",
+      "conceptos_fundamentales": "- **select:** control de selección.\n- **option:** alternativa seleccionable.\n- **value:** dato enviado para la alternativa.\n- **optgroup:** grupo etiquetado de opciones.\n- **multiple:** permite varias selecciones.\n- **size:** cantidad aproximada de opciones visibles.\n- **label:** nombre accesible del control.",
+      "aplicaciones_practicas": "1. Diseña selector de país con códigos estables.\n2. Agrupa por región si ayuda a comprender.\n3. Añade label y opción inicial vacía si la elección es obligatoria.\n4. Compara tres opciones con radio y select.\n5. Prueba teclado y foco visible.\n6. Comprueba los valores enviados.\n7. Asegura que cambiar opción no envía automáticamente.",
+      "errores_frecuentes": "- Omitir value y depender del texto visible.\n- Usar select para dos opciones simples sin valorar radios.\n- No etiquetar el control.\n- Crear opción inicial que parece válida.\n- Enviar automáticamente al cambiar.\n- Confiar en las opciones del navegador como validación de servidor.",
+      "evaluacion_aprendizaje": "Construye selector con valores explícitos, label y opción inicial adecuada. Explica cuándo elegir radios y demuestra teclado y envío. La revisión debe comprobar el patrón de interacción y no solo la presencia de etiquetas.",
+      "bibliografia_complementaria": "WHATWG define select, option y optgroup; MDN ofrece referencia de atributos; W3C WAI documenta asociación de etiquetas.",
+      "ejemplos": [
+        {
+          "titulo": "Selector de país",
+          "contexto": "Un perfil pide país de residencia.",
+          "lenguaje": "HTML",
+          "codigo": "<label for=\"pais\">País de residencia</label>\n<select id=\"pais\" name=\"pais\" required>\n  <option value=\"\">Selecciona un país</option>\n  <optgroup label=\"América\">\n    <option value=\"CO\">Colombia</option>\n    <option value=\"MX\">México</option>\n    <option value=\"AR\">Argentina</option>\n  </optgroup>\n  <optgroup label=\"Europa\">\n    <option value=\"ES\">España</option>\n    <option value=\"FR\">Francia</option>\n  </optgroup>\n</select>",
+          "salida_esperada": "Al elegir Colombia, el valor del control es CO. La opción vacía no satisface required.",
+          "explicacion": "Los códigos son estables aunque se traduzca el texto. optgroup agrupa; label nombra el control completo. El servidor valida el código."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Opción de select",
+          "enunciado": "¿Qué elemento representa cada alternativa de un select?",
+          "instrucciones": "Escribe la respuesta solicitada, sin explicación adicional.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "option",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Selector agrupado",
+          "enunciado": "Crea un select con label, opción inicial vacía, tres options con value y dos optgroup. Explica cuándo preferir radios.",
+          "instrucciones": "Entrega el HTML y justifica tus decisiones. La coincidencia de fragmentos no demuestra funcionamiento, accesibilidad ni seguridad; la aprobación requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<label",
+                "<select",
+                "<option value=",
+                "<optgroup",
+                "required"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Select",
+          "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The select element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Form Labels",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Textareas.",
+      "nivel": "basico",
+      "objetivos": "- Diferenciar textarea de input type=text.\n- Crear control multilínea con etiqueta y name.\n- Aplicar rows, minlength y maxlength con propósito.\n- Diseñar instrucciones persistentes y mensajes claros.",
+      "conocimientos_previos": "Conocer formularios, labels, name y controles de texto.",
+      "introduccion": "Una descripción, consulta o comentario necesita varias líneas. textarea ofrece un área editable, pero requiere etiqueta, límites y orientación para que la persona sepa qué escribir y cómo corregir errores.",
+      "teoria_tecnica": "textarea es un control de texto multilínea. A diferencia de input, tiene apertura y cierre; el contenido inicial se escribe entre ambas etiquetas, no en un atributo value. Su valor actual puede leerse mediante la propiedad value. Para participar en el envío necesita name y debe asociarse con label.\n\nrows y cols expresan dimensiones iniciales aproximadas; CSS puede controlar el tamaño final. minlength y maxlength limitan la longitud y required exige un valor no vacío en la validación nativa. Los límites deben derivarse de requisitos reales y comunicarse antes de escribir.\n\nplaceholder puede mostrar una pista breve, pero no debe contener la etiqueta ni instrucciones esenciales. La etiqueta identifica el propósito; la ayuda explica formato o límites. Puede relacionarse con aria-describedby cuando sea necesario. El contenido inicial se coloca entre las etiquetas y puede confundirse con texto escrito por el usuario; para orientar, utiliza ayuda persistente y un placeholder corto solo si aporta valor.\n\nLos mensajes de error deben ser específicos y estar asociados al campo. En interfaces dinámicas, actualiza mensajes y estados accesibles sin mover el foco de forma inesperada. El servidor debe aplicar límites de nuevo y tratar el texto como dato no confiable. Al mostrarlo, evita insertarlo como HTML sin sanitización apropiada para prevenir XSS.",
+      "explicacion_sencilla": "textarea es una caja para escribir varias líneas. La etiqueta explica qué escribir; una instrucción persistente aclara el límite. rows controla la altura inicial y maxlength limita caracteres. Si se supera el límite, la interfaz debe explicar cómo corregirlo.",
+      "conceptos_fundamentales": "- **textarea:** control multilínea.\n- **rows/cols:** dimensiones iniciales aproximadas.\n- **minlength/maxlength:** límites de longitud.\n- **required:** exige contenido.\n- **Contenido inicial:** texto entre apertura y cierre.\n- **aria-describedby:** asocia instrucciones adicionales.\n- **Texto no confiable:** dato que no debe interpretarse como HTML ejecutable.",
+      "aplicaciones_practicas": "1. Crea formulario de soporte con mensaje multilínea.\n2. Añade label, name, rows y maxlength justificado.\n3. Coloca instrucciones persistentes y relaciónalas cuando proceda.\n4. Prueba vacío, mínimo, máximo y exceso de caracteres.\n5. Verifica que el error explica cómo corregir.\n6. Distingue contenido inicial de placeholder.\n7. Comprueba límites del servidor y salida segura del texto.",
+      "errores_frecuentes": "- Usar value como en input; el contenido inicial va entre etiquetas.\n- Usar placeholder como etiqueta única.\n- Elegir maxlength arbitrario.\n- Confundir rows con límite de caracteres.\n- Insertar texto del usuario como HTML.\n- No asociar errores al control.",
+      "evaluacion_aprendizaje": "Entrega textarea con label, name, rows, maxlength e instrucción persistente. Prueba límites y explica contenido inicial frente a placeholder. La revisión debe comprobar accesibilidad y tratamiento seguro del texto, no solo los atributos.",
+      "bibliografia_complementaria": "WHATWG define textarea; MDN explica atributos y contenido inicial; W3C WAI orienta sobre etiquetas accesibles.",
+      "ejemplos": [
+        {
+          "titulo": "Campo de mensaje",
+          "contexto": "Soporte necesita descripción con máximo 500 caracteres.",
+          "lenguaje": "HTML",
+          "codigo": "<label for=\"descripcion\">Describe el problema</label>\n<p id=\"ayuda\">Incluye qué intentabas hacer y qué ocurrió. Máximo 500 caracteres.</p>\n<textarea id=\"descripcion\" name=\"descripcion\" rows=\"6\" minlength=\"20\" maxlength=\"500\" aria-describedby=\"ayuda\" required></textarea>",
+          "salida_esperada": "El control expone etiqueta e instrucción y aplica límites de 20 a 500 caracteres en el navegador.",
+          "explicacion": "label nombra; aria-describedby relaciona ayuda; rows controla tamaño inicial y no el límite. El servidor debe validar otra vez."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contenido inicial",
+          "enunciado": "¿Dónde se escribe el contenido inicial de textarea?",
+          "instrucciones": "Escribe la respuesta solicitada, sin explicación adicional.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "entre las etiquetas",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Campo multilínea accesible",
+          "enunciado": "Crea textarea con label, name, rows, maxlength e instrucción asociada por aria-describedby. Explica por qué el servidor debe validar el límite.",
+          "instrucciones": "Entrega el HTML y justifica tus decisiones. La coincidencia de fragmentos no demuestra funcionamiento, accesibilidad ni seguridad; la aprobación requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<label",
+                "<textarea",
+                "name=",
+                "rows=",
+                "maxlength=",
+                "aria-describedby"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Textarea",
+          "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The textarea element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Form Labels",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "edicion": "Consultado 2026-12-20; referencia vigente",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "nota": "Fuente primaria o guía oficial para consulta y atribución. No se reproduce su contenido."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}
