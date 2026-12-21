@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "XML (introducción).",
+      "objetivos": "- Explicar estructura de un documento XML.\n- Diferenciar elementos, atributos, namespaces y declaraciones.\n- Distinguir XML bien formado de XML válido.\n- Reconocer riesgos de parsers inseguros y prevenir XXE.",
+      "conocimientos_previos": "Conocer formatos de datos, JSON, HTTP y estructuras jerárquicas.",
+      "introduccion": "XML es un lenguaje de marcado diseñado para representar documentos y datos estructurados. Aunque muchas APIs modernas utilizan JSON, XML sigue presente en integraciones empresariales, documentos, configuraciones y protocolos. Conocer su sintaxis y riesgos permite consumirlo de forma segura.",
+      "teoria_tecnica": "XML (Extensible Markup Language) define reglas para crear documentos de marcado estructurados. Un documento contiene un elemento raíz, elementos anidados, atributos, texto y, opcionalmente, declaración XML, comentarios e instrucciones de procesamiento. Las etiquetas deben estar correctamente anidadas y cerradas; los nombres distinguen mayúsculas y minúsculas.\n\nUn documento bien formado cumple la sintaxis XML: un único elemento raíz, etiquetas equilibradas, atributos entre comillas y caracteres especiales escapados. Un documento válido cumple además un esquema o DTD aplicable. Bien formado no significa que cumpla el contrato de negocio.\n\nLos namespaces permiten evitar colisiones de nombres mediante URI de espacio de nombres. Un prefijo como `x:` se asocia a un namespace URI; el prefijo es un alias, no la identidad del namespace. Los nombres expandidos se interpretan mediante URI y nombre local.\n\nXML puede definir DTD y entidades. Los parsers que permiten entidades externas pueden ser vulnerables a XML External Entity (XXE), que puede causar lectura de archivos locales, solicitudes de red o denegación de servicio. Deshabilita DTD y entidades externas cuando no sean necesarias, utiliza parser seguro y limita tamaño/profundidad. No proceses XML no confiable con configuraciones permisivas.\n\nXSD puede describir tipos y estructura de documentos. La validación de esquema verifica estructura, pero no sustituye autorización ni reglas de negocio. XML también puede transformarse con XSLT, pero evita ejecutar transformaciones no confiables sin límites.\n\nNo utilices expresiones regulares para analizar XML general; utiliza un parser que respete estructura, namespaces y entidades. Al generar XML, escapa caracteres especiales y evita concatenar entradas sin codificación.",
+      "explicacion_sencilla": "XML representa datos mediante etiquetas anidadas. Un documento bien formado respeta la sintaxis; uno válido también cumple un esquema. Los parsers deben configurarse para bloquear entidades externas cuando procesan XML no confiable.",
+      "conceptos_fundamentales": "- **XML:** lenguaje de marcado extensible.\n- **Element:** unidad con etiqueta y contenido.\n- **Attribute:** metadato en una etiqueta.\n- **Well-formed:** sintaxis XML correcta.\n- **Valid:** cumple DTD/XSD u otro esquema.\n- **Namespace:** espacio de nombres identificado por URI.\n- **XSD:** lenguaje de esquema XML.\n- **XXE:** vulnerabilidad por entidades XML externas.",
+      "aplicaciones_practicas": "1. Escribe XML con raíz y elementos anidados.\n2. Añade atributos y namespaces.\n3. Comprueba well-formed con parser.\n4. Valida contra XSD.\n5. Configura parser con DTD/external entities deshabilitados.\n6. Prueba entradas XML maliciosas en laboratorio controlado.\n7. Compara XML y JSON para un contrato de API.",
+      "errores_frecuentes": "- Omitir elemento raíz o cerrar mal etiquetas.\n- Confundir bien formado con válido.\n- Tratar prefijo como identidad de namespace.\n- Habilitar entidades externas sin necesidad.\n- Analizar XML con regex.\n- Concatenar datos de usuario sin escapar.",
+      "evaluacion_aprendizaje": "Entrega XML bien formado con namespaces y esquema XSD. Explica diferencia entre well-formed/valid y configura el parser para evitar XXE. Incluye límites de tamaño/profundidad.",
+      "ejemplos": [
+        {
+          "titulo": "Representar un curso en XML",
+          "contexto": "Un sistema legado intercambia datos de cursos mediante XML.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<curso xmlns=\"https://example.com/schemas/cursos\">\n  <id>42</id>\n  <titulo>HTTP</titulo>\n  <nivel>intermedio</nivel>\n</curso>",
+          "salida_esperada": "El documento tiene un elemento raíz curso y elementos hijos dentro de un namespace.",
+          "explicacion": "El namespace identifica vocabulario. La validez frente a XSD requiere un esquema y parser configurado de forma segura."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estructura XML",
+          "enunciado": "¿Cómo se llama el requisito de que un documento XML respete su sintaxis y anidamiento correctos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "well-formed",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear XML seguro",
+          "enunciado": "Crea XML con namespace y elementos de curso. Explica validación XSD y configura parser sin entidades externas.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<?xml",
+                "xmlns=",
+                "<curso>",
+                "XSD",
+                "external entities",
+                "XXE"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C",
+          "titulo": "Extensible Markup Language (XML) 1.0",
+          "url": "https://www.w3.org/TR/xml/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/xml/",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Namespaces in XML",
+          "url": "https://www.w3.org/TR/xml-names/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/xml-names/",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "XML External Entity Prevention Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "Serialización.",
+      "objetivos": "- Explicar serialización como conversión de datos a formato transportable.\n- Comparar JSON, XML y formatos binarios.\n- Identificar pérdida de información en conversiones.\n- Diseñar contratos estables para fechas, decimales, binarios y estructuras complejas.",
+      "conocimientos_previos": "Conocer JSON, XML, objetos JavaScript, HTTP y APIs.",
+      "introduccion": "Para enviar datos por una red, una aplicación debe convertir estructuras internas a una representación que el receptor pueda interpretar. Ese proceso se llama serialización. Elegir un formato sin considerar sus límites puede causar pérdida de precisión, fechas ambiguas o incompatibilidades entre lenguajes.",
+      "teoria_tecnica": "Serialización convierte una estructura de datos en una representación transferible o almacenable, como JSON, XML, Protocol Buffers o CBOR. El formato debe definir cómo representar tipos, nombres, valores opcionales, fechas, números, binarios y versiones. El receptor debe conocer el contrato para reconstruir una estructura equivalente.\n\nJSON.stringify serializa valores JavaScript compatibles, pero no conserva todos los tipos. undefined y funciones pueden omitirse; Date se convierte normalmente en string ISO mediante toJSON; Map/Set no se serializan con semántica propia sin transformación; BigInt requiere tratamiento; referencias circulares provocan error. Los objetos serializados no preservan prototipos ni métodos.\n\nLos números pueden perder precisión al representar enteros grandes en JavaScript Number. Los valores monetarios y decimales precisos deben representarse con estrategia explícita, como string decimal o enteros en unidad mínima. Fechas deben usar formato inequívoco con zona/UTC, no strings locales ambiguas.\n\nLos datos binarios pueden codificarse en Base64 dentro de JSON, pero aumenta tamaño y procesamiento. Para archivos grandes, multipart/form-data o almacenamiento de objetos puede ser más adecuado. Formatos binarios tipados pueden ser más eficientes, pero añaden tooling y compatibilidad.\n\nLa serialización debe ser determinista cuando se utiliza para hashing, firmas o caché. El orden de propiedades de JSON no debe tratarse como garantía de canonicalización criptográfica sin un estándar específico. Para firmar JSON utiliza canonicalización definida, no stringify arbitrario.\n\nNo serialices secretos ni objetos internos completos. Construye DTOs explícitos, elimina campos sensibles y valida esquema. La serialización no es cifrado: JSON/base64 no protegen confidencialidad.",
+      "explicacion_sencilla": "Serializar es convertir datos internos en texto o bytes para enviarlos o guardarlos. JSON es común, pero no conserva automáticamente todos los tipos de JavaScript ni evita pérdida de precisión.",
+      "conceptos_fundamentales": "- **Serialization:** conversión a representación transferible.\n- **Format:** JSON, XML, binario.\n- **DTO:** estructura explícita de intercambio.\n- **Base64:** codificación, no cifrado.\n- **Precision loss:** pérdida de precisión numérica.\n- **Canonicalization:** representación determinista definida.\n- **Schema:** contrato de datos.",
+      "aplicaciones_practicas": "1. Serializa objeto simple a JSON.\n2. Observa Date y undefined.\n3. Maneja BigInt y enteros grandes.\n4. Define formato decimal para dinero.\n5. Compara Base64 y multipart para archivo.\n6. Construye DTO sin campos secretos.\n7. Diseña canonicalización si hay firma/hash.",
+      "errores_frecuentes": "- Creer que JSON.stringify conserva todos los tipos.\n- Tratar Base64 como cifrado.\n- Enviar fechas locales ambiguas.\n- Utilizar Number para cantidades que requieren precisión exacta.\n- Firmar JSON sin canonicalización.\n- Serializar modelos completos con campos sensibles.",
+      "evaluacion_aprendizaje": "Entrega serialización de un DTO que incluya fecha, decimal, lista y datos opcionales. Explica cómo preservar precisión, representar binarios y excluir campos sensibles.",
+      "ejemplos": [
+        {
+          "titulo": "Serializar DTO para API",
+          "contexto": "El frontend transforma un formulario en una representación JSON estable.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "const solicitud = {\n  titulo: 'HTTP',\n  precioCentavos: 1299,\n  publicadoEn: new Date('2026-12-21T12:00:00Z').toISOString(),\n  etiquetas: ['web', 'api']\n};\nconst body = JSON.stringify(solicitud);",
+          "salida_esperada": "Se genera texto JSON con fecha ISO y precio como entero en centavos.",
+          "explicacion": "El DTO define tipos transportables. No se envía Date como objeto ni se confía en números decimales para dinero."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Conversión a formato transportable",
+          "enunciado": "¿Cómo se llama el proceso de convertir una estructura de datos a una representación transferible?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "serialización",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar DTO serializable",
+          "enunciado": "Crea DTO JSON con fecha ISO, precio en centavos y campos públicos. Explica por qué no usarías Date/BigInt/funciones directamente.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "JSON.stringify(",
+                "toISOString()",
+                "precioCentavos",
+                "etiquetas",
+                "DTO"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-185: API Versioning",
+          "url": "https://google.aip.dev/185",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/185",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Microsoft",
+          "titulo": "REST API Guidelines",
+          "url": "https://github.com/microsoft/api-guidelines/blob/vNext/Guidelines.md",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://github.com/microsoft/api-guidelines/blob/vNext/Guidelines.md",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "Deserialización.",
+      "objetivos": "- Explicar deserialización y parsing.\n- Diferenciar parseo sintáctico de validación de esquema.\n- Validar datos no confiables antes de usarlos.\n- Prevenir riesgos de parser, coerción y estructuras inesperadas.",
+      "conocimientos_previos": "Conocer serialización, JSON, XML, HTTP y validación de datos.",
+      "introduccion": "Cuando llega una respuesta, el receptor debe convertir bytes o texto a estructuras que pueda procesar. Deserializar no significa que los datos sean correctos o seguros. El contenido proviene de una fuente externa y debe validarse antes de utilizarlo.",
+      "teoria_tecnica": "Deserialización es el proceso de reconstruir una estructura de datos a partir de una representación serializada. En JSON, JSON.parse valida sintaxis y crea valores JavaScript. En XML, un parser construye un árbol o eventos. En formatos binarios, una librería interpreta bytes según esquema.\n\nParseo y validación son etapas distintas. JSON.parse puede aceptar un objeto sintácticamente correcto que carece de campos requeridos o contiene tipos incorrectos. Valida contra un schema runtime y aplica reglas de negocio antes de utilizarlo. No confíes en anotaciones TypeScript ni en `as Tipo`: desaparecen en runtime.\n\nValida estructura, tipos, rangos, longitudes, enumeraciones, formatos de fecha y relaciones. Rechaza campos inesperados cuando el contrato lo requiera y evita coerciones silenciosas que cambien semántica. Normaliza de forma explícita y registra errores sin incluir datos sensibles.\n\nLos parsers pueden ser atacados con payloads muy grandes, anidamiento profundo, entidades XML, expresiones complejas o estructuras diseñadas para agotar CPU/memoria. Establece límites de tamaño, profundidad, tiempo y número de elementos. Para XML deshabilita DTD/entidades externas cuando no se necesiten.\n\nAl convertir datos a objetos de dominio, construye estructuras explícitas en vez de fusionar objetos arbitrarios en prototipos sensibles. Evita asignaciones inseguras a `__proto__`, `constructor` o `prototype` cuando merges objetos de entrada. Utiliza bibliotecas de validación actualizadas y patrones seguros.\n\nSi el parseo falla, devuelve error de entrada apropiado y no continúes con objeto parcial. En APIs HTTP, maneja 400/422 según contrato y evita revelar stack traces. La validación del cliente mejora UX, pero el servidor debe repetir validación para proteger datos.",
+      "explicacion_sencilla": "Deserializar convierte texto o bytes en datos que el programa puede usar. Después hay que validar que la estructura y sus valores cumplan el contrato; parsear JSON no basta.",
+      "conceptos_fundamentales": "- **Deserialization:** reconstrucción de estructura desde representación.\n- **Parsing:** análisis de sintaxis.\n- **Schema validation:** comprobación de estructura/tipos.\n- **Business validation:** reglas del dominio.\n- **Untrusted input:** datos externos no confiables.\n- **Resource limits:** límites de tamaño/profundidad/tiempo.\n- **XXE:** riesgo de parser XML.\n- **Prototype pollution:** alteración peligrosa de prototipos por merges inseguros.",
+      "aplicaciones_practicas": "1. Parsea JSON válido e inválido.\n2. Valida schema runtime.\n3. Rechaza campos/tipos inesperados.\n4. Limita tamaño y profundidad.\n5. Configura parser XML seguro.\n6. Evita merge de objetos no confiables.\n7. Devuelve error 400/422 según contrato.",
+      "errores_frecuentes": "- Confundir parseo con validación.\n- Confiar en tipos TypeScript en runtime.\n- Aceptar payloads ilimitados.\n- Habilitar entidades XML externas.\n- Fusionar objetos externos sin proteger prototipos.\n- Continuar procesamiento tras error de parseo.",
+      "evaluacion_aprendizaje": "Entrega pipeline de deserialización JSON: parseo, schema validation, reglas de dominio y manejo de errores. Incluye límites de tamaño y explica por qué el servidor valida aunque el frontend ya lo haya hecho.",
+      "ejemplos": [
+        {
+          "titulo": "Validar datos recibidos",
+          "contexto": "Una API devuelve datos JSON y el frontend debe comprobar su forma antes de utilizarlos.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "const texto = await respuesta.text();\nlet valor;\ntry {\n  valor = JSON.parse(texto);\n} catch {\n  throw new Error('JSON inválido');\n}\n\nif (!valor || typeof valor !== 'object' || typeof valor.id !== 'string') {\n  throw new Error('Contrato de respuesta inválido');\n}",
+          "salida_esperada": "El código separa parsing de validación de estructura y rechaza respuestas inesperadas.",
+          "explicacion": "Para producción utiliza schema validator, límites y manejo de errores. El servidor también debe validar entradas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Análisis de sintaxis",
+          "enunciado": "¿Cómo se llama el proceso que analiza una cadena JSON y crea valores JavaScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "parsing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear pipeline seguro",
+          "enunciado": "Implementa JSON.parse con try/catch y validación runtime de campos. Añade límite de tamaño y explica por qué TypeScript no valida la respuesta.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "JSON.parse(",
+                "try",
+                "catch",
+                "typeof valor.id",
+                "schema",
+                "límite"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C",
+          "titulo": "Extensible Markup Language (XML) 1.0",
+          "url": "https://www.w3.org/TR/xml/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/xml/",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Namespaces in XML",
+          "url": "https://www.w3.org/TR/xml-names/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/xml-names/",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "XML External Entity Prevention Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "CRUD.",
+      "objetivos": "- Explicar Create, Read, Update y Delete en APIs.\n- Mapear operaciones CRUD a métodos HTTP con criterio.\n- Diseñar respuestas, status codes y validación.\n- Proteger operaciones por identidad, permisos y propiedad del recurso.",
+      "conocimientos_previos": "Conocer API REST, recursos, endpoints, métodos y status codes.",
+      "introduccion": "CRUD resume las cuatro operaciones básicas sobre datos: crear, leer, actualizar y eliminar. Muchas APIs utilizan estas operaciones para gestionar recursos, pero una implementación correcta también debe considerar semántica HTTP, validación, autorización y consistencia.",
+      "teoria_tecnica": "CRUD significa Create, Read, Update y Delete. En APIs HTTP orientadas a recursos, Create suele utilizar POST sobre colección; Read utiliza GET sobre colección o elemento; Update puede utilizar PUT para reemplazo o PATCH para modificación parcial; Delete utiliza DELETE sobre el recurso. Esta correspondencia es una convención de diseño, no una obligación universal para todos los dominios.\n\nCreate suele devolver 201 Created y Location con URI del recurso nuevo, o 202 Accepted si el procesamiento queda pendiente. Read devuelve 200 o 404; una colección vacía puede ser 200 con array vacío. Update devuelve 200 con representación, 204 sin body o 404/409 según contrato. Delete puede devolver 204 o 200; repetir DELETE debe conservar efecto idempotente.\n\nPUT expresa reemplazo del estado del recurso identificado y es idempotente en su efecto previsto. PATCH aplica cambios parciales y su idempotencia depende del formato/operación. POST no es idempotente por defecto; para creación sensible a reintentos puede requerir idempotency key.\n\nValida entrada y reglas de negocio en servidor. Aplica autorización sobre cada objeto y operación, no solo sobre el endpoint general. Un usuario puede intentar acceder a `/api/cursos/42` cambiando ID; verifica propiedad/permisos para prevenir BOLA/IDOR.\n\nLas actualizaciones concurrentes pueden sobrescribir cambios. ETag/If-Match o versiones optimistas pueden evitar lost updates. Define cómo se manejan conflictos (409/412) y qué campos pueden actualizarse. No aceptes un objeto completo del cliente y guardes todas sus propiedades sin allowlist.\n\nDelete puede ser lógico (soft delete) o físico. Documenta retención, recuperación, cascadas y efectos en recursos relacionados. No expongas operaciones irreversibles sin controles adecuados.",
+      "explicacion_sencilla": "CRUD agrupa crear, leer, actualizar y eliminar. En una API suelen corresponder a POST, GET, PUT/PATCH y DELETE, pero hay que definir permisos, validación y respuestas.",
+      "conceptos_fundamentales": "- **Create:** crear recurso.\n- **Read:** consultar recurso.\n- **Update:** reemplazar o modificar.\n- **Delete:** eliminar o desactivar.\n- **PUT/PATCH:** reemplazo frente a modificación parcial.\n- **201/204:** creación y operación sin body.\n- **Optimistic concurrency:** detectar cambios concurrentes.\n- **BOLA/IDOR:** acceso a objeto sin autorización.",
+      "aplicaciones_practicas": "1. Diseña CRUD para cursos.\n2. Define status codes y Location.\n3. Valida campos permitidos.\n4. Protege recurso por usuario/rol.\n5. Implementa actualización con ETag/If-Match.\n6. Define soft delete y recuperación.\n7. Prueba reintentos de POST/DELETE.",
+      "errores_frecuentes": "- Usar POST para todas las operaciones sin contrato.\n- Confundir PUT y PATCH.\n- Aceptar todos los campos del cliente.\n- No validar propiedad del recurso.\n- No manejar concurrencia y lost updates.\n- Eliminar físicamente sin política de retención.",
+      "evaluacion_aprendizaje": "Entrega API CRUD para cursos con endpoints, métodos, status, validación, autorización y control de concurrencia. Incluye caso de IDOR y demuestra rechazo.",
+      "ejemplos": [
+        {
+          "titulo": "Diseñar CRUD de cursos",
+          "contexto": "Un panel administra cursos mediante una API HTTP.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "POST   /api/cursos       -> 201 + Location\nGET    /api/cursos/42    -> 200\nPUT    /api/cursos/42    -> 200/204\nPATCH  /api/cursos/42    -> 200/204\nDELETE /api/cursos/42    -> 204",
+          "salida_esperada": "Cada operación tiene intención, status y contrato definidos. El backend verifica permisos sobre el curso 42.",
+          "explicacion": "La ruta y métodos son una convención de diseño. El servidor valida campos, autorización, conflictos y reglas de eliminación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Operación de creación",
+          "enunciado": "¿Qué operación CRUD representa crear un recurso?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Create",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar CRUD seguro",
+          "enunciado": "Define endpoints y status para crear/leer/actualizar/eliminar cursos. Incluye autorización por objeto, allowlist de campos y control de concurrencia.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "POST /api/cursos",
+                "GET /api/cursos/",
+                "PUT /api/cursos/",
+                "PATCH /api/cursos/",
+                "DELETE /api/cursos/",
+                "If-Match"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Microsoft",
+          "titulo": "REST API Guidelines",
+          "url": "https://github.com/microsoft/api-guidelines/blob/vNext/Guidelines.md",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://github.com/microsoft/api-guidelines/blob/vNext/Guidelines.md",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "Paginación.",
+      "objetivos": "- Explicar por qué paginar colecciones grandes.\n- Diferenciar paginación por offset y cursor/token.\n- Diseñar límites, orden estable y enlaces de continuación.\n- Manejar cambios concurrentes y límites de rendimiento.",
+      "conocimientos_previos": "Conocer APIs, recursos, query parameters, ordenamiento y bases de datos.",
+      "introduccion": "Una API que devuelve toda una colección puede consumir demasiada memoria, ancho de banda y tiempo. La paginación divide resultados en segmentos y permite cargar progresivamente. Una estrategia adecuada debe ser estable, eficiente y fácil de continuar desde el cliente.",
+      "teoria_tecnica": "La paginación limita la cantidad de elementos devueltos en una respuesta y permite recuperar el resto mediante solicitudes sucesivas. Offset pagination utiliza parámetros como page/limit u offset/limit. Es sencilla y permite saltar a páginas, pero grandes offsets pueden ser costosos y cambios en la colección pueden provocar duplicados u omisiones entre páginas.\n\nCursor pagination utiliza un cursor o token que representa una posición en un orden estable. El servidor devuelve nextPageToken o enlace a la página siguiente. El cursor debe tratarse como opaco por el cliente; puede codificar valores internos o un snapshot. Es más eficiente en colecciones grandes si el orden y los índices están diseñados correctamente.\n\nDefine un orden estable y determinista, incluyendo un desempate único (por ejemplo createdAt + id). Sin orden estable, elementos pueden saltar o repetirse. Limita pageSize máximo y mínimo para evitar consultas abusivas. No confíes en pageSize solicitado sin validación.\n\nUna respuesta paginada puede incluir items, nextPageToken y opcionalmente totalSize. Calcular total exacto puede ser costoso y no siempre es necesario. Google AIP-158 recomienda patrones de page_size/page_token y tokens opacos; otras APIs utilizan Link headers. Documenta la convención.\n\nLa paginación no garantiza snapshot consistente si los datos cambian mientras el usuario navega. Para reportes o procesos críticos puede requerirse snapshot, cursor con marca temporal o transacción de lectura. Para feeds en tiempo real, define cómo aparecen nuevos elementos.\n\nEn frontend, evita solicitar todas las páginas de inmediato. Implementa carga incremental/infinite scroll con estado de error, deduplicación y cancelación. Conserva filtros/orden en URL cuando mejora navegación y compartibilidad.",
+      "explicacion_sencilla": "La paginación divide una colección grande en partes. Offset utiliza número de página; cursor utiliza un token para continuar desde una posición. El servidor debe limitar tamaño y mantener un orden estable.",
+      "conceptos_fundamentales": "- **Page size:** cantidad máxima de elementos.\n- **Offset pagination:** desplazamiento/índice.\n- **Cursor pagination:** token de continuación.\n- **nextPageToken:** token de página siguiente.\n- **Stable ordering:** orden determinista.\n- **Total count:** total de resultados.\n- **Infinite scroll:** carga progresiva en frontend.\n- **Snapshot consistency:** coherencia de datos entre páginas.",
+      "aplicaciones_practicas": "1. Diseña endpoint con pageSize/pageToken.\n2. Limita pageSize máximo.\n3. Implementa orden por fecha e id.\n4. Devuelve nextPageToken opaco.\n5. Compara offset y cursor con muchos datos.\n6. Maneja cambios entre páginas.\n7. Implementa infinite scroll con cancelación y deduplicación.",
+      "errores_frecuentes": "- Devolver colecciones ilimitadas.\n- Usar cursor basado solo en campo no único.\n- Exponer estructura interna del cursor.\n- Permitir pageSize ilimitado.\n- Calcular total exacto innecesariamente.\n- No manejar cambios o duplicados en infinite scroll.",
+      "evaluacion_aprendizaje": "Entrega endpoint paginado con pageSize limitado, orden estable y nextPageToken. Compara offset/cursor y demuestra cómo el frontend carga más resultados sin duplicarlos.",
+      "ejemplos": [
+        {
+          "titulo": "Respuesta con cursor opaco",
+          "contexto": "El catálogo entrega una página y un token de continuación.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "GET /api/cursos?pageSize=20\n\n{\n  \"cursos\": [ /* hasta 20 elementos */ ],\n  \"nextPageToken\": \"eyJvZmZzZXQiOjIwfQ\"\n}\n\nGET /api/cursos?pageSize=20&pageToken=eyJvZmZzZXQiOjIwfQ",
+          "salida_esperada": "El cliente envía el token recibido sin interpretarlo y obtiene la siguiente página.",
+          "explicacion": "El token es opaco para el cliente. El servidor valida tamaño, orden y contexto del cursor."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Token de continuación",
+          "enunciado": "¿Cómo se llama normalmente el valor opaco que permite solicitar la página siguiente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "page token",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar paginación por cursor",
+          "enunciado": "Define pageSize con máximo, nextPageToken y orden estable por createdAt/id. Explica cómo evita duplicados en cambios concurrentes.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "pageSize",
+                "pageToken",
+                "nextPageToken",
+                "createdAt",
+                "id",
+                "limit"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-158: Pagination",
+          "url": "https://google.aip.dev/158",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/158",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "Filtrado.",
+      "objetivos": "- Diseñar filtros mediante query parameters.\n- Validar campos, operadores y valores permitidos.\n- Combinar filtrado con paginación y ordenamiento.\n- Prevenir inyección y consultas costosas.",
+      "conocimientos_previos": "Conocer endpoints, query strings, recursos, paginación y validación.",
+      "introduccion": "Los consumidores necesitan consultar subconjuntos de una colección: cursos publicados, lecciones de cierto nivel o recursos actualizados desde una fecha. El filtrado permite expresar esos criterios sin descargar todos los datos. Un contrato claro evita consultas ambiguas o inseguras.",
+      "teoria_tecnica": "El filtrado restringe una colección según criterios expresados habitualmente mediante query parameters. Un diseño simple puede utilizar parámetros como `?estado=publicado&nivel=intermedio`; uno más avanzado puede soportar operadores y expresiones. Documenta campos, operadores, combinaciones, valores por defecto y comportamiento ante filtros inválidos.\n\nPermite únicamente campos y operadores definidos por el contrato. No conviertas nombres de columnas o fragmentos de SQL enviados por cliente en consultas directas. Utiliza ORM o consultas parametrizadas y valida tipos, rangos, longitud y cardinalidad. Un filtro no autorizado puede exponer datos de otros usuarios.\n\nCodifica correctamente query strings con URLSearchParams o librerías equivalentes. No concatenes valores sin encodeURIComponent. Para fechas, usa formatos inequívocos y zonas explícitas; para arrays, define si se repite el parámetro o se utiliza una lista separada.\n\nCombina filtrado con orden y paginación de forma determinista. Aplica filtros antes de paginar y usa el mismo conjunto de criterios al continuar cursor. Si los filtros cambian, el cursor anterior puede dejar de ser válido; documenta si debe reiniciarse.\n\nLos filtros pueden afectar rendimiento. Indexa campos frecuentes, limita combinaciones costosas, evita búsquedas arbitrarias sin límites y mide planes de consulta. Para texto libre, define estrategia de búsqueda, ranking y paginación apropiada.\n\nNo filtres datos sensibles solo en frontend. El backend debe aplicar permisos y alcance de usuario antes de devolver resultados. Los parámetros de filtro nunca deben permitir al cliente ampliar su autorización.",
+      "explicacion_sencilla": "Filtrar permite pedir solo los recursos que cumplen condiciones. Los filtros suelen viajar en query parameters, pero el servidor debe limitar campos y operadores permitidos y construir consultas seguras.",
+      "conceptos_fundamentales": "- **Filter parameter:** criterio de selección.\n- **Query string:** parámetros de URL.\n- **Allowlist:** lista explícita de campos/operadores válidos.\n- **Parameterized query:** consulta con parámetros seguros.\n- **URLSearchParams:** API para construir query strings.\n- **Index:** estructura que acelera consultas.\n- **Cursor context:** filtros asociados a continuación.",
+      "aplicaciones_practicas": "1. Diseña filtros estado/nivel.\n2. Construye URL con URLSearchParams.\n3. Valida allowlist de campos.\n4. Parametriza consultas.\n5. Combina filtro, orden y paginación.\n6. Reinicia cursor al cambiar filtros.\n7. Mide consultas e índices.",
+      "errores_frecuentes": "- Aceptar nombres de columnas arbitrarios.\n- Concatenar valores de query en SQL.\n- Filtrar solo en cliente.\n- No codificar caracteres especiales.\n- Cambiar filtros y reutilizar cursor anterior sin control.\n- Permitir búsquedas ilimitadas o costosas.",
+      "evaluacion_aprendizaje": "Entrega endpoint con filtros estado/nivel/fecha, allowlist de operadores, paginación y orden estable. Demuestra rechazo de campo no permitido y explica prevención de inyección.",
+      "ejemplos": [
+        {
+          "titulo": "Construir filtros seguros en URL",
+          "contexto": "El frontend filtra cursos por estado y nivel.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "const params = new URLSearchParams({\n  estado: 'publicado',\n  nivel: 'intermedio',\n  pageSize: '20'\n});\nconst url = `/api/cursos?${params.toString()}`;\nconst respuesta = await fetch(url);",
+          "salida_esperada": "URLSearchParams codifica valores y construye una query string consistente.",
+          "explicacion": "El servidor debe validar estado/nivel contra allowlist, aplicar autorización y parametrizar la consulta."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Lista permitida",
+          "enunciado": "¿Cómo se llama la estrategia que permite solo campos u operadores expresamente autorizados?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "allowlist",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar filtros seguros",
+          "enunciado": "Crea query string con URLSearchParams y define allowlist de estado/nivel. Explica parametrización SQL y reinicio de cursor al cambiar filtros.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "URLSearchParams",
+                "estado",
+                "nivel",
+                "allowlist",
+                "parameterized",
+                "pageToken"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-160: Filtering",
+          "url": "https://google.aip.dev/160",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/160",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta los estándares W3C para XML, OWASP para configuración segura de parsers y Google AIPs/Microsoft API Guidelines como referencias de diseño. Los contratos deben ser consistentes con la versión y las necesidades de los consumidores.",
+      "leccion": "Versionado.",
+      "objetivos": "- Explicar por qué y cuándo versionar una API.\n- Diferenciar cambios compatibles e incompatibles.\n- Comparar versionado por URI y por media type/header.\n- Diseñar deprecación, migración y compatibilidad de consumidores.",
+      "conocimientos_previos": "Conocer APIs, contratos, OpenAPI, endpoints y despliegue.",
+      "introduccion": "Una API evoluciona: aparecen campos, cambian reglas y se retiran operaciones. Si un cambio rompe clientes existentes, debe gestionarse de forma explícita. Versionar no consiste solo en añadir /v2; requiere política de compatibilidad, comunicación y migración.",
+      "teoria_tecnica": "El versionado identifica una evolución de contrato para que proveedores y consumidores puedan coordinar cambios. Puede expresarse en la URI (`/v1/cursos`), mediante media types/headers, query parameter u otra convención. El versionado por URI es visible y sencillo de enrutar; el versionado por media type permite seleccionar representación, pero añade complejidad. Elige una política coherente y documentada.\n\nLos cambios aditivos suelen ser compatibles si clientes ignoran campos desconocidos y el nuevo campo es opcional. Cambios potencialmente incompatibles incluyen eliminar/renombrar campos, cambiar tipo, alterar semántica, endurecer validación, modificar defaults, cambiar códigos/status o eliminar operaciones. Incluso añadir un campo requerido puede romper consumidores.\n\nSemVer de librerías no se traduce automáticamente a versiones HTTP. Una API debe definir qué considera breaking change, cuánto tiempo mantiene versiones y cómo comunica deprecación. Usa documentación, changelog, headers Deprecation/Sunset cuando aplique, avisos a consumidores y fechas de retiro.\n\nOpenAPI permite mantener especificaciones por versión y comparar cambios. Contract tests detectan incompatibilidades entre proveedor y consumidores. Mantén entornos de prueba y ejemplos de migración; mide tráfico por versión antes de retirar.\n\nNo mantengas versiones indefinidamente sin soporte ni cambies silenciosamente contrato. Establece política de seguridad: versiones antiguas pueden dejar de recibir parches. Define ventanas de soporte y proceso de emergencia para vulnerabilidades.\n\nLa compatibilidad también depende de comportamiento y datos, no solo de schema. Cambiar paginación, orden por defecto, límites o autorización puede romper clientes aunque JSON siga igual.",
+      "explicacion_sencilla": "Versionar permite evolucionar una API sin romper de forma inesperada a sus consumidores. Debes definir qué cambios son compatibles, cuánto tiempo mantienes versiones antiguas y cómo avisas de una retirada.",
+      "conceptos_fundamentales": "- **API version:** identificador de contrato.\n- **Breaking change:** cambio que rompe consumidores.\n- **Backward compatibility:** clientes anteriores siguen funcionando.\n- **URI versioning:** versión en path.\n- **Media type versioning:** versión en representación/header.\n- **Deprecation:** anuncio de retiro futuro.\n- **Sunset:** fecha/política de retirada.\n- **Contract test:** prueba de compatibilidad.",
+      "aplicaciones_practicas": "1. Diseña /v1 y /v2 de API.\n2. Clasifica cambios compatibles/incompatibles.\n3. Mantén OpenAPI por versión.\n4. Añade deprecation notice.\n5. Escribe guía de migración.\n6. Mide uso de versión antigua.\n7. Retira solo tras ventana anunciada y controlada.",
+      "errores_frecuentes": "- Versionar por cualquier cambio menor sin criterio.\n- Eliminar campos sin aviso.\n- Creer que añadir campo siempre es compatible.\n- Confundir SemVer de paquete con política HTTP.\n- No medir consumidores de versión antigua.\n- No comunicar fecha de retiro ni soporte de seguridad.",
+      "evaluacion_aprendizaje": "Entrega política de versionado para una API con ejemplos de cambios compatibles/incompatibles, esquema OpenAPI, deprecación y migración. Define ventana de soporte y criterios de retiro.",
+      "ejemplos": [
+        {
+          "titulo": "Evolucionar contrato de cursos",
+          "contexto": "La API v1 devuelve título y nivel; v2 necesita añadir un campo y cambiar una estructura incompatible.",
+          "lenguaje": "XML / JSON / HTTP / YAML",
+          "codigo": "/api/v1/cursos/42\n{\n  \"id\": \"42\",\n  \"titulo\": \"HTTP\",\n  \"nivel\": \"intermedio\"\n}\n\n/api/v2/cursos/42\n{\n  \"id\": \"42\",\n  \"contenido\": {\n    \"titulo\": \"HTTP\",\n    \"nivel\": \"intermedio\"\n  }\n}",
+          "salida_esperada": "La v2 cambia estructura de campos y puede romper clientes v1; ambas versiones deben coexistir durante la migración definida.",
+          "explicacion": "La ruta v2 hace explícito el contrato nuevo. El proveedor documenta diferencias, soporte y retirada de v1."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cambio incompatible",
+          "enunciado": "¿Cómo se denomina un cambio de contrato que puede romper clientes existentes?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "breaking change",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar migración de API",
+          "enunciado": "Define política /v1 y /v2, clasifica un cambio de campo, añade aviso de deprecación y guía de migración.",
+          "instrucciones": "Entrega contrato, esquema o diseño de API y explica compatibilidad, seguridad y comportamiento ante errores. La coincidencia de fragmentos no demuestra validación de esquema ni seguridad; prueba parser, paginación y filtros con entradas válidas e inválidas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "/v1/",
+                "/v2/",
+                "breaking change",
+                "Deprecation",
+                "Sunset",
+                "OpenAPI"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-158: Pagination",
+          "url": "https://google.aip.dev/158",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/158",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-160: Filtering",
+          "url": "https://google.aip.dev/160",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/160",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-185: API Versioning",
+          "url": "https://google.aip.dev/185",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/185",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Microsoft",
+          "titulo": "REST API Guidelines",
+          "url": "https://github.com/microsoft/api-guidelines/blob/vNext/Guidelines.md",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://github.com/microsoft/api-guidelines/blob/vNext/Guidelines.md",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "OpenAPI Initiative",
+          "titulo": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.openapis.org/oas/latest.html",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
