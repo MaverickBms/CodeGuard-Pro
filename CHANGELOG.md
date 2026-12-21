@@ -151,3 +151,10 @@
 - Expanded the Frontend academic coverage report from 46 to 60 authored lessons across all five stage 11 modules: HTML 21/21, Accessibility 8/8, CSS 17/17, Interface Design 8/8, and SEO 6/6.
 - Recorded 60 guided examples, 120 exercises, and 183 source-reference entries. All remain draft authoring in open pull requests; none is counted as imported, approved, or published student content.
 - Updated the remaining Frontend gaps to focus on JavaScript, TypeScript/React, APIs, testing, architecture, performance, deployment, and later roadmap dependencies.
+
+
+### Updated (Frontend JavaScript foundation, 2026-12-21)
+- Extended draft authoring to ASCENSO 3.1 stage 12 modules 12.1 JavaScript (19/19), 12.2 DOM (9/9), and 12.3 Asynchrony (10/10).
+- Combined stage 11 and stage 12.1–12.3 inventory: 98 authored lessons, 98 guided examples, 196 exercises, and 252 source-reference entries across 19 JSON authoring files.
+- Recorded CI status precisely: full CI passed on PRs #41, #42, #43, #44, #46, #48, #49, #51, and #52; PR #53 authoring validation passed while its full workflow was still running, and PR #54 validation was pending at the documented cut.
+- Remaining ASCENSO stage 12 modules are Web APIs, TypeScript, React, Next.js, and tools/workflow. All new lessons remain draft authoring, not imported, approved, or published student content.
