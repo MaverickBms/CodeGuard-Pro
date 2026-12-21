@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Mantén una única fuente de verdad para el contrato, normalmente OpenAPI versionado junto al código. Swagger UI y Postman Collections son artefactos de consumo y prueba; evita que diverjan. Define una política de versionado y retiro con comunicación y ventanas de soporte.",
+      "leccion": "OpenAPI.",
+      "objetivos": "- Explicar OpenAPI como especificación de contrato para APIs HTTP.\n- Describir paths, operations, parameters, requestBody, responses y schemas.\n- Modelar seguridad, ejemplos y componentes reutilizables.\n- Validar y versionar el contrato dentro de CI.",
+      "conocimientos_previos": "Conocer APIs HTTP, endpoints, JSON, schemas, autenticación y versionado.",
+      "introduccion": "OpenAPI permite describir una API HTTP mediante un documento estructurado en YAML o JSON. El contrato puede servir para generar documentación, mocks, clientes y pruebas. Cuando se mantiene junto al código, reduce ambigüedades entre quienes producen y consumen la API.",
+      "teoria_tecnica": "OpenAPI Specification (OAS) define una descripción independiente del lenguaje para APIs HTTP. El documento incluye openapi, info, servers, paths, operations, parameters, requestBody, responses, components y security. Puede escribirse en YAML o JSON y validarse con herramientas compatibles.\n\nCada operación se identifica por path y método. operationId ofrece un identificador único estable para herramientas; tags agrupan operaciones. Parameters describen path/query/header/cookie; requestBody define contenido y schema; responses enumeran status, headers y representación. Components permite reutilizar schemas, parameters, responses y securitySchemes.\n\nSchemas utilizan JSON Schema con diferencias según versión OpenAPI. OpenAPI 3.1 se alinea con JSON Schema 2020-12; 3.0 tiene un dialecto y reglas diferentes, por ejemplo en nullable. No copies sintaxis de una versión a otra sin validar. Define required, types, enums, formats, constraints y ejemplos con precisión.\n\nSecuritySchemes describe mecanismos como HTTP bearer, API key, OAuth2 y OpenID Connect. La definición documenta el mecanismo, pero no implementa autenticación ni autorización. El backend debe verificar credenciales y permisos en runtime.\n\nOpenAPI puede utilizarse contract-first, diseñando spec antes del código, o code-first, generando spec desde implementación. En ambos casos revisa que el contrato represente el comportamiento real. Una spec incompleta o generada sin revisión puede dar falsa confianza.\n\nIntegra lint/validation en CI, comparación de breaking changes, generación de documentación y pruebas contractuales. Versiona la especificación junto al código y revisa diffs como cualquier cambio de API. Mantén ejemplos sin secretos ni datos personales.\n\nNo dupliques manualmente contratos en varios archivos sin sincronización. Define fuente de verdad y automatiza artefactos derivados. Para APIs internas, limita publicación de endpoints sensibles y servidores privados.",
+      "explicacion_sencilla": "OpenAPI es un documento YAML o JSON que describe rutas, métodos, parámetros, cuerpos, respuestas y seguridad de una API HTTP. Las herramientas pueden utilizarlo para generar documentación, clientes y pruebas.",
+      "conceptos_fundamentales": "- **OAS:** OpenAPI Specification.\n- **paths/operations:** rutas y métodos.\n- **operationId:** identificador de operación.\n- **parameters:** path/query/header/cookie.\n- **requestBody/responses:** entrada y salidas.\n- **components:** definiciones reutilizables.\n- **schemas:** estructura de datos.\n- **securitySchemes:** mecanismos de autenticación documentados.\n- **Contract-first/code-first:** enfoques de diseño.",
+      "aplicaciones_practicas": "1. Crea spec OpenAPI 3.1.\n2. Documenta GET y POST.\n3. Define schema y ejemplos.\n4. Añade respuestas 400/401/404/429.\n5. Configura bearer security scheme.\n6. Valida documento con linter.\n7. Ejecuta diff de breaking changes en CI.",
+      "errores_frecuentes": "- Confundir OpenAPI con Swagger UI.\n- Mezclar sintaxis OAS 3.0 y 3.1.\n- Documentar seguridad sin implementarla.\n- Omitir errores y ejemplos.\n- Mantener spec desincronizada del código.\n- Publicar endpoints internos o secretos.",
+      "evaluacion_aprendizaje": "Entrega documento OpenAPI 3.1 para dos operaciones con schemas, parámetros, respuestas, seguridad y ejemplos. Valídalo en CI y demuestra detección de un cambio incompatible.",
+      "ejemplos": [
+        {
+          "titulo": "Describir endpoint con OpenAPI 3.1",
+          "contexto": "Una API documenta consulta y creación de cursos.",
+          "lenguaje": "YAML / OpenAPI / HTTP",
+          "codigo": "openapi: 3.1.0\ninfo:\n  title: Cursos API\n  version: 1.0.0\nservers:\n  - url: https://api.example.com\npaths:\n  /cursos:\n    get:\n      operationId: listarCursos\n      responses:\n        '200':\n          description: Cursos encontrados\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  $ref: '#/components/schemas/Curso'\ncomponents:\n  schemas:\n    Curso:\n      type: object\n      required: [id, titulo]\n      properties:\n        id: { type: string }\n        titulo: { type: string }",
+          "salida_esperada": "La spec describe un servidor, una operación GET y un schema reutilizable para la respuesta.",
+          "explicacion": "El ejemplo es parcial: una API real debe documentar seguridad, errores, paginación, parámetros y otras operaciones."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Especificación de contrato",
+          "enunciado": "¿Qué especificación describe formalmente APIs HTTP en YAML o JSON?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "OpenAPI",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear contrato OpenAPI",
+          "enunciado": "Define OAS 3.1 con GET /cursos, operationId, schema Curso, response 200 y security scheme Bearer. Añade validación CI.",
+          "instrucciones": "Entrega un contrato o flujo de documentación reproducible y explica cómo se mantiene sincronizado con la implementación. La coincidencia de fragmentos no demuestra que el documento sea válido ni que refleje la API real; valida con herramientas y pruebas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "openapi: 3.1.0",
+                "operationId:",
+                "components:",
+                "schemas:",
+                "securitySchemes:",
+                "Bearer"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OpenAPI Initiative",
+          "titulo": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.openapis.org/oas/latest.html",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Mantén una única fuente de verdad para el contrato, normalmente OpenAPI versionado junto al código. Swagger UI y Postman Collections son artefactos de consumo y prueba; evita que diverjan. Define una política de versionado y retiro con comunicación y ventanas de soporte.",
+      "leccion": "Swagger.",
+      "objetivos": "- Diferenciar OpenAPI de las herramientas del ecosistema Swagger.\n- Utilizar Swagger UI para explorar contratos.\n- Editar y validar documentos con Swagger Editor.\n- Configurar documentación interactiva sin exponer servicios internos o credenciales.",
+      "conocimientos_previos": "Conocer OpenAPI, YAML/JSON, endpoints y autenticación.",
+      "introduccion": "Swagger es un conjunto de herramientas alrededor de OpenAPI. Swagger UI presenta documentación interactiva; Swagger Editor facilita editar y validar especificaciones. No debes confundir el nombre de estas herramientas con el estándar OpenAPI que describe el contrato.",
+      "teoria_tecnica": "OpenAPI es la especificación; Swagger es un ecosistema de herramientas que puede trabajar con documentos OpenAPI. Swagger UI renderiza una descripción y permite explorar operaciones, parámetros, esquemas y respuestas. Swagger Editor permite crear y validar el documento con feedback visual.\n\nSwagger UI puede habilitar «Try it out» para ejecutar solicitudes desde el navegador. Esto requiere configurar servers, CORS, autenticación y entorno de destino. En producción, no expongas operaciones administrativas ni permitas que documentación pública ejecute requests destructivos contra sistemas reales sin controles.\n\nLa documentación interactiva puede utilizar OAuth2/OIDC para autenticación de prueba. Define scopes, redirect URLs y ambientes; no insertes client secrets ni tokens productivos en HTML o configuración pública. Si se utiliza API key pública, restrínge su alcance y cuota.\n\nSwagger UI muestra el contrato, no garantiza que el backend lo cumpla. Un endpoint puede estar desactualizado o responder distinto. Añade contract tests, validación de respuestas y CI para detectar drift. Mantén especificación versionada y genera UI desde el mismo artefacto.\n\nSwagger Editor facilita escribir spec, pero su validación sintáctica no sustituye lint semántico, revisión de seguridad ni pruebas. Revisa referencias externas, ejemplos, servers y exposición de datos.\n\nNo llames «Swagger» a la API en sí cuando te refieres al estándar: utiliza OpenAPI para el contrato y Swagger UI/Editor para las herramientas. La distinción evita confusión en equipos y documentación.",
+      "explicacion_sencilla": "OpenAPI es el formato del contrato. Swagger UI lo convierte en documentación interactiva y Swagger Editor ayuda a escribirlo. La interfaz no prueba que el backend cumpla el contrato.",
+      "conceptos_fundamentales": "- **OpenAPI:** especificación del contrato.\n- **Swagger UI:** interfaz interactiva de documentación.\n- **Swagger Editor:** editor/validador visual.\n- **Try it out:** ejecución de requests desde UI.\n- **Servers:** destinos declarados en spec.\n- **OAuth redirect:** configuración de flujo de prueba.\n- **Contract drift:** diferencia entre spec e implementación.",
+      "aplicaciones_practicas": "1. Abre spec en Swagger Editor.\n2. Corrige errores de estructura.\n3. Renderiza con Swagger UI.\n4. Configura server de staging.\n5. Prueba Try it out con cuenta de test.\n6. Restringe exposición de endpoints internos.\n7. Compara spec con respuestas reales.",
+      "errores_frecuentes": "- Confundir Swagger con OpenAPI.\n- Publicar servidores internos en UI pública.\n- Ejecutar Try it out contra producción sin protección.\n- Insertar client secret en configuración frontend.\n- Creer que UI valida implementación real.\n- No configurar CORS/redirects de prueba.",
+      "evaluacion_aprendizaje": "Entrega Swagger UI que renderice un contrato OpenAPI de staging. Configura Try it out con autenticación de prueba y explica qué controles impiden ejecutar operaciones sensibles o exponer secretos.",
+      "ejemplos": [
+        {
+          "titulo": "Explorar una API desde Swagger UI",
+          "contexto": "Un equipo quiere que desarrolladores prueben operaciones documentadas en staging.",
+          "lenguaje": "YAML / OpenAPI / HTTP",
+          "codigo": "OpenAPI spec versionada\n       |\n       v\nSwagger UI (staging)\n       |\n       +-- muestra paths/schemas\n       +-- Try it out -> API staging\n       +-- Authorization -> token de prueba",
+          "salida_esperada": "Los consumidores consultan el contrato y pueden ejecutar solicitudes contra el entorno de pruebas.",
+          "explicacion": "Swagger UI consume el documento OpenAPI; no genera ni garantiza la implementación. Protege la UI y usa credenciales de prueba."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Herramienta interactiva",
+          "enunciado": "¿Qué herramienta del ecosistema Swagger renderiza una especificación OpenAPI como documentación interactiva?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Swagger UI",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar Swagger UI",
+          "enunciado": "Describe cómo servir spec OpenAPI, apuntar a staging y habilitar Try it out con token de prueba. Explica por qué no publicar client secret.",
+          "instrucciones": "Entrega un contrato o flujo de documentación reproducible y explica cómo se mantiene sincronizado con la implementación. La coincidencia de fragmentos no demuestra que el documento sea válido ni que refleje la API real; valida con herramientas y pruebas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Swagger UI",
+                "OpenAPI",
+                "Try it out",
+                "staging",
+                "Authorization"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Swagger",
+          "titulo": "Swagger UI",
+          "url": "https://swagger.io/tools/swagger-ui/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://swagger.io/tools/swagger-ui/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        },
+        {
+          "publicador": "Swagger",
+          "titulo": "Swagger Editor",
+          "url": "https://swagger.io/tools/swagger-editor/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://swagger.io/tools/swagger-editor/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Mantén una única fuente de verdad para el contrato, normalmente OpenAPI versionado junto al código. Swagger UI y Postman Collections son artefactos de consumo y prueba; evita que diverjan. Define una política de versionado y retiro con comunicación y ventanas de soporte.",
+      "leccion": "Postman Collections.",
+      "objetivos": "- Estructurar colecciones Postman como artefactos de prueba.\n- Mantener variables, environments, scripts y ejemplos.\n- Ejecutar colecciones desde CLI/CI.\n- Evitar divergencia entre colección, OpenAPI y backend.",
+      "conocimientos_previos": "Conocer Postman, HTTP, OpenAPI, variables de entorno y pruebas API.",
+      "introduccion": "Una colección Postman reúne solicitudes, ejemplos y pruebas que permiten explorar o verificar una API. Puede compartirse entre equipo y ejecutarse de forma automatizada. Para que sea útil a largo plazo debe versionarse con cuidado y mantenerse alineada con el contrato oficial.",
+      "teoria_tecnica": "Una Postman Collection es una estructura que agrupa requests, carpetas, scripts, variables, autenticación y ejemplos. Puede utilizarse como guía de consumo, conjunto de pruebas manuales o artefacto automatizado. La colección debe tener nombres y descripciones que expliquen propósito, precondiciones y datos requeridos.\n\nVariables de colección y environments permiten reutilizar base URL, IDs de test y credenciales por entorno. Separa valores compartibles de secretos. No exportes tokens, cookies, datos personales o credenciales de producción. Utiliza variables secretas y controles de acceso disponibles.\n\nPre-request scripts preparan datos o autenticación; post-response scripts validan status, headers y body. Las pruebas deben ser deterministas, idempotentes cuando sea posible y utilizar fixtures. Limpia datos creados o utiliza recursos aislados por ejecución.\n\nPostman CLI y herramientas compatibles pueden ejecutar colecciones en CI. La pipeline debe inyectar secretos desde el gestor de CI, seleccionar environment correcto y publicar resultados sin exponer variables. Asegura que las pruebas no ejecuten operaciones destructivas en producción.\n\nUna colección no sustituye OpenAPI como contrato estructurado. Puede generarse/importarse desde spec, pero revisa que requests y ejemplos estén actualizados. Define cuál es la fuente de verdad y automatiza sincronización si mantienes ambos.\n\nUtiliza colecciones para smoke/integration tests de endpoints, pero combina con pruebas unitarias, contract testing y E2E. No dependas solo de pruebas manuales en Postman para validar una release.",
+      "explicacion_sencilla": "Una colección Postman agrupa requests y pruebas de una API. Puede ejecutarse manualmente o en CI. Debe usar environments y secretos separados y mantenerse alineada con OpenAPI.",
+      "conceptos_fundamentales": "- **Collection:** conjunto de requests.\n- **Folder:** agrupación de operaciones.\n- **Environment:** variables por entorno.\n- **Pre-request script:** preparación antes de request.\n- **Post-response test:** comprobación después de respuesta.\n- **Postman CLI:** ejecución automatizada.\n- **Fixture:** datos de prueba controlados.\n- **Collection drift:** diferencia frente al contrato real.",
+      "aplicaciones_practicas": "1. Crea colección por servicio.\n2. Agrupa endpoints por recurso.\n3. Define variables baseUrl.\n4. Añade tests de status/schema.\n5. Importa o compara con OpenAPI.\n6. Ejecuta colección desde CLI/CI.\n7. Inyecta secretos desde CI y limpia fixtures.",
+      "errores_frecuentes": "- Exportar colección con tokens reales.\n- Mantener colección desactualizada frente a OpenAPI.\n- Usar producción para pruebas destructivas.\n- Crear tests dependientes de datos externos inestables.\n- Ejecutar solo pruebas manuales antes de release.\n- Publicar resultados que contienen secretos.",
+      "evaluacion_aprendizaje": "Entrega colección versionada con GET/POST, environments, scripts de validación y datos de prueba. Ejecútala mediante CLI/CI y demuestra que secretos se inyectan fuera del archivo.",
+      "ejemplos": [
+        {
+          "titulo": "Ejecutar colección en CI",
+          "contexto": "El pipeline valida el catálogo en staging después de desplegar.",
+          "lenguaje": "YAML / OpenAPI / HTTP",
+          "codigo": "# Esquema de pipeline\npostman collection run ./collections/cursos.json \\\n  -e ./environments/staging.json\n\n# Variables secretas se inyectan desde CI,\n# no se guardan dentro del archivo versionado.",
+          "salida_esperada": "La pipeline ejecuta requests y tests contra staging con variables del entorno seguro.",
+          "explicacion": "La sintaxis exacta del CLI depende de versión. Asegura que los archivos exportados no contengan tokens y que los tests limpien datos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Agrupación de pruebas",
+          "enunciado": "¿Qué artefacto Postman agrupa requests, carpetas y scripts de una API?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "collection",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Preparar colección CI",
+          "enunciado": "Diseña colección con environment staging, tests de status/schema y ejecución CLI. Explica inyección de secretos y limpieza de datos.",
+          "instrucciones": "Entrega un contrato o flujo de documentación reproducible y explica cómo se mantiene sincronizado con la implementación. La coincidencia de fragmentos no demuestra que el documento sea válido ni que refleje la API real; valida con herramientas y pruebas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "collection",
+                "environment",
+                "postman",
+                "staging",
+                "pm.test",
+                "schema"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Postman",
+          "titulo": "Collections",
+          "url": "https://learning.postman.com/docs/collections/collections-overview/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://learning.postman.com/docs/collections/collections-overview/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        },
+        {
+          "publicador": "Postman",
+          "titulo": "Run collections with the Postman CLI",
+          "url": "https://learning.postman.com/docs/postman-cli/postman-cli-overview/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://learning.postman.com/docs/postman-cli/postman-cli-overview/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Mantén una única fuente de verdad para el contrato, normalmente OpenAPI versionado junto al código. Swagger UI y Postman Collections son artefactos de consumo y prueba; evita que diverjan. Define una política de versionado y retiro con comunicación y ventanas de soporte.",
+      "leccion": "API versioning.",
+      "objetivos": "- Definir política de versiones y ciclo de vida de una API.\n- Clasificar cambios compatibles e incompatibles.\n- Comunicar deprecación y fecha de retirada.\n- Mantener OpenAPI, colecciones y guías de migración por versión.",
+      "conocimientos_previos": "Conocer OpenAPI, contratos API, compatibilidad y despliegue.",
+      "introduccion": "Versionar una API no termina al crear una ruta /v2. Los consumidores necesitan saber qué cambia, cuándo dejará de funcionar una versión y cómo migrar. Una política clara evita interrupciones y permite evolucionar el producto con seguridad.",
+      "teoria_tecnica": "El versionado de API identifica un contrato y su periodo de soporte. Puede expresarse en path, media type, header u otra convención. Mantén una estrategia consistente y evita mezclar estilos sin una razón clara. Cada versión soportada debe tener contrato OpenAPI, ejemplos y política de mantenimiento.\n\nUn cambio compatible puede añadir un campo opcional o una operación nueva sin alterar consumidores existentes, siempre que clientes toleren campos desconocidos y comportamiento siga estable. Cambios incompatibles incluyen eliminar/renombrar campos, cambiar tipos, modificar semántica, endurecer validación, alterar orden/paginación, retirar métodos o cambiar permisos.\n\nDeprecation debe anunciarse con anticipación, alcance, alternativa y fecha de retiro. RFC 9745 define el campo Deprecation para comunicar estado deprecado; RFC 8594 define Sunset para indicar cuándo un recurso dejará de estar disponible. La política de proveedor debe explicar formato/fecha y no asumir que todos los clientes interpretan automáticamente esos headers.\n\nMantén changelog, guía de migración y especificación por versión. Contract tests pueden detectar breaking changes; herramientas diff comparan OpenAPI entre releases. Mide tráfico por versión y consumidores para decidir retiro. Ofrece entorno de pruebas y periodo de convivencia cuando sea posible.\n\nDefine ventanas de soporte y respuesta a vulnerabilidades. Una versión antigua puede quedar sin parches si se mantiene indefinidamente. El retiro debe incluir comunicación, monitoreo, fallback y soporte al consumidor.\n\nVersionado también incluye compatibilidad de datos y comportamiento, no solo schema. Cambiar valores por defecto, orden de resultados, límites o política de rate limit puede romper integraciones sin modificar estructura JSON.",
+      "explicacion_sencilla": "Versionar una API significa gestionar contratos a lo largo del tiempo. Debes avisar cambios incompatibles, ofrecer una ruta de migración y comunicar cuándo dejará de funcionar una versión antigua.",
+      "conceptos_fundamentales": "- **API lifecycle:** ciclo de vida de versión.\n- **Backward compatibility:** compatibilidad con clientes previos.\n- **Breaking change:** cambio que rompe consumidores.\n- **Deprecation header:** aviso de obsolescencia.\n- **Sunset header:** fecha de retirada.\n- **Changelog:** historial de cambios.\n- **Migration guide:** pasos para adoptar nueva versión.\n- **Contract diff:** comparación de especificaciones.",
+      "aplicaciones_practicas": "1. Define versión y política de soporte.\n2. Compara OpenAPI entre releases.\n3. Clasifica cambios.\n4. Añade Deprecation y Sunset cuando aplique.\n5. Escribe guía de migración.\n6. Mide uso de versión antigua.\n7. Planifica retiro con ventana y soporte.",
+      "errores_frecuentes": "- Crear /v2 sin explicar cambios.\n- Eliminar campos sin aviso.\n- Creer que todo campo nuevo es compatible.\n- No comunicar fecha de retirada.\n- Mantener versiones antiguas sin parches.\n- Ignorar cambios de comportamiento que rompen clientes.",
+      "evaluacion_aprendizaje": "Entrega política de versionado con OpenAPI por versión, changelog, análisis de breaking changes, Deprecation/Sunset y guía de migración. Define métricas y ventana de soporte.",
+      "ejemplos": [
+        {
+          "titulo": "Anunciar retirada de una versión",
+          "contexto": "El proveedor mantiene v1 durante una ventana de migración y publica v2.",
+          "lenguaje": "YAML / OpenAPI / HTTP",
+          "codigo": "HTTP/1.1 200 OK\nDeprecation: @1780000000\nSunset: Wed, 30 Jun 2027 23:59:59 GMT\nLink: <https://docs.example.com/migrate-v2>; rel=\"deprecation\"",
+          "salida_esperada": "El consumidor recibe indicación de que la versión está deprecada, fecha de retirada y enlace a guía.",
+          "explicacion": "Los valores de fecha son ilustrativos y deben seguir formatos RFC. Los headers informan; el proveedor también debe comunicar y monitorizar."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Fecha de retirada",
+          "enunciado": "¿Qué header HTTP estandarizado comunica la fecha en que un recurso dejará de estar disponible?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Sunset",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar ciclo de versión",
+          "enunciado": "Define política v1/v2, changelog, guía de migración, Deprecation y Sunset. Explica cómo detectar breaking changes con OpenAPI diff.",
+          "instrucciones": "Entrega un contrato o flujo de documentación reproducible y explica cómo se mantiene sincronizado con la implementación. La coincidencia de fragmentos no demuestra que el documento sea válido ni que refleje la API real; valida con herramientas y pruebas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Deprecation:",
+                "Sunset:",
+                "/v1/",
+                "/v2/",
+                "changelog",
+                "migration guide"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google API Improvement Proposals",
+          "titulo": "AIP-185: API Versioning",
+          "url": "https://google.aip.dev/185",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://google.aip.dev/185",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 8594 — The Sunset HTTP Header Field",
+          "url": "https://www.rfc-editor.org/rfc/rfc8594",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc8594",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9745 — The Deprecation HTTP Response Header Field",
+          "url": "https://www.rfc-editor.org/rfc/rfc9745",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9745",
+          "nota": "Especificación o documentación oficial para consulta y atribución; verifica la versión y funcionalidades disponibles."
+        }
+      ]
+    }
+  ]
+}
