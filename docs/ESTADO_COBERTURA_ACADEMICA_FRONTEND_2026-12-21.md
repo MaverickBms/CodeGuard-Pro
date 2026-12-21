@@ -61,36 +61,50 @@ Cobertura: jerarquía visual, espaciado, tipografía, layouts, componentes, Desi
 Cobertura: metadatos, títulos, descripciones, estructura semántica, rastreo/indexación y datos estructurados introductorios.
 
 
-## 2.1. Etapa 12 — JavaScript, DOM y asincronía
+## 2.1. Etapa 12 — JavaScript, DOM, asincronía y stack frontend
 
-Se completó el authoring de los tres primeros módulos de la etapa 12:
+Se completó el authoring de los ocho módulos de la etapa 12:
 
 | Módulo ASCENSO | Lecciones del manifiesto | Lecciones con authoring | Estado |
 |---|---:|---:|---|
 | 12.1 JavaScript | 19 | 19 | Completo |
 | 12.2 DOM | 9 | 9 | Completo |
 | 12.3 Asincronía | 10 | 10 | Completo |
-| **Subtotal etapa 12** | **38** | **38** | **Completo** |
+| 12.4 Web APIs | 7 | 7 | Completo |
+| 12.5 TypeScript | 11 | 11 | Completo |
+| 12.6 React | 16 | 16 | Completo |
+| 12.7 Next.js | 10 | 10 | Completo |
+| 12.8 Herramientas | 7 | 7 | Completo |
+| **Total etapa 12** | **89** | **89** | **Completo** |
 
 Archivos adicionales:
 
-- `contenido_academico_12_1_js_core.json`
-- `contenido_academico_12_1_js_data.json`
-- `contenido_academico_12_1_js_runtime_modules.json`
-- `contenido_academico_12_2_dom_foundations.json`
-- `contenido_academico_12_2_dom_forms.json`
-- `contenido_academico_12_3_async_basics.json`
-- `contenido_academico_12_3_async_runtime.json`
+- contenido_academico_12_1_js_core.json
+- contenido_academico_12_1_js_data.json
+- contenido_academico_12_1_js_runtime_modules.json
+- contenido_academico_12_2_dom_foundations.json
+- contenido_academico_12_2_dom_forms.json
+- contenido_academico_12_3_async_basics.json
+- contenido_academico_12_3_async_runtime.json
+- contenido_academico_12_4_web_apis.json
+- contenido_academico_12_5_typescript_core.json
+- contenido_academico_12_5_typescript_advanced.json
+- contenido_academico_12_6_react_core.json
+- contenido_academico_12_6_react_hooks_forms_routing.json
+- contenido_academico_12_6_react_architecture.json
+- contenido_academico_12_7_next_core.json
+- contenido_academico_12_7_next_rendering_deploy.json
+- contenido_academico_12_8_tooling.json
 
-Cobertura: variables, tipos, operadores, condicionales, bucles, funciones, objetos, arrays, strings, destructuring, spread/rest, scope, closures, hoisting, prototipos, this, ES6+, módulos ES, DOM, selección/manipulación, eventos, listeners, delegación, formularios, validación, callbacks, promesas, async/await, event loop, microtareas, tareas, manejo de errores y condiciones de carrera.
+Cobertura: JavaScript moderno, DOM, eventos, formularios, asincronía, APIs del navegador, almacenamiento y archivos, TypeScript, React, Hooks, routing, Next.js App Router, Server/Client Components, renderizado, autenticación, metadata, despliegue, npm/pnpm, Vite, ESLint, Prettier, Tailwind y React DevTools.
 
 ## 2.2. Inventario combinado de authoring
 
-En los 19 archivos de etapa 11 y módulos 12.1–12.3 hay **98 lecciones, 98 ejemplos guiados, 196 ejercicios y 252 entradas de fuentes**. Son entradas de referencia atribuidas, no 252 documentos únicos ni una revisión legal de licencias.
+En los 28 archivos de las etapas 11 y 12 hay **149 lecciones, 149 ejemplos guiados, 298 ejercicios y 332 entradas de fuentes**. Las 183 entradas de fuentes de la etapa 11 y las 149 de la etapa 12 son referencias atribuidas, no documentos únicos ni una revisión legal de licencias.
 
 ## 3. Calidad y límites de evaluación
 
-- Los títulos de las 98 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
+- Los títulos de las 149 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
 - Se verificaron los campos obligatorios y los mínimos de longitud académica definidos por el proyecto.
 - Cada lección contiene al menos una fuente HTTPS, un ejemplo guiado y dos ejercicios.
 - Las preguntas de respuesta exacta se reservan para conceptos cerrados.
@@ -108,25 +122,27 @@ El workflow `.github/workflows/ci.yml` ejecuta además:
 2. `python manage.py cargar_contenido_academico --ruta <archivo> --dry-run` para cada lote.
 3. La suite Django, las comprobaciones de migraciones, auditorías de dependencias, pruebas Electron y empaquetado Linux.
 
-Las ejecuciones completas de los PR #41, #42, #43, #44, #46, #48, #49, #51 y #52 finalizaron correctamente. El PR #53 seguía en ejecución en el último corte, aunque su paso de validación de authoring ya había pasado; el PR #54 también seguía en ejecución y su validación estaba pendiente. Cada nuevo lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente. Las ramas de trabajo no ejecutan el paquete Windows x64, reservado para la validación de integración/release.
+Las ejecuciones completas de los PR #41, #42, #43, #44, #46, #48, #49, #51, #52, #53, #54, #56, #57, #58, #59 y #60 finalizaron correctamente. El PR #55 es una actualización documental y no tiene una ejecución CI asociada. En los PR #56–#60 finalizaron correctamente los trabajos Django, Electron y PyInstaller/smoke; el paquete Windows x64 se omitió en ramas de trabajo y queda reservado para la validación de integración/release. Cada lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente.
 
 El modo `--dry-run` valida el contrato del importador sin escribir en la base de datos, crear versiones ni publicar contenido.
 
 ## 5. Estado de integración y publicación
 
-Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #54. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
+Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #60. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
 
-El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 98 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
+El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 149 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
 
 ## 6. Qué falta para una especialización Frontend profesional
 
-Completar los cinco módulos de la etapa 11 y los tres primeros de la etapa 12 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. Continúan pendientes, entre otros:
+Completar las etapas 11 y 12 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. El mapeo curricular inicial también contempla fundamentos (etapas 0, 2–5), HTTP/APIs (13), testing/calidad (17), arquitectura (18), operación y entrega (19) y proyecto profesional (32). Continúan pendientes, entre otros:
 
-- Módulos 12.4 (Web APIs), 12.5 (TypeScript), 12.6 (React), 12.7 (Next.js) y 12.8 (herramientas y flujo de trabajo).
-- TypeScript y React con secuencia pedagógica correcta.
-- HTTP, APIs, seguridad del lado cliente y estados de red.
-- Testing unitario, integración y E2E.
-- Arquitectura de frontend, rendimiento y observabilidad.
-- CI/CD, despliegue, documentación y proyecto final de portafolio.
+- Auditar y producir los pasos concretos de las etapas 0 y 2–5 que se incluyan en la ruta; la etapa 0 tiene authoring parcial, no una cobertura completa.
+- Desarrollar el subconjunto pertinente de HTTP, APIs, consumo, seguridad y documentación de la etapa 13.
+- Testing unitario, integración y E2E, pruebas reales de accesibilidad, compatibilidad entre navegadores y rendimiento web (etapa 17).
+- Arquitectura frontend, diseño de componentes a escala, requerimientos, diagramas y patrones pertinentes (etapa 18).
+- CI/CD, despliegue, hosting, observabilidad y operación (etapa 19).
+- Proyecto frontend publicado, documentado, probado y revisado dentro de la etapa 32.
+- Proyectos integradores, rúbricas prácticas y revisión humana de los 149 ejemplos/298 ejercicios; las coincidencias de fragmentos no certifican competencia.
+- Curación de videos por lección: idioma, vigencia, autoría y correspondencia exacta con el objetivo pedagógico.
 
 La ruta solo podrá publicarse cuando sus pasos obligatorios tengan contenido aprobado, evaluación válida, fuentes y licencias revisadas, dependencias coherentes y proyectos verificables. ASCENSO integral permanece intacto; las especializaciones deben reutilizar competencias compartidas sin fingir equivalencias entre tecnologías distintas.
