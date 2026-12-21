@@ -1,0 +1,750 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Load Testing.",
+      "objetivos": "- Explicar load testing como evaluación bajo carga esperada.\n- Definir usuarios virtuales, tasa de llegada, duración y perfil de uso.\n- Medir latencia percentil, throughput y errores.\n- Comparar resultados con objetivos de servicio y capacidad.",
+      "conocimientos_previos": "Conocer HTTP, APIs, rendimiento, métricas y herramientas de prueba.",
+      "introduccion": "Una aplicación puede funcionar con una persona y degradarse cuando muchas la utilizan al mismo tiempo. Load Testing simula una carga prevista para comprobar si el sistema cumple objetivos de rendimiento y disponibilidad en condiciones representativas.",
+      "teoria_tecnica": "Load testing evalúa comportamiento de un sistema bajo una carga esperada o acordada. El perfil debe representar usuarios, operaciones, concurrencia, tasa de llegada, distribución de datos y duración. No basta con ejecutar miles de requests idénticas si el uso real tiene sesiones, pausas y flujos distintos.\n\nDefine workload model: número de usuarios virtuales o tasa de llegada, ramp-up, duración, mezcla de endpoints, think time, tamaño de payload y datos. Aclara si se mide concurrencia, requests por segundo o transacciones por minuto; no son métricas intercambiables.\n\nMide throughput, response time percentiles (p50/p90/p95/p99), error rate, timeouts, saturación CPU/memoria, conexiones y recursos dependientes. El promedio puede ocultar colas y usuarios lentos; utiliza percentiles y distribuciones.\n\nPara frontend, separa pruebas de carga de API/servidor y rendimiento del navegador. Una prueba k6 puede generar tráfico HTTP, pero no mide renderizado, interacción ni Core Web Vitals de un navegador real. Usa DevTools/Lighthouse o herramientas RUM para medir experiencia de usuario.\n\nEjecuta en entorno controlado con configuración similar a producción, datos representativos y límites de seguridad. Asegura que generadores de carga no sean el cuello de botella. No bombardees servicios externos o producción sin autorización y plan.\n\nCompara resultados con SLO/SLA o presupuestos definidos antes de la prueba. Si no hay objetivo, los números no permiten decidir si el rendimiento es aceptable. Documenta build, infraestructura, región, red, dataset y herramienta.\n\nLoad testing no demuestra comportamiento ante carga extrema ni larga duración; para ello se usan stress, spike y endurance testing.",
+      "explicacion_sencilla": "Load Testing simula la carga que esperas recibir para comprobar si el sistema mantiene tiempos de respuesta y errores dentro de objetivos. La carga debe parecerse al uso real.",
+      "conceptos_fundamentales": "- **Workload model:** perfil de operaciones y usuarios.\n- **Virtual users:** usuarios simulados.\n- **Arrival rate:** ritmo de llegada de solicitudes.\n- **Ramp-up:** incremento gradual de carga.\n- **Throughput:** operaciones por unidad de tiempo.\n- **Percentiles:** distribución de tiempos.\n- **Error rate:** proporción de fallos.\n- **SLO:** objetivo de nivel de servicio.",
+      "aplicaciones_practicas": "1. Define flujo de catálogo e inscripción.\n2. Estima usuarios y tasa de llegada.\n3. Prepara datos y entorno staging.\n4. Ejecuta k6/JMeter.\n5. Mide p50/p95/p99 y errores.\n6. Observa CPU/memoria y dependencias.\n7. Compara contra SLO y documenta límites.",
+      "errores_frecuentes": "- Simular tráfico irreal de una sola ruta.\n- Reportar solo promedio.\n- Confundir usuarios virtuales con RPS.\n- Medir servidor y afirmar experiencia del navegador.\n- No verificar que generador soporte carga.\n- No definir objetivos antes de ejecutar.",
+      "evaluacion_aprendizaje": "Entrega plan de load test para catálogo e inscripción con workload, ramp-up, duración, datos, entorno, SLO y métricas percentil. Explica qué no mide una prueba HTTP sin navegador.",
+      "ejemplos": [
+        {
+          "titulo": "Carga esperada sobre API de catálogo",
+          "contexto": "Se espera un pico habitual de 300 usuarios concurrentes en horario de clase.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "import http from 'k6/http';\nimport { check } from 'k6';\n\nexport const options = {\n  stages: [\n    { duration: '2m', target: 100 },\n    { duration: '5m', target: 300 },\n    { duration: '2m', target: 0 }\n  ]\n};\n\nexport default function () {\n  const res = http.get('https://staging.example.com/api/cursos');\n  check(res, { 'status 200': r => r.status === 200 });\n}",
+          "salida_esperada": "La prueba incrementa gradualmente usuarios virtuales, mantiene carga y comprueba status.",
+          "explicacion": "Es un ejemplo mínimo: define thresholds, escenarios realistas, datos y autorización del entorno antes de usarlo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Carga prevista",
+          "enunciado": "¿Qué tipo de prueba evalúa el sistema bajo la carga esperada o acordada?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Load Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar load test",
+          "enunciado": "Crea escenario k6 con ramp-up, usuarios virtuales, duración y check HTTP. Añade p95, throughput y error rate como métricas a reportar.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "stages:",
+                "target: 300",
+                "http.get(",
+                "check(",
+                "p95",
+                "throughput",
+                "error rate"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Grafana k6",
+          "titulo": "Documentation",
+          "url": "https://grafana.com/docs/k6/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://grafana.com/docs/k6/latest/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Stress Testing.",
+      "objetivos": "- Explicar stress testing y su diferencia con load testing.\n- Identificar punto de saturación y modos de fallo.\n- Evaluar degradación, recuperación y protección de datos.\n- Ejecutar pruebas de estrés sin poner en riesgo sistemas productivos.",
+      "conocimientos_previos": "Conocer load testing, throughput, latencia, recursos y arquitectura.",
+      "introduccion": "Load testing comprueba carga esperada; stress testing lleva el sistema más allá de esa carga para conocer límites y comportamiento bajo presión. El objetivo no es solo medir cuándo se vuelve lento, sino comprobar si falla de forma controlada y puede recuperarse.",
+      "teoria_tecnica": "Stress testing somete un sistema a condiciones superiores a la carga prevista o a restricciones extremas para identificar límites, punto de saturación, modos de fallo y capacidad de recuperación. Puede aumentar usuarios, tasa de llegada, tamaño de datos, concurrencia o presión sobre una dependencia.\n\nDefine progresión de carga y condiciones de parada: errores críticos, latencia extrema, uso de recursos, degradación de dependencias o riesgo de corrupción. No ejecutes stress contra producción sin autorización, aislamiento, límites y plan de rollback.\n\nObserva throughput, percentiles, errores, colas, CPU, memoria, conexiones, saturación de base de datos y comportamiento de autoscaling. Un sistema puede aceptar más solicitudes mientras la latencia se dispara; throughput no equivale a calidad.\n\nEvalúa graceful degradation: respuestas controladas, rate limiting, colas, circuit breakers, backpressure y mensajes adecuados. Comprueba que el sistema no corrompe datos ni deja transacciones en estado inconsistente.\n\nTras reducir carga, mide recuperación: cuánto tarda en volver a niveles normales, si quedan colas acumuladas, memoria retenida o procesos bloqueados. El sistema puede continuar degradado después de que el pico termina.\n\nDocumenta punto de saturación y límites observados. No extrapoles directamente de un entorno de prueba a producción si infraestructura, caché, red o dependencias difieren.",
+      "explicacion_sencilla": "Stress Testing supera la carga esperada para descubrir el límite del sistema y observar cómo falla y se recupera. Debe ejecutarse en un entorno controlado con condiciones de parada.",
+      "conceptos_fundamentales": "- **Stress test:** carga superior a la prevista.\n- **Saturation point:** punto donde recurso/capacidad limita.\n- **Graceful degradation:** degradación controlada.\n- **Backpressure:** control de flujo.\n- **Circuit breaker:** aislamiento de dependencia fallida.\n- **Recovery time:** tiempo de recuperación.\n- **Failure mode:** forma en que el sistema falla.",
+      "aplicaciones_practicas": "1. Define carga base y escalones superiores.\n2. Establece límites de parada.\n3. Observa p95/p99 y errores.\n4. Identifica CPU/DB/cola saturada.\n5. Verifica respuestas 429/503 controladas.\n6. Reduce carga y mide recuperación.\n7. Documenta punto de saturación.",
+      "errores_frecuentes": "- Confundir stress con load testing.\n- Ejecutar carga extrema en producción sin autorización.\n- No definir condiciones de parada.\n- Medir solo cuándo deja de responder.\n- Ignorar corrupción de datos y consistencia.\n- No observar recuperación después del pico.",
+      "evaluacion_aprendizaje": "Entrega plan de stress test con progresión de carga, recursos observados, condiciones de parada, degradación esperada y recuperación. Explica cómo evitarías afectar usuarios reales.",
+      "ejemplos": [
+        {
+          "titulo": "Encontrar el límite de un servicio",
+          "contexto": "El equipo aumenta carga por encima del pico esperado para observar degradación.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "Escalones de prueba:\n- 300 usuarios: carga esperada\n- 450 usuarios: +50%\n- 600 usuarios: +100%\n- 900 usuarios: estrés\n\nDetener si:\n- error rate supera límite\n- p99 supera umbral crítico\n- DB entra en saturación peligrosa\n\nDespués: bajar carga y medir recuperación",
+          "salida_esperada": "La prueba identifica el punto de saturación y si el sistema degrada de forma controlada.",
+          "explicacion": "Los valores son ilustrativos. Define límites según capacidad, datos y autorización del entorno."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Carga extrema",
+          "enunciado": "¿Qué tipo de prueba busca identificar límites y modos de fallo superando la carga esperada?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Stress Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar stress test seguro",
+          "enunciado": "Define escalones sobre carga base, métricas p99/error/CPU, condiciones de parada y comprobación de recuperación.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "carga esperada",
+                "p99",
+                "error rate",
+                "condiciones de parada",
+                "saturación",
+                "recuperación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Grafana k6",
+          "titulo": "Documentation",
+          "url": "https://grafana.com/docs/k6/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://grafana.com/docs/k6/latest/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Apache JMeter",
+          "titulo": "User Manual",
+          "url": "https://jmeter.apache.org/usermanual/index.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jmeter.apache.org/usermanual/index.html",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Spike Testing.",
+      "objetivos": "- Explicar spike testing como carga que aumenta bruscamente.\n- Evaluar autoscaling, colas, límites y recuperación ante picos.\n- Diferenciar spike de stress y load testing.\n- Diseñar escenarios realistas de eventos súbitos.",
+      "conocimientos_previos": "Conocer load/stress testing, autoscaling, rate limiting y métricas.",
+      "introduccion": "Algunos sistemas reciben picos repentinos por anuncios, matrículas, notificaciones o eventos virales. Spike Testing reproduce incrementos bruscos para comprobar si la infraestructura absorbe el pico, degrada con seguridad y vuelve a la normalidad.",
+      "teoria_tecnica": "Spike testing evalúa el comportamiento ante cambios repentinos y pronunciados de carga. A diferencia de load testing, no mantiene una carga estable; a diferencia de stress testing general, el foco está en la velocidad del incremento y la recuperación posterior.\n\nUn escenario puede pasar de carga baja a un pico alto en segundos, mantenerlo brevemente y descender. Repite picos para observar si autoscaling, caches, pools de conexión, colas y límites reaccionan a tiempo.\n\nMide tiempo de escalado, latencia p95/p99, throughput, errores, throttling, cola pendiente y recuperación. Un autoscaler puede tardar más en crear instancias que el pico en llegar; se requieren capacidad base, colas o degradación controlada.\n\nComprueba dependencias: base de datos, proveedor de identidad, CDN, API externa, envío de correo y almacenamiento. El frontend puede seguir respondiendo mientras API crítica se satura; la experiencia debe mostrar estados adecuados y evitar reintentos agresivos.\n\nDiseña picos representativos: apertura de inscripciones, lanzamiento de curso, notificación masiva o actualización simultánea. No utilices valores arbitrarios sin justificar origen.\n\nDefine condiciones de parada y ejecuta en entorno controlado. Tras el pico, verifica que colas se drenan, recursos vuelven a niveles normales y no quedan duplicados o procesos huérfanos.",
+      "explicacion_sencilla": "Spike Testing simula un aumento repentino de tráfico para comprobar si el sistema puede reaccionar y recuperarse. Es útil para eventos donde muchas personas llegan casi al mismo tiempo.",
+      "conceptos_fundamentales": "- **Spike:** incremento brusco de carga.\n- **Autoscaling:** ajuste automático de capacidad.\n- **Queue backlog:** trabajo pendiente acumulado.\n- **Warm capacity:** capacidad preparada antes del pico.\n- **Throttling:** limitación de consumo.\n- **Recovery:** retorno a estado estable.\n- **Burst traffic:** tráfico concentrado.",
+      "aplicaciones_practicas": "1. Modela apertura de matrículas.\n2. Define carga normal y pico súbito.\n3. Mide tiempo de autoscaling.\n4. Observa colas y dependencias.\n5. Comprueba rate limiting y fallback.\n6. Mide recuperación tras pico.\n7. Revisa duplicados y estado de transacciones.",
+      "errores_frecuentes": "- Usar rampa gradual y llamarla spike.\n- Ignorar tiempo de autoscaling.\n- Medir solo pico y no recuperación.\n- No observar dependencias externas.\n- Reintentar requests en bucle desde frontend.\n- No preparar capacidad base o colas.",
+      "evaluacion_aprendizaje": "Entrega escenario spike para apertura de matrículas: carga normal, incremento brusco, duración, métricas, capacidad, condiciones de parada y recuperación. Explica el rol de autoscaling y colas.",
+      "ejemplos": [
+        {
+          "titulo": "Simular pico de matrículas",
+          "contexto": "Una campaña anuncia un curso y se espera un aumento de usuarios en pocos segundos.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "Escenario:\n- 20 RPS durante 3 min\n- salto a 500 RPS en 10 s\n- mantener 90 s\n- volver a 20 RPS\n\nObservar:\n- p95/p99\n- 429/5xx\n- tiempo de autoscaling\n- cola pendiente\n- recuperación",
+          "salida_esperada": "El salto abrupto comprueba reacción de infraestructura ante una llegada concentrada.",
+          "explicacion": "Las tasas deben derivarse de estimación de campaña y límites del entorno; no pruebes sistemas ajenos sin autorización."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Pico repentino",
+          "enunciado": "¿Qué tipo de prueba simula un incremento brusco de carga?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Spike Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar spike test",
+          "enunciado": "Define carga base, salto de RPS, tiempo de mantenimiento y retorno. Incluye autoscaling, cola, p99 y recuperación.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "RPS",
+                "salto",
+                "autoscaling",
+                "p99",
+                "cola",
+                "recuperación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Grafana k6",
+          "titulo": "Documentation",
+          "url": "https://grafana.com/docs/k6/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://grafana.com/docs/k6/latest/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Endurance Testing.",
+      "objetivos": "- Explicar endurance/soak testing y su duración prolongada.\n- Detectar degradación lenta, fugas y agotamiento de recursos.\n- Diseñar perfiles de carga sostenidos y monitoreo temporal.\n- Comparar comportamiento inicial y final de la prueba.",
+      "conocimientos_previos": "Conocer load testing, memoria, recursos, logs y métricas.",
+      "introduccion": "Un sistema puede funcionar durante unos minutos y degradarse después de horas o días. Endurance Testing mantiene una carga representativa durante un periodo prolongado para descubrir fugas de memoria, acumulación de conexiones, colas crecientes y degradación progresiva.",
+      "teoria_tecnica": "Endurance testing, también llamado soak testing, evalúa estabilidad bajo carga sostenida durante un periodo prolongado. Busca defectos que no aparecen en pruebas cortas: memory leaks, handles no liberados, conexiones acumuladas, crecimiento de caché, degradación de consultas, logs excesivos o colas que no se drenan.\n\nDefine perfil de carga estable o variable, duración, datos, ciclos de uso y métricas. La duración debe ser suficiente para que el defecto potencial aparezca; depende de aplicación y recursos. Una prueba de 15 minutos no demuestra estabilidad de un servicio que opera 24/7.\n\nObserva memoria heap/RSS, CPU, conexiones, file descriptors, tamaño de colas, GC, errores, percentiles de latencia y throughput. Registra series temporales y compara tendencia inicial, intermedia y final.\n\nEn frontend, pruebas de navegador prolongadas pueden descubrir listeners no liberados, timers, subscriptions, imágenes retenidas o crecimiento de memoria en navegación repetida. Usa Chrome DevTools Memory/Performance para tomar heap snapshots y comparar después de ciclos.\n\nAísla ambiente y datos. No permitas que la prueba llene almacenamiento o cree miles de registros sin limpieza. Define umbrales y plan de interrupción. Comprueba comportamiento tras reinicios y recuperación.\n\nEndurance no es prueba de estrés: no necesita superar capacidad; busca estabilidad durante tiempo. Puede combinarse con carga moderada y ciclos de actividad realistas.",
+      "explicacion_sencilla": "Endurance Testing mantiene carga durante mucho tiempo para descubrir problemas que aparecen lentamente, como fugas de memoria o conexiones que no se liberan.",
+      "conceptos_fundamentales": "- **Endurance/Soak test:** carga sostenida prolongada.\n- **Memory leak:** memoria que no se libera.\n- **Resource exhaustion:** agotamiento de recursos.\n- **Heap snapshot:** captura de memoria.\n- **Trend:** evolución de métrica en el tiempo.\n- **Connection leak:** conexión no liberada.\n- **Soak duration:** duración de prueba.",
+      "aplicaciones_practicas": "1. Mantén carga estable por horas en staging.\n2. Registra memoria y CPU.\n3. Mide conexiones y colas.\n4. Repite navegación frontend y toma heap snapshots.\n5. Compara inicio y final.\n6. Identifica crecimiento sostenido.\n7. Limpia datos y verifica recuperación.",
+      "errores_frecuentes": "- Confundir endurance con stress.\n- Ejecutar prueba demasiado corta.\n- Medir solo CPU promedio.\n- No tomar series temporales.\n- Ignorar crecimiento de memoria o conexiones.\n- Dejar datos de prueba acumulándose.",
+      "evaluacion_aprendizaje": "Entrega plan soak de duración justificada con carga, métricas, snapshots, umbrales y limpieza. Incluye caso de frontend con navegación repetida para buscar memory leaks.",
+      "ejemplos": [
+        {
+          "titulo": "Detectar crecimiento de memoria",
+          "contexto": "Una SPA se mantiene abierta durante sesiones largas y navega repetidamente.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "Ciclo de prueba:\n1. Abrir dashboard\n2. Navegar entre 10 rutas\n3. Abrir/cerrar modales\n4. Repetir 50 veces\n5. Tomar heap snapshot inicial/final\n\nComparar:\n- objetos retenidos\n- listeners\n- timers\n- memoria JS heap",
+          "salida_esperada": "La comparación permite detectar objetos/listeners que permanecen retenidos después de desmontar vistas.",
+          "explicacion": "Un heap mayor no prueba por sí solo una fuga: analiza objetos retenidos y repite mediciones tras GC cuando sea posible."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Carga sostenida",
+          "enunciado": "¿Qué tipo de prueba mantiene carga durante un periodo prolongado para detectar degradación lenta?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Endurance Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar soak test",
+          "enunciado": "Define duración, carga, memoria, conexiones, colas y snapshots inicial/final. Incluye navegación repetida para investigar fugas frontend.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "duración",
+                "carga sostenida",
+                "heap snapshot",
+                "memory leak",
+                "conexiones",
+                "colas"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Grafana k6",
+          "titulo": "Documentation",
+          "url": "https://grafana.com/docs/k6/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://grafana.com/docs/k6/latest/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Apache JMeter",
+          "titulo": "User Manual",
+          "url": "https://jmeter.apache.org/usermanual/index.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jmeter.apache.org/usermanual/index.html",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "web.dev",
+          "titulo": "Web Vitals",
+          "url": "https://web.dev/articles/vitals",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://web.dev/articles/vitals",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Chrome for Developers",
+          "titulo": "Analyze runtime performance",
+          "url": "https://developer.chrome.com/docs/devtools/performance",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.chrome.com/docs/devtools/performance",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Response Time.",
+      "objetivos": "- Definir tiempo de respuesta y sus componentes.\n- Interpretar percentiles y distribuciones.\n- Diferenciar tiempo de respuesta de latencia y throughput.\n- Medir operaciones desde perspectiva de servicio y usuario.",
+      "conocimientos_previos": "Conocer HTTP, rendimiento, Network Timing y métricas.",
+      "introduccion": "El tiempo de respuesta mide cuánto tarda una operación en devolver un resultado observable. Un promedio puede ocultar solicitudes muy lentas, por lo que los equipos deben revisar percentiles y definir objetivos desde la perspectiva del usuario.",
+      "teoria_tecnica": "Response time es el tiempo transcurrido entre el inicio de una solicitud/operación y la recepción de una respuesta o finalización definida por la medición. En web puede incluir DNS, conexión, TLS, espera del servidor, transferencia, parsing y procesamiento cliente, según el punto de medición.\n\nDefine claramente qué evento marca inicio y fin. TTFB mide tiempo hasta primer byte y no es igual al tiempo total de respuesta. Una operación que transmite un stream puede comenzar pronto y finalizar mucho después. Las métricas deben indicar si miden servidor, red o experiencia completa.\n\nReporta distribución y percentiles p50, p90, p95 y p99. p95 representa el valor por debajo del cual cae el 95% de observaciones; el 5% restante es más lento. El promedio puede verse bien aunque una minoría experimente demoras severas.\n\nEn frontend, mide navegación y acciones: LCP, INP y CLS son Core Web Vitals que describen aspectos de experiencia, no son sinónimos de response time HTTP. Navigation Timing/Resource Timing ayudan a descomponer tiempos de red y recursos.\n\nLos objetivos deben asociarse a operación y contexto. Un autocomplete, una búsqueda y una exportación pueden tener presupuestos distintos. Define SLO con percentil y ventana temporal, por ejemplo p95 menor a cierto umbral bajo carga definida.\n\nNo compares resultados de entornos distintos sin controlar región, red, caché, warm-up, hardware y datos. Documenta metodología y variabilidad.",
+      "explicacion_sencilla": "Response Time mide cuánto tarda una operación en responder. Conviene observar percentiles como p95 y p99, no solo el promedio, porque algunos usuarios pueden experimentar demoras mucho mayores.",
+      "conceptos_fundamentales": "- **Response time:** duración total definida de operación.\n- **TTFB:** tiempo hasta primer byte.\n- **p50/p95/p99:** percentiles de distribución.\n- **SLO:** objetivo de nivel de servicio.\n- **Navigation Timing:** métricas de navegación.\n- **Resource Timing:** métricas de recursos.\n- **Core Web Vitals:** métricas de experiencia web.",
+      "aplicaciones_practicas": "1. Mide request HTTP y tiempo total.\n2. Distingue TTFB y descarga.\n3. Calcula p50/p95/p99.\n4. Mide navegación con Performance API.\n5. Relaciona LCP/INP con experiencia.\n6. Define SLO por operación.\n7. Compara resultados con entorno documentado.",
+      "errores_frecuentes": "- Reportar solo promedio.\n- Confundir TTFB con carga completa.\n- Llamar response time a LCP o INP.\n- Comparar sin controlar caché/red/entorno.\n- No definir inicio y fin de medición.\n- Utilizar un umbral universal sin contexto.",
+      "evaluacion_aprendizaje": "Entrega análisis de tiempos de una API y una navegación frontend. Calcula percentiles, distingue TTFB/response time y Core Web Vitals, y propone SLO por operación.",
+      "ejemplos": [
+        {
+          "titulo": "Calcular percentiles de respuesta",
+          "contexto": "Se recopilan tiempos de 100 solicitudes de catálogo.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "const tiemposMs = [120, 135, 140, 155, 160, 180, 210, 260, 480, 900];\n\n// En una prueba real, calcula percentiles sobre toda la muestra\n// y reporta p50, p95, p99, errores y throughput.\nconsole.log({ minimo: Math.min(...tiemposMs), maximo: Math.max(...tiemposMs) });",
+          "salida_esperada": "La muestra muestra dispersión: algunos requests tardan mucho más que la mayoría.",
+          "explicacion": "El ejemplo ilustra variabilidad; para p95/p99 utiliza herramienta de carga y suficientes muestras, no una lista pequeña."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Percentil 95",
+          "enunciado": "¿Qué percentil representa el valor por debajo del cual se encuentra el 95% de observaciones?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "p95",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar response time",
+          "enunciado": "Registra tiempos de requests y navegación. Reporta p50/p95/p99, TTFB y una métrica Core Web Vitals; define SLO.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "p50",
+                "p95",
+                "p99",
+                "TTFB",
+                "LCP",
+                "INP",
+                "SLO"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "web.dev",
+          "titulo": "Web Vitals",
+          "url": "https://web.dev/articles/vitals",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://web.dev/articles/vitals",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Chrome for Developers",
+          "titulo": "Analyze runtime performance",
+          "url": "https://developer.chrome.com/docs/devtools/performance",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.chrome.com/docs/devtools/performance",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Navigation Timing Level 2",
+          "url": "https://www.w3.org/TR/navigation-timing-2/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/navigation-timing-2/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Resource Timing Level 2",
+          "url": "https://www.w3.org/TR/resource-timing-2/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/resource-timing-2/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Throughput.",
+      "objetivos": "- Definir throughput como cantidad de trabajo completado por unidad de tiempo.\n- Diferenciar throughput, concurrencia y response time.\n- Interpretar throughput bajo saturación y errores.\n- Medir transacciones útiles, no solo solicitudes generadas.",
+      "conocimientos_previos": "Conocer load testing, HTTP, concurrencia y métricas.",
+      "introduccion": "Throughput expresa cuánto trabajo completa un sistema en un periodo. Una API puede recibir muchas solicitudes, pero si devuelve errores o deja operaciones incompletas, el throughput útil puede ser bajo. La métrica debe representar trabajo completado correctamente.",
+      "teoria_tecnica": "Throughput mide la cantidad de operaciones, solicitudes o datos procesados por unidad de tiempo. Puede expresarse como requests per second (RPS), transactions per second (TPS), eventos/s o bytes/s. La unidad debe describir qué trabajo se cuenta y si incluye solo operaciones exitosas.\n\nThroughput no es concurrencia ni response time. Concurrencia indica cuántas operaciones están activas al mismo tiempo; response time indica cuánto tarda una operación; throughput indica cuántas se completan en un intervalo.\n\nAl aumentar carga, throughput puede crecer hasta alcanzar capacidad; después puede estabilizarse o caer mientras latencia y errores aumentan. Un sistema saturado puede mostrar alto RPS entrante pero bajo throughput exitoso si muchas requests fallan.\n\nUtiliza métricas de operaciones completadas y exitosas, además de errores, timeouts y colas. Define si cuenta request recibida, respuesta enviada, transacción confirmada o tarea completada. Para procesos asíncronos, mide finalización de trabajo y backlog.\n\nEn frontend, throughput del navegador no suele ser la métrica principal de experiencia individual. Para servicios API puede medir RPS; para procesamiento de eventos, mensajes completados/s. En aplicaciones, también importa cuántos usuarios completan tareas sin errores.\n\nCompara throughput bajo perfiles de carga distintos y recursos disponibles. No optimices RPS a costa de latencia inaceptable o errores; define objetivos combinados.",
+      "explicacion_sencilla": "Throughput indica cuántas operaciones completa el sistema por segundo o minuto. No es lo mismo que cuántas solicitudes llegan ni cuánto tarda cada una.",
+      "conceptos_fundamentales": "- **Throughput:** trabajo completado por unidad de tiempo.\n- **RPS:** requests por segundo.\n- **TPS:** transacciones por segundo.\n- **Concurrency:** operaciones simultáneas.\n- **Backlog:** trabajo pendiente.\n- **Successful throughput:** operaciones completadas correctamente.\n- **Saturation:** punto donde recursos limitan capacidad.",
+      "aplicaciones_practicas": "1. Mide RPS y TPS de API.\n2. Separa solicitudes recibidas y completadas.\n3. Registra errores y timeouts.\n4. Observa throughput al subir carga.\n5. Relaciona latencia y concurrencia.\n6. Mide backlog de colas.\n7. Define throughput útil por negocio.",
+      "errores_frecuentes": "- Confundir throughput y concurrencia.\n- Contar requests fallidas como trabajo útil.\n- Ignorar cola/backlog.\n- Optimizar RPS ignorando latencia.\n- Comparar cargas con distinta mezcla de operaciones.\n- No definir unidad de trabajo.",
+      "evaluacion_aprendizaje": "Entrega gráfica o tabla de throughput bajo varios niveles de carga. Separa RPS entrante, transacciones exitosas, errores, concurrencia y p95. Explica dónde aparece saturación.",
+      "ejemplos": [
+        {
+          "titulo": "Medir throughput de API",
+          "contexto": "Una prueba envía solicitudes de catálogo durante cinco minutos.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "Métricas por minuto:\n- requests recibidas\n- responses 2xx\n- responses 4xx/5xx\n- transacciones completadas\n- requests pendientes\n\nThroughput útil = transacciones completadas correctamente / segundo",
+          "salida_esperada": "La métrica cuenta trabajo finalizado con éxito, no solo tráfico recibido.",
+          "explicacion": "La definición debe corresponder a la operación. Para una API de lectura puede usarse RPS 2xx; para una compra, transacciones confirmadas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Trabajo por segundo",
+          "enunciado": "¿Cómo se llama la cantidad de operaciones completadas por unidad de tiempo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Throughput",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar throughput",
+          "enunciado": "Registra RPS, TPS exitosas, errores, concurrencia y backlog bajo carga creciente. Identifica saturación y explica tradeoffs con p95.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "RPS",
+                "TPS",
+                "2xx",
+                "5xx",
+                "concurrencia",
+                "backlog",
+                "p95"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Grafana k6",
+          "titulo": "Documentation",
+          "url": "https://grafana.com/docs/k6/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://grafana.com/docs/k6/latest/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Apache JMeter",
+          "titulo": "User Manual",
+          "url": "https://jmeter.apache.org/usermanual/index.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jmeter.apache.org/usermanual/index.html",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Latency.",
+      "objetivos": "- Explicar latencia como demora de comunicación/procesamiento.\n- Diferenciar latencia de red, servidor y respuesta completa.\n- Identificar fuentes de latencia en frontend.\n- Medir distribución y diagnosticar causas por segmento.",
+      "conocimientos_previos": "Conocer HTTP, DNS, TCP/TLS, response time y herramientas de rendimiento.",
+      "introduccion": "La latencia es el retraso entre una acción y la respuesta observable. En aplicaciones web puede originarse en red, DNS, conexión, servidor, colas, JavaScript o renderizado. Reducirla requiere identificar el segmento que aporta demora, no optimizar a ciegas.",
+      "teoria_tecnica": "Latency describe el retraso que experimenta una operación o señal entre dos puntos definidos. En red suele referirse al tiempo de tránsito/ida y vuelta; en aplicaciones se utiliza para describir demora de respuesta. Define siempre punto de inicio/fin y si mide one-way, round-trip o experiencia completa.\n\nLa latencia puede provenir de DNS, establecimiento TCP, TLS, distancia geográfica, congestión, proxy, cola, CPU servidor, base de datos, descarga, parsing y bloqueo del hilo principal. Un endpoint rápido en servidor puede sentirse lento si el frontend descarga bundles grandes o bloquea interacción.\n\nRTT (round-trip time) mide ida y vuelta entre puntos de red. TTFB mide tiempo hasta primer byte de respuesta. Response time puede incluir procesamiento y transferencia completa. No uses estos términos como sinónimos sin definir medición.\n\nEn frontend, Resource Timing y Navigation Timing ayudan a descomponer carga; Performance panel muestra scripting, rendering y layout; Web Vitals aportan métricas de experiencia. INP mide capacidad de respuesta a interacciones, LCP carga de contenido principal y CLS estabilidad visual.\n\nLa latencia suele tener distribución con colas largas; reporta p95/p99 y segmenta por región, dispositivo, red y tipo de operación. Una media global puede ocultar usuarios con conexiones lentas.\n\nOptimiza el cuello de botella identificado: CDN/caché para recursos, compresión, reducir JS, dividir bundles, optimizar imágenes, evitar waterfalls, mejorar queries o acercar servicio a usuarios. Cada optimización debe medirse antes/después.",
+      "explicacion_sencilla": "Latencia es el retraso que ocurre entre una acción y una respuesta. Puede venir de red, servidor o navegador. Debes medir cada parte para saber dónde optimizar.",
+      "conceptos_fundamentales": "- **Latency:** demora entre puntos definidos.\n- **RTT:** tiempo de ida y vuelta.\n- **TTFB:** tiempo hasta primer byte.\n- **Network latency:** retraso de red.\n- **Server processing:** tiempo de trabajo del servidor.\n- **Main-thread blocking:** bloqueo del hilo principal.\n- **INP/LCP/CLS:** métricas de experiencia web.\n- **Tail latency:** percentiles altos de demora.",
+      "aplicaciones_practicas": "1. Mide RTT y TTFB.\n2. Inspecciona waterfall Network.\n3. Revisa JS y main thread en Performance.\n4. Segmenta por dispositivo/región.\n5. Mide INP/LCP/CLS.\n6. Reduce bundle o recurso lento.\n7. Compara percentiles antes/después.",
+      "errores_frecuentes": "- Confundir RTT, TTFB y response time.\n- Optimizar sin identificar segmento lento.\n- Reportar solo promedio global.\n- Ignorar dispositivo/red del usuario.\n- Creer que servidor rápido implica UI rápida.\n- Cambiar varias cosas sin medir impacto.",
+      "evaluacion_aprendizaje": "Entrega diagnóstico de una navegación con métricas de red, servidor y navegador. Identifica fuente principal de latencia y justifica una optimización con medición antes/después.",
+      "ejemplos": [
+        {
+          "titulo": "Descomponer latencia de navegación",
+          "contexto": "Una página tarda en mostrar contenido aunque el servidor responde rápido.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "DevTools Network:\n- DNS lookup\n- Initial connection/TLS\n- Waiting (TTFB)\n- Content download\n\nPerformance:\n- scripting\n- style/layout\n- paint\n- long tasks\n\nWeb Vitals:\n- LCP\n- INP\n- CLS",
+          "salida_esperada": "La descomposición distingue retrasos de red, espera del servidor, descarga y procesamiento del navegador.",
+          "explicacion": "Los tiempos varían por cache, protocolo y entorno. Utiliza varias mediciones y segmenta por dispositivo/red."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Ida y vuelta",
+          "enunciado": "¿Qué métrica mide el tiempo de ida y vuelta entre dos puntos de red?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "RTT",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar latencia",
+          "enunciado": "Analiza waterfall y Performance. Identifica DNS/TLS/TTFB/download/main thread y relaciona con LCP/INP.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "DNS",
+                "TLS",
+                "TTFB",
+                "download",
+                "main thread",
+                "LCP",
+                "INP"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "web.dev",
+          "titulo": "Web Vitals",
+          "url": "https://web.dev/articles/vitals",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://web.dev/articles/vitals",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Chrome for Developers",
+          "titulo": "Analyze runtime performance",
+          "url": "https://developer.chrome.com/docs/devtools/performance",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.chrome.com/docs/devtools/performance",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Navigation Timing Level 2",
+          "url": "https://www.w3.org/TR/navigation-timing-2/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/navigation-timing-2/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Resource Timing Level 2",
+          "url": "https://www.w3.org/TR/resource-timing-2/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/resource-timing-2/",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas de rendimiento con un modelo de carga realista y objetivos medibles. Separa métricas de servidor, red y navegador. No extrapoles resultados de un entorno de laboratorio a producción sin documentar diferencias.",
+      "leccion": "Bottlenecks.",
+      "objetivos": "- Definir bottleneck como recurso que limita el rendimiento global.\n- Identificar cuellos de botella en red, CPU, memoria, base de datos y navegador.\n- Utilizar perfiles y métricas para localizar causa.\n- Priorizar optimizaciones según impacto medido.",
+      "conocimientos_previos": "Conocer performance testing, latency, throughput, profiling y arquitectura web.",
+      "introduccion": "Cuando una aplicación es lenta, el problema no siempre está en el componente más visible. Un cuello de botella es el recurso o etapa que limita el rendimiento global. Encontrarlo requiere medir y correlacionar métricas, no asumir que el problema es JavaScript o la base de datos.",
+      "teoria_tecnica": "Un bottleneck es un recurso, componente o etapa cuya capacidad limita el rendimiento del sistema. Puede ser CPU, memoria, disco, red, base de datos, pool de conexiones, cola, servicio externo, thread principal del navegador o pipeline de renderizado.\n\nLos cuellos de botella pueden desplazarse: al optimizar una consulta lenta, el límite puede pasar a la red o al frontend. Por eso mide de nuevo después de cada cambio y evita asumir que la primera causa explica todos los problemas.\n\nUtiliza perfiles de CPU, heap snapshots, traces, flame charts, Network waterfall, métricas de infraestructura y observabilidad de backend. Correlaciona p95/p99, throughput, error rate, CPU, memoria, I/O, locks, conexiones y colas.\n\nEn frontend, un bundle grande puede aumentar parse/compile/execute; una tarea larga bloquea input; imágenes sin optimizar saturan red; layout thrashing provoca recalculaciones; listas grandes causan render costoso. Performance panel ayuda a localizar trabajo en main thread y rendering.\n\nEn backend, consultas N+1, falta de índices, pool agotado, serialización pesada y llamadas secuenciales pueden limitar throughput. No optimices por intuición: reproduce carga, toma baseline, formula hipótesis, modifica una variable y mide.\n\nPrioriza por impacto al usuario, frecuencia, severidad y costo de cambio. Micro-optimizaciones sin evidencia pueden aumentar complejidad y no mejorar experiencia. Documenta baseline y resultados.\n\nUn bottleneck no siempre se resuelve aumentando recursos; puede requerir caching, batching, reducción de trabajo, concurrencia controlada o cambio arquitectónico. Escalar horizontalmente puede trasladar presión a dependencias compartidas.",
+      "explicacion_sencilla": "Un bottleneck es la parte que limita la velocidad del sistema. Puede ser CPU, red, base de datos o el hilo principal del navegador. Para encontrarlo, mide antes de optimizar.",
+      "conceptos_fundamentales": "- **Bottleneck:** limitación de capacidad.\n- **Profiling:** medición detallada de ejecución.\n- **Flame chart:** visualización de tiempo de funciones.\n- **Heap snapshot:** análisis de memoria.\n- **Long task:** tarea que bloquea el hilo principal.\n- **N+1 query:** consultas repetidas por relaciones.\n- **Baseline:** medición inicial.\n- **Optimization:** cambio validado con medición.",
+      "aplicaciones_practicas": "1. Captura Performance trace.\n2. Identifica long tasks.\n3. Analiza bundle y recursos.\n4. Mide consultas y pool backend.\n5. Formula hipótesis de cuello de botella.\n6. Cambia una variable y repite medición.\n7. Documenta impacto y tradeoffs.",
+      "errores_frecuentes": "- Optimizar por intuición sin perfil.\n- Culpar al frontend o backend sin evidencia.\n- Cambiar muchas variables a la vez.\n- Confundir correlación con causa.\n- Ignorar cuellos de botella desplazados.\n- Priorizar micro-optimizaciones sin impacto.",
+      "evaluacion_aprendizaje": "Entrega análisis de bottleneck de una página lenta con trace, waterfall y métricas. Formula hipótesis, demuestra causa, aplica optimización y compara baseline con resultado.",
+      "ejemplos": [
+        {
+          "titulo": "Encontrar bloqueo del hilo principal",
+          "contexto": "Una página tiene retraso al abrir un menú y renderizar lista extensa.",
+          "lenguaje": "k6 / JMeter / Browser Performance",
+          "codigo": "Diagnóstico:\n1. Grabar Performance trace\n2. Identificar long task\n3. Abrir flame chart\n4. Revisar función costosa\n5. Reducir trabajo o dividir tarea\n6. Medir INP y duración de tarea de nuevo",
+          "salida_esperada": "El perfil revela qué función ocupa el hilo principal y permite comprobar si la mejora reduce el retraso.",
+          "explicacion": "El ejemplo no presupone que virtualización o memoización sea la solución; la intervención depende de la causa medida."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Recurso limitante",
+          "enunciado": "¿Cómo se llama el componente o recurso que limita el rendimiento global?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Bottleneck",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar bottleneck",
+          "enunciado": "Entrega baseline, trace, hipótesis, cambio y medición posterior para un problema de UI lenta. Incluye métrica de navegador y una del backend.",
+          "instrucciones": "Entrega escenario, script o análisis de rendimiento con carga, duración, entorno y métricas. La coincidencia de fragmentos no demuestra rendimiento aceptable; ejecuta la prueba en entorno controlado y reporta percentiles, errores y recursos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Performance trace",
+                "long task",
+                "flame chart",
+                "baseline",
+                "INP",
+                "p95"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "web.dev",
+          "titulo": "Web Vitals",
+          "url": "https://web.dev/articles/vitals",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://web.dev/articles/vitals",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Chrome for Developers",
+          "titulo": "Analyze runtime performance",
+          "url": "https://developer.chrome.com/docs/devtools/performance",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.chrome.com/docs/devtools/performance",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        },
+        {
+          "publicador": "Chrome for Developers",
+          "titulo": "Lighthouse overview",
+          "url": "https://developer.chrome.com/docs/lighthouse/overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.chrome.com/docs/lighthouse/overview",
+          "nota": "Documentación técnica oficial para consulta y atribución; los resultados dependen de carga, entorno, red y metodología."
+        }
+      ]
+    }
+  ]
+}
