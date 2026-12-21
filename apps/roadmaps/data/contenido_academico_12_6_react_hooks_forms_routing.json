@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "React recomienda reservar Effects para sincronizar con sistemas externos; para estado derivado y lógica de eventos utiliza renderizado y handlers. Routing no forma parte del núcleo de React: esta lección utiliza React Router como biblioteca externa y debe fijarse su versión en el proyecto.",
+      "leccion": "useEffect.",
+      "objetivos": "- Explicar cuándo un componente necesita sincronizarse con un sistema externo.\n- Configurar dependencias y cleanup en useEffect.\n- Evitar Effects para datos derivados o eventos de usuario.\n- Comprender el ciclo setup/cleanup y el comportamiento de Strict Mode.",
+      "conocimientos_previos": "Conocer componentes, state, props, Hooks, Promises y APIs del navegador.",
+      "introduccion": "useEffect permite sincronizar un componente con sistemas externos como conexiones, temporizadores, suscripciones o APIs del navegador. No es una herramienta para ejecutar cualquier código después de renderizar. Usarlo solo cuando existe una sincronización externa reduce estados duplicados y errores de ciclo de vida.",
+      "teoria_tecnica": "useEffect(setup, dependencies) declara un Effect. React ejecuta setup después de confirmar el render en el DOM. La función setup puede devolver una función cleanup que React ejecuta antes de repetir el Effect con nuevas dependencias y cuando el componente se desmonta.\n\nEl array de dependencias debe incluir todos los valores reactivos usados por setup/cleanup que puedan cambiar entre renderizados. React compara dependencias con Object.is. Si no se proporciona array, el Effect se ejecuta después de cada commit; con [] se ejecuta al montar y cleanup al desmontar, aunque Strict Mode en desarrollo realiza un ciclo adicional setup/cleanup para detectar problemas.\n\nUn Effect debe reflejar un proceso de sincronización: conectar/desconectar, suscribir/desuscribir, iniciar/detener. La limpieza debe deshacer o detener lo que setup inició. Para fetch, puedes utilizar AbortController o una bandera de ignorar resultado para evitar aplicar respuesta obsoleta al desmontar o cambiar dependencias.\n\nNo utilices Effect para calcular un valor derivado de props/state; calcula durante render. No utilices Effect para responder a un clic que ya tiene event handler; ejecuta la acción desde el handler. Effects son una vía de escape para sistemas externos, no un sustituto de flujo de datos declarativo.\n\nLos objetos y funciones creados dentro del componente pueden cambiar identidad en cada render y provocar que el Effect se repita. Extrae lógica no reactiva, calcula dependencias necesarias y evita suprimir el linter sin entender. useEffect no garantiza que el navegador haya pintado antes de ejecutar; si necesitas medir layout antes de pintar, existe useLayoutEffect para casos específicos.",
+      "explicacion_sencilla": "useEffect conecta un componente con algo externo, como un temporizador o una suscripción. Si inicia algo, debe limpiarlo cuando cambien las dependencias o el componente desaparezca.",
+      "conceptos_fundamentales": "- **Effect:** sincronización con sistema externo.\n- **Setup:** función que inicia sincronización.\n- **Cleanup:** función que revierte o detiene setup.\n- **Dependencies:** valores reactivos que determinan cuándo repetir.\n- **Object.is:** comparación usada para dependencias.\n- **Strict Mode:** prueba adicional setup/cleanup en desarrollo.\n- **useLayoutEffect:** variante para medición antes de pintar.",
+      "aplicaciones_practicas": "1. Sincroniza título del documento con state.\n2. Crea y limpia timer.\n3. Suscríbete y desuscríbete de evento.\n4. Usa AbortController en fetch.\n5. Comprueba dependencias completas.\n6. Ejecuta en Strict Mode y verifica cleanup.\n7. Sustituye Effect innecesario por cálculo durante render.",
+      "errores_frecuentes": "- Usar Effect para calcular datos derivados.\n- Omitir dependencias reactivas.\n- No limpiar timers o listeners.\n- Suprimir linter de Hooks sin entender.\n- Confundir mount/update/unmount con un único Effect de ciclo de vida.\n- Tratar el doble setup de Strict Mode como bug de React.",
+      "evaluacion_aprendizaje": "Entrega componente que se suscriba a un evento externo y limpie el listener al cambiar dependencias o desmontar. Explica por qué un cálculo derivado no necesita Effect y demuestra setup/cleanup en Strict Mode.",
+      "ejemplos": [
+        {
+          "titulo": "Sincronizar título y limpiar suscripción",
+          "contexto": "Una pantalla actualiza document.title y escucha un evento externo.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useEffect } from 'react';\n\nfunction Panel({ titulo }) {\n  useEffect(() => {\n    document.title = titulo;\n    function manejarCambio() { console.log('Cambio externo'); }\n    window.addEventListener('panel-change', manejarCambio);\n    return () => window.removeEventListener('panel-change', manejarCambio);\n  }, [titulo]);\n  return <h1>{titulo}</h1>;\n}",
+          "salida_esperada": "Cuando titulo cambia, React limpia el listener anterior, actualiza el título y registra el listener para el nuevo ciclo.",
+          "explicacion": "El Effect sincroniza con document/window. La dependencia titulo y cleanup reflejan el ciclo de vida de la suscripción."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Limpieza de Effect",
+          "enunciado": "¿Cómo se llama la función que un Effect puede devolver para detener o revertir la sincronización?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "cleanup",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear Effect con cleanup",
+          "enunciado": "Crea useEffect que registre listener de window con una dependencia y devuelva removeEventListener. Explica qué ocurre al cambiar la dependencia y desmontar.",
+          "instrucciones": "Entrega componentes React y explica dependencias, ciclo de vida y accesibilidad. La coincidencia de fragmentos no demuestra que el proyecto compile ni que el comportamiento sea correcto; prueba navegación, formularios y limpieza en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "useEffect(",
+                "addEventListener",
+                "removeEventListener",
+                "return () =>",
+                "[titulo]"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "useEffect",
+          "url": "https://react.dev/reference/react/useEffect",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react/useEffect",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Synchronizing with Effects",
+          "url": "https://react.dev/learn/synchronizing-with-effects",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/synchronizing-with-effects",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "React recomienda reservar Effects para sincronizar con sistemas externos; para estado derivado y lógica de eventos utiliza renderizado y handlers. Routing no forma parte del núcleo de React: esta lección utiliza React Router como biblioteca externa y debe fijarse su versión en el proyecto.",
+      "leccion": "useContext.",
+      "objetivos": "- Consumir valores de Context con useContext.\n- Explicar cómo se resuelve el Provider más cercano.\n- Comprender re-renderizados cuando cambia el valor.\n- Evitar usar Context como solución universal para todo estado.",
+      "conocimientos_previos": "Conocer componentes, props, Hooks y composición.",
+      "introduccion": "Cuando muchos componentes necesitan el mismo dato, pasarlo manualmente por cada nivel puede producir prop drilling. Context permite compartir un valor a través del árbol y useContext permite leerlo desde componentes descendientes sin pasar props por todos los niveles.",
+      "teoria_tecnica": "createContext(defaultValue) crea un objeto Context. Un Provider colocado en un nivel del árbol suministra un value a sus descendientes; useContext(Context) lee el valor del Provider más cercano por encima del componente. Si no hay Provider, se utiliza el defaultValue pasado a createContext.\n\nCuando el value del Provider cambia según Object.is, los componentes que consumen ese contexto pueden volver a renderizarse. Memorizar objetos o funciones del value puede evitar cambios de identidad innecesarios, pero primero mide y diseña el contexto por responsabilidad. Separar contextos de estado y acciones puede reducir actualizaciones amplias.\n\nContext es útil para temas, idioma, usuario autenticado o configuración compartida en una parte del árbol. No es una base de datos global ni un sustituto automático de state management. El estado que solo necesita un componente debe permanecer local; si varios hermanos comparten datos, elevar estado al ancestro común puede ser más sencillo.\n\nEl defaultValue solo se utiliza cuando no hay Provider correspondiente. Si el Provider existe con value={undefined}, el consumidor recibe undefined y no el default. Puedes usar un valor sentinel o una función personalizada que lance un error cuando falte Provider, para detectar configuración incorrecta.\n\nNo crees Context para cada prop ni lo utilices para evitar diseñar composición. Un componente puede recibir children o render props; no todos los datos necesitan atravesar muchos niveles. Context reduce prop drilling, pero crea dependencia implícita que debe documentarse.",
+      "explicacion_sencilla": "Context permite compartir un dato con componentes descendientes sin pasar la misma prop por todos los niveles. useContext lee el valor del Provider más cercano.",
+      "conceptos_fundamentales": "- **createContext:** crea contexto.\n- **Provider:** suministra valor a descendientes.\n- **useContext:** consume valor del contexto.\n- **defaultValue:** valor cuando no hay Provider.\n- **Provider más cercano:** contexto que determina el valor leído.\n- **Prop drilling:** pasar props por niveles que no las usan.\n- **Context update:** cambio de value que puede re-renderizar consumidores.",
+      "aplicaciones_practicas": "1. Crea ThemeContext.\n2. Añade Provider en raíz de una sección.\n3. Consume con useContext desde descendiente.\n4. Cambia value y observa re-renderizado.\n5. Prueba consumidor sin Provider.\n6. Divide contextos si actualizan con frecuencias distintas.\n7. Decide qué datos deben seguir siendo props/local state.",
+      "errores_frecuentes": "- Usar Context para cualquier dato compartido.\n- Creer que defaultValue reemplaza value={undefined}.\n- Crear objeto nuevo de value en cada render sin analizar efecto.\n- Colocar Provider demasiado alto sin necesidad.\n- Olvidar que consumidor depende del Provider más cercano.\n- Confundir Context con almacenamiento persistente.",
+      "evaluacion_aprendizaje": "Entrega ThemeContext con Provider y consumidor que cambie la apariencia según tema. Demuestra el valor por defecto y explica cuándo usarías props o estado local en lugar de Context.",
+      "ejemplos": [
+        {
+          "titulo": "Compartir tema con descendientes",
+          "contexto": "Un panel y sus botones necesitan leer el tema activo.",
+          "lenguaje": "React JSX",
+          "codigo": "import { createContext, useContext } from 'react';\n\nconst ThemeContext = createContext('claro');\n\nfunction BotonTema() {\n  const tema = useContext(ThemeContext);\n  return <button className={`boton-${tema}`}>Continuar</button>;\n}\n\nfunction App() {\n  return <ThemeContext.Provider value=\"oscuro\"><BotonTema /></ThemeContext.Provider>;\n}",
+          "salida_esperada": "BotonTema lee oscuro porque está dentro del Provider que suministra ese valor.",
+          "explicacion": "useContext encuentra el Provider más cercano. El default claro solo se utiliza si no existe Provider encima."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Hook de contexto",
+          "enunciado": "¿Qué Hook permite leer el valor de un Context desde un componente funcional?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "useContext",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear tema compartido",
+          "enunciado": "Crea ThemeContext, Provider y componente BotonTema que use useContext. Demuestra valor por defecto y Provider más cercano.",
+          "instrucciones": "Entrega componentes React y explica dependencias, ciclo de vida y accesibilidad. La coincidencia de fragmentos no demuestra que el proyecto compile ni que el comportamiento sea correcto; prueba navegación, formularios y limpieza en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "createContext(",
+                "useContext(",
+                "ThemeContext.Provider",
+                "value=",
+                "function BotonTema"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "useContext",
+          "url": "https://react.dev/reference/react/useContext",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react/useContext",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Passing Data Deeply with Context",
+          "url": "https://react.dev/learn/passing-data-deeply-with-context",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/passing-data-deeply-with-context",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "React recomienda reservar Effects para sincronizar con sistemas externos; para estado derivado y lógica de eventos utiliza renderizado y handlers. Routing no forma parte del núcleo de React: esta lección utiliza React Router como biblioteca externa y debe fijarse su versión en el proyecto.",
+      "leccion": "useRef.",
+      "objetivos": "- Crear referencias persistentes con useRef.\n- Acceder a nodos DOM sin querySelector global.\n- Diferenciar ref de state y variables locales.\n- Gestionar referencias y recursos imperativos sin provocar renderizados.",
+      "conocimientos_previos": "Conocer componentes, Hooks, DOM, eventos y estado.",
+      "introduccion": "A veces un componente necesita recordar un valor que no debe provocar una actualización visual, como un identificador de timer, o acceder a un nodo DOM para enfocar un campo. useRef ofrece un objeto persistente con propiedad current que puede cambiar sin provocar un re-render.",
+      "teoria_tecnica": "useRef(initialValue) devuelve un objeto estable con propiedad current. React conserva el mismo objeto ref entre renderizados. Cambiar ref.current no provoca un nuevo render, por lo que es apropiado para valores que no determinan la UI, como identificadores de timers, instancias externas o nodos DOM.\n\nPara acceder a un elemento DOM, pasa la ref al atributo ref del elemento JSX. React asigna el nodo a current cuando está montado y lo limpia cuando se desmonta según el ciclo de referencia. Después puedes utilizar métodos del DOM como focus, scrollIntoView o mediciones cuando sea apropiado. No manipules arbitrariamente el DOM que React administra.\n\nState y ref tienen propósitos distintos. Si un valor debe mostrarse en pantalla y cambiar la UI, utiliza state. Si solo necesitas conservarlo entre renderizados sin volver a renderizar, utiliza ref. Una variable local se reinicia en cada render, mientras ref persiste.\n\nNo leas ni escribas ref.current durante el render para controlar la salida, salvo patrones muy específicos documentados; hacerlo rompe la pureza del componente. Accede a refs desde handlers o Effects. No uses ref como sustituto de estado visible, porque React no sabe que cambió.\n\nEn componentes que integran widgets imperativos, refs pueden guardar instancias y Effects pueden inicializar/destruir el widget. Asegura cleanup y evita mantener referencias a nodos desmontados.",
+      "explicacion_sencilla": "useRef guarda un valor entre renderizados sin provocar uno nuevo cuando cambia. También permite acceder a un elemento del DOM, por ejemplo para enfocar un input.",
+      "conceptos_fundamentales": "- **useRef:** Hook que devuelve objeto ref estable.\n- **current:** propiedad mutable de referencia.\n- **DOM ref:** referencia a nodo renderizado.\n- **Persistencia:** el objeto ref se conserva entre renders.\n- **No re-render:** cambiar current no actualiza UI.\n- **Imperative API:** métodos del DOM o widget externo.",
+      "aplicaciones_practicas": "1. Crea ref para input.\n2. Enfoca input desde botón.\n3. Guarda timer id en ref.\n4. Compara ref y state.\n5. Integra widget externo y destrúyelo en cleanup.\n6. Evita leer/escribir ref durante render.\n7. Comprueba que ref se limpia al desmontar.",
+      "errores_frecuentes": "- Utilizar ref para datos que deben mostrarse.\n- Esperar que cambiar current provoque render.\n- Usar document.querySelector para acceder a un elemento propio.\n- Manipular DOM de React fuera de un caso imperativo.\n- Leer/escribir ref durante render sin necesidad.\n- No limpiar recursos guardados en ref.",
+      "evaluacion_aprendizaje": "Entrega componente con input y botón que lo enfoca mediante useRef. Guarda un identificador en ref y explica por qué no debe utilizarse state para ese dato si no afecta a la UI.",
+      "ejemplos": [
+        {
+          "titulo": "Enfocar un campo de búsqueda",
+          "contexto": "Un botón permite llevar el foco al input de búsqueda.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useRef } from 'react';\n\nfunction Buscador() {\n  const inputRef = useRef(null);\n  return (\n    <>\n      <input ref={inputRef} aria-label=\"Buscar cursos\" />\n      <button onClick={() => inputRef.current?.focus()}>Enfocar búsqueda</button>\n    </>\n  );\n}",
+          "salida_esperada": "Al activar el botón, el input recibe foco mediante su referencia DOM.",
+          "explicacion": "La ref persiste y apunta al nodo cuando está montado. Cambiar current no provoca un re-render."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Valor de referencia",
+          "enunciado": "¿Qué propiedad de un objeto ref contiene el valor o nodo referenciado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "current",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Usar ref para enfocar",
+          "enunciado": "Crea input con ref y botón que invoque focus desde un handler. Explica por qué cambiar current no actualiza la UI.",
+          "instrucciones": "Entrega componentes React y explica dependencias, ciclo de vida y accesibilidad. La coincidencia de fragmentos no demuestra que el proyecto compile ni que el comportamiento sea correcto; prueba navegación, formularios y limpieza en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "useRef(",
+                "ref={inputRef}",
+                "current",
+                "focus()"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "useRef",
+          "url": "https://react.dev/reference/react/useRef",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react/useRef",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "React recomienda reservar Effects para sincronizar con sistemas externos; para estado derivado y lógica de eventos utiliza renderizado y handlers. Routing no forma parte del núcleo de React: esta lección utiliza React Router como biblioteca externa y debe fijarse su versión en el proyecto.",
+      "leccion": "Forms.",
+      "objetivos": "- Construir formularios controlados y no controlados en React.\n- Gestionar value/defaultValue y checked/defaultChecked.\n- Procesar submit sin recarga y validar datos.\n- Mantener labels, errores y estados accesibles.",
+      "conocimientos_previos": "Conocer componentes, props, useState, eventos DOM y formularios HTML.",
+      "introduccion": "Los formularios permiten que una persona envíe datos a una aplicación. React puede controlar el valor de cada campo mediante state o dejar que el DOM lo gestione y leerlo al enviar. La elección depende de si la interfaz necesita reaccionar a cada cambio o solo procesar los valores al final.",
+      "teoria_tecnica": "Un formulario controlado utiliza props value/checked conectadas a state y un handler onChange que actualiza ese estado. El valor mostrado siempre procede de React. Para inputs de texto, si value está definido, el handler debe actualizar state de forma síncrona; de lo contrario el campo parecerá bloqueado o revertirá el texto. Para checkbox/radio se utiliza checked y se lee event.target.checked.\n\nUn formulario no controlado utiliza defaultValue/defaultChecked y permite que el DOM mantenga el valor. Puede leerse al enviar mediante FormData o refs. No mezcles value con defaultValue en el mismo input ni cambies un control de no controlado a controlado durante su vida.\n\nEl evento onSubmit se registra en form y normalmente se llama preventDefault cuando la aplicación gestiona el envío con JavaScript. Valida datos y muestra errores asociados. En formularios grandes, FormData puede recoger controles con name. React 19 también ofrece patrones de form actions, pero la base de esta lección se centra en formularios HTML controlados/no controlados; consulta documentación de la versión del proyecto.\n\nLos campos deben tener label asociado, instrucciones y mensajes de error. No uses placeholder como sustituto de label. Utiliza required, type, minLength y otras restricciones nativas cuando corresponda; valida también en servidor. Los errores deben ser textuales y estar relacionados con el campo mediante aria-describedby/aria-invalid cuando sea necesario.\n\nEvita almacenar cada campo en state si no se necesita para render o validación en vivo. Para formularios simples puede bastar un uncontrolled form y FormData. Para campos dependientes, validación dinámica o vista previa en tiempo real, controlled state puede ser apropiado.",
+      "explicacion_sencilla": "Un formulario controlado obtiene el valor de cada campo desde state. Uno no controlado deja que el navegador lo mantenga y lee los datos al enviar. Ambos pueden ser válidos; elige según la interacción que necesitas.",
+      "conceptos_fundamentales": "- **Controlled input:** value/checked procede de state.\n- **Uncontrolled input:** DOM mantiene el valor.\n- **value/defaultValue:** valor controlado o inicial.\n- **checked/defaultChecked:** estado controlado o inicial de checkbox.\n- **onChange:** actualiza state.\n- **onSubmit:** procesa envío.\n- **FormData:** recoge controles con name.\n- **Label/error association:** relación accesible entre campo e instrucciones.",
+      "aplicaciones_practicas": "1. Crea input controlado con useState.\n2. Añade checkbox con checked.\n3. Crea formulario no controlado y lee FormData.\n4. Evita mezclar value y defaultValue.\n5. Valida email y campo requerido.\n6. Asocia error con aria-describedby.\n7. Revalida en servidor.",
+      "errores_frecuentes": "- Definir value sin actualizar state en onChange.\n- Cambiar input de uncontrolled a controlled.\n- Usar placeholder como label.\n- No usar name al leer FormData.\n- Confiar solo en validación cliente.\n- No asociar mensajes de error al control.",
+      "evaluacion_aprendizaje": "Entrega formulario con un campo controlado, checkbox, envío con onSubmit y mensajes accesibles. Añade una alternativa no controlada con FormData y explica cuándo usar cada patrón.",
+      "ejemplos": [
+        {
+          "titulo": "Formulario controlado de perfil",
+          "contexto": "Una persona edita su nombre y correo antes de guardar.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useState } from 'react';\n\nfunction PerfilForm() {\n  const [nombre, setNombre] = useState('');\n  const [correo, setCorreo] = useState('');\n  function enviar(event) {\n    event.preventDefault();\n    console.log({ nombre, correo });\n  }\n  return (\n    <form onSubmit={enviar}>\n      <label htmlFor=\"nombre\">Nombre</label>\n      <input id=\"nombre\" value={nombre} onChange={event => setNombre(event.target.value)} required />\n      <label htmlFor=\"correo\">Correo</label>\n      <input id=\"correo\" type=\"email\" value={correo} onChange={event => setCorreo(event.target.value)} required />\n      <button type=\"submit\">Guardar</button>\n    </form>\n  );\n}",
+          "salida_esperada": "Los valores se mantienen en state y cada cambio actualiza React. Al enviar se cancela la recarga y se procesan los datos.",
+          "explicacion": "Los inputs son controlados porque value procede de state y onChange actualiza ese estado. label y required conservan semántica y validación nativa."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Valor controlado",
+          "enunciado": "¿Qué prop de un input controlado determina el valor actual del campo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "value",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir formulario controlado",
+          "enunciado": "Crea formulario con nombre/correo, useState, value, onChange y onSubmit con preventDefault. Añade labels y required.",
+          "instrucciones": "Entrega componentes React y explica dependencias, ciclo de vida y accesibilidad. La coincidencia de fragmentos no demuestra que el proyecto compile ni que el comportamiento sea correcto; prueba navegación, formularios y limpieza en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "useState(",
+                "value={",
+                "onChange=",
+                "onSubmit=",
+                "preventDefault()",
+                "htmlFor="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "<input>",
+          "url": "https://react.dev/reference/react-dom/components/input",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react-dom/components/input",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "<select>",
+          "url": "https://react.dev/reference/react-dom/components/select",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react-dom/components/select",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "<form>",
+          "url": "https://react.dev/reference/react-dom/components/form",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react-dom/components/form",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "React recomienda reservar Effects para sincronizar con sistemas externos; para estado derivado y lógica de eventos utiliza renderizado y handlers. Routing no forma parte del núcleo de React: esta lección utiliza React Router como biblioteca externa y debe fijarse su versión en el proyecto.",
+      "leccion": "Routing.",
+      "objetivos": "- Explicar por qué una SPA necesita enrutamiento del lado cliente.\n- Configurar rutas, enlaces y parámetros con React Router.\n- Utilizar rutas anidadas y Outlet.\n- Diferenciar navegación declarativa de cambios de estado local.",
+      "conocimientos_previos": "Conocer React, componentes, props, módulos ES y HTTP básico.",
+      "introduccion": "Una aplicación con varias pantallas necesita relacionar URLs con componentes. React no incluye un router completo en su núcleo; bibliotecas como React Router ofrecen rutas, enlaces, parámetros y layouts anidados. Un sistema de routing bien configurado permite navegar sin recargar toda la aplicación y mantiene URLs compartibles.",
+      "teoria_tecnica": "El routing del lado cliente relaciona una URL con una vista o árbol de componentes. React Router es una biblioteca externa al núcleo de React. En una configuración declarativa de biblioteca, BrowserRouter proporciona contexto de navegación; Routes y Route describen coincidencias; Link y NavLink permiten navegar sin recarga completa; useParams lee parámetros dinámicos y useNavigate permite navegación programática.\n\nLas rutas pueden anidarse para compartir layouts. Un componente padre puede renderizar Outlet donde aparece la ruta hija. Los segmentos dinámicos como `/cursos/:cursoId` permiten obtener identificadores desde la URL. Las rutas index muestran contenido predeterminado dentro de un layout.\n\nLos enlaces deben seguir siendo semánticos. Utiliza Link para navegación interna y a para recursos externos. No uses botones para navegar si un enlace describe mejor la acción; no cambies history directamente salvo que exista una razón técnica. El router mantiene sincronizada URL e interfaz.\n\nEl servidor debe configurarse para entregar la aplicación SPA al solicitar rutas internas, según el hosting. Sin fallback apropiado, recargar `/cursos/12` puede devolver 404 aunque la navegación interna funcione. Los parámetros de URL son datos no confiables: valida formato, existencia y permisos antes de consultar recursos.\n\nLa API de React Router cambia entre versiones y modos de uso (declarative, data, framework). Fija la versión del proyecto y sigue su documentación. Esta lección introduce el patrón de rutas y componentes, no garantiza que todas las APIs sean idénticas en cada versión.",
+      "explicacion_sencilla": "Routing relaciona una URL con una pantalla. React Router permite definir rutas, navegar con Link y leer parámetros como el id de un curso. No forma parte del núcleo de React; es una biblioteca adicional.",
+      "conceptos_fundamentales": "- **SPA routing:** navegación de vistas sin recarga completa.\n- **BrowserRouter:** contexto de navegación basado en History API.\n- **Routes/Route:** definición de coincidencias.\n- **Link/NavLink:** navegación interna accesible.\n- **useParams:** lee parámetros de ruta.\n- **useNavigate:** navegación programática.\n- **Nested routes/Outlet:** layouts con contenido hijo.\n- **Server fallback:** configuración del servidor para rutas SPA.",
+      "aplicaciones_practicas": "1. Instala React Router en un proyecto de práctica.\n2. Define rutas Inicio y Cursos.\n3. Navega con Link.\n4. Lee cursoId con useParams.\n5. Crea layout anidado con Outlet.\n6. Configura fallback del servidor para recarga directa.\n7. Valida parámetros y permisos en servidor.",
+      "errores_frecuentes": "- Creer que React incluye router nativo.\n- Usar a para toda navegación interna sin considerar router.\n- Usar button para navegación sin razón.\n- No configurar fallback al recargar ruta SPA.\n- Confiar en parámetros de URL sin validarlos.\n- Mezclar APIs de versiones distintas de React Router.",
+      "evaluacion_aprendizaje": "Entrega SPA con rutas Inicio, Cursos y detalle dinámico. Usa Link, useParams y una ruta anidada con Outlet. Explica la configuración de servidor necesaria para recargar una URL interna.",
+      "ejemplos": [
+        {
+          "titulo": "Catálogo y detalle de curso",
+          "contexto": "Una aplicación navega desde catálogo hasta una página de detalle por id.",
+          "lenguaje": "React JSX",
+          "codigo": "import { BrowserRouter, Routes, Route, Link, useParams } from 'react-router';\n\nfunction DetalleCurso() {\n  const { cursoId } = useParams();\n  return <h1>Curso: {cursoId}</h1>;\n}\n\nfunction App() {\n  return (\n    <BrowserRouter>\n      <nav><Link to=\"/cursos\">Cursos</Link></nav>\n      <Routes>\n        <Route path=\"/cursos\" element={<h1>Catálogo</h1>} />\n        <Route path=\"/cursos/:cursoId\" element={<DetalleCurso />} />\n      </Routes>\n    </BrowserRouter>\n  );\n}",
+          "salida_esperada": "La ruta /cursos muestra catálogo y /cursos/12 muestra DetalleCurso con cursoId igual a 12.",
+          "explicacion": "React Router es dependencia externa y su punto de importación puede variar según versión/instalación; el proyecto debe seguir la documentación de la versión fijada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Leer parámetro de ruta",
+          "enunciado": "¿Qué Hook de React Router permite leer parámetros dinámicos de la URL?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "useParams",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar rutas dinámicas",
+          "enunciado": "Crea BrowserRouter con rutas catálogo y /cursos/:cursoId, usa Link y useParams. Explica fallback del servidor para recarga directa.",
+          "instrucciones": "Entrega componentes React y explica dependencias, ciclo de vida y accesibilidad. La coincidencia de fragmentos no demuestra que el proyecto compile ni que el comportamiento sea correcto; prueba navegación, formularios y limpieza en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "BrowserRouter",
+                "Routes",
+                "Route",
+                "Link",
+                "useParams",
+                "cursoId"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React Router",
+          "titulo": "Routing",
+          "url": "https://reactrouter.com/start/library/routing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://reactrouter.com/start/library/routing",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React Router",
+          "titulo": "Navigating",
+          "url": "https://reactrouter.com/start/library/navigating",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://reactrouter.com/start/library/navigating",
+          "nota": "Documentación oficial de React o React Router para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}

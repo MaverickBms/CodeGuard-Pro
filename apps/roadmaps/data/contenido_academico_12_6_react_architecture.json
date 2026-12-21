@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación actual de React recomienda componentes funcionales y Hooks para nuevo código. Error Boundaries siguen utilizando componentes de clase en la API integrada; las bibliotecas pueden ofrecer abstracciones adicionales. Valida las APIs según la versión de React del proyecto.",
+      "leccion": "Context API.",
+      "objetivos": "- Crear y configurar contextos con createContext y Provider.\n- Compartir datos en subárboles sin prop drilling.\n- Diseñar valores y límites de contexto.\n- Combinar Context con state/reducer sin convertirlo en almacén global indiscriminado.",
+      "conocimientos_previos": "Conocer componentes, props, useContext, state y composición.",
+      "introduccion": "Context API es el mecanismo de React para compartir valores con componentes descendientes sin pasar props por todos los niveles. Se utiliza para datos transversales como tema, idioma o sesión. Un contexto bien diseñado tiene un propósito claro y un proveedor ubicado cerca de los componentes que lo necesitan.",
+      "teoria_tecnica": "La Context API se compone de createContext y Providers. createContext(defaultValue) crea un objeto que representa el contexto. El Provider coloca un value en un subárbol; los consumidores pueden acceder al valor mediante useContext o Consumer en patrones más antiguos. React resuelve el Provider más cercano por encima del consumidor.\n\nEl defaultValue se utiliza solo cuando no hay Provider correspondiente. Si un Provider existe con value undefined, el consumidor recibe undefined. Para detectar uso fuera del Provider, algunos equipos utilizan un valor sentinel y un Hook de acceso que lanza un error claro.\n\nEl value del Provider se compara con Object.is. Cuando cambia, los consumidores pueden volver a renderizarse incluso si un componente intermedio utiliza memo. Si el value es un objeto literal creado en cada render, su identidad cambia y puede provocar actualizaciones. Puedes memorizar objetos/funciones cuando exista un problema medido, pero evita optimización prematura.\n\nDivide contextos por responsabilidades y frecuencia de actualización. Un ThemeContext que cambia poco no necesita compartir el mismo Provider con estado de formulario que cambia en cada tecla. Puedes combinar Context con useReducer para centralizar transiciones, y exponer estado/acciones por separado cuando mejore el diseño.\n\nContext no es un mecanismo de persistencia ni una base de datos. El estado sigue viviendo en un componente o reducer; Context distribuye su valor. Para estado local, props o elevación de estado pueden ser más simples. Para datos remotos con caché, sincronización y revalidación, puede ser necesaria una solución de server-state distinta.",
+      "explicacion_sencilla": "Context API permite compartir un valor con varios componentes descendientes. El Provider define el valor y useContext lo lee. No guarda datos por sí solo ni significa que todo el estado de la aplicación deba ser global.",
+      "conceptos_fundamentales": "- **createContext:** crea objeto Context.\n- **Provider:** suministra value al subárbol.\n- **defaultValue:** valor si no hay Provider.\n- **useContext:** Hook que consume el valor.\n- **Context boundary:** límite del subárbol que recibe un valor.\n- **Value identity:** comparación del value con Object.is.\n- **Context + reducer:** patrón para distribuir estado y acciones.",
+      "aplicaciones_practicas": "1. Crea ThemeContext.\n2. Implementa Provider con value.\n3. Crea Hook useTheme que valide Provider.\n4. Divide contexto de tema y contexto de formulario.\n5. Combina useReducer con Context.\n6. Observa re-render cuando cambia value.\n7. Decide cuándo props son más simples.",
+      "errores_frecuentes": "- Usar Context para todo el estado.\n- Creer que Context almacena datos sin Provider.\n- No detectar consumidores fuera del Provider.\n- Crear value objeto nuevo sin considerar identidad.\n- Mezclar estados con frecuencias de actualización muy distintas.\n- Confundir Context con caché de datos remotos.",
+      "evaluacion_aprendizaje": "Entrega ThemeContext y SessionContext con Providers y consumidores. Demuestra el Provider más cercano y explica cómo separarías contextos para evitar actualizaciones innecesarias.",
+      "ejemplos": [
+        {
+          "titulo": "Proveer tema y consumirlo",
+          "contexto": "Una sección completa debe utilizar el tema actual sin recibirlo por props en cada nivel.",
+          "lenguaje": "React JSX",
+          "codigo": "import { createContext, useContext, useState } from 'react';\n\nconst ThemeContext = createContext(null);\n\nfunction ThemeProvider({ children }) {\n  const [theme, setTheme] = useState('claro');\n  const value = { theme, setTheme };\n  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;\n}\n\nfunction useTheme() {\n  const context = useContext(ThemeContext);\n  if (context === null) throw new Error('useTheme requiere ThemeProvider');\n  return context;\n}",
+          "salida_esperada": "Los descendientes pueden leer y cambiar tema sin recibir props intermedias. El Hook detecta uso fuera del Provider.",
+          "explicacion": "Context distribuye un estado que sigue viviendo en ThemeProvider. En una aplicación real puede memorizarse value si los re-renderizados se convierten en un problema medido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Proveedor de contexto",
+          "enunciado": "¿Qué componente o elemento de Context API suministra el valor a un subárbol?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Provider",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear Context con reducer",
+          "enunciado": "Crea Context y Provider que exponga estado/acciones de un reducer. Implementa Hook de acceso que lance error si falta Provider.",
+          "instrucciones": "Entrega componentes React y explica arquitectura, flujo de datos y manejo de errores. La coincidencia de fragmentos no demuestra compilación ni experiencia completa; prueba los casos y documenta límites.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "createContext(",
+                "Context.Provider",
+                "useContext(",
+                "useReducer(",
+                "throw new Error"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Passing Data Deeply with Context",
+          "url": "https://react.dev/learn/passing-data-deeply-with-context",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/passing-data-deeply-with-context",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Sharing State Between Components",
+          "url": "https://react.dev/learn/sharing-state-between-components",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/sharing-state-between-components",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación actual de React recomienda componentes funcionales y Hooks para nuevo código. Error Boundaries siguen utilizando componentes de clase en la API integrada; las bibliotecas pueden ofrecer abstracciones adicionales. Valida las APIs según la versión de React del proyecto.",
+      "leccion": "Component lifecycle.",
+      "objetivos": "- Explicar render, commit, efectos y desmontaje.\n- Relacionar montaje, actualización y desmontaje con el modelo moderno.\n- Reconocer métodos de ciclo de vida de clases y su estatus.\n- Diseñar limpieza de recursos sin depender de equivalencias simplistas entre Hooks y lifecycle.",
+      "conocimientos_previos": "Conocer componentes, state, props, useEffect y renderizado React.",
+      "introduccion": "Los componentes aparecen, se actualizan y desaparecen del árbol de interfaz. Comprender ese ciclo permite gestionar conexiones, timers y recursos externos. React moderno utiliza componentes funcionales y Effects, pero no conviene tratar useEffect como una traducción exacta de cada método de ciclo de vida de clases.",
+      "teoria_tecnica": "Un componente puede montarse cuando aparece en el árbol, volver a renderizarse cuando cambian props/state/context y desmontarse cuando deja de formar parte del árbol. React separa render y commit: durante render calcula la descripción de UI; durante commit aplica cambios al DOM. Los Effects se ejecutan después del commit según su tipo y dependencias.\n\nEn componentes funcionales, useEffect sincroniza con sistemas externos. Su setup puede devolver cleanup que se ejecuta antes de repetir la sincronización con nuevas dependencias y al desmontar. No es una función `componentDidMount` universal: React puede ejecutar ciclos adicionales en desarrollo Strict Mode para verificar que cleanup refleja setup. Effects deben describir un proceso independiente de sincronización.\n\nLos componentes de clase tienen métodos como constructor, render, componentDidMount, componentDidUpdate, componentWillUnmount, getDerivedStateFromError y componentDidCatch. React todavía los soporta, pero recomienda componentes funcionales para nuevo código. Algunos métodos antiguos como componentWillMount y componentWillReceiveProps están obsoletos o inseguros en renderizado moderno.\n\nNo ejecutes efectos secundarios durante render. React puede renderizar componentes más de una vez, descartar renderizados o volver a intentar trabajo. Mantén render puro y coloca interacción en event handlers, sincronización externa en Effects y lógica derivada en cálculos puros.\n\nEl desmontaje debe limpiar listeners, timers, observadores, conexiones y solicitudes cuando corresponda. Un recurso no limpiado puede seguir actualizando estado, retener memoria o afectar componentes nuevos. Diseña setup y cleanup como pares simétricos.",
+      "explicacion_sencilla": "Un componente entra al árbol, puede volver a renderizarse y finalmente puede salir. React calcula la UI y después aplica cambios. Si conectas un recurso externo, debes desconectarlo cuando cambie la sincronización o el componente se desmonte.",
+      "conceptos_fundamentales": "- **Mount:** componente entra al árbol.\n- **Update:** nuevo render por cambios reactivos.\n- **Unmount:** componente sale del árbol.\n- **Render phase:** cálculo de la UI.\n- **Commit phase:** aplicación de cambios al DOM.\n- **Effect setup/cleanup:** sincronización y liberación.\n- **Lifecycle methods:** métodos de clases para etapas del ciclo.",
+      "aplicaciones_practicas": "1. Registra logs de render y Effect.\n2. Crea timer y límpialo.\n3. Suscríbete a evento y retíralo.\n4. Cambia dependencia y observa cleanup/setup.\n5. Ejecuta Strict Mode en desarrollo.\n6. Identifica métodos de clase legacy.\n7. Mantén render puro y efectos fuera del cuerpo de render.",
+      "errores_frecuentes": "- Creer que useEffect equivale exactamente a componentDidMount.\n- Ejecutar efectos secundarios durante render.\n- No limpiar timers/listeners.\n- Desactivar Strict Mode por doble setup.\n- Utilizar métodos de ciclo de vida obsoletos en código nuevo.\n- Confundir render y commit.",
+      "evaluacion_aprendizaje": "Entrega componente que registre una suscripción en Effect y la limpie al cambiar dependencia/desmontar. Explica render, commit y por qué Strict Mode ejecuta una prueba adicional en desarrollo.",
+      "ejemplos": [
+        {
+          "titulo": "Suscripción con ciclo completo",
+          "contexto": "Un componente escucha un evento global mientras está visible.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useEffect } from 'react';\n\nfunction VisorEventos({ canal }) {\n  useEffect(() => {\n    function recibir(evento) { console.log(canal, evento.detail); }\n    window.addEventListener('app-message', recibir);\n    return () => window.removeEventListener('app-message', recibir);\n  }, [canal]);\n  return <p>Escuchando: {canal}</p>;\n}",
+          "salida_esperada": "Al cambiar canal, React limpia la suscripción anterior y crea una nueva. Al desmontar, elimina el listener.",
+          "explicacion": "El Effect representa una sincronización dependiente de canal, no una rutina de montaje aislada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Fase de aplicación",
+          "enunciado": "¿Cómo se llama la fase en que React aplica los cambios calculados al DOM?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "commit",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Gestionar ciclo de vida moderno",
+          "enunciado": "Crea componente que registre timer o listener con useEffect y devuelva cleanup. Explica qué ocurre en cambio de dependencia y desmontaje.",
+          "instrucciones": "Entrega componentes React y explica arquitectura, flujo de datos y manejo de errores. La coincidencia de fragmentos no demuestra compilación ni experiencia completa; prueba los casos y documenta límites.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "useEffect(",
+                "addEventListener",
+                "removeEventListener",
+                "return () =>",
+                "[canal]"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Component",
+          "url": "https://react.dev/reference/react/Component",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react/Component",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Rules of React",
+          "url": "https://react.dev/reference/rules",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/rules",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación actual de React recomienda componentes funcionales y Hooks para nuevo código. Error Boundaries siguen utilizando componentes de clase en la API integrada; las bibliotecas pueden ofrecer abstracciones adicionales. Valida las APIs según la versión de React del proyecto.",
+      "leccion": "State management.",
+      "objetivos": "- Elegir ubicación del estado según quién lo necesita.\n- Aplicar lifting state up, useReducer y Context con criterio.\n- Diferenciar estado local, compartido y remoto.\n- Evitar duplicación, mutación y globalización innecesaria.",
+      "conocimientos_previos": "Conocer state, props, Context, useState, useReducer y componentes.",
+      "introduccion": "A medida que una aplicación crece, varios componentes pueden necesitar el mismo dato. La gestión de estado consiste en decidir dónde vive, quién puede actualizarlo y cómo se mantiene coherente. No existe una única herramienta para todo: la solución depende de alcance, frecuencia y origen del dato.",
+      "teoria_tecnica": "El estado local pertenece al componente que lo necesita. Si varios componentes hermanos comparten información, puede elevarse al ancestro común más cercano y distribuirse mediante props. Este patrón mantiene una fuente de verdad y facilita predecir cambios.\n\nuseReducer resulta útil cuando las transiciones de estado son numerosas o dependen de acciones con significado. El reducer recibe estado actual y acción y devuelve nuevo estado de forma pura. Puede combinarse con Context para compartir estado y dispatch en un subárbol. No conviertas todos los componentes en reducers: useState es suficiente para estado simple.\n\nContext distribuye valores a través del árbol, pero no proporciona por sí solo caché, sincronización remota, persistencia ni control de concurrencia. Estado remoto (server state) incluye datos obtenidos de APIs y puede requerir caché, revalidación, deduplicación, invalidación y manejo de carga/error. Bibliotecas especializadas pueden resolver esas necesidades.\n\nMantén estado mínimo y normalizado cuando sea útil. Evita almacenar copias redundantes del mismo dato en varios componentes; calcula valores derivados durante render. Para colecciones, usa identificadores estables y actualizaciones inmutables. Define transiciones explícitas y valida operaciones en el servidor.\n\nUna biblioteca global externa puede ser útil cuando el estado es compartido ampliamente, necesita depuración temporal, persistencia o integración con herramientas. Evalúa costo, complejidad y mantenimiento antes de adoptarla. La decisión debe responder a necesidades reales, no a popularidad.",
+      "explicacion_sencilla": "Gestionar estado es decidir dónde guardar cada dato y quién puede cambiarlo. Empieza local; comparte con props o Context cuando sea necesario; usa reducer para transiciones complejas y una solución de datos remotos cuando necesites caché y sincronización con servidor.",
+      "conceptos_fundamentales": "- **Local state:** estado de un componente.\n- **Lifting state up:** mover estado al ancestro común.\n- **useReducer:** estado con transiciones definidas por acciones.\n- **Context:** distribución de valor a subárbol.\n- **Server state:** datos remotos sincronizados con backend.\n- **Derived state:** valor calculado a partir de otros datos.\n- **Single source of truth:** una fuente principal de cada dato.",
+      "aplicaciones_practicas": "1. Identifica quién necesita un dato.\n2. Mantén estado local cuando solo un componente lo usa.\n3. Eleva estado a padre para hermanos.\n4. Usa reducer para un flujo de varias acciones.\n5. Distribuye reducer mediante Context.\n6. Separa estado de interfaz y datos remotos.\n7. Evalúa biblioteca externa solo si existe necesidad.",
+      "errores_frecuentes": "- Crear estado global para cualquier dato.\n- Duplicar el mismo valor en varios componentes.\n- Usar Context como caché de servidor sin estrategia.\n- Mutar estado dentro de reducer.\n- Introducir biblioteca de estado sin necesidad.\n- Guardar datos derivados como estado duplicado.",
+      "evaluacion_aprendizaje": "Entrega arquitectura de estado para catálogo, filtros y perfil. Justifica qué estado es local, cuál se eleva, qué requiere reducer/Context y qué debe tratarse como server state.",
+      "ejemplos": [
+        {
+          "titulo": "Reducer para carrito",
+          "contexto": "Un carrito necesita agregar y quitar cursos mediante acciones explícitas.",
+          "lenguaje": "React JSX",
+          "codigo": "function carritoReducer(state, action) {\n  switch (action.type) {\n    case 'agregar':\n      return [...state, action.curso];\n    case 'quitar':\n      return state.filter(curso => curso.id !== action.id);\n    default:\n      return state;\n  }\n}\n",
+          "salida_esperada": "El reducer devuelve un nuevo array según la acción y no modifica el estado recibido.",
+          "explicacion": "El reducer es puro e inmutable. En una aplicación real conviene evitar duplicados y modelar cantidad por id si el dominio lo requiere."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estado por acciones",
+          "enunciado": "¿Qué Hook de React permite administrar estado mediante una función reducer y acciones?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "useReducer",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar estado de carrito",
+          "enunciado": "Implementa reducer con acciones agregar/quitar y actualizaciones inmutables. Explica dónde colocarías el estado y cómo compartirlo con componentes hermanos.",
+          "instrucciones": "Entrega componentes React y explica arquitectura, flujo de datos y manejo de errores. La coincidencia de fragmentos no demuestra compilación ni experiencia completa; prueba los casos y documenta límites.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function carritoReducer",
+                "case 'agregar'",
+                "case 'quitar'",
+                "useReducer(",
+                "filter("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Sharing State Between Components",
+          "url": "https://react.dev/learn/sharing-state-between-components",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/sharing-state-between-components",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Extracting State Logic into a Reducer",
+          "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación actual de React recomienda componentes funcionales y Hooks para nuevo código. Error Boundaries siguen utilizando componentes de clase en la API integrada; las bibliotecas pueden ofrecer abstracciones adicionales. Valida las APIs según la versión de React del proyecto.",
+      "leccion": "Custom Hooks.",
+      "objetivos": "- Extraer lógica reutilizable a Hooks personalizados.\n- Seguir reglas de nombres y llamadas.\n- Compartir lógica sin asumir que se comparte el mismo estado.\n- Diseñar APIs pequeñas y probar su comportamiento.",
+      "conocimientos_previos": "Conocer Hooks, useState, useEffect, useRef y componentes.",
+      "introduccion": "Cuando varios componentes necesitan la misma lógica, un Custom Hook permite extraerla a una función reutilizable. Por ejemplo, escuchar estado online, gestionar un contador o sincronizar una preferencia. Los Hooks personalizados comparten lógica, pero cada instancia puede mantener su propio estado.",
+      "teoria_tecnica": "Un Custom Hook es una función JavaScript cuyo nombre comienza con use y que puede llamar otros Hooks. Permite extraer lógica con estado y efectos de componentes para reutilizarla sin duplicar código. Puede recibir parámetros y devolver valores, funciones u objetos.\n\nLos Custom Hooks siguen las Rules of Hooks: solo se llaman desde componentes funcionales u otros Hooks y sus llamadas a Hooks integrados deben mantenerse en el nivel superior de la función. No pueden llamarse condicionalmente ni dentro de bucles. El nombre use ayuda a herramientas de lint a analizar el contrato.\n\nCompartir un Custom Hook no significa compartir la misma instancia de state. Si dos componentes llaman useContador(), cada llamada ejecuta la lógica para ese componente y mantiene su propio estado. Para compartir un estado real, utiliza Context, elevación de estado o un store externo. Esta distinción es esencial para no esperar sincronización entre componentes.\n\nUn Hook debe tener un propósito específico y una API clara. Evita crear Hooks genéricos que escondan demasiadas responsabilidades o Hooks de ciclo de vida como useMount que fomentan patrones imperativos. Extrae lógica cuando haya repetición real o una abstracción conceptual útil, no para convertir cada línea en Hook.\n\nLos Custom Hooks deben ser puros y respetar limpieza de Effects. Pueden probarse indirectamente mediante componentes o con herramientas de testing apropiadas. Documenta parámetros, valores devueltos y condiciones de uso.",
+      "explicacion_sencilla": "Un Custom Hook es una función que empieza con use y reutiliza lógica de React. Dos componentes pueden usar el mismo Hook, pero cada uno tendrá su propia instancia de estado salvo que compartan datos mediante otra herramienta.",
+      "conceptos_fundamentales": "- **Custom Hook:** función que reutiliza lógica con Hooks.\n- **use prefix:** convención que permite identificar Hooks.\n- **Rules of Hooks:** restricciones de llamada.\n- **Instancia local:** estado propio de cada llamada al Hook.\n- **Composición:** combinación de Hooks para crear lógica mayor.\n- **API del Hook:** parámetros y valores devueltos.",
+      "aplicaciones_practicas": "1. Extrae useContador.\n2. Crea useOnlineStatus con listener.\n3. Implementa cleanup.\n4. Usa el Hook desde dos componentes y compara estados.\n5. Comparte estado mediante Context si es necesario.\n6. Documenta parámetros y retorno.\n7. Evita Hooks genéricos sin propósito.",
+      "errores_frecuentes": "- Creer que Custom Hook comparte estado automáticamente.\n- Llamar Hooks dentro de condiciones.\n- Crear Hook con nombre que no comienza por use.\n- Extraer lógica sin una responsabilidad clara.\n- Omitir cleanup de Effects internos.\n- Crear useMount para imitar ciclo de vida imperativo.",
+      "evaluacion_aprendizaje": "Entrega useOnlineStatus que se suscriba a un evento del navegador y limpie listener. Utilízalo desde dos componentes y explica por qué la lógica se reutiliza pero el estado de cada instancia no se comparte automáticamente.",
+      "ejemplos": [
+        {
+          "titulo": "Hook para estado de conexión",
+          "contexto": "Varios componentes necesitan mostrar si el navegador está online.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useEffect, useState } from 'react';\n\nfunction useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const onlineHandler = () => setOnline(true);\n    const offlineHandler = () => setOnline(false);\n    window.addEventListener('online', onlineHandler);\n    window.addEventListener('offline', offlineHandler);\n    return () => {\n      window.removeEventListener('online', onlineHandler);\n      window.removeEventListener('offline', offlineHandler);\n    };\n  }, []);\n  return online;\n}",
+          "salida_esperada": "Cada componente que utiliza useOnlineStatus recibe el estado online de su propia instancia del Hook.",
+          "explicacion": "El Hook encapsula suscripción y cleanup. Si varios componentes necesitan una única fuente compartida con sincronización, se debe diseñar un store/context apropiado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Nombre de Hook",
+          "enunciado": "¿Con qué palabra debe comenzar el nombre de una función que actúa como Hook personalizado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "use",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear Hook de conexión",
+          "enunciado": "Implementa useOnlineStatus con useState, useEffect y listeners online/offline. Devuelve boolean y limpia ambos listeners.",
+          "instrucciones": "Entrega componentes React y explica arquitectura, flujo de datos y manejo de errores. La coincidencia de fragmentos no demuestra compilación ni experiencia completa; prueba los casos y documenta límites.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function useOnlineStatus",
+                "useState(",
+                "useEffect(",
+                "addEventListener('online'",
+                "removeEventListener('offline'"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Reusing Logic with Custom Hooks",
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación actual de React recomienda componentes funcionales y Hooks para nuevo código. Error Boundaries siguen utilizando componentes de clase en la API integrada; las bibliotecas pueden ofrecer abstracciones adicionales. Valida las APIs según la versión de React del proyecto.",
+      "leccion": "Error Boundaries.",
+      "objetivos": "- Explicar qué errores captura un Error Boundary.\n- Implementar fallback con getDerivedStateFromError y componentDidCatch.\n- Ubicar límites de error según regiones funcionales.\n- Diferenciar errores de renderizado, eventos, asincronía y servidor.",
+      "conocimientos_previos": "Conocer componentes React, ciclo de vida, state y manejo de errores JavaScript.",
+      "introduccion": "Un error durante el renderizado de un componente puede provocar que React retire parte de la interfaz. Error Boundaries permiten capturar ciertos errores de componentes descendientes y mostrar una interfaz alternativa. Ayudan a aislar fallos, pero no sustituyen try/catch en eventos ni manejo de errores asíncronos.",
+      "teoria_tecnica": "Un Error Boundary es un componente de clase que captura errores lanzados durante el renderizado, constructores y ciertos métodos de ciclo de vida de sus descendientes. Puede utilizar static getDerivedStateFromError para actualizar estado y mostrar fallback; componentDidCatch permite registrar información del error y del árbol de componentes.\n\nReact no proporciona actualmente un Error Boundary integrado como función con Hooks equivalentes; la implementación nativa utiliza clases. Bibliotecas externas pueden ofrecer componentes o APIs más cómodas. Un boundary no captura errores lanzados en event handlers, callbacks asíncronos como setTimeout, código fuera del árbol descendiente, errores dentro del propio boundary ni todos los errores de renderizado del servidor.\n\nLos errores de eventos deben manejarse en el propio handler con try/catch o con la lógica de Promise correspondiente. Los errores asíncronos deben capturarse donde se espera la operación; un Error Boundary no atrapa automáticamente un rechazo de fetch iniciado desde un Effect. Para errores de carga de datos, muestra estados de error y reintento.\n\nUbica boundaries alrededor de regiones que puedan fallar de forma independiente: panel de estadísticas, editor, vista previa o módulo de terceros. Un boundary global evita pantalla vacía, pero uno demasiado amplio puede ocultar demasiado contenido. El fallback debe explicar qué ocurrió sin exponer stack traces o datos internos y ofrecer recuperación cuando sea posible.\n\ncomponentDidCatch recibe error e información de stack de componentes; registra datos útiles en un servicio de observabilidad sin secretos. Evita enviar datos personales innecesarios. Puedes reiniciar el boundary al cambiar una key o implementar acción explícita de reintento, según el diseño.",
+      "explicacion_sencilla": "Un Error Boundary es una barrera que captura ciertos errores de componentes descendientes y muestra una interfaz alternativa. No captura automáticamente errores de clics, timers o promesas; esos deben manejarse donde ocurren.",
+      "conceptos_fundamentales": "- **Error Boundary:** componente de clase que captura errores descendientes.\n- **getDerivedStateFromError:** actualiza estado para mostrar fallback.\n- **componentDidCatch:** registra error e información del árbol.\n- **Fallback UI:** interfaz alternativa.\n- **Granularidad:** región de la interfaz protegida.\n- **Error asíncrono:** debe manejarse en la operación/Promise correspondiente.",
+      "aplicaciones_practicas": "1. Implementa boundary con state hasError.\n2. Define fallback accesible.\n3. Registra error en componentDidCatch.\n4. Envuelve una región independiente.\n5. Provoca error de renderizado de un hijo.\n6. Comprueba que un error de event handler no es capturado.\n7. Añade recuperación o reinicio.",
+      "errores_frecuentes": "- Creer que Error Boundary captura todos los errores JavaScript.\n- Esperar que capture errores de event handlers.\n- Esperar que capture promesas no esperadas.\n- Crear un boundary que no permite recuperación.\n- Mostrar stack trace al usuario.\n- Envolver toda la app en límites demasiado amplios sin aislamiento.",
+      "evaluacion_aprendizaje": "Entrega Error Boundary de clase con fallback y logging. Demuestra error de renderizado capturado y explica por qué un error de click o fetch necesita manejo separado.",
+      "ejemplos": [
+        {
+          "titulo": "Aislar una vista que puede fallar",
+          "contexto": "Un editor experimental puede fallar sin dejar en blanco todo el panel.",
+          "lenguaje": "React JSX",
+          "codigo": "import { Component } from 'react';\n\nclass ErrorBoundary extends Component {\n  state = { hasError: false };\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n  componentDidCatch(error, info) {\n    console.error('Falló el editor', error, info.componentStack);\n  }\n  render() {\n    if (this.state.hasError) return <p role=\"alert\">El editor no está disponible.</p>;\n    return this.props.children;\n  }\n}",
+          "salida_esperada": "Si un descendiente falla durante renderizado, el boundary muestra fallback y registra información. El resto de la aplicación puede continuar.",
+          "explicacion": "El boundary captura errores de renderizado descendiente. Los errores de eventos y operaciones asíncronas deben gestionarse en sus propios handlers."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Método de captura",
+          "enunciado": "¿Qué método de ciclo de vida permite registrar errores capturados por un Error Boundary?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "componentDidCatch",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar Error Boundary",
+          "enunciado": "Crea componente de clase con getDerivedStateFromError, componentDidCatch y fallback role=alert. Explica qué errores no captura.",
+          "instrucciones": "Entrega componentes React y explica arquitectura, flujo de datos y manejo de errores. La coincidencia de fragmentos no demuestra compilación ni experiencia completa; prueba los casos y documenta límites.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "extends Component",
+                "getDerivedStateFromError",
+                "componentDidCatch",
+                "role=\"alert\"",
+                "this.props.children"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Component",
+          "url": "https://react.dev/reference/react/Component",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react/Component",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Rules of React",
+          "url": "https://react.dev/reference/rules",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/rules",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}

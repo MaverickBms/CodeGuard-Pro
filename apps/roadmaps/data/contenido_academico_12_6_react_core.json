@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza la documentación oficial react.dev correspondiente a la versión de React adoptada por el proyecto. Los ejemplos muestran componentes funcionales y Hooks modernos. React renderiza una descripción declarativa de la interfaz; no manipules el DOM directamente para reemplazar el flujo de estado de React.",
+      "leccion": "Components.",
+      "objetivos": "- Crear componentes funcionales reutilizables.\n- Componer interfaces mediante componentes anidados.\n- Diferenciar componentes React de elementos HTML.\n- Mantener componentes puros y asignar keys estables a listas.",
+      "conocimientos_previos": "Conocer JavaScript moderno, funciones, módulos ES, JSX básico y HTML semántico.",
+      "introduccion": "React permite construir interfaces a partir de componentes: piezas con estructura, lógica y presentación propias. Una pantalla grande puede dividirse en botones, tarjetas, formularios y regiones. La composición permite reutilizar piezas sin copiar el mismo marcado en cada página.",
+      "teoria_tecnica": "Un componente React es una función de JavaScript que devuelve una descripción de la interfaz, normalmente mediante JSX. Los nombres de componentes comienzan con mayúscula para distinguirlos de elementos HTML nativos. Un componente puede renderizar otros componentes y recibir datos mediante props.\n\nLa composición organiza componentes en un árbol. Un componente padre puede incluir componentes hijos mediante JSX y pasar contenido a través de props o children. Diseña componentes con responsabilidad clara: un componente puede representar una tarjeta, una lista o una página; no es necesario convertir cada etiqueta en un componente independiente.\n\nLos componentes deben ser puros respecto a sus entradas: con las mismas props, state y context deben producir el mismo resultado de renderizado. No deben modificar props, variables externas compartidas ni el DOM directamente durante render. Los efectos secundarios deben ejecutarse en handlers o Effects apropiados. React puede llamar componentes más de una vez durante desarrollo o renderizado concurrente, por lo que la pureza es importante.\n\nAl renderizar listas, cada elemento necesita una key estable y única entre hermanos para que React pueda asociar elementos con su estado a través de inserciones, eliminaciones y reordenamientos. Usa identificadores de datos, no índices si la lista puede cambiar de orden o composición. La key es una pista para React y no se entrega como prop normal al componente.\n\nLos componentes no deben llamarse como funciones normales para renderizarse. Deben usarse como elementos JSX (`<Tarjeta />`) para que React controle su ciclo de renderizado. Tampoco deben definirse componentes anidados dentro de otro componente si eso provoca una nueva identidad en cada render y pérdida de estado; define componentes a nivel de módulo salvo que exista una razón clara.",
+      "explicacion_sencilla": "Un componente es una pieza reutilizable de interfaz. Una página puede estar formada por componentes como encabezado, tarjeta, lista y botón. Cada componente describe qué mostrar y puede recibir datos para adaptarse.",
+      "conceptos_fundamentales": "- **Componente funcional:** función que devuelve UI.\n- **Composición:** construir interfaz anidando componentes.\n- **Props:** datos de entrada.\n- **Children:** contenido anidado recibido.\n- **Pureza:** mismo input produce misma descripción de UI.\n- **Key:** identidad estable para elementos de una lista.\n- **Render tree:** árbol de componentes y elementos.",
+      "aplicaciones_practicas": "1. Crea componente Saludo.\n2. Compón una página con Header, CourseCard y Footer.\n3. Pasa datos mediante props.\n4. Renderiza una lista con keys basadas en id.\n5. Reordena la lista y observa preservación de identidad.\n6. Evita mutar props o variables externas.\n7. Define componentes al nivel del módulo.",
+      "errores_frecuentes": "- Escribir nombre de componente en minúscula.\n- Llamar componente como función normal.\n- Usar index como key en listas que cambian.\n- Mutar props o datos externos durante render.\n- Crear componentes anidados dentro de otros componentes sin necesidad.\n- Convertir cada elemento HTML en componente sin aportar contrato o reutilización.",
+      "evaluacion_aprendizaje": "Entrega una página compuesta por tres componentes y una lista con keys estables. Demuestra que un componente recibe datos por props y no modifica sus entradas. Explica por qué React controla el renderizado.",
+      "ejemplos": [
+        {
+          "titulo": "Catálogo compuesto por tarjetas",
+          "contexto": "Una página muestra una lista de cursos reutilizando una tarjeta.",
+          "lenguaje": "React JSX",
+          "codigo": "const cursos = [\n  { id: 1, titulo: 'HTML', nivel: 'Inicial' },\n  { id: 2, titulo: 'CSS', nivel: 'Inicial' }\n];\n\nfunction CursoCard({ titulo, nivel }) {\n  return <article><h2>{titulo}</h2><p>{nivel}</p></article>;\n}\n\nfunction Catalogo() {\n  return <main>{cursos.map(curso => <CursoCard key={curso.id} {...curso} />)}</main>;\n}",
+          "salida_esperada": "React renderiza dos tarjetas a partir del mismo componente, cada una con datos distintos y key estable.",
+          "explicacion": "CursoCard expresa una pieza reutilizable. Catalogo compone elementos y usa id como key para preservar identidad."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Identidad de lista",
+          "enunciado": "¿Qué prop especial ayuda a React a identificar elementos de una lista entre renderizados?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "key",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Componer catálogo",
+          "enunciado": "Crea componente CursoCard y Catalogo que recorra array de cursos usando id como key. Explica por qué no usarías index si la lista puede reordenarse.",
+          "instrucciones": "Entrega componentes React y explica props, estado, pureza y renderizado. La coincidencia de fragmentos no demuestra que la app compile ni que sea accesible; prueba el proyecto y la interacción en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function CursoCard",
+                "function Catalogo",
+                "map(",
+                "key={curso.id}",
+                "<article>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Quick Start",
+          "url": "https://react.dev/learn",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Describing the UI",
+          "url": "https://react.dev/learn/describing-the-ui",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/describing-the-ui",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza la documentación oficial react.dev correspondiente a la versión de React adoptada por el proyecto. Los ejemplos muestran componentes funcionales y Hooks modernos. React renderiza una descripción declarativa de la interfaz; no manipules el DOM directamente para reemplazar el flujo de estado de React.",
+      "leccion": "JSX.",
+      "objetivos": "- Escribir marcado JSX dentro de componentes.\n- Insertar expresiones JavaScript con llaves.\n- Aplicar diferencias entre atributos HTML y JSX.\n- Utilizar fragmentos, listas y condiciones sin generar marcado inválido.",
+      "conocimientos_previos": "Conocer JavaScript, funciones, HTML y componentes React.",
+      "introduccion": "JSX permite escribir una sintaxis parecida a HTML dentro de JavaScript para describir la interfaz. No es HTML literal ni una plantilla de texto: se transforma en llamadas que React interpreta. Conocer sus reglas evita errores de sintaxis y ayuda a mantener el marcado declarativo.",
+      "teoria_tecnica": "JSX es una extensión de sintaxis utilizada habitualmente con React. Permite escribir etiquetas y expresiones dentro de JavaScript; herramientas de compilación transforman JSX a llamadas de runtime. JSX es opcional, pero facilita leer estructuras de interfaz.\n\nUn componente debe devolver un único nodo raíz; puedes utilizar un elemento contenedor o un Fragment (`<>...</>`), que agrupa elementos sin añadir un nodo DOM extra. Las etiquetas deben cerrarse, incluidos elementos void como img y input. Los nombres de componentes comienzan en mayúscula; las etiquetas HTML nativas en minúscula.\n\nLas expresiones JavaScript se insertan entre llaves: `{nombre}`, `{2 + 2}` o `{lista.map(...)}`. Las llaves no ejecutan bloques de sentencias arbitrarias; contienen expresiones. Para condicionales se usan operadores como ternario y &&, o se calcula un valor antes del return.\n\nAlgunos atributos tienen nombres diferentes por compatibilidad con JavaScript: className en lugar de class, htmlFor en lugar de for, y eventos se expresan en camelCase como onClick. Los estilos inline se expresan como objeto JavaScript con propiedades camelCase y valores apropiados. Los atributos booleanos se escriben según reglas JSX.\n\nJSX escapa texto y valores insertados como texto, lo que ayuda a evitar que cadenas se interpreten como HTML. No utilices dangerouslySetInnerHTML con contenido no confiable. JSX no reemplaza HTML semántico: sigue usando button, a, main, label y otros elementos según su función.\n\nNo uses strings HTML para construir componentes ni manipules innerHTML del DOM administrado por React. Deja que React actualice el DOM a partir del árbol JSX y el estado.",
+      "explicacion_sencilla": "JSX parece HTML, pero se escribe dentro de JavaScript y tiene reglas propias. Puedes insertar variables con llaves, debes cerrar etiquetas y usar className en lugar de class.",
+      "conceptos_fundamentales": "- **JSX:** sintaxis para describir UI dentro de JavaScript.\n- **Fragment:** agrupa elementos sin nodo extra.\n- **Expresión JSX:** valor JavaScript entre llaves.\n- **className/htmlFor:** atributos JSX correspondientes.\n- **CamelCase:** convención de nombres de props/eventos.\n- **dangerouslySetInnerHTML:** API para insertar HTML con riesgos de seguridad.",
+      "aplicaciones_practicas": "1. Crea componente que devuelva h1 y p.\n2. Agrupa varios elementos con Fragment.\n3. Inserta variable dentro de JSX.\n4. Renderiza lista con map.\n5. Aplica className y htmlFor.\n6. Usa onClick con función handler.\n7. Prueba contenido no confiable como texto y evita dangerouslySetInnerHTML.",
+      "errores_frecuentes": "- No cerrar etiquetas.\n- Devolver varios nodos sin raíz o Fragment.\n- Utilizar class en lugar de className.\n- Escribir if como sentencia dentro de llaves JSX.\n- Usar dangerouslySetInnerHTML con contenido externo.\n- Confundir JSX con HTML literal.",
+      "evaluacion_aprendizaje": "Entrega componente que use Fragment, expresiones, renderizado condicional, lista y atributos JSX correctos. Explica qué transforma JSX y por qué el texto se escapa.",
+      "ejemplos": [
+        {
+          "titulo": "Tarjeta JSX con expresiones",
+          "contexto": "Una tarjeta presenta nombre, nivel y estado de un curso.",
+          "lenguaje": "React JSX",
+          "codigo": "function Curso({ nombre, nivel, publicado }) {\n  return (\n    <article className=\"curso\">\n      <h2>{nombre}</h2>\n      <p>Nivel: {nivel}</p>\n      {publicado ? <span>Disponible</span> : <span>En preparación</span>}\n    </article>\n  );\n}",
+          "salida_esperada": "El componente muestra datos y una etiqueta según el estado publicado.",
+          "explicacion": "Las llaves insertan expresiones JavaScript; className usa el atributo JSX correcto y el ternario elige contenido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Atributo de clase JSX",
+          "enunciado": "¿Qué atributo JSX se utiliza en lugar de class?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "className",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear componente JSX",
+          "enunciado": "Crea tarjeta que muestre nombre, nivel y estado condicional. Usa article, className, expresiones entre llaves y Fragment si devuelves varios nodos.",
+          "instrucciones": "Entrega componentes React y explica props, estado, pureza y renderizado. La coincidencia de fragmentos no demuestra que la app compile ni que sea accesible; prueba el proyecto y la interacción en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "return (",
+                "className=",
+                "{nombre}",
+                "? <span>",
+                "<>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Writing Markup with JSX",
+          "url": "https://react.dev/learn/writing-markup-with-jsx",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/writing-markup-with-jsx",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza la documentación oficial react.dev correspondiente a la versión de React adoptada por el proyecto. Los ejemplos muestran componentes funcionales y Hooks modernos. React renderiza una descripción declarativa de la interfaz; no manipules el DOM directamente para reemplazar el flujo de estado de React.",
+      "leccion": "Props.",
+      "objetivos": "- Pasar datos desde componentes padres a hijos.\n- Definir props con destructuring y valores por defecto.\n- Utilizar children para composición.\n- Tratar props como entradas de solo lectura.",
+      "conocimientos_previos": "Conocer componentes, funciones, objetos, JSX y TypeScript básico opcional.",
+      "introduccion": "Props permiten configurar un componente desde su padre. Una tarjeta puede recibir título, descripción y estado; un botón puede recibir children y una variante. Las props hacen que un mismo componente sirva en diferentes contextos sin duplicar su implementación.",
+      "teoria_tecnica": "Props son los datos que un componente recibe de su padre. En componentes funcionales se reciben como un objeto en el primer parámetro y suelen extraerse mediante destructuring. El padre pasa valores como atributos JSX: `<CursoCard titulo=\"HTML\" nivel=\"Inicial\" />`. Los valores pueden ser strings, números, booleanos, arrays, objetos, funciones u otros nodos React.\n\nLas props son de solo lectura. Un componente no debe modificarlas ni mutar objetos recibidos. Si necesita cambiar datos, debe utilizar estado propio o comunicar una intención al padre mediante una función callback. Este patrón mantiene una fuente de verdad clara.\n\nchildren es una prop especial que contiene el contenido anidado entre etiquetas del componente. Permite composición: un Panel puede envolver cualquier contenido. No todos los componentes necesitan children; define el contrato según el propósito.\n\nLos valores por defecto pueden establecerse mediante valores por defecto de parámetros, por ejemplo `function Badge({ tone = 'neutral' })`. Si el padre pasa undefined se aplica el default; null es un valor explícito y no lo reemplaza. Las props booleanas pueden pasarse como `disabled` o `disabled={true}`.\n\nEvita pasar props que el hijo no utiliza o crear APIs con demasiadas flags contradictorias. Prefiere composición mediante children o componentes especializados cuando hay variaciones estructurales. No uses props para duplicar estado derivado que puede calcularse durante render; mantén estado donde se controla y pasa valores derivados como datos.",
+      "explicacion_sencilla": "Props son los datos que un componente recibe de su padre. Permiten usar la misma tarjeta con distintos títulos o estados. El componente puede leerlas, pero no debe modificarlas.",
+      "conceptos_fundamentales": "- **Props:** entradas de un componente.\n- **Destructuring:** extraer props desde el objeto recibido.\n- **children:** contenido anidado.\n- **Default parameter:** valor usado cuando una prop es undefined.\n- **Callback prop:** función que permite comunicar una acción al padre.\n- **Solo lectura:** props no deben mutarse.",
+      "aplicaciones_practicas": "1. Pasa título y nivel a una tarjeta.\n2. Extrae props con destructuring.\n3. Añade valor por defecto.\n4. Crea Panel que reciba children.\n5. Pasa callback onSelect.\n6. Evita modificar objeto prop.\n7. Identifica si un dato debe ser prop o state.",
+      "errores_frecuentes": "- Mutar props dentro del componente.\n- Confundir props y state.\n- Usar null esperando valor por defecto.\n- Pasar callbacks sin necesidad o sin contrato claro.\n- Duplicar estado que puede derivarse de props.\n- Crear demasiadas props booleanas que producen combinaciones inválidas.",
+      "evaluacion_aprendizaje": "Entrega componente CourseCard con props tipadas o documentadas, children y valor por defecto. Demuestra comunicación padre-hijo y explica por qué el hijo no modifica props.",
+      "ejemplos": [
+        {
+          "titulo": "Componente configurable por props",
+          "contexto": "Un padre muestra tarjetas con contenido y estado distintos.",
+          "lenguaje": "React JSX",
+          "codigo": "function Panel({ titulo, children, tono = 'neutral' }) {\n  return (\n    <section className={`panel panel--${tono}`}>\n      <h2>{titulo}</h2>\n      <div>{children}</div>\n    </section>\n  );\n}\n\nfunction App() {\n  return <Panel titulo=\"Progreso\" tono=\"success\"><p>Has completado 4 lecciones.</p></Panel>;\n}",
+          "salida_esperada": "El mismo Panel recibe un título, variante y contenido anidado; children permite reutilizar estructura sin limitar el contenido.",
+          "explicacion": "Props configuran el componente y children habilita composición. El valor por defecto se utiliza si tono es undefined."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contenido anidado",
+          "enunciado": "¿Qué prop especial recibe el contenido que se coloca entre las etiquetas de apertura y cierre de un componente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "children",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear panel configurable",
+          "enunciado": "Crea Panel con titulo, children y tono por defecto. Utilízalo desde App con un párrafo anidado.",
+          "instrucciones": "Entrega componentes React y explica props, estado, pureza y renderizado. La coincidencia de fragmentos no demuestra que la app compile ni que sea accesible; prueba el proyecto y la interacción en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function Panel",
+                "children",
+                "tono =",
+                "<Panel",
+                "</Panel>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Passing Props to a Component",
+          "url": "https://react.dev/learn/passing-props-to-a-component",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/passing-props-to-a-component",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza la documentación oficial react.dev correspondiente a la versión de React adoptada por el proyecto. Los ejemplos muestran componentes funcionales y Hooks modernos. React renderiza una descripción declarativa de la interfaz; no manipules el DOM directamente para reemplazar el flujo de estado de React.",
+      "leccion": "State.",
+      "objetivos": "- Explicar state como memoria local del componente.\n- Diferenciar state de variables locales y props.\n- Comprender snapshot, re-render y preservación de estado.\n- Mantener estado mínimo y derivar valores cuando sea posible.",
+      "conocimientos_previos": "Conocer componentes, props, funciones, arrays y objetos.",
+      "introduccion": "Una interfaz necesita recordar información que cambia: un contador, un formulario o el elemento seleccionado. En React esa memoria se llama state. A diferencia de una variable local, el estado persiste entre renderizados y su actualización solicita que React vuelva a calcular la interfaz.",
+      "teoria_tecnica": "State es información que React mantiene asociada a una posición de un componente en el árbol de renderizado. Cuando un componente se vuelve a renderizar, las variables locales se crean de nuevo, pero el estado se conserva mientras React considere que el componente mantiene su identidad en esa posición.\n\nEl estado es un snapshot para cada render. El valor leído dentro de una función corresponde al render que creó esa función; llamar al setter programa una actualización, pero no cambia la variable dentro del mismo handler. React puede agrupar actualizaciones y renderizar después. Para calcular un nuevo valor a partir del anterior, utiliza la forma funcional del setter.\n\nEl estado debe tratarse como inmutable. No modifiques directamente objetos o arrays guardados en state; crea una nueva estructura con spread, map, filter u otras operaciones no mutables. Si React recibe la misma referencia, puede considerar que no hay cambio. Actualiza solo los niveles que cambian y evita copias profundas innecesarias.\n\nMantén el estado mínimo. Si un valor puede calcularse a partir de props o de otro state durante render, normalmente no necesita estado independiente. Duplicar datos derivados puede crear inconsistencias. Eleva el estado al ancestro común más cercano cuando varios componentes necesitan compartirlo, pero no lo muevas globalmente sin necesidad.\n\nReact preserva o reinicia estado según la posición, tipo y key del componente en el árbol. Cambiar key puede forzar un reinicio; reordenar elementos sin keys estables puede asociar estado a elementos incorrectos. Comprende la identidad de componentes antes de intentar persistir datos.",
+      "explicacion_sencilla": "State es la memoria de un componente. Cuando cambia, React vuelve a renderizar la interfaz. Una variable local se reinicia en cada render, pero el estado se conserva mientras el componente mantenga su identidad.",
+      "conceptos_fundamentales": "- **State:** memoria de componente mantenida por React.\n- **Render snapshot:** valores correspondientes a un render.\n- **Re-render:** nueva ejecución del componente para actualizar UI.\n- **Inmutabilidad:** crear nueva estructura en vez de mutar state.\n- **Derived state:** valor calculable a partir de props/state.\n- **Lifting state up:** mover estado al ancestro común.\n- **Preservación:** React asocia estado con posición/tipo/key.",
+      "aplicaciones_practicas": "1. Crea contador con state.\n2. Compara variable local y state.\n3. Observa snapshot dentro de handler.\n4. Actualiza objeto sin mutarlo.\n5. Deriva total a partir de state base.\n6. Eleva estado a padre para compartirlo.\n7. Cambia key y observa reinicio de estado.",
+      "errores_frecuentes": "- Modificar state directamente.\n- Esperar que setter cambie variable en el mismo handler.\n- Guardar valores derivados como estado duplicado.\n- Usar index como key en lista reordenable.\n- Crear estado global para datos que solo usa un componente.\n- Suponer que el estado pertenece a la variable local.",
+      "evaluacion_aprendizaje": "Entrega interfaz con estado de selección y lista de elementos. Actualiza el estado de forma inmutable, deriva un resumen durante render y explica cómo React conserva estado entre renderizados.",
+      "ejemplos": [
+        {
+          "titulo": "Seleccionar curso activo",
+          "contexto": "Una lista permite elegir el curso que se muestra como seleccionado.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useState } from 'react';\n\nfunction SelectorCursos({ cursos }) {\n  const [cursoId, setCursoId] = useState(cursos[0]?.id ?? null);\n  const seleccionado = cursos.find(curso => curso.id === cursoId);\n\n  return (\n    <section>\n      {cursos.map(curso => (\n        <button key={curso.id} onClick={() => setCursoId(curso.id)}>\n          {curso.titulo}\n        </button>\n      ))}\n      <p>Seleccionado: {seleccionado?.titulo ?? 'Ninguno'}</p>\n    </section>\n  );\n}",
+          "salida_esperada": "Al elegir un botón, state cambia y React renderiza el curso seleccionado. El texto se deriva de cursos y cursoId.",
+          "explicacion": "El id es el estado mínimo; el objeto seleccionado se calcula durante render y no se duplica como state."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Memoria del componente",
+          "enunciado": "¿Cómo se llama la memoria local que React conserva entre renderizados?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "state",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear selector con estado mínimo",
+          "enunciado": "Crea componente que almacene solo el id seleccionado y derive el objeto seleccionado desde una lista. Actualiza el estado desde botones con keys estables.",
+          "instrucciones": "Entrega componentes React y explica props, estado, pureza y renderizado. La coincidencia de fragmentos no demuestra que la app compile ni que sea accesible; prueba el proyecto y la interacción en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "useState(",
+                "setCursoId",
+                "find(",
+                "key={curso.id}",
+                "seleccionado"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "State: A Component's Memory",
+          "url": "https://react.dev/learn/state-a-components-memory",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/state-a-components-memory",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "React",
+          "titulo": "Adding Interactivity",
+          "url": "https://react.dev/learn/adding-interactivity",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/adding-interactivity",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza la documentación oficial react.dev correspondiente a la versión de React adoptada por el proyecto. Los ejemplos muestran componentes funcionales y Hooks modernos. React renderiza una descripción declarativa de la interfaz; no manipules el DOM directamente para reemplazar el flujo de estado de React.",
+      "leccion": "Hooks.",
+      "objetivos": "- Explicar qué problema resuelven los Hooks.\n- Aplicar las Rules of Hooks.\n- Diferenciar Hooks integrados y Hooks personalizados.\n- Evitar llamadas condicionales, dentro de bucles o desde funciones ordinarias.",
+      "conocimientos_previos": "Conocer componentes funcionales, state, funciones y módulos ES.",
+      "introduccion": "Los Hooks permiten que componentes funcionales utilicen estado, contexto, referencias y sincronización con sistemas externos. Son funciones especiales con reglas de llamada que permiten a React asociar cada Hook con el estado correcto durante los renderizados.",
+      "teoria_tecnica": "Un Hook es una función de React que permite utilizar características de React desde componentes funcionales u otros Hooks. Hooks integrados incluyen useState, useEffect, useContext, useRef, useReducer y otros. Los Hooks personalizados permiten extraer lógica reutilizable que utiliza otros Hooks.\n\nLas Rules of Hooks establecen que los Hooks deben llamarse en el nivel superior de un componente funcional o de un Hook personalizado. No deben llamarse dentro de condiciones, bucles, funciones anidadas ni callbacks arbitrarios. La razón es que React depende de un orden estable de llamadas entre renderizados para asociar correctamente cada estado y efecto.\n\nLos Hooks solo deben llamarse desde componentes React o Hooks personalizados, no desde funciones JavaScript ordinarias ni componentes de clase. Un Hook personalizado debe comenzar con `use` seguido de mayúscula, por ejemplo useOnlineStatus. Esta convención permite herramientas y desarrolladores reconocer su comportamiento.\n\nNo llames componentes como funciones para reutilizar lógica; extrae la lógica a una función o Hook personalizado según corresponda. Tampoco crees Hooks condicionales; mueve la condición dentro del Hook o separa el componente. Los Hooks no son una forma de hacer cualquier función especial: tienen contrato y reglas.\n\nReact Strict Mode en desarrollo puede ejecutar ciclos adicionales para detectar efectos impuros y problemas de limpieza. No desactives Strict Mode para ocultar errores de Hooks; corrige la lógica y utiliza eslint-plugin-react-hooks para detectar violaciones y dependencias.",
+      "explicacion_sencilla": "Los Hooks permiten que componentes funcionales usen características de React. Debes llamarlos siempre en el mismo orden, al principio del componente o de otro Hook, no dentro de if o bucles.",
+      "conceptos_fundamentales": "- **Hook:** función que permite utilizar características React.\n- **Built-in Hook:** Hook proporcionado por React.\n- **Custom Hook:** función reutilizable que utiliza Hooks.\n- **Rules of Hooks:** reglas de ubicación y orden.\n- **Top level:** nivel superior del componente/Hook.\n- **Strict Mode:** modo de desarrollo que ayuda a detectar problemas.",
+      "aplicaciones_practicas": "1. Usa useState en componente funcional.\n2. Identifica una llamada inválida dentro de if.\n3. Extrae lógica a Hook personalizado.\n4. Comprueba que nombre empieza con use.\n5. Ejecuta lint con plugin de Hooks.\n6. Prueba componente bajo Strict Mode.\n7. Separa lógica reutilizable de componentes visuales.",
+      "errores_frecuentes": "- Llamar Hook dentro de condición o bucle.\n- Llamar Hook desde función ordinaria.\n- Crear Hook personalizado sin prefijo use.\n- Llamar componente como función para reutilizarlo.\n- Desactivar Strict Mode para ocultar problemas.\n- Cambiar orden de Hooks entre renderizados.",
+      "evaluacion_aprendizaje": "Entrega componente con dos Hooks y un Hook personalizado. Explica por qué las llamadas están en nivel superior y muestra un ejemplo inválido que el linter detectaría.",
+      "ejemplos": [
+        {
+          "titulo": "Hook personalizado para contador",
+          "contexto": "Dos componentes necesitan reutilizar la misma lógica de contador.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useState } from 'react';\n\nfunction useContador(inicial = 0) {\n  const [valor, setValor] = useState(inicial);\n  const incrementar = () => setValor(actual => actual + 1);\n  return { valor, incrementar };\n}\n\nfunction Contador() {\n  const { valor, incrementar } = useContador();\n  return <button onClick={incrementar}>Total: {valor}</button>;\n}",
+          "salida_esperada": "El Hook encapsula lógica reutilizable y el componente consume el valor y la acción.",
+          "explicacion": "El nombre comienza con use y llama useState en el nivel superior del Hook. El estado sigue siendo independiente por instancia de componente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Prefijo de Hook",
+          "enunciado": "¿Con qué prefijo debe comenzar el nombre de un Hook personalizado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "use",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear Hook reutilizable",
+          "enunciado": "Crea useContador con useState y úsalo desde componente Contador. Explica por qué no puedes llamarlo dentro de un if.",
+          "instrucciones": "Entrega componentes React y explica props, estado, pureza y renderizado. La coincidencia de fragmentos no demuestra que la app compile ni que sea accesible; prueba el proyecto y la interacción en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function useContador",
+                "useState(",
+                "setValor",
+                "function Contador",
+                "useContador()"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "Rules of React",
+          "url": "https://react.dev/reference/rules",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/rules",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza la documentación oficial react.dev correspondiente a la versión de React adoptada por el proyecto. Los ejemplos muestran componentes funcionales y Hooks modernos. React renderiza una descripción declarativa de la interfaz; no manipules el DOM directamente para reemplazar el flujo de estado de React.",
+      "leccion": "useState.",
+      "objetivos": "- Declarar estado con useState.\n- Actualizar estado mediante setters y funciones updater.\n- Gestionar objetos y arrays de forma inmutable.\n- Comprender inicialización perezosa, batching y snapshot.",
+      "conocimientos_previos": "Conocer componentes, Hooks, funciones, objetos y arrays.",
+      "introduccion": "useState es el Hook principal para almacenar información que cambia dentro de un componente. Devuelve el valor actual y una función que solicita una actualización. Comprender cómo React procesa las actualizaciones evita errores cuando varias acciones ocurren seguidas.",
+      "teoria_tecnica": "useState(initialState) devuelve un par: el estado actual del render y una función setter. El estado inicial se utiliza en el primer render; en renderizados posteriores React conserva el valor anterior. Si el cálculo inicial es costoso, puedes pasar una función inicializadora sin argumentos para que se ejecute durante la inicialización.\n\nLlamar al setter solicita un nuevo render, pero no cambia el snapshot actual dentro de la función que se está ejecutando. Si el siguiente estado depende del anterior, utiliza un updater funcional: `setCount(current => current + 1)`. React procesa estas actualizaciones en cola y puede agruparlas. Varias llamadas `setCount(count + 1)` en el mismo handler pueden usar el mismo snapshot y no sumar varias veces.\n\nEl estado puede ser cualquier valor JavaScript. Para objetos y arrays, actualiza creando una nueva referencia: `{ ...user, name: nextName }` o `items.map(...)`. No mutar directamente porque React compara referencias y la mutación dificulta razonar sobre renderizados. Copia los niveles anidados que cambian.\n\nSi el estado se calcula desde props u otros estados, considera derivarlo durante render en vez de almacenarlo duplicado. Si necesitas resetear el estado al cambiar una entidad, utiliza una key adecuada o actualiza explícitamente según el modelo. No uses Effects para sincronizar estado derivado innecesariamente.\n\nEl setter puede recibir un valor o una función updater. Si el valor inicial es una función, React puede interpretarla como inicializador; para almacenar una función como estado debes pasar una función que la devuelva. En desarrollo Strict Mode puede llamar inicializadores/updaters más de una vez para detectar impureza, por lo que deben ser puros.",
+      "explicacion_sencilla": "useState devuelve el valor actual y una función para pedir su actualización. Cuando el nuevo valor depende del anterior, usa una función updater. Para objetos y arrays, crea una copia en lugar de modificarlos directamente.",
+      "conceptos_fundamentales": "- **useState:** Hook que añade estado a un componente.\n- **Setter:** función que solicita actualización.\n- **Updater function:** función que recibe estado anterior y devuelve nuevo.\n- **Snapshot:** valor correspondiente al render actual.\n- **Lazy initializer:** función que calcula estado inicial.\n- **Batching:** agrupación de actualizaciones.\n- **Inmutabilidad:** crear nuevas referencias al actualizar estructuras.",
+      "aplicaciones_practicas": "1. Crea contador con useState.\n2. Compara setCount(count + 1) y updater funcional.\n3. Ejecuta tres incrementos en un handler.\n4. Actualiza objeto con spread.\n5. Actualiza array con map/filter.\n6. Usa lazy initializer para dato costoso.\n7. Evita state derivado duplicado.",
+      "errores_frecuentes": "- Modificar objeto/array de state directamente.\n- Esperar que setter cambie snapshot actual.\n- Usar valor capturado cuando se necesita updater funcional.\n- Crear Effects para sincronizar datos derivados.\n- Pasar función inicial como valor sin wrapper.\n- Crear initializer/updater con efectos secundarios.",
+      "evaluacion_aprendizaje": "Entrega contador con tres incrementos funcionales y una lista de favoritos que se actualice de forma inmutable. Explica snapshot, batching y por qué el setter no cambia la variable local del render actual.",
+      "ejemplos": [
+        {
+          "titulo": "Contador con actualizaciones funcionales",
+          "contexto": "Un botón incrementa el contador tres veces en una misma acción.",
+          "lenguaje": "React JSX",
+          "codigo": "import { useState } from 'react';\n\nfunction ContadorTriple() {\n  const [count, setCount] = useState(0);\n  function incrementarTres() {\n    setCount(actual => actual + 1);\n    setCount(actual => actual + 1);\n    setCount(actual => actual + 1);\n  }\n  return <button onClick={incrementarTres}>Total: {count}</button>;\n}",
+          "salida_esperada": "Cada updater utiliza el resultado de la actualización anterior, por lo que el contador aumenta en tres.",
+          "explicacion": "Los updaters se procesan en cola y no dependen del snapshot capturado por el handler."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Actualización funcional",
+          "enunciado": "¿Qué forma de setter recibe el estado anterior como argumento para calcular el siguiente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "updater function",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Actualizar estado inmutable",
+          "enunciado": "Crea componente con array de favoritos y botón para agregar/quitar elementos usando map/filter o spread sin mutar el array.",
+          "instrucciones": "Entrega componentes React y explica props, estado, pureza y renderizado. La coincidencia de fragmentos no demuestra que la app compile ni que sea accesible; prueba el proyecto y la interacción en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "useState(",
+                "setFavoritos(",
+                "current =>",
+                "filter(",
+                "..."
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "useState",
+          "url": "https://react.dev/reference/react/useState",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/reference/react/useState",
+          "nota": "Documentación oficial de React para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
