@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No existe un protocolo universalmente mejor. Elige según dirección del flujo, latencia, navegador, infraestructura, seguridad y volumen. Prueba con la infraestructura real: proxies, balanceadores y firewalls pueden modificar el comportamiento de conexiones persistentes.",
+      "leccion": "GraphQL.",
+      "objetivos": "- Explicar GraphQL como lenguaje de consulta y runtime para APIs.\n- Diferenciar schema, query, mutation y subscription.\n- Reconocer ventajas y costos frente a REST.\n- Prevenir abuso mediante límites de profundidad, complejidad y autorización por campo.",
+      "conocimientos_previos": "Conocer APIs, HTTP, JSON, recursos, autenticación y consultas.",
+      "introduccion": "GraphQL permite que un consumidor solicite los campos que necesita mediante un lenguaje de consulta tipado. En lugar de depender de múltiples endpoints REST, una API GraphQL expone un schema y ejecuta operaciones contra ese contrato. Su flexibilidad exige controlar complejidad y permisos.",
+      "teoria_tecnica": "GraphQL es un lenguaje de consulta para APIs y un runtime que ejecuta consultas contra un schema. El schema define tipos, campos, argumentos y relaciones. Una API suele exponer un endpoint HTTP, pero GraphQL no se define como REST ni obliga a un único transporte en todos los escenarios.\n\nQuery obtiene datos; Mutation modifica datos; Subscription permite recibir actualizaciones en tiempo real mediante transporte compatible, comúnmente WebSocket u otros mecanismos. El servidor ejecuta resolvers para campos y construye una respuesta que refleja la forma de la consulta.\n\nEl cliente puede seleccionar campos concretos, reduciendo over-fetching y under-fetching. Sin embargo, una consulta anidada puede generar muchas operaciones de backend (problema N+1), consultas costosas o respuestas grandes. DataLoader/batching, caching y planificación de consultas ayudan, pero requieren diseño.\n\nEl schema actúa como contrato. Tipos nullable/non-null, enums, input objects, interfaces y unions describen datos. Cambios deben ser compatibles: añadir campos opcionales suele ser menos disruptivo que eliminar o cambiar tipos. Deprecation puede anunciar campos obsoletos.\n\nLa seguridad debe aplicarse por operación y campo. No basta autenticar endpoint; un resolver puede exponer recursos no autorizados. Aplica autorización por objeto, límites de profundidad y complejidad, cuotas, timeouts, validación de variables y control de introspection según exposición.\n\nGraphQL puede utilizar HTTP POST/GET según operación y configuración; GET suele reservarse para queries y no mutations. Caching HTTP/CDN es más complejo porque muchas consultas comparten endpoint y POST no es cacheable de forma convencional; persisted queries y cache keys pueden ayudar. No asumas que GraphQL elimina necesidad de paginación o versionado.\n\nElige GraphQL cuando el dominio y variedad de clientes justifican flexibilidad de consulta. REST puede ser más simple para APIs de recursos estables, caché HTTP y operaciones directas. Compara costos de operación, tooling y seguridad.",
+      "explicacion_sencilla": "GraphQL permite que el cliente solicite exactamente los campos que necesita. El servidor define un schema y resuelve queries, mutations y subscriptions. Esa flexibilidad requiere límites para evitar consultas demasiado costosas.",
+      "conceptos_fundamentales": "- **Schema:** contrato de tipos y campos.\n- **Query:** operación de lectura.\n- **Mutation:** operación de modificación.\n- **Subscription:** actualización continua.\n- **Resolver:** función que obtiene valor de un campo.\n- **N+1:** exceso de consultas por resolución anidada.\n- **Depth/complexity limits:** límites de consulta.\n- **Persisted query:** consulta registrada/identificada.",
+      "aplicaciones_practicas": "1. Diseña schema de cursos.\n2. Ejecuta query seleccionando campos.\n3. Implementa mutation de inscripción.\n4. Identifica N+1 en relación cursos/lecciones.\n5. Añade autorización por campo.\n6. Configura límites de profundidad/complejidad.\n7. Compara caché y paginación con REST.",
+      "errores_frecuentes": "- Creer que GraphQL es solo una sintaxis o base de datos.\n- Permitir consultas anidadas ilimitadas.\n- Autenticar endpoint pero no autorizar campos/objetos.\n- Ignorar N+1 y costo de resolvers.\n- Creer que GraphQL elimina paginación/versionado.\n- Usar mutation mediante GET.",
+      "evaluacion_aprendizaje": "Entrega schema de cursos con query, mutation y paginación. Implementa autorización por recurso y límites de complejidad. Compara ventajas/costos frente a endpoints REST.",
+      "ejemplos": [
+        {
+          "titulo": "Consultar campos específicos de un curso",
+          "contexto": "El cliente necesita título y duración sin descargar todos los campos del recurso.",
+          "lenguaje": "GraphQL / WebSocket / gRPC / HTTP",
+          "codigo": "query CursoResumen($id: ID!) {\n  curso(id: $id) {\n    id\n    titulo\n    duracionMinutos\n  }\n}\n\nVariables:\n{ \"id\": \"42\" }",
+          "salida_esperada": "La respuesta incluye solo los campos solicitados y definidos por el schema.",
+          "explicacion": "La selección reduce campos transferidos, pero el resolver debe validar acceso al curso y evitar consultas N+1."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Operación de lectura GraphQL",
+          "enunciado": "¿Qué tipo de operación GraphQL se utiliza normalmente para leer datos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "query",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar schema GraphQL seguro",
+          "enunciado": "Define type Curso, query de detalle y mutation de inscripción. Añade autorización por recurso y límites de profundidad/complejidad.",
+          "instrucciones": "Entrega esquema de comunicación o ejemplo reproducible y justifica selección, seguridad y límites. La coincidencia de fragmentos no demuestra interoperabilidad; prueba con navegador, servidor y proxy reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type Curso",
+                "query",
+                "mutation",
+                "resolver",
+                "depth",
+                "complexity"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "GraphQL Foundation",
+          "titulo": "GraphQL Learn",
+          "url": "https://graphql.org/learn/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://graphql.org/learn/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        },
+        {
+          "publicador": "GraphQL Foundation",
+          "titulo": "GraphQL Specification",
+          "url": "https://spec.graphql.org/October2021/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.graphql.org/October2021/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No existe un protocolo universalmente mejor. Elige según dirección del flujo, latencia, navegador, infraestructura, seguridad y volumen. Prueba con la infraestructura real: proxies, balanceadores y firewalls pueden modificar el comportamiento de conexiones persistentes.",
+      "leccion": "WebSockets.",
+      "objetivos": "- Explicar WebSocket como canal bidireccional persistente.\n- Describir handshake y ciclo de vida de conexión.\n- Implementar reconexión, heartbeat y control de mensajes.\n- Proteger conexiones frente a abuso, origen no confiable y autorización insuficiente.",
+      "conocimientos_previos": "Conocer HTTP, eventos JavaScript, cliente-servidor, JSON y autenticación.",
+      "introduccion": "HTTP request/response funciona bien para muchas operaciones, pero algunas aplicaciones necesitan comunicación bidireccional continua. WebSocket mantiene una conexión que permite enviar mensajes desde cliente y servidor sin iniciar una solicitud HTTP nueva para cada evento.",
+      "teoria_tecnica": "WebSocket es un protocolo que establece un canal de comunicación bidireccional sobre una conexión persistente. El handshake clásico comienza como una solicitud HTTP Upgrade y, si el servidor acepta, cambia al protocolo WebSocket. En navegador se utiliza ws:// o wss://; wss protege el canal mediante TLS.\n\nDespués del handshake, cliente y servidor intercambian frames de texto o binarios. El protocolo define mensajes, control frames, ping/pong y cierre. La API WebSocket del navegador expone eventos open, message, error y close, y métodos send/close.\n\nWebSocket no incluye por sí mismo autenticación de usuario ni autorización de cada mensaje. Valida Origin para reducir Cross-Site WebSocket Hijacking, autentica la conexión y verifica permisos para cada acción/mensaje. Evita aceptar cualquier Origin por defecto. No confíes en un mensaje solo porque proviene de una conexión previamente autenticada si los permisos pueden cambiar.\n\nLa conexión puede cerrarse por red móvil, timeout de proxy o reinicio de servidor. Implementa reconexión con backoff exponencial y jitter, límites de intentos, heartbeat y estrategia de resincronización. Evita reconexión agresiva que genere tormentas de conexiones.\n\nLa API WebSocket del navegador no aplica backpressure de forma automática a send; controla bufferedAmount y limita tamaño/frecuencia de mensajes. Valida schema, tamaño, rate y tipos de evento. No envíes secretos ni datos innecesarios.\n\nEn escalado horizontal, los mensajes deben llegar a clientes conectados a diferentes instancias. Puede requerirse broker/pub-sub, sticky routing o infraestructura administrada. El servidor debe manejar presencia, desconexión y limpieza de recursos.\n\nWebSocket es apropiado para chat, colaboración o juegos en tiempo real. Para actualizaciones unidireccionales del servidor puede bastar SSE; para consultas normales HTTP puede ser más simple y cacheable.",
+      "explicacion_sencilla": "WebSocket mantiene una conexión abierta que permite enviar mensajes en ambas direcciones. Es útil para chat o colaboración en tiempo real, pero requiere reconexión, autorización y límites de mensajes.",
+      "conceptos_fundamentales": "- **Handshake:** negociación inicial HTTP Upgrade.\n- **ws/wss:** WebSocket sin/con TLS.\n- **Frame:** unidad de protocolo.\n- **Ping/Pong:** control de conexión.\n- **Origin validation:** comprobación del origen.\n- **CSWSH:** Cross-Site WebSocket Hijacking.\n- **Backpressure:** control de ritmo de mensajes.\n- **Reconnect backoff:** reconexión progresiva.",
+      "aplicaciones_practicas": "1. Abre WebSocket desde navegador.\n2. Escucha open/message/close.\n3. Envía JSON validado.\n4. Implementa reconexión con backoff.\n5. Añade heartbeat.\n6. Valida Origin y permisos.\n7. Controla bufferedAmount y tamaño de mensaje.",
+      "errores_frecuentes": "- Usar WebSocket para toda solicitud HTTP.\n- Aceptar cualquier Origin.\n- Confiar en autenticación de conexión sin validar acciones.\n- Reconectar en bucle sin backoff.\n- No limitar tamaño/frecuencia de mensajes.\n- Ignorar escalado y pub/sub entre instancias.",
+      "evaluacion_aprendizaje": "Entrega cliente WebSocket con eventos, reconexión limitada, heartbeat y validación de mensajes. Describe autenticación, autorización por acción y mitigación de CSWSH.",
+      "ejemplos": [
+        {
+          "titulo": "Conectar a un canal en tiempo real",
+          "contexto": "Un panel recibe notificaciones desde el servidor.",
+          "lenguaje": "GraphQL / WebSocket / gRPC / HTTP",
+          "codigo": "const socket = new WebSocket('wss://example.com/ws/notificaciones');\n\nsocket.addEventListener('open', () => {\n  socket.send(JSON.stringify({ type: 'subscribe', channel: 'cursos' }));\n});\n\nsocket.addEventListener('message', event => {\n  const mensaje = JSON.parse(event.data);\n  if (mensaje.type === 'curso.actualizado') console.log(mensaje.data);\n});\n\nsocket.addEventListener('close', () => console.log('Conexión cerrada'));",
+          "salida_esperada": "El cliente abre conexión segura, envía una suscripción y procesa mensajes recibidos.",
+          "explicacion": "El servidor debe autenticar, validar Origin y autorizar canal. El ejemplo omite reconexión, schema validation y limpieza de listeners."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Protocolo bidireccional",
+          "enunciado": "¿Qué protocolo permite comunicación bidireccional persistente entre navegador y servidor?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "WebSocket",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar cliente WebSocket seguro",
+          "enunciado": "Crea conexión wss, maneja open/message/close y define reconexión con backoff. Explica validación Origin, permisos y límites de mensajes.",
+          "instrucciones": "Entrega esquema de comunicación o ejemplo reproducible y justifica selección, seguridad y límites. La coincidencia de fragmentos no demuestra interoperabilidad; prueba con navegador, servidor y proxy reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "new WebSocket(",
+                "wss://",
+                "addEventListener('message'",
+                "addEventListener('close'",
+                "backoff",
+                "Origin"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 6455 — The WebSocket Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc6455",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc6455",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "WebSockets API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No existe un protocolo universalmente mejor. Elige según dirección del flujo, latencia, navegador, infraestructura, seguridad y volumen. Prueba con la infraestructura real: proxies, balanceadores y firewalls pueden modificar el comportamiento de conexiones persistentes.",
+      "leccion": "gRPC.",
+      "objetivos": "- Explicar gRPC como framework de RPC sobre HTTP/2.\n- Reconocer contratos Protocol Buffers y generación de código.\n- Diferenciar unary y streaming RPC.\n- Comprender límites de consumo directo desde navegador y el papel de gRPC-Web.",
+      "conocimientos_previos": "Conocer APIs, HTTP/2, serialización, contratos y programación cliente-servidor.",
+      "introduccion": "gRPC es un framework de llamadas a procedimientos remotos que permite a un cliente invocar métodos de un servicio. Utiliza contratos tipados y Protocol Buffers para serializar mensajes. Es común en comunicación entre servicios, aunque el navegador necesita una variante compatible como gRPC-Web.",
+      "teoria_tecnica": "gRPC es un framework RPC de código abierto que utiliza HTTP/2 como transporte habitual y Protocol Buffers (protobuf) como lenguaje de interfaz/serialización predeterminado. Un archivo .proto define servicios, métodos y mensajes; herramientas generan código cliente/servidor para lenguajes soportados.\n\ngRPC soporta cuatro patrones principales: unary (una request/response), server streaming (una request y varias respuestas), client streaming (varias requests y una respuesta) y bidirectional streaming. Esto permite comunicación eficiente y tipada entre servicios.\n\nHTTP/2 aporta multiplexación, streams y metadata; protobuf utiliza campos numerados y codificación binaria compacta. Al evolucionar schemas, no reutilices números de campo eliminados y marca campos obsoletos como reserved; cambios incompatibles pueden romper clientes antiguos. El contrato debe evolucionar de forma compatible.\n\nLos navegadores no implementan el protocolo gRPC nativo completo directamente mediante APIs web estándar, debido a restricciones del transporte HTTP/2 y trailers. gRPC-Web proporciona un protocolo compatible con navegador y normalmente requiere proxy/servidor que traduzca a gRPC. Revisa soporte de streaming y limitaciones de la implementación.\n\ngRPC utiliza metadata para autenticación y tracing. Protege canales con TLS/mTLS según arquitectura, valida permisos por método y limita tamaño, deadline y frecuencia. No asumas que un servicio interno es confiable.\n\nPara frontend, REST/JSON suele ser más directo y compatible con navegador. gRPC-Web puede ser útil cuando el backend ya utiliza gRPC y se necesita compartir contratos tipados. Evalúa generación de código, proxy, debugging y soporte de navegador.",
+      "explicacion_sencilla": "gRPC permite llamar métodos de un servicio usando contratos protobuf y HTTP/2. Es común entre servicios. Para consumirlo desde navegador suele requerirse gRPC-Web y un proxy compatible.",
+      "conceptos_fundamentales": "- **RPC:** llamada remota a procedimiento.\n- **Protocol Buffers:** formato de mensajes y definición de interfaz.\n- **.proto:** archivo de contrato.\n- **Unary RPC:** una request y una response.\n- **Streaming RPC:** múltiples mensajes.\n- **HTTP/2:** transporte habitual de gRPC.\n- **gRPC-Web:** adaptación para navegador.\n- **Metadata/deadline:** metadatos y límite de tiempo.",
+      "aplicaciones_practicas": "1. Define servicio y mensajes en .proto.\n2. Genera cliente/servidor.\n3. Compara unary y streaming.\n4. Diseña evolución compatible de fields.\n5. Configura gRPC-Web con proxy.\n6. Añade TLS y autenticación por método.\n7. Decide si frontend necesita gRPC-Web o REST.",
+      "errores_frecuentes": "- Creer que navegador puede hablar gRPC nativo sin adaptación.\n- Reutilizar números de campo protobuf eliminados.\n- No definir deadlines ni límites.\n- Exponer servicio interno sin autenticación.\n- Confundir streaming con WebSocket.\n- Adoptar gRPC en frontend sin evaluar tooling/proxy.",
+      "evaluacion_aprendizaje": "Entrega contrato .proto con método unary y streaming. Explica evolución compatible de campos y dibuja arquitectura browser → gRPC-Web proxy → gRPC service.",
+      "ejemplos": [
+        {
+          "titulo": "Definir servicio gRPC",
+          "contexto": "Un servicio de cursos ofrece consulta de detalle y streaming de cambios.",
+          "lenguaje": "GraphQL / WebSocket / gRPC / HTTP",
+          "codigo": "syntax = \"proto3\";\n\nservice CursosService {\n  rpc ObtenerCurso (CursoRequest) returns (Curso);\n  rpc EscucharCambios (CursoRequest) returns (stream CursoEvento);\n}\n\nmessage CursoRequest { string id = 1; }\nmessage Curso { string id = 1; string titulo = 2; }\nmessage CursoEvento { string tipo = 1; string curso_id = 2; }",
+          "salida_esperada": "El contrato define una llamada unary y otra server-streaming. Las herramientas generan stubs para los lenguajes soportados.",
+          "explicacion": "Los números de campo son parte del contrato wire. No los reutilices al retirar campos; para navegador puede necesitarse gRPC-Web y proxy."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Formato de mensajes gRPC",
+          "enunciado": "¿Qué formato utiliza gRPC habitualmente para definir y serializar mensajes?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Protocol Buffers",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar contrato gRPC",
+          "enunciado": "Define service con método unary y server streaming, mensajes .proto y explica cómo un navegador lo consume mediante gRPC-Web.",
+          "instrucciones": "Entrega esquema de comunicación o ejemplo reproducible y justifica selección, seguridad y límites. La coincidencia de fragmentos no demuestra interoperabilidad; prueba con navegador, servidor y proxy reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "syntax = \"proto3\"",
+                "service CursosService",
+                "rpc ObtenerCurso",
+                "stream CursoEvento",
+                "gRPC-Web"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "gRPC",
+          "titulo": "Introduction to gRPC",
+          "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://grpc.io/docs/what-is-grpc/introduction/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        },
+        {
+          "publicador": "gRPC",
+          "titulo": "gRPC-Web",
+          "url": "https://github.com/grpc/grpc-web",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://github.com/grpc/grpc-web",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No existe un protocolo universalmente mejor. Elige según dirección del flujo, latencia, navegador, infraestructura, seguridad y volumen. Prueba con la infraestructura real: proxies, balanceadores y firewalls pueden modificar el comportamiento de conexiones persistentes.",
+      "leccion": "Webhooks.",
+      "objetivos": "- Explicar webhooks como notificaciones HTTP iniciadas por un proveedor.\n- Diseñar endpoint receptor y procesamiento asíncrono.\n- Verificar firmas, timestamps e idempotencia.\n- Manejar reintentos, duplicados y orden de eventos.",
+      "conocimientos_previos": "Conocer HTTP, APIs, POST, autenticación, firmas y colas de trabajo.",
+      "introduccion": "Un webhook permite que un sistema notifique a otro cuando ocurre un evento, sin que el consumidor tenga que consultar constantemente. El proveedor envía una solicitud HTTP al endpoint registrado. Como la entrega puede repetirse o fallar, el receptor debe validar autenticidad y procesar eventos de forma idempotente.",
+      "teoria_tecnica": "Un webhook es una notificación HTTP enviada por un proveedor a una URL configurada por el consumidor cuando ocurre un evento. Normalmente utiliza POST con un payload JSON que describe evento, identificador, fecha y datos relacionados. Es un patrón de entrega push entre servidores, no una conexión de navegador.\n\nEl receptor debe exponer endpoint HTTPS, validar autenticidad y responder rápidamente. Muchos proveedores firman el body con HMAC o firma digital; el receptor debe calcular/verificar usando el secreto configurado y comparación en tiempo constante cuando corresponda. Verifica timestamp y tolerancia para reducir replay attacks.\n\nLos proveedores suelen reintentar entregas fallidas y pueden entregar eventos duplicados o fuera de orden. Usa event ID como clave de deduplicación, almacena estado de procesamiento y aplica idempotencia. Responde 2xx después de aceptar el evento de forma duradera; procesa tareas pesadas en cola. Si devuelves error antes de persistir, el proveedor puede reintentar.\n\nNo confíes en IP de origen como única autenticación; rangos pueden cambiar y redes compartidas. No asumas orden de entrega. Si el evento requiere estado actual, consulta API del proveedor después de validar firma. Mantén payload mínimo y controla campos sensibles.\n\nEl endpoint debe limitar tamaño, validar schema, protegerse de SSRF y evitar que un webhook arbitrario desencadene solicitudes a destinos internos. Configura secretos distintos por entorno, rotación y registro de entregas. No registres firmas completas o payloads sensibles innecesariamente.\n\nEl webhook es comunicación servidor-servidor. El frontend normalmente consulta el estado actualizado mediante API o recibe cambios mediante SSE/WebSocket. No expongas secreto de webhook en navegador.",
+      "explicacion_sencilla": "Un webhook es un POST que un proveedor envía a tu servidor cuando ocurre un evento. Puede llegar varias veces o fuera de orden, así que debes verificar firma y evitar procesar el mismo evento dos veces.",
+      "conceptos_fundamentales": "- **Webhook:** notificación HTTP push.\n- **Event ID:** identificador único de evento.\n- **HMAC signature:** firma de autenticidad.\n- **Timestamp:** protección frente a replay.\n- **Idempotent processing:** deduplicación.\n- **Retry:** reintento del proveedor.\n- **Queue:** procesamiento asíncrono.\n- **Delivery log:** registro de entregas.",
+      "aplicaciones_practicas": "1. Crea endpoint HTTPS de webhook.\n2. Verifica firma HMAC sobre body raw.\n3. Comprueba timestamp.\n4. Deduplica por event ID.\n5. Persiste evento y encola trabajo.\n6. Simula duplicados y orden invertido.\n7. Configura rotación de secreto y reintentos.",
+      "errores_frecuentes": "- Confiar solo en IP de origen.\n- Procesar el mismo evento varias veces.\n- Asumir orden de entrega.\n- Responder 2xx antes de persistir evento.\n- Procesar tareas pesadas dentro de request y agotar timeout.\n- Exponer secreto de webhook en frontend.",
+      "evaluacion_aprendizaje": "Entrega receptor de webhook con validación de firma, timestamp, deduplicación y cola. Simula entrega duplicada y retrasada y explica cómo mantienes consistencia.",
+      "ejemplos": [
+        {
+          "titulo": "Validar una firma de webhook",
+          "contexto": "Un proveedor envía un evento firmado y el backend comprueba autenticidad antes de encolarlo.",
+          "lenguaje": "GraphQL / WebSocket / gRPC / HTTP",
+          "codigo": "// Pseudocódigo: conservar el body raw\nconst firmaRecibida = request.headers['x-provider-signature'];\nconst firmaEsperada = hmacSha256(secreto, rawBody);\n\nif (!compararEnTiempoConstante(firmaRecibida, firmaEsperada)) {\n  return response.status(401).end();\n}\n\nawait guardarSiNoExiste(event.id, event);\nawait encolar(event.id);",
+          "salida_esperada": "El servidor verifica la firma, persiste el evento una sola vez y encola el procesamiento.",
+          "explicacion": "La firma debe calcularse exactamente según el esquema del proveedor, incluyendo timestamp cuando lo defina. Usa comparación segura y event ID idempotente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Notificación de servidor a servidor",
+          "enunciado": "¿Cómo se llama el patrón en el que un proveedor envía un POST a tu endpoint cuando ocurre un evento?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "webhook",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar receptor de webhook",
+          "enunciado": "Implementa pseudocódigo de verificación HMAC, timestamp, deduplicación por event ID y encolado asíncrono.",
+          "instrucciones": "Entrega esquema de comunicación o ejemplo reproducible y justifica selección, seguridad y límites. La coincidencia de fragmentos no demuestra interoperabilidad; prueba con navegador, servidor y proxy reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "x-provider-signature",
+                "hmacSha256",
+                "rawBody",
+                "compararEnTiempoConstante",
+                "event.id",
+                "encolar"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "GitHub",
+          "titulo": "Best practices for using webhooks",
+          "url": "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No existe un protocolo universalmente mejor. Elige según dirección del flujo, latencia, navegador, infraestructura, seguridad y volumen. Prueba con la infraestructura real: proxies, balanceadores y firewalls pueden modificar el comportamiento de conexiones persistentes.",
+      "leccion": "Server-Sent Events.",
+      "objetivos": "- Explicar SSE como canal unidireccional servidor-cliente.\n- Consumir eventos con EventSource.\n- Comprender event IDs, reconexión y Last-Event-ID.\n- Comparar SSE con WebSockets y polling.",
+      "conocimientos_previos": "Conocer HTTP, JavaScript eventos, streaming y APIs del navegador.",
+      "introduccion": "Server-Sent Events permite que un servidor envíe actualizaciones a un navegador a través de una conexión HTTP persistente. Es adecuado cuando el cliente solo necesita recibir eventos, como notificaciones o progreso de tareas. Es más simple que WebSocket cuando no se requiere comunicación bidireccional.",
+      "teoria_tecnica": "Server-Sent Events (SSE) es un mecanismo para enviar eventos desde servidor a cliente mediante una respuesta HTTP con media type text/event-stream. La API EventSource del navegador abre conexión y recibe mensajes con eventos message/open/error. La comunicación es unidireccional: servidor → cliente.\n\nEl stream utiliza texto con campos como data, event, id y retry, separados por líneas y eventos delimitados por línea vacía. El servidor debe mantener la conexión abierta y enviar keep-alive cuando la infraestructura lo requiera. EventSource reconecta automáticamente tras desconexión y puede enviar Last-Event-ID para reanudar desde el último evento identificado.\n\nSSE funciona sobre HTTP y puede atravesar infraestructura estándar, pero proxies pueden bufferizar o cerrar conexiones inactivas. Configura headers Cache-Control adecuados, X-Accel-Buffering cuando aplique al proxy y timeouts/keepalive. HTTP/2 permite múltiples streams por conexión, lo que evita algunos límites de conexiones HTTP/1.1.\n\nEventSource nativo no permite configurar headers arbitrarios como Authorization. Puede utilizar cookies de sesión según origen/credentials o un endpoint BFF; si necesitas headers personalizados, puedes usar fetch y procesar ReadableStream manualmente con mayor complejidad. No pongas tokens en query strings sin evaluar exposición.\n\nAutentica la conexión y autoriza suscripciones. Filtra qué eventos puede recibir cada usuario; un stream abierto no debe transmitir datos de otros usuarios. Limita conexiones y eventos, valida datos y cierra streams al revocar sesión.\n\nSSE es apropiado para notificaciones, progreso, feeds y logs. WebSocket es mejor cuando el cliente también envía mensajes frecuentes en tiempo real. Polling puede ser suficiente para actualizaciones poco frecuentes o infraestructuras que no soportan conexiones persistentes.",
+      "explicacion_sencilla": "SSE permite que el servidor envíe eventos continuamente al navegador mediante HTTP. El cliente recibe mensajes, pero no envía datos por ese mismo canal; para eso utiliza otra solicitud HTTP.",
+      "conceptos_fundamentales": "- **SSE:** eventos unidireccionales servidor-cliente.\n- **EventSource:** API nativa del navegador.\n- **text/event-stream:** media type del flujo.\n- **data/event/id:** campos de evento.\n- **Last-Event-ID:** reanudación desde último evento.\n- **retry:** intervalo sugerido de reconexión.\n- **Keep-alive:** mantiene conexión activa.\n- **ReadableStream:** alternativa manual con Fetch.",
+      "aplicaciones_practicas": "1. Crea EventSource en navegador.\n2. Envía eventos data/event/id.\n3. Simula desconexión y reconexión.\n4. Implementa Last-Event-ID.\n5. Configura headers anti-buffering.\n6. Protege stream por usuario.\n7. Compara SSE, WebSocket y polling.",
+      "errores_frecuentes": "- Utilizar SSE cuando se requiere bidireccionalidad frecuente.\n- Olvidar text/event-stream y delimitación por línea vacía.\n- No considerar buffering de proxy.\n- Suponer que EventSource permite Authorization header arbitrario.\n- Exponer datos de otros usuarios en stream.\n- No limitar conexiones ni cerrar al revocar sesión.",
+      "evaluacion_aprendizaje": "Entrega servidor SSE y cliente EventSource para notificaciones. Incluye event id, reconexión y control de acceso. Explica cómo manejarías autenticación si necesitas headers personalizados.",
+      "ejemplos": [
+        {
+          "titulo": "Recibir progreso mediante EventSource",
+          "contexto": "El navegador muestra el progreso de una tarea larga ejecutada en servidor.",
+          "lenguaje": "GraphQL / WebSocket / gRPC / HTTP",
+          "codigo": "const eventos = new EventSource('/api/tareas/42/eventos');\n\neventos.addEventListener('progreso', event => {\n  const dato = JSON.parse(event.data);\n  console.log(`Progreso: ${dato.porcentaje}%`);\n});\n\neventos.addEventListener('error', () => {\n  console.log('Conexión SSE interrumpida; EventSource puede reconectar');\n});",
+          "salida_esperada": "El navegador recibe eventos progreso y puede reconectar automáticamente según el protocolo.",
+          "explicacion": "El endpoint debe enviar text/event-stream, proteger acceso por sesión y configurar proxy para no bufferizar el flujo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Media type SSE",
+          "enunciado": "¿Qué media type debe devolver el servidor para un flujo Server-Sent Events?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "text/event-stream",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar SSE",
+          "enunciado": "Crea cliente EventSource que escuche progreso y servidor que envíe event/data/id. Explica Last-Event-ID, reconexión y control de acceso.",
+          "instrucciones": "Entrega esquema de comunicación o ejemplo reproducible y justifica selección, seguridad y límites. La coincidencia de fragmentos no demuestra interoperabilidad; prueba con navegador, servidor y proxy reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "new EventSource(",
+                "text/event-stream",
+                "event: progreso",
+                "data:",
+                "id:",
+                "Last-Event-ID"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using server-sent events",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+          "nota": "Especificación o documentación oficial para consulta y atribución; características y compatibilidad deben verificarse en la implementación elegida."
+        }
+      ]
+    }
+  ]
+}
