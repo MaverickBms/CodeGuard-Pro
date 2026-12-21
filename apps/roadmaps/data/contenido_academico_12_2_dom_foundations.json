@@ -271,7 +271,7 @@
           "titulo": "Validar antes del envío",
           "contexto": "Un formulario debe impedir el envío normal si falta un campo requerido.",
           "lenguaje": "JavaScript",
-          "codigo": "<form id=\"registro\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" name=\"nombre\" required>\n  <button type=\"submit\">Enviar</button>\n</form>\n<script>\ndocument.querySelector('#registro')?.addEventListener('submit', event => {\n  event.preventDefault();\n  console.log(event.type, event.target, event.currentTarget);\n});\n</script>",
+          "codigo": "<form id=\"registro\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" name=\"nombre\" required value=\"Ana\">\n  <button type=\"submit\">Enviar</button>\n</form>\n<script>\ndocument.querySelector('#registro')?.addEventListener('submit', event => {\n  event.preventDefault();\n  console.log(event.type, event.target, event.currentTarget);\n});\n</script>",
           "salida_esperada": "El listener recibe submit, cancela la navegación/envío predeterminado y registra el origen y el elemento que escucha.",
           "explicacion": "preventDefault cancela la acción por defecto; target y currentTarget pueden coincidir aquí, pero no siempre en eventos delegados."
         }
