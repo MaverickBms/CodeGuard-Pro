@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 como referencia principal de semántica HTTP y los RFC específicos para HTTP/1.1, HTTP/2 y HTTP/3. Las capturas de DevTools muestran representaciones adaptadas por el navegador; algunos detalles de framing no son visibles como texto.",
+      "leccion": "Requests.",
+      "objetivos": "- Describir la estructura de una solicitud HTTP.\n- Identificar método, request target, versión y headers.\n- Diferenciar formas de request target y autoridad del host.\n- Analizar solicitudes reales mediante DevTools y curl.",
+      "conocimientos_previos": "Conocer HTTP básico, URLs, métodos, headers, puertos y cliente-servidor.",
+      "introduccion": "Cada vez que un navegador solicita una página o una API, construye un mensaje HTTP. Ese mensaje indica qué acción desea realizar, a qué recurso se dirige y qué información adicional necesita el servidor. Saber leer solicitudes permite depurar integraciones y detectar problemas de autenticación o formato.",
+      "teoria_tecnica": "Una solicitud HTTP expresa una intención del cliente hacia un servidor o intermediario. En HTTP/1.1, una solicitud tiene request line (método, request target y versión), sección de campos de encabezado y, cuando corresponde, un cuerpo separado por una línea vacía. HTTP/2 y HTTP/3 utilizan framing binario y pseudoheaders, aunque conservan semántica HTTP.\n\nEl método describe la semántica de la operación, como GET, POST, PUT, PATCH o DELETE. El request target identifica el recurso; en la forma origin suele ser ruta y query (`/api/cursos?page=2`), en absolute puede incluir URL completa para proxy, authority se utiliza con CONNECT y asterisk para OPTIONS global. La autoridad del host se representa mediante Host en HTTP/1.1 y pseudoheader :authority en HTTP/2/3.\n\nLos headers de solicitud aportan metadatos: Host/:authority, Accept, Accept-Language, Content-Type cuando hay body, Authorization, Cookie, User-Agent y Cache-Control, entre otros. No todos son obligatorios ni todos deben enviarse manualmente desde navegador; algunos son controlados por el user agent.\n\nEl body transporta datos cuando el método y el contrato lo requieren. GET no tiene semántica definida para contenido de request en el estándar general y no se recomienda enviar body en GET. POST y PUT suelen transportar contenido; DELETE puede tener body en algunos diseños, pero su semántica no está definida universalmente y la interoperabilidad puede variar.\n\nEn DevTools Network puedes inspeccionar método, URL, headers, payload, cookies y respuesta. En curl, `-v` muestra detalles de intercambio y `-H` añade headers; evita incluir tokens reales en capturas o logs. El navegador puede añadir headers automáticamente y ocultar algunos campos de transporte.\n\nUna solicitud no es una orden confiable: el servidor debe validar método, ruta, datos, identidad y permisos. No confíes en headers como X-Forwarded-For si no provienen de un proxy confiable ni aceptes campos arbitrarios como autorización.",
+      "explicacion_sencilla": "Una request es el mensaje que el cliente envía al servidor. Indica método, recurso y headers; puede incluir un body. El servidor interpreta esa intención y devuelve una response.",
+      "conceptos_fundamentales": "- **Request line:** método, target y versión en HTTP/1.1.\n- **Method:** intención de la operación.\n- **Request target:** recurso solicitado.\n- **Headers:** metadatos de solicitud.\n- **Host/:authority:** autoridad del destino.\n- **Body:** contenido opcional.\n- **Pseudoheaders:** campos especiales en HTTP/2/3.\n- **DevTools Network:** inspección de solicitudes.",
+      "aplicaciones_practicas": "1. Inspecciona GET de una página en DevTools.\n2. Identifica método y request target.\n3. Localiza Accept y Cookie.\n4. Envía GET con curl -v.\n5. Envía POST JSON y revisa body.\n6. Compara HTTP/1.1 con HTTP/2 a nivel de representación.\n7. Elimina tokens de logs/capturas antes de compartir.",
+      "errores_frecuentes": "- Confundir URL completa con request target en todas las versiones.\n- Enviar body en GET sin contrato claro.\n- Creer que todos los headers se configuran desde JavaScript.\n- Compartir Authorization/Cookie en capturas públicas.\n- Confiar en headers de proxy enviados por el cliente.\n- Suponer que HTTP/2 usa request line textual.",
+      "evaluacion_aprendizaje": "Entrega análisis de tres requests: GET, POST JSON y DELETE. Etiqueta método, target, headers y body, y explica qué valida el servidor antes de procesar cada una.",
+      "ejemplos": [
+        {
+          "titulo": "Construir solicitud GET con curl",
+          "contexto": "Se consulta una API pública que devuelve cursos en JSON.",
+          "lenguaje": "HTTP / Shell",
+          "codigo": "curl -v 'https://api.example.com/cursos?page=2' \\\n  -H 'Accept: application/json' \\\n  -H 'Accept-Language: es'",
+          "salida_esperada": "La solicitud contiene método GET, ruta con query y headers que expresan formato e idioma preferidos.",
+          "explicacion": "curl muestra la comunicación y permite añadir headers. El servidor puede ignorar preferencias si no las soporta."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cabecera de destino HTTP/1.1",
+          "enunciado": "¿Qué header identifica la autoridad del destino en una solicitud HTTP/1.1?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Host",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar request",
+          "enunciado": "Construye solicitud GET y POST JSON con curl. Identifica método, target, Accept, Content-Type y body; explica por qué el servidor valida entrada.",
+          "instrucciones": "Entrega una solicitud/respuesta HTTP reproducible o un análisis de protocolo. La coincidencia de fragmentos no demuestra que el servidor cumpla el estándar; prueba con curl/DevTools y contrasta semántica con RFC 9110.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "curl -v",
+                "GET",
+                "POST",
+                "Accept: application/json",
+                "Content-Type: application/json"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9112 — HTTP/1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9112",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9113 — HTTP/2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9113",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9113",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9114 — HTTP/3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9114",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9114",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 como referencia principal de semántica HTTP y los RFC específicos para HTTP/1.1, HTTP/2 y HTTP/3. Las capturas de DevTools muestran representaciones adaptadas por el navegador; algunos detalles de framing no son visibles como texto.",
+      "leccion": "Responses.",
+      "objetivos": "- Describir la estructura de una respuesta HTTP.\n- Interpretar status line/status code, headers y body.\n- Reconocer respuestas sin contenido y respuestas cacheadas.\n- Inspeccionar respuestas desde DevTools y curl.",
+      "conocimientos_previos": "Conocer requests, HTTP, headers, status codes y contenido web.",
+      "introduccion": "Después de procesar una solicitud, el servidor envía una respuesta que informa si la operación tuvo éxito y qué datos entrega. La respuesta no es solo el contenido visible: también contiene metadatos que controlan caché, tipo de contenido, cookies y comportamiento del navegador.",
+      "teoria_tecnica": "Una respuesta HTTP contiene un status code, headers y, cuando corresponde, un body. En HTTP/1.1 la status line incluye versión, código y reason phrase; en HTTP/2/3 se utilizan pseudoheaders como :status y no se transmite la status line textual. La reason phrase es informativa y no debe utilizarse para lógica de aplicación.\n\nEl status code es la señal principal del resultado semántico. Los headers describen contenido, caché, cookies, seguridad, negociación y otros metadatos. El body puede contener HTML, JSON, imagen, archivo, stream u otro formato. No todas las respuestas tienen body: por ejemplo, respuestas a HEAD no incluyen contenido de respuesta; 204 y 304 tampoco lo llevan según semántica.\n\nContent-Type indica el tipo de representación; Content-Length puede indicar tamaño del cuerpo en contextos compatibles; Content-Encoding describe codificación aplicada al contenido. Cache-Control, ETag, Last-Modified, Vary y Set-Cookie afectan comportamiento posterior del cliente/intermediarios.\n\nEl navegador puede cachear respuestas, seguir redirecciones o bloquear acceso por CORS aunque el servidor haya respondido. En fetch, una respuesta HTTP 404 sigue siendo una Response fulfilled; el código debe comprobar response.ok/status. No confundas «respuesta recibida» con «operación exitosa».\n\nLas respuestas pueden atravesar proxies y CDN que modifican headers, comprimen, cachean o responden sin consultar el origen. Para diagnosticar, compara respuesta del origen y de la ruta pública, y observa Age, Via, X-Cache u otros headers propios del proveedor sin depender de ellos como estándar.\n\nNo incluyas datos privados en respuestas cacheables públicamente. El servidor debe controlar status y headers con precisión; un 200 con mensaje de error de negocio dificulta interoperabilidad y manejo de clientes.",
+      "explicacion_sencilla": "Una response indica el resultado de una request. Incluye código de estado, headers y normalmente un body. Algunos estados, como 204 y 304, no llevan body.",
+      "conceptos_fundamentales": "- **Status code:** resultado semántico.\n- **Status line:** línea textual en HTTP/1.1.\n- **:status:** pseudoheader HTTP/2/3.\n- **Response headers:** metadatos del servidor.\n- **Response body:** representación devuelta.\n- **Content-Type/Encoding:** formato y codificación.\n- **Cache-Control/ETag:** políticas y validadores de caché.\n- **Set-Cookie:** instrucción de almacenamiento de cookie.",
+      "aplicaciones_practicas": "1. Inspecciona respuesta de página HTML.\n2. Compara 200, 201, 204 y 304.\n3. Revisa Content-Type y Cache-Control.\n4. Inspecciona Set-Cookie.\n5. Compara headers de origen y CDN.\n6. Comprueba cómo fetch trata un 404.\n7. Evita cachear respuestas privadas públicamente.",
+      "errores_frecuentes": "- Leer reason phrase como código estable.\n- Suponer que toda respuesta contiene body.\n- Creer que fetch rechaza por 404/500.\n- Enviar 200 para errores de negocio sin contrato claro.\n- Cachear datos personalizados en público.\n- Confundir Content-Encoding y Content-Type.",
+      "evaluacion_aprendizaje": "Entrega análisis de respuestas 200, 201, 204, 304 y 404. Identifica status, headers y presencia/ausencia de body y explica qué debe comprobar un cliente.",
+      "ejemplos": [
+        {
+          "titulo": "Inspeccionar respuesta de API",
+          "contexto": "Una API devuelve cursos y el cliente necesita comprobar formato y caché.",
+          "lenguaje": "HTTP / Shell",
+          "codigo": "curl -i 'https://api.example.com/cursos' \\\n  -H 'Accept: application/json'\n\n# Revisa status, Content-Type y Cache-Control",
+          "salida_esperada": "La salida muestra status, headers y cuerpo JSON si el servidor lo entrega.",
+          "explicacion": "-i incluye headers de respuesta. El cliente debe verificar status y tipo de contenido antes de procesar body."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Código de respuesta",
+          "enunciado": "¿Qué número de tres dígitos representa el resultado semántico de una respuesta HTTP?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "status code",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar response",
+          "enunciado": "Captura respuesta de API y documenta status, Content-Type, Cache-Control, Set-Cookie y body. Explica cuándo una respuesta no debe tener contenido.",
+          "instrucciones": "Entrega una solicitud/respuesta HTTP reproducible o un análisis de protocolo. La coincidencia de fragmentos no demuestra que el servidor cumpla el estándar; prueba con curl/DevTools y contrasta semántica con RFC 9110.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "curl -i",
+                "HTTP/",
+                "Content-Type:",
+                "Cache-Control:",
+                "Set-Cookie"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9112 — HTTP/1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9112",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9113 — HTTP/2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9113",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9113",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9114 — HTTP/3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9114",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9114",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 como referencia principal de semántica HTTP y los RFC específicos para HTTP/1.1, HTTP/2 y HTTP/3. Las capturas de DevTools muestran representaciones adaptadas por el navegador; algunos detalles de framing no son visibles como texto.",
+      "leccion": "Métodos.",
+      "objetivos": "- Explicar semántica de métodos HTTP principales.\n- Diferenciar métodos seguros e idempotentes.\n- Elegir método según intención y efecto sobre recurso.\n- Evitar utilizar GET para operaciones que modifican estado.",
+      "conocimientos_previos": "Conocer requests, responses, APIs REST y recursos.",
+      "introduccion": "El método HTTP comunica qué pretende hacer el cliente con un recurso. Elegirlo correctamente permite que navegadores, caches, proxies y clientes interpreten las operaciones de forma coherente. La semántica del método es más importante que el nombre que una API decida asignarle a una ruta.",
+      "teoria_tecnica": "Los métodos HTTP expresan semántica de operación. GET solicita una representación; HEAD solicita metadatos equivalentes a GET sin body de respuesta; POST solicita que el recurso procese la representación o ejecute una acción definida por el servidor; PUT crea o reemplaza el estado del recurso identificado; PATCH aplica modificaciones parciales; DELETE solicita eliminar la asociación del recurso.\n\nOPTIONS consulta opciones de comunicación y puede participar en CORS preflight; CONNECT establece un túnel hacia el destino; TRACE diagnostica el camino del mensaje y suele deshabilitarse por seguridad. No todos los métodos son usados por cada API.\n\nUn método es safe si el cliente no solicita una modificación de estado del servidor. GET, HEAD, OPTIONS y TRACE son seguros según semántica. Idempotente significa que varias solicitudes idénticas tienen el mismo efecto previsto que una sola. GET, HEAD, PUT, DELETE y OPTIONS son idempotentes; POST no lo es por defecto; PATCH depende de la operación definida.\n\nIdempotencia no significa que la respuesta sea idéntica ni que la operación no genere logs o métricas. DELETE repetido puede devolver 404 después del primero y aun así mantener efecto idempotente. Un PUT repetido con la misma representación deja el recurso en el mismo estado previsto.\n\nNo uses GET para mutaciones porque navegadores, crawlers, prefetchers y caches pueden repetir o anticipar solicitudes seguras. Para acciones que cambian estado utiliza método adecuado, protección CSRF cuando se usan cookies y validación de autorización.\n\nEl método no define por sí solo la lógica de negocio. Una API debe documentar qué significa cada endpoint, qué datos acepta, qué status devuelve y si soporta idempotency keys para operaciones reintentables.",
+      "explicacion_sencilla": "El método indica qué quiere hacer el cliente: GET leer, POST procesar/crear, PUT reemplazar, PATCH modificar parcialmente y DELETE eliminar. Algunos métodos son seguros o idempotentes; esas propiedades afectan reintentos y caché.",
+      "conceptos_fundamentales": "- **GET:** recuperar representación.\n- **HEAD:** metadatos sin body de respuesta.\n- **POST:** procesar/enviar representación.\n- **PUT:** crear/reemplazar recurso.\n- **PATCH:** modificar parcialmente.\n- **DELETE:** eliminar asociación del recurso.\n- **Safe:** no solicita modificación de estado.\n- **Idempotent:** efecto previsto igual al repetir.",
+      "aplicaciones_practicas": "1. Diseña endpoints para CRUD.\n2. Elige método para leer y modificar perfil.\n3. Comprueba idempotencia de PUT/DELETE.\n4. Identifica operaciones POST no idempotentes.\n5. Prueba OPTIONS y CORS preflight.\n6. Evita mutaciones mediante GET.\n7. Documenta reintentos e idempotency keys.",
+      "errores_frecuentes": "- Usar GET para eliminar o actualizar datos.\n- Creer que POST es idempotente por usar JSON.\n- Confundir safe con idempotent.\n- Creer que idempotencia exige respuesta idéntica.\n- Suponer que PATCH siempre es idempotente.\n- No proteger mutaciones frente a CSRF cuando corresponde.",
+      "evaluacion_aprendizaje": "Entrega diseño de API CRUD para cursos. Asigna método a cada operación y justifica safe/idempotent. Incluye un ejemplo de reintento seguro y uno que requiere idempotency key.",
+      "ejemplos": [
+        {
+          "titulo": "Diseñar métodos para cursos",
+          "contexto": "Una API permite consultar, crear, reemplazar, modificar y eliminar cursos.",
+          "lenguaje": "HTTP / Shell",
+          "codigo": "GET    /api/cursos/12\nPOST   /api/cursos\nPUT    /api/cursos/12\nPATCH  /api/cursos/12\nDELETE /api/cursos/12",
+          "salida_esperada": "Cada método expresa una intención distinta sobre el recurso curso 12 o la colección.",
+          "explicacion": "La semántica de PUT/PATCH/POST depende del contrato del endpoint. DELETE y PUT son idempotentes en su efecto previsto, aunque las respuestas repetidas puedan diferir."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Método de lectura",
+          "enunciado": "¿Qué método HTTP se utiliza normalmente para recuperar una representación sin solicitar modificación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "GET",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Mapear CRUD a HTTP",
+          "enunciado": "Diseña endpoints GET, POST, PUT, PATCH y DELETE para cursos. Indica qué métodos son safe e idempotent y justifica cada uno.",
+          "instrucciones": "Entrega una solicitud/respuesta HTTP reproducible o un análisis de protocolo. La coincidencia de fragmentos no demuestra que el servidor cumpla el estándar; prueba con curl/DevTools y contrasta semántica con RFC 9110.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "GET ",
+                "POST ",
+                "PUT ",
+                "PATCH ",
+                "DELETE ",
+                "idempotent"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9112 — HTTP/1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9112",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Request Methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 como referencia principal de semántica HTTP y los RFC específicos para HTTP/1.1, HTTP/2 y HTTP/3. Las capturas de DevTools muestran representaciones adaptadas por el navegador; algunos detalles de framing no son visibles como texto.",
+      "leccion": "Headers.",
+      "objetivos": "- Explicar la función de campos de encabezado HTTP.\n- Diferenciar headers de request, response y representación.\n- Reconocer campos de negociación, autenticación, caché y seguridad.\n- Evitar confiar en headers controlados por clientes no confiables.",
+      "conocimientos_previos": "Conocer requests, responses, métodos, status y HTTP.",
+      "introduccion": "Los headers transportan metadatos que modifican cómo se interpreta una solicitud o respuesta. Pueden indicar formatos aceptados, tipo de contenido, credenciales, caché, cookies y políticas de seguridad. Leerlos correctamente ayuda a depurar errores de API y a diseñar contratos interoperables.",
+      "teoria_tecnica": "Un campo de encabezado HTTP es un par nombre/valor que transporta metadatos asociados al mensaje o representación. Los nombres no distinguen mayúsculas/minúsculas según semántica HTTP, aunque HTTP/2 y HTTP/3 requieren nombres en minúsculas en su representación de protocolo. Un mismo campo puede aparecer varias veces según sus reglas; no todos los valores se pueden combinar de forma genérica.\n\nHeaders de solicitud comunes incluyen Accept (formatos que el cliente puede procesar), Accept-Language, Authorization, Cookie, Origin, Referer y User-Agent. Content-Type describe el body enviado; Content-Length describe longitud cuando aplica. Host/:authority identifica destino en versiones correspondientes.\n\nHeaders de respuesta incluyen Content-Type, Content-Length, Set-Cookie, Location, Cache-Control, ETag, Last-Modified, Vary, WWW-Authenticate, Content-Security-Policy, Strict-Transport-Security y X-Content-Type-Options. Cada campo tiene semántica específica y debe configurarse en el lado correcto.\n\nAccept y Content-Type no son equivalentes: Accept indica preferencias del cliente; Content-Type indica el formato real del contenido del mensaje. Authorization transporta credenciales o tokens según esquema. Set-Cookie es un campo de respuesta y Cookie se envía en request.\n\nAlgunos campos son hop-by-hop en HTTP/1.1 y no deben reenviarse como metadatos end-to-end; Connection identifica campos de ese tipo. HTTP/2/3 prohíben ciertos headers específicos de conexión. Los proxies deben manejar correctamente estos campos para evitar errores de protocolo.\n\nHeaders como X-Forwarded-For, X-Forwarded-Proto y Forwarded pueden ser añadidos por proxies. Solo confía en ellos si la solicitud proviene de un proxy conocido que elimina valores falsificados y establece los suyos. No utilices headers arbitrarios como autorización ni asumas que el navegador permite definir todos los campos desde fetch.",
+      "explicacion_sencilla": "Los headers son metadatos de una solicitud o respuesta. Indican formato, autenticación, caché, cookies y políticas de seguridad. Accept expresa lo que el cliente acepta; Content-Type describe lo que realmente se envía.",
+      "conceptos_fundamentales": "- **Accept:** formatos que el cliente acepta.\n- **Content-Type:** tipo del contenido enviado.\n- **Authorization:** credenciales de solicitud.\n- **Cookie/Set-Cookie:** envío y configuración de cookies.\n- **Cache-Control:** política de caché.\n- **ETag/Vary:** validación y selección de representación.\n- **Location:** destino de redirección.\n- **Hop-by-hop:** campo válido solo en un tramo de conexión.",
+      "aplicaciones_practicas": "1. Inspecciona headers de request/response.\n2. Compara Accept y Content-Type.\n3. Observa Cookie y Set-Cookie.\n4. Revisa Cache-Control y ETag.\n5. Añade CSP y HSTS en respuesta de prueba.\n6. Analiza headers de proxy.\n7. Elimina confianza en X-Forwarded-For de clientes directos.",
+      "errores_frecuentes": "- Confundir Accept y Content-Type.\n- Enviar Set-Cookie en request.\n- Tratar nombres de header como sensibles a mayúsculas.\n- Reenviar headers hop-by-hop incorrectamente.\n- Confiar en X-Forwarded-For sin proxy confiable.\n- Exponer tokens en logs de headers.",
+      "evaluacion_aprendizaje": "Entrega captura de request/response y clasifica headers por propósito y dirección. Diseña configuración mínima de caché, autenticación y seguridad y explica qué campos debe sobrescribir el proxy confiable.",
+      "ejemplos": [
+        {
+          "titulo": "Enviar preferencias y contenido JSON",
+          "contexto": "Una API recibe JSON y el cliente solicita respuesta JSON.",
+          "lenguaje": "HTTP / Shell",
+          "codigo": "curl -X POST https://api.example.com/cursos \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'Authorization: Bearer <token>' \\\n  --data '{\"titulo\":\"HTTP\"}'",
+          "salida_esperada": "Accept expresa el formato esperado de respuesta; Content-Type describe el body JSON enviado; Authorization presenta credencial.",
+          "explicacion": "El token es ilustrativo y nunca debe compartirse en logs/capturas reales. El servidor valida identidad y permisos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Formato del body",
+          "enunciado": "¿Qué header indica el tipo de contenido del body que se envía?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Content-Type",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Clasificar headers",
+          "enunciado": "Construye request con Accept, Content-Type y Authorization. Clasifica Cookie/Set-Cookie, Cache-Control y Location en request/response.",
+          "instrucciones": "Entrega una solicitud/respuesta HTTP reproducible o un análisis de protocolo. La coincidencia de fragmentos no demuestra que el servidor cumpla el estándar; prueba con curl/DevTools y contrasta semántica con RFC 9110.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Accept:",
+                "Content-Type:",
+                "Authorization: Bearer",
+                "Set-Cookie",
+                "Cache-Control:",
+                "Location:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9112 — HTTP/1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9112",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9113 — HTTP/2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9113",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9113",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9114 — HTTP/3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9114",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9114",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 como referencia principal de semántica HTTP y los RFC específicos para HTTP/1.1, HTTP/2 y HTTP/3. Las capturas de DevTools muestran representaciones adaptadas por el navegador; algunos detalles de framing no son visibles como texto.",
+      "leccion": "Body.",
+      "objetivos": "- Explicar el cuerpo de mensajes HTTP y sus tipos de contenido.\n- Diferenciar Content-Length, Transfer-Encoding y Content-Encoding.\n- Reconocer streaming y reglas de mensajes sin body.\n- Seleccionar formato de body según contrato de API.",
+      "conocimientos_previos": "Conocer requests, responses, headers, Content-Type y métodos HTTP.",
+      "introduccion": "El body transporta el contenido de una solicitud o respuesta: JSON, HTML, formularios, archivos, imágenes o streams. Su interpretación depende de headers y reglas de framing del protocolo. Comprender el cuerpo evita errores de parseo, cargas truncadas y problemas al subir archivos.",
+      "teoria_tecnica": "El body es el contenido opcional de un mensaje HTTP. En requests puede contener JSON, datos de formulario, archivos u otros formatos; en responses puede contener HTML, JSON, imágenes, documentos o streaming. Su significado depende del método, status y contrato del endpoint.\n\nContent-Type indica el media type de la representación, por ejemplo application/json, text/html, application/x-www-form-urlencoded o multipart/form-data. El charset puede indicar codificación de texto. Content-Encoding indica codificación aplicada al contenido, como gzip o br; no es lo mismo que el tipo de contenido.\n\nEn HTTP/1.1, el framing del mensaje utiliza reglas como Content-Length o Transfer-Encoding: chunked. No deben enviarse de forma contradictoria. En HTTP/2/3 el framing se realiza mediante frames y no se utiliza Transfer-Encoding: chunked como en HTTP/1.1. Los intermediarios deben traducir correctamente mensajes entre versiones.\n\nGET no tiene semántica general definida para body; clientes y servidores pueden ignorarlo o rechazarlo, por lo que no se recomienda. HEAD, 204 y 304 no llevan body de respuesta según semántica. Los cuerpos de mensajes se transmiten como bytes y el parser del cliente los interpreta según Content-Type y contrato.\n\nStreaming permite procesar datos conforme llegan sin esperar a que el cuerpo completo se almacene. Es útil para archivos grandes, eventos o respuestas progresivas. En frontend, Response.body es un ReadableStream y puede consumirse por chunks; el body normal de Response se consume una vez.\n\nPara multipart/form-data, cada parte tiene boundary. En navegador, al enviar FormData con fetch no establezcas manualmente Content-Type porque el navegador añade boundary. Para JSON utiliza JSON.stringify y Content-Type correcto. Valida tamaño, formato y contenido de archivos en servidor.",
+      "explicacion_sencilla": "El body contiene los datos del mensaje HTTP. Puede ser JSON, HTML, formulario, archivo o stream. Content-Type describe el formato y las reglas de transporte determinan cómo se delimita el cuerpo.",
+      "conceptos_fundamentales": "- **Message body:** contenido del mensaje.\n- **Content-Type:** media type del contenido.\n- **Content-Encoding:** compresión/codificación aplicada.\n- **Content-Length:** longitud del contenido en bytes.\n- **Transfer-Encoding:** framing de HTTP/1.1.\n- **Chunked:** transferencia por fragmentos en HTTP/1.1.\n- **multipart/form-data:** cuerpo con partes y boundary.\n- **ReadableStream:** procesamiento incremental.",
+      "aplicaciones_practicas": "1. Envía JSON con fetch/curl.\n2. Envía formulario URL-encoded.\n3. Envía FormData sin fijar boundary.\n4. Inspecciona Content-Length y Content-Encoding.\n5. Compara HTTP/1.1 chunked con HTTP/2 framing.\n6. Consume un ReadableStream por chunks.\n7. Valida tamaño y tipo de archivo en servidor.",
+      "errores_frecuentes": "- Confundir Content-Type y Content-Encoding.\n- Establecer multipart Content-Type manualmente con FormData.\n- Enviar GET body sin contrato interoperable.\n- Usar Content-Length y Transfer-Encoding contradictorios.\n- Creer que HTTP/2 utiliza chunked transfer encoding.\n- Consumir Response.body más de una vez.",
+      "evaluacion_aprendizaje": "Entrega ejemplos de body JSON, URL-encoded y multipart. Identifica Content-Type, framing y límites de tamaño. Explica por qué el servidor debe validar archivos y por qué 204 no lleva body.",
+      "ejemplos": [
+        {
+          "titulo": "Enviar JSON y formulario multipart",
+          "contexto": "Una API acepta creación de curso y subida de imagen.",
+          "lenguaje": "HTTP / Shell",
+          "codigo": "# JSON\ncurl -X POST https://api.example.com/cursos \\\n  -H 'Content-Type: application/json' \\\n  --data '{\"titulo\":\"HTTP\"}'\n\n# FormData en navegador\nconst datos = new FormData();\ndatos.append('titulo', 'HTTP');\ndatos.append('imagen', archivo);\nawait fetch('/api/cursos', { method: 'POST', body: datos });",
+          "salida_esperada": "El primer request envía JSON; el segundo utiliza multipart/form-data con boundary generado por el navegador.",
+          "explicacion": "No se establece manualmente Content-Type en fetch con FormData. El servidor debe validar archivo y datos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Tipo de representación",
+          "enunciado": "¿Qué header describe el media type del body HTTP?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Content-Type",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir bodies HTTP",
+          "enunciado": "Entrega POST JSON y fetch con FormData. Explica boundary, Content-Type y por qué no se establece manualmente en multipart.",
+          "instrucciones": "Entrega una solicitud/respuesta HTTP reproducible o un análisis de protocolo. La coincidencia de fragmentos no demuestra que el servidor cumpla el estándar; prueba con curl/DevTools y contrasta semántica con RFC 9110.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Content-Type: application/json",
+                "new FormData()",
+                "append(",
+                "method: 'POST'",
+                "body: datos"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9112 — HTTP/1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9112",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 como referencia principal de semántica HTTP y los RFC específicos para HTTP/1.1, HTTP/2 y HTTP/3. Las capturas de DevTools muestran representaciones adaptadas por el navegador; algunos detalles de framing no son visibles como texto.",
+      "leccion": "Status codes.",
+      "objetivos": "- Clasificar códigos HTTP por familias 1xx–5xx.\n- Elegir códigos semánticamente adecuados para APIs.\n- Diferenciar 401, 403, 404, 409, 422 y 429.\n- Gestionar redirecciones, caché y reintentos mediante status/headers.",
+      "conocimientos_previos": "Conocer requests, responses, métodos y APIs.",
+      "introduccion": "El status code resume el resultado de una solicitud HTTP. Un código bien elegido permite al navegador, cliente API, proxy y monitorización interpretar si hubo éxito, redirección, error de cliente o problema del servidor. Usar códigos precisos simplifica el manejo de errores.",
+      "teoria_tecnica": "Los códigos de estado se agrupan por primera cifra: 1xx información, 2xx éxito, 3xx redirección, 4xx error atribuido a la solicitud/cliente y 5xx fallo del servidor o intermediario. El código expresa semántica; la descripción textual no debe utilizarse como lógica.\n\nCódigos comunes de éxito: 200 OK, 201 Created, 202 Accepted y 204 No Content. 201 suele acompañarse de Location cuando se crea un recurso. 202 indica aceptación para procesamiento posterior, no que ya terminó. 204 no incluye body.\n\nRedirecciones: 301/308 son permanentes; 302/307 temporales; 303 dirige a otra URI normalmente mediante GET. 307 y 308 preservan método y body al redirigir; 301/302 tienen historial de comportamiento de clientes que pueden convertir POST a GET. 304 Not Modified permite reutilizar representación cacheada y no lleva body.\n\nErrores de cliente: 400 Bad Request, 401 Unauthorized (requiere autenticación o credenciales válidas; puede acompañarse de WWW-Authenticate), 403 Forbidden (servidor entiende pero niega permiso), 404 Not Found, 405 Method Not Allowed (debe indicar Allow), 409 Conflict, 410 Gone, 415 Unsupported Media Type, 422 Unprocessable Content y 429 Too Many Requests. La elección depende del contrato y semántica.\n\nErrores de servidor: 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable y 504 Gateway Timeout. 503 puede incluir Retry-After. No reveles stack traces ni detalles internos en body público.\n\nNo conviertas todos los fallos en 200 con `{success:false}` si el contrato HTTP puede expresar el resultado. Tampoco uses 500 para errores de validación del usuario. El cliente debe manejar status y headers; un fetch HTTP 404 no rechaza automáticamente la Promise.",
+      "explicacion_sencilla": "Los códigos se agrupan en cinco familias: información, éxito, redirección, error del cliente y error del servidor. Por ejemplo, 201 significa recurso creado; 401 requiere autenticación y 403 niega permiso.",
+      "conceptos_fundamentales": "- **1xx:** informativos.\n- **2xx:** éxito.\n- **3xx:** redirección/caché.\n- **4xx:** error de solicitud/cliente.\n- **5xx:** error de servidor/intermediario.\n- **401 vs 403:** autenticación frente a autorización.\n- **409/422:** conflicto frente a contenido no procesable.\n- **429:** límite de solicitudes.\n- **Retry-After:** sugiere cuándo reintentar.",
+      "aplicaciones_practicas": "1. Diseña respuesta 201 al crear recurso.\n2. Diferencia 401 y 403.\n3. Devuelve 405 con Allow.\n4. Usa 409 para conflicto de versión.\n5. Maneja 429 y Retry-After.\n6. Comprueba 304 y caché condicional.\n7. Maneja 502/503/504 con política de reintentos.",
+      "errores_frecuentes": "- Usar 200 para cualquier resultado.\n- Confundir 401 y 403.\n- Usar 202 como si el proceso ya hubiera terminado.\n- Enviar body con 204 o 304.\n- Reintentar automáticamente cualquier 4xx.\n- Exponer stack trace en 500.",
+      "evaluacion_aprendizaje": "Entrega una tabla de status codes para crear, leer, actualizar, eliminar, validar, autenticar, autorizar, limitar y fallar por dependencia. Justifica cada elección y headers asociados.",
+      "ejemplos": [
+        {
+          "titulo": "Responder según resultado de API",
+          "contexto": "Un endpoint crea un curso y debe devolver una respuesta semántica.",
+          "lenguaje": "HTTP / Shell",
+          "codigo": "HTTP/1.1 201 Created\nLocation: /api/cursos/42\nContent-Type: application/json\n\n{\"id\":42,\"titulo\":\"HTTP\"}",
+          "salida_esperada": "El servidor indica que creó el recurso y comunica su ubicación mediante Location.",
+          "explicacion": "201 expresa creación; Location identifica el recurso nuevo y JSON devuelve una representación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Recurso creado",
+          "enunciado": "¿Qué código HTTP se utiliza normalmente cuando una solicitud crea un recurso correctamente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "201",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Elegir códigos HTTP",
+          "enunciado": "Asigna status para validación inválida, falta de autenticación, falta de permiso, conflicto, límite excedido y error de gateway. Justifica 401/403 y 502/503/504.",
+          "instrucciones": "Entrega una solicitud/respuesta HTTP reproducible o un análisis de protocolo. La coincidencia de fragmentos no demuestra que el servidor cumpla el estándar; prueba con curl/DevTools y contrasta semántica con RFC 9110.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "400",
+                "401",
+                "403",
+                "409",
+                "429",
+                "502",
+                "503",
+                "504"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Response Status Codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "nota": "Estándar o documentación técnica oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
