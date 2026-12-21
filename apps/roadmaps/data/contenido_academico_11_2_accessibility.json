@@ -22,7 +22,7 @@
           "titulo": "Auditoría de una página de registro",
           "contexto": "Un equipo quiere revisar el registro antes de publicar.",
           "lenguaje": "HTML/CSS",
-          "codigo": "| Principio | Prueba | Evidencia |\n|---|---|---|\n| Perceptible | Campos con labels y mensajes visibles | Inspección y lector de pantalla |\n| Operable | Completar registro solo con teclado | Recorrido Tab/Shift+Tab/Enter |\n| Comprensible | Errores explican cómo corregir | Enviar datos inválidos |\n| Robusto | Controles nativos y estados expuestos | Árbol de accesibilidad |",
+          "codigo": "<table>\n  <caption>Pruebas iniciales por principio POUR</caption>\n  <thead><tr><th scope=\"col\">Principio</th><th scope=\"col\">Prueba</th><th scope=\"col\">Evidencia</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\">Perceptible</th><td>Campos con labels y mensajes visibles</td><td>Inspección y lector de pantalla</td></tr>\n    <tr><th scope=\"row\">Operable</th><td>Completar registro solo con teclado</td><td>Recorrido Tab, Shift+Tab y Enter</td></tr>\n    <tr><th scope=\"row\">Comprensible</th><td>Errores explican cómo corregir</td><td>Enviar datos inválidos</td></tr>\n    <tr><th scope=\"row\">Robusto</th><td>Controles nativos y estados expuestos</td><td>Árbol de accesibilidad</td></tr>\n  </tbody>\n</table>",
           "salida_esperada": "La matriz no declara conformidad completa; identifica pruebas y evidencia por principio.",
           "explicacion": "POUR ayuda a ordenar la evaluación. El resultado debe documentar alcance, versión WCAG y pruebas manuales."
         }
@@ -211,7 +211,7 @@
           "titulo": "Enlace para saltar al contenido",
           "contexto": "Una página tiene navegación extensa antes del contenido.",
           "lenguaje": "HTML/CSS",
-          "codigo": "<a class=\"skip-link\" href=\"#contenido\">Saltar al contenido principal</a>\n<header>...</header>\n<nav aria-label=\"Principal\">...</nav>\n<main id=\"contenido\" tabindex=\"-1\">\n  <h1>Panel</h1>\n  <p>Contenido principal.</p>\n</main>",
+          "codigo": "<a class=\"skip-link\" href=\"#contenido\">Saltar al contenido principal</a>\n<header>\n  <nav aria-label=\"Principal\">\n    <a href=\"/\">Inicio</a>\n    <a href=\"/guias\">Guías</a>\n  </nav>\n</header>\n<main id=\"contenido\" tabindex=\"-1\">\n  <h1>Panel</h1>\n  <p>Contenido principal.</p>\n</main>",
           "salida_esperada": "Al activar el enlace de salto, la navegación lleva al contenido principal; el destino puede recibir foco programático.",
           "explicacion": "El enlace tiene href real. tabindex=-1 permite enfocar main mediante navegación programática sin añadirlo al tab order normal. CSS debe hacer visible el skip link al recibir foco."
         }
@@ -592,7 +592,7 @@
           "titulo": "Formulario con error asociado",
           "contexto": "Una persona envía un correo con formato incorrecto.",
           "lenguaje": "HTML/CSS",
-          "codigo": "<form>\n  <label for=\"correo\">Correo electrónico</label>\n  <p id=\"ayuda\">Ejemplo: nombre@dominio.com</p>\n  <input id=\"correo\" name=\"correo\" type=\"email\" required aria-describedby=\"ayuda error\">\n  <p id=\"error\">Escribe una dirección de correo válida.</p>\n  <button type=\"submit\">Continuar</button>\n</form>",
+          "codigo": "<form>\n  <label for=\"correo\">Correo electrónico</label>\n  <p id=\"ayuda\">Ejemplo: nombre@dominio.com</p>\n  <input id=\"correo\" name=\"correo\" type=\"email\" required\n         aria-invalid=\"true\" aria-describedby=\"ayuda error\">\n  <p id=\"error\">Escribe una dirección de correo válida.</p>\n  <button type=\"submit\">Continuar</button>\n</form>",
           "salida_esperada": "El campo tiene nombre e instrucción y el error se asocia mediante aria-describedby. En una implementación real, el mensaje y aria-invalid se muestran solo cuando la validación detecta el error.",
           "explicacion": "El ejemplo muestra la relación; la lógica debe actualizar el mensaje y el estado según el resultado real. La validación de servidor sigue siendo necesaria."
         }
