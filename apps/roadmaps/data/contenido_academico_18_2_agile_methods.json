@@ -1,0 +1,1049 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Manifiesto Ágil.",
+      "objetivos": "- Explicar los cuatro valores del Manifiesto Ágil.\n- Interpretar sus doce principios sin reducirlos a velocidad o ausencia de documentación.\n- Relacionar feedback, colaboración y entrega frecuente con un producto frontend.\n- Reconocer que agilidad no significa improvisación ni ausencia de planificación.",
+      "conocimientos_previos": "Conocer desarrollo de software, equipos, requisitos y ciclos de entrega.",
+      "introduccion": "El Manifiesto Ágil surgió como una declaración de valores para mejorar el desarrollo de software. No prescribe una metodología concreta: propone priorizar colaboración, software útil, trabajo con clientes y adaptación al cambio, sin descartar procesos, herramientas, contratos o planes.",
+      "teoria_tecnica": "El Manifiesto Ágil declara cuatro valores: individuos e interacciones sobre procesos y herramientas; software funcionando sobre documentación extensiva; colaboración con el cliente sobre negociación contractual; y respuesta ante el cambio sobre seguir un plan. La frase posterior reconoce valor en los elementos de la derecha, pero prioriza los de la izquierda.\n\nSus doce principios incluyen satisfacción del cliente mediante entrega temprana y continua, bienvenida a cambios, entrega frecuente, colaboración diaria, equipos motivados, comunicación directa, software funcionando como medida principal de progreso, ritmo sostenible, excelencia técnica, simplicidad, equipos autoorganizados y reflexión/mejora regular.\n\nAgile no significa eliminar documentación, diseño, contratos, planificación o control. Significa evitar que estos elementos sustituyan la entrega de valor y el aprendizaje. Un proyecto regulado puede necesitar documentación rigurosa y seguir trabajando de forma ágil si valida de manera continua y adapta prioridades.\n\nEn frontend, ciclos cortos permiten validar prototipos, accesibilidad, rendimiento y comportamiento con usuarios. La entrega frecuente debe mantener calidad: CI, pruebas, revisión, seguridad y despliegue controlado. Entregar rápido sin pruebas puede aumentar defectos y deuda.\n\nAgilidad no equivale a velocidad individual ni a acumular tickets cerrados. Evalúa valor entregado, feedback, calidad, predictibilidad y sostenibilidad del equipo. Los puntos de historia o horas no sustituyen resultados para usuarios.\n\nScrum, Kanban, XP y otros enfoques pueden aplicar principios ágiles de formas distintas. No son idénticos y no todos los equipos necesitan ceremonias Scrum.\n\nEl manifiesto es una declaración de valores y principios, no un estándar de certificación. La aplicación debe adaptarse a contexto, riesgos y producto.",
+      "explicacion_sencilla": "El Manifiesto Ágil propone priorizar colaboración, software útil, trabajo con clientes y adaptación al cambio. No prohíbe documentación ni planificación: recuerda que deben servir al valor y al aprendizaje.",
+      "conceptos_fundamentales": "- **Agile values:** cuatro valores del manifiesto.\n- **Agile principles:** doce principios de aplicación.\n- **Feedback loop:** ciclo de retroalimentación.\n- **Incremental delivery:** entrega por incrementos.\n- **Customer collaboration:** colaboración continua.\n- **Sustainable pace:** ritmo sostenible.\n- **Technical excellence:** calidad técnica continua.\n- **Adaptation:** ajuste ante aprendizaje/cambio.",
+      "aplicaciones_practicas": "1. Divide una entrega frontend en incrementos.\n2. Define feedback temprano con usuarios.\n3. Mantén documentación útil.\n4. Integra pruebas y revisión continua.\n5. Prioriza valor y riesgo.\n6. Revisa ritmo sostenible.\n7. Realiza retrospectiva y mejora.",
+      "errores_frecuentes": "- Decir que Agile significa no documentar.\n- Confundir agilidad con improvisación.\n- Medir productividad individual por velocidad.\n- Entregar rápido sacrificando calidad.\n- Tratar Scrum y Kanban como sinónimos.\n- Convertir el manifiesto en checklist de ceremonias.",
+      "evaluacion_aprendizaje": "Entrega análisis de un equipo frontend que recibe cambios de requisitos. Relaciona cuatro valores y tres principios con prácticas concretas y explica cómo conservar documentación, calidad y planificación.",
+      "ejemplos": [
+        {
+          "titulo": "Aplicar feedback ágil a un formulario",
+          "contexto": "El equipo no sabe si el formulario de inscripción es comprensible.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Ciclo:\n1. Prototipo navegable\n2. Prueba con usuarios\n3. Feedback sobre campos/errores\n4. Ajuste de historia y criterios\n5. Incremento funcional\n6. Prueba de accesibilidad\n7. Nueva revisión",
+          "salida_esperada": "El equipo aprende temprano y adapta solución antes de invertir en una implementación completa.",
+          "explicacion": "La agilidad no elimina requisitos ni calidad; utiliza evidencia y entrega incremental para reducir incertidumbre."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Prioridad del manifiesto",
+          "enunciado": "¿Qué se prioriza sobre seguir un plan cuando aparece información nueva y relevante?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Respuesta ante el cambio",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar ciclo ágil",
+          "enunciado": "Propón ciclo de prototipo, feedback, refinamiento, entrega y validación para una funcionalidad frontend. Relaciónalo con valores del manifiesto.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "feedback",
+                "prototipo",
+                "entrega incremental",
+                "colaboración",
+                "pruebas",
+                "adaptación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Agile Alliance",
+          "titulo": "Manifesto for Agile Software Development",
+          "url": "https://agilemanifesto.org/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://agilemanifesto.org/",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Scrum.",
+      "objetivos": "- Explicar Scrum como framework ligero para generar valor mediante soluciones adaptativas.\n- Identificar responsabilidades del Scrum Team y sus eventos/artefactos/compromisos.\n- Aplicar reglas del Scrum Guide 2020 sin inventar roles o ceremonias.\n- Reconocer límites de Scrum y evitar implementaciones ceremoniales.",
+      "conocimientos_previos": "Conocer Agile, productos, backlog, objetivos y trabajo en equipo.",
+      "introduccion": "Scrum es un framework ligero para ayudar a personas y equipos a generar valor mediante soluciones adaptativas para problemas complejos. Define responsabilidades, eventos, artefactos y compromisos. No especifica cómo programar ni sustituye prácticas técnicas de ingeniería.",
+      "teoria_tecnica": "Scrum se define en la Scrum Guide 2020 como framework ligero que ayuda a personas, equipos y organizaciones a generar valor mediante soluciones adaptativas para problemas complejos. Se basa en empirismo y pensamiento Lean, con transparencia, inspección y adaptación.\n\nEl Scrum Team está compuesto por Product Owner, Scrum Master y Developers. No existen subequipos ni jerarquías dentro del equipo. Product Owner maximiza valor y gestiona Product Backlog; Scrum Master establece Scrum y mejora efectividad; Developers crean un Increment utilizable en cada Sprint.\n\nLos eventos son Sprint, Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective. El Sprint dura un mes o menos y contiene los demás eventos. Cada evento tiene propósito, timebox y oportunidades de inspección/adaptación.\n\nLos artefactos son Product Backlog, Sprint Backlog e Increment. Cada uno tiene compromiso: Product Goal, Sprint Goal y Definition of Done. Los artefactos deben ser transparentes para inspección y decisiones.\n\nScrum no prescribe story points, estimación en horas, Jira, reuniones diarias de status ni rol de project manager. Equipos pueden utilizar herramientas y técnicas, pero no forman parte obligatoria del framework.\n\nLa calidad se protege con Definition of Done. Si un Product Backlog Item no cumple DoD, no forma parte del Increment. El Sprint Goal aporta flexibilidad sobre el trabajo exacto, sin comprometer calidad.\n\nScrum requiere trabajo empírico y cambios transparentes. Si las ceremonias no producen inspección/adaptación, se convierten en reuniones sin valor.\n\nNo confundas Scrum con cascada en mini-fases. El equipo inspecciona incrementos y adapta backlog de forma continua.",
+      "explicacion_sencilla": "Scrum organiza el trabajo en Sprints y define responsabilidades, eventos y artefactos. Su objetivo es aprender y entregar incrementos de valor, no cumplir ceremonias por cumplirlas.",
+      "conceptos_fundamentales": "- **Scrum Team:** Product Owner, Scrum Master y Developers.\n- **Product Owner:** maximiza valor y ordena backlog.\n- **Scrum Master:** establece Scrum y mejora efectividad.\n- **Developers:** crean Increment utilizable.\n- **Sprint:** ciclo de un mes o menos.\n- **Events:** Sprint Planning, Daily, Review, Retrospective.\n- **Artifacts:** Product Backlog, Sprint Backlog, Increment.\n- **Commitments:** Product Goal, Sprint Goal, Definition of Done.",
+      "aplicaciones_practicas": "1. Define Product Goal de portal.\n2. Crea Product Backlog ordenado.\n3. Selecciona Sprint Goal.\n4. Planifica trabajo con Developers.\n5. Inspecciona progreso diariamente.\n6. Revisa Increment con stakeholders.\n7. Retrospecta y mejora.",
+      "errores_frecuentes": "- Añadir roles que Scrum no define.\n- Usar Daily como reporte al jefe.\n- Confundir Sprint Review con demo solamente.\n- Omitir Definition of Done.\n- Tratar story points como requisito Scrum.\n- Ejecutar eventos sin propósito de inspección/adaptación.",
+      "evaluacion_aprendizaje": "Entrega diseño de Scrum Team para proyecto frontend con responsabilidades, Product Goal, artefactos, compromisos, eventos y un Sprint. Explica cómo evitar ceremonias sin valor.",
+      "ejemplos": [
+        {
+          "titulo": "Organizar un Sprint para catálogo",
+          "contexto": "El equipo entrega búsqueda y detalle de cursos.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Product Goal: estudiantes encuentran cursos relevantes.\nSprint Goal: permitir buscar y consultar cursos.\nProduct Backlog: historias ordenadas por valor.\nSprint Backlog: objetivo + items + plan.\nDaily: inspeccionar progreso hacia Sprint Goal.\nReview: evaluar Increment y adaptar backlog.\nRetrospective: mejorar calidad y colaboración.",
+          "salida_esperada": "Los artefactos y eventos se conectan con un objetivo de producto y un incremento usable.",
+          "explicacion": "El ejemplo ilustra Scrum Guide 2020. La herramienta de gestión no define el framework."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Ciclo de Scrum",
+          "enunciado": "¿Cómo se denomina el ciclo de duración fija de un mes o menos en Scrum?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Sprint",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar Scrum para frontend",
+          "enunciado": "Define Product Goal, Sprint Goal, Product Backlog, Sprint Backlog, Definition of Done y eventos para catálogo.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Product Goal",
+                "Sprint Goal",
+                "Product Backlog",
+                "Sprint Backlog",
+                "Definition of Done",
+                "Daily Scrum",
+                "Sprint Review"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Kanban.",
+      "objetivos": "- Explicar Kanban como método para gestionar y mejorar el flujo de trabajo.\n- Visualizar trabajo, limitar WIP y gestionar flujo.\n- Definir políticas explícitas y feedback loops.\n- Utilizar métricas de flujo sin convertirlas en medidas individuales de productividad.",
+      "conocimientos_previos": "Conocer Agile, tareas, flujo de trabajo, equipos y métricas básicas.",
+      "introduccion": "Kanban ayuda a visualizar el trabajo y mejorar cómo fluye desde la solicitud hasta la entrega. No obliga a utilizar Sprints ni roles Scrum. Su enfoque se centra en limitar trabajo en progreso, gestionar bloqueos y mejorar continuamente el sistema.",
+      "teoria_tecnica": "Kanban es un método para definir, gestionar y mejorar servicios que entregan trabajo de conocimiento. Su guía describe principios y prácticas: visualizar el flujo de trabajo, limitar WIP, gestionar el flujo, hacer políticas explícitas, implementar ciclos de feedback y mejorar colaborativamente/evolutivamente.\n\nUn tablero representa estados reales del flujo, por ejemplo Requested, Ready, In Progress, Review, Testing y Done. Las columnas deben reflejar cómo se trabaja, no solo categorías decorativas. Cada item debe tener definición de entrada/salida y responsable de moverlo.\n\nWIP (Work in Progress) limita cantidad de trabajo simultáneo. Limitar WIP reduce multitarea y expone cuellos de botella. Si Testing se llena, el equipo ayuda a terminar trabajo existente en vez de iniciar nuevas tareas.\n\nGestionar flujo implica observar lead time, cycle time, throughput, edad de items y bloqueos. Lead time suele medir desde solicitud hasta entrega; cycle time desde inicio de trabajo hasta finalización, pero el equipo debe definir eventos exactos. No uses métricas para comparar individuos.\n\nPolíticas explícitas aclaran criterios de entrada/salida, prioridad, clases de servicio y tratamiento de bloqueos. Feedback loops pueden incluir replenishment, daily Kanban, service delivery review y risk review según sistema.\n\nKanban puede comenzar con proceso actual y mejorarlo gradualmente; no requiere reorganización completa ni roles nuevos. Los límites WIP se ajustan mediante evidencia.\n\nKanban y Scrum pueden coexistir en algunos contextos, pero no mezcles conceptos como si fueran lo mismo. Scrum prescribe Sprint y responsabilidades; Kanban se centra en flujo y políticas explícitas.",
+      "explicacion_sencilla": "Kanban muestra el trabajo en un tablero, limita cuántas tareas están en curso y ayuda a detectar dónde se acumulan. El objetivo es mejorar el flujo, no llenar columnas con tareas.",
+      "conceptos_fundamentales": "- **Workflow:** flujo de estados.\n- **WIP limit:** límite de trabajo en progreso.\n- **Flow:** movimiento de items hacia entrega.\n- **Explicit policies:** reglas visibles.\n- **Lead time:** solicitud a entrega, según definición.\n- **Cycle time:** inicio de trabajo a finalización.\n- **Throughput:** items completados por periodo.\n- **Feedback loop:** revisión periódica del sistema.",
+      "aplicaciones_practicas": "1. Dibuja flujo real de frontend.\n2. Define políticas de entrada/salida.\n3. Establece WIP limit.\n4. Visualiza bloqueos.\n5. Mide lead/cycle time.\n6. Ayuda a desbloquear cuello de botella.\n7. Ajusta límites según datos.",
+      "errores_frecuentes": "- Crear tablero sin políticas ni WIP.\n- Medir trabajo iniciado en vez de completado.\n- Comparar productividad individual por cycle time.\n- Mantener columnas que no reflejan proceso real.\n- Iniciar nuevas tareas cuando una etapa está saturada.\n- Confundir Kanban con Scrum sin Sprints.",
+      "evaluacion_aprendizaje": "Entrega tablero Kanban para un equipo frontend con workflow, políticas, WIP limits, clases de servicio y métricas de flujo. Analiza un cuello de botella y propone experimento de mejora.",
+      "ejemplos": [
+        {
+          "titulo": "Limitar trabajo en revisión",
+          "contexto": "El equipo tiene muchas PR abiertas y las revisiones se acumulan.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Backlog | In Progress (WIP 3) | Review (WIP 2) | Testing (WIP 2) | Done\n\nPolítica:\n- no iniciar nueva tarea si Review está lleno\n- ayudar a revisar PR existentes\n- marcar bloqueos con causa\n- medir edad de items",
+          "salida_esperada": "El límite WIP hace visible el cuello de botella y anima al equipo a terminar trabajo antes de iniciar más.",
+          "explicacion": "Los límites se ajustan con datos del flujo; no son cifras universales ni objetivos individuales."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Trabajo simultáneo",
+          "enunciado": "¿Qué sigla representa el límite de trabajo en progreso en Kanban?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "WIP",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar tablero Kanban",
+          "enunciado": "Define columnas, WIP por etapa, políticas y métricas para PR/revisión/testing. Explica cómo actuar ante etapa saturada.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "In Progress",
+                "Review",
+                "Testing",
+                "WIP",
+                "política",
+                "lead time",
+                "cycle time"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Kanban Guides",
+          "titulo": "The Kanban Guide",
+          "url": "https://kanbanguides.org/english/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://kanbanguides.org/english/",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        },
+        {
+          "publicador": "Atlassian",
+          "titulo": "Kanban",
+          "url": "https://www.atlassian.com/agile/kanban",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.atlassian.com/agile/kanban",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Sprints.",
+      "objetivos": "- Explicar Sprint como contenedor de eventos y trabajo para alcanzar un Sprint Goal.\n- Reconocer duración máxima y reglas de cambio.\n- Planificar un incremento con calidad y feedback.\n- Evitar convertir Sprint en mini-cascada o contrato rígido de tareas.",
+      "conocimientos_previos": "Conocer Scrum, Product Backlog, Sprint Goal y Definition of Done.",
+      "introduccion": "Un Sprint es un ciclo de duración fija que contiene el trabajo y eventos de Scrum. Su propósito es alcanzar un objetivo y producir un Increment valioso. No es una promesa de terminar una lista inmutable de tareas.",
+      "teoria_tecnica": "El Sprint es el corazón de Scrum y tiene duración fija de un mes o menos. Un nuevo Sprint comienza inmediatamente después del anterior. El Sprint Goal se crea en Sprint Planning y proporciona coherencia y foco.\n\nDurante Sprint, no se realizan cambios que pongan en peligro Sprint Goal, la calidad no disminuye, el Product Backlog se refina según necesidad y el alcance puede aclararse/renegociarse con Product Owner conforme se aprende. El Sprint puede cancelarse si Sprint Goal queda obsoleto; solo Product Owner tiene autoridad para cancelarlo.\n\nSprint contiene Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective. El trabajo puede variar, pero Definition of Done se mantiene como compromiso de calidad.\n\nEl Sprint Goal describe por qué el Sprint es valioso. No debe ser una lista de tareas. Un objetivo como «permitir a estudiantes encontrar cursos por tema» puede alcanzarse con diferentes tareas técnicas.\n\nLos Developers seleccionan trabajo del Product Backlog junto con Product Owner durante Planning y crean Sprint Backlog. La cantidad de trabajo depende de capacidad, experiencia y Definition of Done; no debe convertirse en cuota individual.\n\nUn Sprint no es una fase de análisis, luego diseño, luego programación y al final pruebas. El equipo integra calidad durante todo el ciclo y busca Increment utilizable.\n\nSi un item no cumple DoD, no está Done y no forma parte del Increment. El trabajo incompleto vuelve al Product Backlog para consideración futura.",
+      "explicacion_sencilla": "Un Sprint es un ciclo de hasta un mes en el que el equipo trabaja para lograr un objetivo y producir un incremento utilizable. El objetivo es estable; el detalle del trabajo puede ajustarse sin comprometer calidad.",
+      "conceptos_fundamentales": "- **Sprint:** ciclo fijo de Scrum.\n- **Sprint Goal:** objetivo único del ciclo.\n- **Sprint Backlog:** plan del Sprint.\n- **Increment:** resultado utilizable.\n- **Renegotiation:** ajuste de alcance con Product Owner.\n- **Cancellation:** cancelación por Product Owner si goal obsoleto.\n- **DoD:** compromiso de calidad.",
+      "aplicaciones_practicas": "1. Define Sprint Goal.\n2. Revisa Product Backlog.\n3. Selecciona items según capacidad.\n4. Crea Sprint Backlog.\n5. Inspecciona progreso en Daily.\n6. Mantén calidad y renegocia alcance.\n7. Revisa Increment y retrospecta.",
+      "errores_frecuentes": "- Tratar Sprint como mini-cascada.\n- Cambiar Sprint Goal cada día.\n- Mantener lista rígida aunque cambie aprendizaje.\n- Reducir calidad para cumplir fecha.\n- Considerar item parcialmente terminado como Done.\n- Usar Sprint como cuota individual.",
+      "evaluacion_aprendizaje": "Diseña Sprint de dos semanas con Sprint Goal, selección de backlog, capacidad, DoD, riesgos y plan de inspección. Explica qué puede cambiar y qué no debe degradarse.",
+      "ejemplos": [
+        {
+          "titulo": "Sprint de búsqueda de cursos",
+          "contexto": "El equipo debe entregar búsqueda funcional en un ciclo de dos semanas.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Sprint Goal: estudiantes pueden encontrar cursos por tema.\n\nSprint Backlog:\n- filtro por tema\n- estado loading/empty/error\n- API de búsqueda\n- pruebas unitarias e integración\n- accesibilidad de controles\n\nSi API se retrasa: renegociar alcance manteniendo Goal y DoD.",
+          "salida_esperada": "El equipo organiza trabajo alrededor de objetivo, pero ajusta el plan al aprender.",
+          "explicacion": "La duración de dos semanas es una elección del equipo, no una duración universal obligatoria."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Duración máxima",
+          "enunciado": "¿Cuál es la duración máxima de un Sprint según Scrum Guide 2020?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Un mes",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Planificar Sprint",
+          "enunciado": "Define Sprint Goal y Sprint Backlog para búsqueda de cursos. Añade DoD y describe cómo renegociar alcance ante retraso.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Sprint Goal:",
+                "Sprint Backlog:",
+                "Definition of Done",
+                "renegociar",
+                "Increment"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Product Backlog.",
+      "objetivos": "- Explicar Product Backlog como lista emergente y ordenada de trabajo necesario para mejorar producto.\n- Diferenciar Product Goal, Product Backlog Item y priorización.\n- Refinar items con descripción, orden, tamaño y valor.\n- Mantener trazabilidad y transparencia sin convertir backlog en lista infinita de tareas.",
+      "conocimientos_previos": "Conocer Scrum, producto, requisitos e historias de usuario.",
+      "introduccion": "Product Backlog representa el trabajo necesario para mejorar un producto. No es una lista estática de requisitos congelados: evoluciona con aprendizaje, feedback y cambios de contexto. Product Owner es accountable de su gestión y orden.",
+      "teoria_tecnica": "El Product Backlog es una lista emergente y ordenada de lo que se necesita para mejorar el producto; es la única fuente de trabajo que emprende Scrum Team. No debe confundirse con backlog de Sprint ni con un repositorio de tareas sin relación con objetivos.\n\nProduct Goal describe un estado futuro del producto y es el compromiso del Product Backlog. El resto del backlog emerge para definir qué permitirá alcanzar ese objetivo. El equipo debe completar o abandonar un Product Goal antes de adoptar otro.\n\nLos Product Backlog Items (PBIs) pueden representar funcionalidades, mejoras, defectos, investigación o trabajo técnico. Deben tener suficiente detalle para ser entendidos y seleccionados; los items que pueden completarse en un Sprint suelen estar refinados.\n\nRefinement es actividad continua para añadir descripción, orden y tamaño. No es evento formal obligatorio ni tiene un timebox fijo en Scrum Guide 2020. Developers responsables de sizing; Product Owner puede influir al aclarar tradeoffs.\n\nEl orden considera valor, riesgo, dependencias, aprendizaje, urgencia y estrategia. No es sinónimo de ordenar solo por fecha o por quién solicita. Mantén backlog transparente, visible y revisado.\n\nNo todo detalle necesita estar escrito al inicio. Refinar demasiado temprano puede desperdiciar trabajo en ideas que nunca se implementan. Mantén suficiente detalle para decisiones próximas y deja lo lejano a nivel adecuado.\n\nProduct Backlog debe relacionarse con objetivos y resultados. Cerrar muchos items no demuestra valor si no mejora producto o usuario.",
+      "explicacion_sencilla": "Product Backlog es la lista ordenada y cambiante del trabajo que puede mejorar el producto. Se refina continuamente y se organiza según valor, riesgo y dependencias.",
+      "conceptos_fundamentales": "- **Product Backlog:** fuente ordenada de trabajo del producto.\n- **Product Goal:** objetivo futuro del producto.\n- **PBI:** Product Backlog Item.\n- **Product Owner:** accountable por gestión efectiva.\n- **Refinement:** añadir detalle/orden/tamaño.\n- **Ordering:** orden de prioridad.\n- **Sizing:** estimación de tamaño.\n- **Transparency:** visibilidad del trabajo.",
+      "aplicaciones_practicas": "1. Define Product Goal.\n2. Añade PBIs de usuario/técnicos.\n3. Ordena por valor/riesgo/dependencia.\n4. Refina próximos items.\n5. Añade criterios de aceptación.\n6. Estima con Developers.\n7. Retira items obsoletos.",
+      "errores_frecuentes": "- Tratar backlog como contrato fijo.\n- Ordenar solo por fecha de solicitud.\n- Refinar todo al mismo nivel desde el inicio.\n- Confundir Product Backlog con Sprint Backlog.\n- Hacer sizing solo desde Product Owner.\n- Medir valor por cantidad de items cerrados.",
+      "evaluacion_aprendizaje": "Entrega Product Backlog para portal académico con Product Goal, PBIs ordenados, valor/riesgo, criterios y refinamiento de próximos items. Explica cómo retiras trabajo obsoleto.",
+      "ejemplos": [
+        {
+          "titulo": "Ordenar backlog de catálogo",
+          "contexto": "El equipo debe mejorar búsqueda y accesibilidad.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Product Goal: estudiantes encuentran cursos adecuados.\n\nPBIs:\n1. búsqueda por tema (alto valor)\n2. filtros accesibles (alto riesgo/valor)\n3. guardar favoritos\n4. mejoras visuales secundarias\n5. optimizar carga de imágenes\n\nRefinement: aclarar criterios, dependencias y tamaño de próximos items.",
+          "salida_esperada": "El orden refleja valor y riesgo, no solo facilidad o antigüedad de solicitud.",
+          "explicacion": "El orden final es responsabilidad de Product Owner y debe considerar información del equipo/stakeholders."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Lista del producto",
+          "enunciado": "¿Cómo se denomina la lista emergente y ordenada de trabajo necesario para mejorar el producto en Scrum?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Product Backlog",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir Product Backlog",
+          "enunciado": "Define Product Goal y ordena cinco PBIs por valor, riesgo y dependencias. Añade criterios de aceptación y detalle para próximos items.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Product Goal:",
+                "PBI",
+                "valor",
+                "riesgo",
+                "dependencias",
+                "Refinement"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Sprint Backlog.",
+      "objetivos": "- Explicar Sprint Backlog como plan por y para Developers.\n- Identificar Sprint Goal, PBIs seleccionados y plan de entrega.\n- Actualizar el plan conforme se aprende.\n- Evitar tratar Sprint Backlog como asignación rígida de tareas individuales.",
+      "conocimientos_previos": "Conocer Scrum, Sprint, Product Backlog y Sprint Goal.",
+      "introduccion": "Una vez acordado el objetivo del Sprint y seleccionado el trabajo, Developers construyen un plan visible para alcanzarlo. Ese plan es Sprint Backlog y evoluciona durante el ciclo conforme el equipo aprende.",
+      "teoria_tecnica": "Sprint Backlog es un artefacto de Scrum compuesto por Sprint Goal (por qué), conjunto de Product Backlog Items seleccionados para el Sprint (qué) y un plan accionable para entregar Increment (cómo). Es un plan por y para Developers.\n\nSprint Goal aporta coherencia y flexibilidad; PBIs seleccionados definen trabajo que contribuye; plan accionable describe cómo el equipo avanzará. El Sprint Backlog debe ser suficientemente detallado para inspeccionar progreso en Daily Scrum y adaptarse a cambios.\n\nDevelopers actualizan Sprint Backlog durante Sprint. No es una lista congelada ni un contrato de tareas asignadas individualmente. El equipo puede descubrir trabajo adicional, dividir items o cambiar el plan mientras mantiene Sprint Goal y calidad.\n\nEl trabajo seleccionado se negocia con Product Owner durante Sprint Planning según valor y capacidad. Developers deciden cuánto pueden asumir y cómo lo realizarán. No se debe imponer trabajo sin considerar capacidad, dependencias y Definition of Done.\n\nUn tablero puede representar Sprint Backlog, pero herramienta no define el artefacto. El tablero debe reflejar trabajo real, bloqueos y estado. Evita métricas que incentiven mover tarjetas sin terminar valor.\n\nSi un PBI no cumple DoD, no forma parte del Increment y vuelve al Product Backlog para consideración. No se arrastra automáticamente como compromiso del siguiente Sprint.\n\nSprint Backlog debe ser transparente. Cambios se hacen visibles y se discuten; ocultar tareas o trabajo pendiente destruye capacidad de inspección.",
+      "explicacion_sencilla": "Sprint Backlog es el plan de Developers para lograr el objetivo del Sprint: por qué, qué trabajo y cómo avanzar. Se actualiza durante el ciclo y no es una lista inmutable de tareas personales.",
+      "conceptos_fundamentales": "- **Sprint Goal:** por qué.\n- **Selected PBIs:** qué.\n- **Actionable plan:** cómo.\n- **Developers:** responsables del plan.\n- **Transparency:** plan visible.\n- **Adaptation:** actualización durante Sprint.\n- **DoD:** criterio de calidad del Increment.",
+      "aplicaciones_practicas": "1. Selecciona PBIs con Product Owner.\n2. Define Sprint Goal.\n3. Divide trabajo en plan accionable.\n4. Visualiza dependencias y bloqueos.\n5. Actualiza durante Daily.\n6. Renegocia alcance cuando se aprende.\n7. Verifica DoD antes de declarar Increment.",
+      "errores_frecuentes": "- Congelar Sprint Backlog tras Planning.\n- Asignar tareas individuales como contrato.\n- Confundirlo con Product Backlog.\n- Ocultar trabajo no planificado.\n- Arrastrar items sin evaluar.\n- Perder Sprint Goal al perseguir tareas.",
+      "evaluacion_aprendizaje": "Entrega Sprint Backlog para un Sprint frontend con objetivo, PBIs y plan accionable. Muestra cómo se actualizaría ante dependencia bloqueada sin perder transparencia ni calidad.",
+      "ejemplos": [
+        {
+          "titulo": "Actualizar plan ante API bloqueada",
+          "contexto": "El endpoint de búsqueda se retrasa durante el Sprint.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Sprint Goal: permitir encontrar cursos.\n\nPlan inicial:\n- UI de búsqueda\n- contrato API\n- filtros\n- pruebas\n\nAdaptación:\n- mock contractual temporal para UI\n- avanzar accesibilidad/filtros\n- coordinar dependencia backend\n- mantener integración real como criterio antes de Done",
+          "salida_esperada": "El equipo adapta el plan y mantiene el objetivo visible sin ocultar dependencia ni declarar terminado trabajo incompleto.",
+          "explicacion": "Un mock temporal no sustituye integración real ni DoD. La decisión debe ser transparente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Plan del Sprint",
+          "enunciado": "¿Qué artefacto de Scrum contiene Sprint Goal, PBIs seleccionados y plan accionable?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Sprint Backlog",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear Sprint Backlog",
+          "enunciado": "Define Sprint Goal, PBIs y plan para búsqueda de cursos. Simula dependencia bloqueada y actualiza el plan sin reducir DoD.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Sprint Goal:",
+                "PBIs",
+                "plan accionable",
+                "bloqueo",
+                "Definition of Done",
+                "adaptación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Planning.",
+      "objetivos": "- Explicar Sprint Planning y sus tres temas: por qué, qué y cómo.\n- Definir Sprint Goal con valor.\n- Seleccionar PBIs según capacidad y claridad.\n- Crear plan accionable sin prometer alcance irreal.",
+      "conocimientos_previos": "Conocer Scrum, Product Backlog, Sprint Goal y Sprint Backlog.",
+      "introduccion": "Sprint Planning inicia el Sprint y establece el trabajo que el equipo considera viable para alcanzar un objetivo. No es una reunión para repartir tareas sin contexto: debe aclarar por qué el Sprint es valioso, qué puede completarse y cómo se organizará el trabajo.",
+      "teoria_tecnica": "Sprint Planning inicia el Sprint y define el trabajo que se realizará. Scrum Guide 2020 organiza la conversación en tres temas: Why is this Sprint valuable? What can be Done this Sprint? How will the chosen work get Done?\n\nEl primer tema define Sprint Goal. Product Owner propone cómo el producto podría aumentar valor; Scrum Team colabora para formular un objetivo. El objetivo debe ser significativo y orientar decisiones durante el Sprint.\n\nEl segundo tema selecciona PBIs del Product Backlog. Developers discuten con Product Owner qué puede completarse considerando capacidad, desempeño pasado, Definition of Done y contexto. No es una promesa rígida ni una cuota.\n\nEl tercer tema planifica cómo realizar el trabajo. Developers descomponen PBIs en tareas o plan de entrega con suficiente detalle para comenzar. No se requiere detallar cada paso de todo el Sprint por adelantado.\n\nSprint Planning tiene timebox máximo de ocho horas para Sprint de un mes; para Sprints más cortos suele ser menor. El tiempo real debe ser suficiente y eficiente.\n\nLa planificación debe considerar riesgos, dependencias, pruebas, accesibilidad, seguridad y despliegue. No relegues QA a final del Sprint; DoD aplica a cada Increment.\n\nSi backlog items no están suficientemente refinados, Planning no debe improvisar requisitos. Product Owner y Developers necesitan aclarar dudas o seleccionar trabajo listo.\n\nUna buena Planning termina con Sprint Goal claro y Sprint Backlog inicial. La calidad de la conversación importa más que una estimación exacta.",
+      "explicacion_sencilla": "Sprint Planning responde tres preguntas: por qué el Sprint aporta valor, qué trabajo puede realizarse y cómo se hará. El resultado es un objetivo y un plan inicial.",
+      "conceptos_fundamentales": "- **Why:** valor del Sprint.\n- **What:** PBIs seleccionados.\n- **How:** plan accionable.\n- **Sprint Goal:** objetivo del Sprint.\n- **Capacity:** capacidad disponible.\n- **Definition of Done:** criterio de calidad.\n- **Timebox:** límite de tiempo del evento.\n- **Risk/dependency:** riesgo y dependencia.",
+      "aplicaciones_practicas": "1. Revisa Product Goal y backlog.\n2. Formula Sprint Goal.\n3. Selecciona PBIs con Developers.\n4. Evalúa capacidad y dependencias.\n5. Descompón trabajo inicial.\n6. Integra pruebas/seguridad/accesibilidad.\n7. Publica Sprint Backlog.",
+      "errores_frecuentes": "- Comenzar con lista de tareas sin objetivo.\n- Comprometer más trabajo que capacidad.\n- Ignorar Definition of Done.\n- Detallar todo el Sprint en exceso.\n- Tratar Planning como asignación individual.\n- Aceptar PBIs ambiguos sin refinamiento.",
+      "evaluacion_aprendizaje": "Facilita una Sprint Planning simulada para un equipo frontend. Entrega Why/What/How, Sprint Goal, PBIs seleccionados, capacidad, riesgos y plan accionable.",
+      "ejemplos": [
+        {
+          "titulo": "Planning para flujo de inscripción",
+          "contexto": "El equipo necesita entregar inscripción de cursos en un Sprint.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Why: estudiantes pueden reservar cupo de un curso.\nWhat: formulario, validación, endpoint y confirmación.\nHow: dividir en UI, contrato API, reglas backend, pruebas y despliegue.\nSprint Goal: permitir inscripción válida y segura.\nRiesgos: concurrencia, cupos y permisos.",
+          "salida_esperada": "La sesión conecta valor, selección y plan técnico sin perder criterios de calidad.",
+          "explicacion": "La capacidad se decide por Developers y no se calcula como cuota individual."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Tres temas de Planning",
+          "enunciado": "¿Qué tres preguntas organiza Sprint Planning según Scrum Guide 2020?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Why, What, How",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Facilitar Sprint Planning",
+          "enunciado": "Define Why/What/How, Sprint Goal, PBIs, capacidad, riesgos y plan para una funcionalidad frontend.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Why",
+                "What",
+                "How",
+                "Sprint Goal",
+                "PBIs",
+                "capacidad",
+                "riesgos"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Daily.",
+      "objetivos": "- Explicar Daily Scrum como evento de 15 minutos para Developers.\n- Inspeccionar progreso hacia Sprint Goal y adaptar plan.\n- Evitar convertirlo en reporte individual al manager.\n- Facilitar coordinación y detectar bloqueos.",
+      "conocimientos_previos": "Conocer Scrum, Sprint Goal, Sprint Backlog y colaboración de equipo.",
+      "introduccion": "Daily Scrum es una oportunidad diaria para que Developers inspeccionen progreso hacia Sprint Goal y adapten Sprint Backlog. No es una reunión de status para el Scrum Master ni un espacio obligatorio para que cada persona enumere tareas.",
+      "teoria_tecnica": "Daily Scrum es un evento de 15 minutos para Developers del Scrum Team. Su propósito es inspeccionar progreso hacia Sprint Goal y adaptar Sprint Backlog según sea necesario, ajustando el plan del trabajo próximo.\n\nDevelopers pueden elegir estructura y técnicas mientras el evento se enfoca en Sprint Goal, genera plan accionable y produce comunicación. Las tres preguntas tradicionales («qué hice, qué haré, bloqueos») no son obligatorias en Scrum Guide 2020.\n\nDaily debe promover coordinación y detectar bloqueos, dependencias o riesgos temprano. Si surge discusión detallada, un grupo pequeño puede continuar después para no exceder el propósito/timebox.\n\nNo debe convertirse en reporte individual al manager. Developers son responsables de gestionar su trabajo y adaptar plan. Scrum Master asegura que evento se entienda y facilita si es necesario, pero no es dueño del status.\n\nEn equipos distribuidos, puede ser síncrono o utilizar herramientas complementarias, pero debe preservar inspección y adaptación. Un mensaje asíncrono no es automáticamente Daily Scrum si no hay interacción y ajuste de plan.\n\nDaily no sirve para evaluar productividad individual ni exigir que todas las tareas se muevan cada día. Se inspecciona avance hacia objetivo y se decide cómo colaborar.\n\nSi Sprint Goal está en riesgo, el equipo lo hace visible y negocia adaptación de alcance cuando corresponda. No ocultes problemas para aparentar progreso.",
+      "explicacion_sencilla": "Daily Scrum es una reunión diaria de 15 minutos para que Developers revisen el avance hacia el objetivo y adapten el plan. No es un reporte de actividades al jefe.",
+      "conceptos_fundamentales": "- **Daily Scrum:** evento de inspección/adaptación.\n- **15 minutes:** timebox.\n- **Developers:** participantes responsables.\n- **Sprint Goal:** referencia del progreso.\n- **Sprint Backlog:** plan que puede actualizarse.\n- **Impediment:** bloqueo.\n- **Actionable plan:** siguiente coordinación.",
+      "aplicaciones_practicas": "1. Muestra Sprint Goal y tablero.\n2. Revisa progreso real.\n3. Identifica bloqueos/dependencias.\n4. Decide colaboración inmediata.\n5. Actualiza Sprint Backlog.\n6. Traslada debates largos a sesión aparte.\n7. Revisa riesgos del objetivo.",
+      "errores_frecuentes": "- Hacer ronda de status al manager.\n- Exigir las tres preguntas tradicionales.\n- Debatir problemas largos durante el evento.\n- No actualizar plan.\n- Medir productividad individual.\n- Ocultar bloqueos.",
+      "evaluacion_aprendizaje": "Diseña Daily Scrum para un equipo frontend con Sprint Goal, revisión de progreso, bloqueos y adaptación. Explica cómo evitar convertirlo en status meeting.",
+      "ejemplos": [
+        {
+          "titulo": "Daily con dependencia de API",
+          "contexto": "La búsqueda no puede integrarse porque el endpoint está retrasado.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Sprint Goal: búsqueda usable\n\nInspección:\n- UI lista\n- endpoint bloqueado\n- pruebas de filtros pendientes\n\nAdaptación:\n- un Developer coordina contrato con backend\n- otro completa estados loading/error\n- equipo mantiene integración real como criterio DoD",
+          "salida_esperada": "La conversación genera plan para el día y hace visible un riesgo que amenaza el Sprint Goal.",
+          "explicacion": "El ejemplo no asigna tareas como orden jerárquica; Developers se autoorganizan para resolver el bloqueo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Duración Daily",
+          "enunciado": "¿Cuál es el timebox máximo de Daily Scrum?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "15 minutos",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Preparar Daily Scrum",
+          "enunciado": "Describe progreso hacia Sprint Goal, bloqueo y adaptación de Sprint Backlog para equipo frontend. Evita status individual.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Sprint Goal",
+                "bloqueo",
+                "Sprint Backlog",
+                "15 minutos",
+                "plan accionable"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Review.",
+      "objetivos": "- Explicar Sprint Review como inspección del resultado y adaptación futura.\n- Involucrar stakeholders y revisar progreso hacia Product Goal.\n- Diferenciar Review de una demostración aislada.\n- Actualizar Product Backlog a partir de feedback y cambios.",
+      "conocimientos_previos": "Conocer Scrum, Increment, Product Goal, Product Backlog y stakeholders.",
+      "introduccion": "Sprint Review es el evento donde Scrum Team y stakeholders inspeccionan el resultado del Sprint y deciden adaptaciones futuras. Puede incluir una demostración, pero su propósito es revisar valor, contexto y oportunidades, no solo mostrar pantallas.",
+      "teoria_tecnica": "Sprint Review inspecciona el resultado del Sprint y determina adaptaciones futuras. Scrum Team presenta resultados clave a stakeholders y se revisa progreso hacia Product Goal. Durante el evento, participantes colaboran sobre qué hacer después según cambios del entorno, oportunidades y necesidades.\n\nReview es una sesión de trabajo, no una presentación formal obligatoria ni una puerta de aprobación externa. El Increment debe cumplir Definition of Done; trabajo no terminado no se presenta como Increment.\n\nEl equipo puede revisar métricas, resultados, feedback de usuarios, cambios de mercado, riesgos y backlog. La demostración puede ayudar a comprender producto, pero no sustituye discusión sobre valor y próximos pasos.\n\nProduct Owner gestiona Product Backlog y puede ajustar orden/alcance con información obtenida. Stakeholders aportan perspectivas, pero no asignan directamente trabajo a Developers fuera del proceso de priorización.\n\nSprint Review tiene timebox máximo de cuatro horas para Sprint de un mes; para Sprints más cortos suele ser menor. No debe convertirse en reunión de status de todo el proyecto.\n\nEn frontend, revisar una funcionalidad incluye observar accesibilidad, rendimiento, compatibilidad, errores y experiencia, no solo happy path. Si usuarios no pueden completar tarea, el equipo debe actualizar hipótesis y backlog.\n\nLa Review no reemplaza UAT formal, pruebas QA ni aceptación contractual. Es un evento Scrum para inspeccionar producto y adaptar plan.",
+      "explicacion_sencilla": "Sprint Review permite revisar el incremento con stakeholders, entender feedback y decidir qué adaptar. No es solo una demo ni una reunión de aprobación final.",
+      "conceptos_fundamentales": "- **Sprint Review:** inspección del resultado y adaptación.\n- **Increment:** resultado Done.\n- **Stakeholders:** participantes relevantes.\n- **Product Goal:** objetivo a largo plazo.\n- **Product Backlog:** trabajo futuro ordenado.\n- **Feedback:** información para adaptación.\n- **Timebox:** máximo cuatro horas para Sprint de un mes.",
+      "aplicaciones_practicas": "1. Prepara Increment Done.\n2. Invita stakeholders relevantes.\n3. Presenta resultados y métricas.\n4. Observa tareas/feedback.\n5. Revisa cambios del entorno.\n6. Adapta Product Backlog.\n7. Documenta decisiones y preguntas.",
+      "errores_frecuentes": "- Convertir Review en demo unidireccional.\n- Presentar trabajo no Done como Increment.\n- No invitar stakeholders pertinentes.\n- Ignorar feedback y contexto.\n- Tratar Review como UAT o aprobación contractual.\n- No adaptar backlog.",
+      "evaluacion_aprendizaje": "Facilita Sprint Review de una funcionalidad frontend. Incluye Increment Done, feedback de stakeholders, métricas, contexto y cambios concretos en Product Backlog.",
+      "ejemplos": [
+        {
+          "titulo": "Review de búsqueda de cursos",
+          "contexto": "El equipo entrega filtros y resultados de búsqueda.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Increment: búsqueda y filtros Done.\n\nReview:\n- observar tarea de encontrar curso\n- revisar tasa de éxito y errores\n- comprobar accesibilidad/teclado\n- escuchar feedback de docentes/estudiantes\n- identificar mejora de relevancia\n\nResultado: reordenar Product Backlog",
+          "salida_esperada": "La Review inspecciona valor y contexto, y adapta el trabajo futuro a evidencia.",
+          "explicacion": "No se presenta funcionalidad no terminada como Increment ni se confunde feedback con aceptación formal."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Evento de inspección",
+          "enunciado": "¿Qué evento de Scrum inspecciona el resultado del Sprint con stakeholders y adapta Product Backlog?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Sprint Review",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Facilitar Sprint Review",
+          "enunciado": "Diseña Review para búsqueda frontend con Increment Done, stakeholders, métricas, feedback y cambios de backlog.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Increment Done",
+                "stakeholders",
+                "Product Goal",
+                "Product Backlog",
+                "feedback",
+                "adaptación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Retrospective.",
+      "objetivos": "- Explicar Sprint Retrospective como oportunidad para mejorar calidad y efectividad del equipo.\n- Analizar proceso, interacciones, herramientas y Definition of Done.\n- Formular experimentos de mejora con responsable y seguimiento.\n- Evitar culpabilización y acciones vagas.",
+      "conocimientos_previos": "Conocer Scrum, colaboración, mejora continua y feedback.",
+      "introduccion": "La retrospectiva permite que el Scrum Team examine cómo trabajó y decida mejoras. No es una reunión para buscar culpables ni repetir que todo estuvo bien. Debe generar aprendizaje y acciones concretas que puedan probarse en el siguiente ciclo.",
+      "teoria_tecnica": "Sprint Retrospective tiene como propósito planificar formas de aumentar calidad y efectividad. Scrum Team inspecciona cómo fue el último Sprint respecto a personas, interacciones, procesos, herramientas y Definition of Done.\n\nEl equipo identifica supuestos que llevaron a problemas, explora causas y discute qué salió bien, qué dificultades aparecieron y cómo se resolvieron. Puede abordar incidentes, calidad, colaboración, flujo, deuda técnica y relación con stakeholders.\n\nLa retrospectiva debe producir cambios útiles y accionables. Una acción como «comunicarnos mejor» es vaga; «antes de iniciar integración, publicar contrato API y revisar cambios en daily» puede probarse y evaluarse.\n\nEl equipo selecciona mejoras de mayor impacto y puede incorporarlas al siguiente Sprint Backlog o plan de trabajo. No es necesario intentar resolver todos los problemas simultáneamente.\n\nCrea espacio seguro para que personas compartan experiencias sin temor a represalias. Distingue error humano de problemas sistémicos y evita atribuir fallos a individuos sin evidencia. La mejora requiere transparencia y responsabilidad compartida.\n\nSprint Retrospective tiene timebox máximo de tres horas para Sprint de un mes; para Sprints más cortos suele ser menor. Debe ocurrir después de Sprint Review y antes del siguiente Sprint Planning.\n\nMide si acciones mejoran resultados. Si la misma acción aparece en cada retrospectiva sin ejecución, revisa prioridad, autoridad o diseño de intervención.",
+      "explicacion_sencilla": "La retrospectiva revisa cómo trabajó el equipo y acuerda mejoras concretas. Su objetivo es aprender y cambiar el proceso, no encontrar culpables. El equipo revisa qué ayudó, qué dificultó el trabajo y qué experimento concreto probará en el siguiente Sprint. La mejora debe tener responsable y una forma de comprobar si funcionó.",
+      "conceptos_fundamentales": "- **Sprint Retrospective:** inspección y mejora del equipo.\n- **Psychological safety:** seguridad para hablar con honestidad.\n- **Root cause:** causa sistémica.\n- **Improvement action:** acción de mejora.\n- **Experiment:** cambio pequeño a evaluar.\n- **Definition of Done:** estándar de calidad.\n- **Follow-up:** seguimiento de acción.",
+      "aplicaciones_practicas": "1. Revisa Sprint con datos.\n2. Identifica fortalezas y problemas.\n3. Explora causas sin culpar.\n4. Selecciona una mejora prioritaria.\n5. Define responsable y señal de éxito.\n6. Incorpora acción al siguiente Sprint.\n7. Evalúa resultado en retrospectiva siguiente.",
+      "errores_frecuentes": "- Buscar culpables.\n- Crear lista larga sin priorizar.\n- Proponer acciones vagas.\n- No asignar seguimiento.\n- Ignorar Definition of Done.\n- Repetir retrospectivas sin ejecutar mejoras.",
+      "evaluacion_aprendizaje": "Facilita retrospectiva para equipo frontend con evidencia, análisis de causas, una acción de mejora medible, responsable y revisión posterior. Explica cómo proteger seguridad psicológica.",
+      "ejemplos": [
+        {
+          "titulo": "Mejorar revisión de pull requests",
+          "contexto": "El equipo descubre que las PR permanecen días sin revisión.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Hallazgo: PR se acumulan en Review\nCausa probable: WIP alto y ownership poco claro\nExperimento:\n- límite WIP de 2 PR por persona/equipo\n- ventana diaria de revisión\n- checklist compartido\nIndicador: edad mediana de PR y tiempo de ciclo",
+          "salida_esperada": "La acción modifica el sistema y mide si el flujo mejora.",
+          "explicacion": "Los límites y horarios son experimento del equipo, no regla universal de Scrum."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Mejora del equipo",
+          "enunciado": "¿Qué evento de Scrum permite inspeccionar cómo trabajó el equipo y planificar mejoras?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Sprint Retrospective",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar retrospectiva",
+          "enunciado": "Propón una acción para reducir retrasos de PR con causa, experimento, responsable, métrica y fecha de revisión.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "hallazgo",
+                "causa",
+                "experimento",
+                "responsable",
+                "métrica",
+                "seguimiento"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Definition of Done.",
+      "objetivos": "- Explicar Definition of Done como compromiso de calidad del Increment.\n- Definir criterios verificables para frontend.\n- Diferenciar DoD de criterios de aceptación de un PBI.\n- Aplicar la regla de no incluir trabajo que no cumple DoD.",
+      "conocimientos_previos": "Conocer Scrum, Increment, pruebas, criterios de aceptación y calidad.",
+      "introduccion": "Definition of Done establece una comprensión compartida del estado de calidad necesario para que un Increment sea utilizable. Evita que cada persona interprete «terminado» de forma distinta y que el equipo acumule trabajo incompleto como si estuviera listo.",
+      "teoria_tecnica": "Definition of Done (DoD) es el compromiso asociado al Increment en Scrum. Describe el estado de calidad que debe cumplir un producto para considerarse terminado. Cuando un Product Backlog Item cumple DoD, nace un Increment; si no cumple, no forma parte del Increment y vuelve al Product Backlog para consideración futura.\n\nDoD es común al Scrum Team y debe ser transparente. Si la organización tiene un estándar mínimo, todos los Scrum Teams deben cumplirlo como mínimo. Un equipo puede añadir criterios más estrictos según producto.\n\nPara frontend, DoD puede incluir código integrado, revisión aprobada, lint/typecheck, pruebas unitarias e integración, pruebas de accesibilidad pertinentes, validación responsive, seguridad, documentación, observabilidad y despliegue en entorno acordado. No todas las tareas necesitan idénticos criterios, pero la política debe ser clara.\n\nDoD se diferencia de acceptance criteria. Acceptance criteria describen condiciones específicas de un PBI; DoD establece estándar general de calidad para Increment. Un PBI puede cumplir sus criterios funcionales y seguir sin Done si falla pruebas, accesibilidad o revisión requerida.\n\nNo confundas DoD con Definition of Ready; esta última no forma parte del Scrum Guide 2020 como compromiso oficial. Equipos pueden usar acuerdos de preparación, pero deben evitar crear puertas burocráticas que impidan refinamiento.\n\nLa DoD puede evolucionar cuando el equipo mejora o cambia riesgo. Cambios deben ser transparentes y aplicarse de forma consistente.\n\nNo reduzcas DoD para cumplir Sprint Goal. La calidad no disminuye durante Sprint según Scrum Guide.",
+      "explicacion_sencilla": "Definition of Done define el nivel de calidad que debe cumplir el incremento para considerarse terminado. Si no cumple, no se presenta como Done aunque la función principal parezca funcionar.",
+      "conceptos_fundamentales": "- **Definition of Done:** compromiso de calidad del Increment.\n- **Increment:** resultado utilizable.\n- **PBI:** item del Product Backlog.\n- **Acceptance criteria:** condiciones específicas de un item.\n- **Transparency:** comprensión compartida.\n- **Quality standard:** estándar mínimo.\n- **Not Done:** trabajo que no cumple DoD.",
+      "aplicaciones_practicas": "1. Define estándar de equipo.\n2. Incluye revisión y pruebas.\n3. Añade accesibilidad y seguridad.\n4. Define documentación/despliegue.\n5. Diferencia DoD de acceptance criteria.\n6. Revisa cada Increment.\n7. Mejora DoD con evidencia.",
+      "errores_frecuentes": "- Confundir DoD con criterios de aceptación.\n- Marcar Done por completar código sin pruebas.\n- Reducir calidad para cerrar Sprint.\n- Crear DoD diferente por persona sin transparencia.\n- Presentar Definition of Ready como regla oficial Scrum.\n- Añadir checklist sin relación con riesgo.",
+      "evaluacion_aprendizaje": "Entrega DoD de equipo frontend con criterios de integración, revisión, pruebas, accesibilidad, seguridad, documentación y despliegue. Diferénciala de criterios de aceptación de una historia.",
+      "ejemplos": [
+        {
+          "titulo": "DoD para componente de inscripción",
+          "contexto": "El equipo define cuándo un componente de inscripción puede formar parte del Increment.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "DoD:\n- código integrado en rama principal\n- revisión aprobada\n- lint y typecheck pasan\n- pruebas unitarias/integración pasan\n- teclado y lector de pantalla revisados\n- responsive validado\n- errores documentados\n- documentación actualizada\n\nAcceptance criteria del PBI: inscripción única y confirmación visible",
+          "salida_esperada": "DoD fija calidad general; acceptance criteria describen comportamiento específico de inscripción.",
+          "explicacion": "La lista debe ajustarse a producto y riesgos; no marques Done si falta un criterio obligatorio."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Compromiso de calidad",
+          "enunciado": "¿Qué compromiso de Scrum define el estado de calidad requerido para el Increment?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Definition of Done",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear DoD frontend",
+          "enunciado": "Define DoD con integración, revisión, lint, tests, accesibilidad, seguridad y documentación. Añade criterios de aceptación de una historia y compáralos.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Definition of Done",
+                "lint",
+                "typecheck",
+                "pruebas",
+                "accesibilidad",
+                "seguridad",
+                "Acceptance criteria"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Story Points.",
+      "objetivos": "- Explicar story points como técnica opcional de estimación relativa.\n- Considerar esfuerzo, complejidad e incertidumbre.\n- Evitar convertir puntos en horas o productividad individual.\n- Utilizar estimación para conversación y planificación, no como compromiso absoluto.",
+      "conocimientos_previos": "Conocer historias de usuario, Scrum, backlog y estimación.",
+      "introduccion": "Story points son una técnica de estimación relativa que algunos equipos utilizan para comparar tamaño de trabajo. No son una unidad oficial de Scrum ni representan horas exactas. Su utilidad está en facilitar conversación sobre complejidad, esfuerzo e incertidumbre.",
+      "teoria_tecnica": "Story points estiman tamaño relativo de un Product Backlog Item. Equipos suelen considerar esfuerzo, complejidad, incertidumbre y volumen, comparando con items de referencia. Escalas como Fibonacci modificada se utilizan para expresar mayor incertidumbre en items grandes, pero no son obligatorias.\n\nLos puntos no son horas ni medida universal. Un item de 5 puntos en un equipo no equivale a 5 puntos en otro. La calibración depende de experiencia, dominio, arquitectura y referencia histórica.\n\nEn Scrum Guide 2020, sizing es responsabilidad de Developers. Product Owner puede influir al ayudar a comprender tradeoffs, pero no asigna estimaciones unilateralmente. Scrum no exige story points: equipos pueden usar tallas, throughput o técnicas distintas.\n\nLa velocidad es cantidad de puntos completados por Sprint en un equipo y contexto concretos, si el equipo decide medirla. No debe compararse entre equipos ni usarse para evaluar personas. Aumentar puntos estimados sin cambiar valor no es mejora.\n\nEstimación ayuda a conversaciones: ¿qué hace el item complejo?, ¿qué incertidumbre existe?, ¿puede dividirse?, ¿falta información? Si la incertidumbre es alta, un spike de investigación puede reducirla.\n\nNo conviertas puntos en promesas de fecha sin considerar dependencias, capacidad y variabilidad. Comunica rangos y supuestos.\n\nLos puntos pueden volverse contraproducentes si se utilizan como KPI o incentivos. El foco debe estar en valor, flujo, calidad y resultados.",
+      "explicacion_sencilla": "Story points comparan el tamaño relativo de historias considerando esfuerzo, complejidad e incertidumbre. No son horas ni una medida de productividad individual.",
+      "conceptos_fundamentales": "- **Story point:** unidad relativa del equipo.\n- **Relative estimation:** comparación entre items.\n- **Complexity:** complejidad.\n- **Effort:** esfuerzo.\n- **Uncertainty:** incertidumbre.\n- **Reference story:** item de referencia.\n- **Velocity:** puntos completados por equipo/Sprint, si se usa.\n- **Spike:** investigación para reducir incertidumbre.",
+      "aplicaciones_practicas": "1. Selecciona historia de referencia.\n2. Compara nuevas historias.\n3. Discute complejidad/esfuerzo/incertidumbre.\n4. Divide items grandes.\n5. Usa spike para incertidumbre alta.\n6. Observa velocidad solo como dato interno.\n7. Evita comparar equipos/personas.",
+      "errores_frecuentes": "- Convertir puntos en horas fijas.\n- Comparar velocidad entre equipos.\n- Usar puntos para evaluar individuos.\n- Inflar estimaciones para parecer productivo.\n- Tratar Fibonacci como regla Scrum.\n- Confundir estimación con compromiso.",
+      "evaluacion_aprendizaje": "Entrega sesión de estimación relativa de cinco historias frontend con referencias, puntos y explicación de incertidumbre. Explica por qué no deben compararse puntos entre equipos.",
+      "ejemplos": [
+        {
+          "titulo": "Estimar historias de catálogo",
+          "contexto": "El equipo compara tamaño de búsqueda, filtros y favoritos.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Referencia: mostrar detalle de curso = 3 puntos\n\nComparación:\n- añadir filtro simple = 2\n- búsqueda con debounce y API = 5\n- favoritos con persistencia y permisos = 8\n\nConversación: incertidumbre de API y reglas puede justificar spike.",
+          "salida_esperada": "Los puntos reflejan comparación interna y ayudan a descubrir incertidumbre, no horas exactas.",
+          "explicacion": "Los valores son ilustrativos y solo tienen sentido para el equipo que definió la referencia."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estimación relativa",
+          "enunciado": "¿Cómo se denomina la técnica que compara tamaño relativo de historias usando puntos?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Story Points",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Realizar estimación relativa",
+          "enunciado": "Compara tres historias con referencia y puntos. Explica esfuerzo, complejidad, incertidumbre y por qué no equivale a horas.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Referencia:",
+                "puntos",
+                "complejidad",
+                "incertidumbre",
+                "esfuerzo",
+                "spike"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Atlassian",
+          "titulo": "Estimation and Story Points",
+          "url": "https://www.atlassian.com/agile/project-management/estimation",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.atlassian.com/agile/project-management/estimation",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        },
+        {
+          "publicador": "Scrum.org",
+          "titulo": "What are Story Points?",
+          "url": "https://www.scrum.org/resources/blog/what-are-story-points",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.scrum.org/resources/blog/what-are-story-points",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Agile es un conjunto de valores/principios, no una plantilla de ceremonias. Scrum y Kanban son enfoques diferentes y pueden combinarse con cuidado, pero no deben presentarse como equivalentes. Adapta prácticas al contexto y mide valor, calidad y flujo, no cantidad de reuniones.",
+      "leccion": "Gestión del trabajo en progreso (WIP).",
+      "objetivos": "- Explicar WIP y su relación con flujo y multitarea.\n- Establecer límites WIP por etapa o sistema.\n- Detectar cuellos de botella y políticas para trabajo bloqueado.\n- Ajustar límites con métricas y colaboración, no como cuotas individuales.",
+      "conocimientos_previos": "Conocer Kanban, flujo de trabajo, cycle time, lead time y gestión de tareas.",
+      "introduccion": "Cuando el equipo inicia demasiadas tareas, aumenta el cambio de contexto y el trabajo queda a medio terminar. Gestionar WIP ayuda a limitar la cantidad de trabajo simultáneo y a concentrar esfuerzo en completar items.",
+      "teoria_tecnica": "Work in Progress (WIP) es trabajo que ha comenzado pero aún no se ha completado dentro de un sistema o etapa. Limitar WIP es una práctica central de Kanban para reducir multitarea, exponer bloqueos y mejorar flujo.\n\nUn límite puede aplicarse a columna, tipo de trabajo o sistema completo. Por ejemplo, máximo tres items en In Progress y dos en Review. Los límites deben considerar capacidad, tamaño de items, dependencias y comportamiento real.\n\nCuando una columna alcanza límite, el equipo no inicia más trabajo en esa etapa; ayuda a completar, revisar o desbloquear items existentes. Esto cambia incentivo de «mantener a todos ocupados» a «hacer que el trabajo fluya».\n\nWIP y throughput están relacionados con Little's Law en sistemas estables: WIP = throughput × cycle time, usando unidades coherentes y límites de sistema definidos. La relación no debe utilizarse como fórmula mágica si el flujo no es estable o las definiciones cambian.\n\nGestiona bloqueos con políticas explícitas: marcar causa, tiempo bloqueado, responsable de resolver y criterio de escalamiento. No ocultes trabajo bloqueado fuera del tablero.\n\nMide cycle time, lead time, throughput y edad de items. Ajusta WIP según evidencia; un límite demasiado bajo puede crear ociosidad innecesaria si dependencias o especialización no se gestionan.\n\nWIP no es cuota individual ni límite de tareas por persona. Su objetivo es mejorar sistema y colaboración, no vigilar productividad individual.",
+      "explicacion_sencilla": "WIP es el trabajo que ya empezó y todavía no termina. Limitarlo ayuda a que el equipo complete tareas antes de abrir muchas nuevas y hace visibles los cuellos de botella.",
+      "conceptos_fundamentales": "- **WIP:** trabajo en progreso.\n- **WIP limit:** máximo permitido.\n- **Flow efficiency:** proporción de tiempo con trabajo activo frente a espera.\n- **Cycle time:** inicio a finalización.\n- **Throughput:** items completados por periodo.\n- **Blocked item:** trabajo detenido.\n- **Little's Law:** relación WIP, throughput y cycle time en sistema estable.\n- **Bottleneck:** etapa limitante.",
+      "aplicaciones_practicas": "1. Visualiza trabajo por etapa.\n2. Mide WIP actual.\n3. Define límites iniciales.\n4. Detén inicio al alcanzar límite.\n5. Ayuda a desbloquear/revisar.\n6. Registra bloqueos y edad.\n7. Ajusta límites tras analizar flujo.",
+      "errores_frecuentes": "- Tratar WIP como cuota individual.\n- Iniciar más trabajo cuando etapa está llena.\n- Ocultar bloqueos.\n- Definir límites sin observar capacidad.\n- Optimizar ocupación individual en vez de flujo.\n- Aplicar Little's Law a datos inestables sin revisar supuestos.",
+      "evaluacion_aprendizaje": "Entrega análisis de tablero frontend con WIP por etapa, límites, bloqueos y métricas de flujo. Propón experimento para reducir cycle time y explica cómo medir efecto.",
+      "ejemplos": [
+        {
+          "titulo": "Reducir WIP en revisión",
+          "contexto": "El equipo tiene ocho PR en revisión y pocas llegan a Done.",
+          "lenguaje": "Agile / Scrum / Kanban",
+          "codigo": "Estado actual:\n- In Progress: 5\n- Review: 8\n- Testing: 3\n\nPolítica experimental:\n- Review WIP limit = 2\n- si Review está lleno, ayudar a revisar\n- bloqueos visibles con responsable\n- medir cycle time y edad de PR",
+          "salida_esperada": "El equipo limita entrada a una etapa saturada y prioriza terminar trabajo existente.",
+          "explicacion": "El límite es un experimento, no valor universal. Revisa después de observar varias semanas y ajusta según resultados."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Límite de trabajo",
+          "enunciado": "¿Qué sigla representa Work in Progress?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "WIP",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Gestionar WIP",
+          "enunciado": "Analiza tablero con columnas In Progress/Review/Testing. Define límites, política de bloqueo y métricas para evaluar mejora.",
+          "instrucciones": "Entrega tablero, backlog, objetivo o plan con políticas y resultados observables. La coincidencia de fragmentos no demuestra que el equipo aplique bien el marco; explica decisiones, límites y evidencia de mejora.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "WIP",
+                "In Progress",
+                "Review",
+                "Testing",
+                "límite",
+                "bloqueo",
+                "cycle time"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Kanban Guides",
+          "titulo": "The Kanban Guide",
+          "url": "https://kanbanguides.org/english/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://kanbanguides.org/english/",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        },
+        {
+          "publicador": "Atlassian",
+          "titulo": "Kanban",
+          "url": "https://www.atlassian.com/agile/kanban",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.atlassian.com/agile/kanban",
+          "nota": "Guía o marco para consulta y atribución. Scrum/Kanban son enfoques distintos; no mezcles roles, eventos y políticas sin explicitar el modelo."
+        }
+      ]
+    }
+  ]
+}
