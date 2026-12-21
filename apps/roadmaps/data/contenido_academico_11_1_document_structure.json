@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "DOCTYPE.",
+      "nivel": "basico",
+      "objetivos": "- Explicar qué es una declaración DOCTYPE y qué modo de procesamiento solicita.\n- Ubicarla correctamente al inicio de un documento HTML.\n- Diferenciar DOCTYPE de un elemento HTML y de una declaración XML.\n- Diagnosticar señales de modo quirks en herramientas del navegador.",
+      "conocimientos_previos": "Conocer qué es un documento HTML y cómo abrirlo en un navegador.",
+      "introduccion": "Un mismo marcado puede interpretarse de forma diferente según el modo de compatibilidad que active el navegador. Una página antigua puede depender de comportamientos heredados; una página moderna debe solicitar el modo estándar. DOCTYPE cumple una función pequeña en apariencia, pero importante para que el navegador procese el documento de forma predecible.",
+      "teoria_tecnica": "La declaración DOCTYPE es una declaración de tipo de documento que aparece antes del elemento raíz html. En documentos HTML modernos se escribe `<!doctype html>`. No es un elemento HTML, no tiene etiqueta de cierre y no forma parte del contenido visible. Su función práctica principal es hacer que los navegadores utilicen el modo estándar en lugar de activar modos de compatibilidad histórica.\n\nEl modo quirks existe para conservar compatibilidad con páginas antiguas cuyo marcado o CSS dependían de comportamientos previos a los estándares. En modo quirks, determinadas reglas de cálculo de dimensiones y presentación pueden diferir. El modo almost standards conserva la mayoría de las reglas estándar con diferencias históricas limitadas en algunos casos, especialmente relacionadas con imágenes dentro de celdas de tabla. Para nuevos documentos, el objetivo es el modo estándar.\n\nLa declaración HTML moderna es deliberadamente breve; no necesita un identificador de DTD público ni una URL externa. La sintaxis no distingue mayúsculas y minúsculas en HTML, pero se recomienda escribirla de forma convencional y clara. Debe ubicarse al principio, antes de html. Comentarios o espacios previos pueden tener efectos según el parser, por lo que la práctica segura es colocarla como primera línea del archivo.\n\nDOCTYPE no valida el documento, no garantiza accesibilidad, no define el idioma y no sustituye charset. Un documento puede tener DOCTYPE correcto y aun así contener etiquetas mal anidadas, metadatos ausentes o semántica deficiente. Para comprobar el modo, las herramientas de desarrollo de los navegadores exponen propiedades del documento como compatMode; `CSS1Compat` suele indicar modo estándar y `BackCompat` modo quirks. Esta comprobación complementa, pero no sustituye, la validación del marcado.",
+      "explicacion_sencilla": "DOCTYPE es una instrucción inicial que le dice al navegador: interpreta esta página usando las reglas modernas. No es una caja, un título ni contenido de la página. Tampoco revisa si el HTML está bien escrito; solo evita que el navegador active compatibilidad antigua cuando el documento debe seguir los estándares.",
+      "conceptos_fundamentales": "- **DOCTYPE:** declaración inicial del tipo de documento.\n- **Modo estándar:** procesamiento basado en los estándares actuales del navegador.\n- **Modo quirks:** compatibilidad con comportamientos históricos.\n- **Modo almost standards:** modo de compatibilidad intermedio con diferencias limitadas.\n- **Elemento raíz:** html, que contiene el documento.\n- **Validación:** comprobación independiente de que el marcado cumple reglas del lenguaje.",
+      "aplicaciones_practicas": "1. Crea un archivo HTML nuevo y escribe DOCTYPE como primera línea.\n2. Comprueba que aparece antes de html y no dentro de head.\n3. Abre el archivo y consulta document.compatMode en la consola.\n4. Elimina temporalmente DOCTYPE en una copia de prueba y observa el modo resultante.\n5. Restaura DOCTYPE y compara el comportamiento.\n6. Usa un validador HTML para encontrar errores: recuerda que DOCTYPE no valida el resto del documento.",
+      "errores_frecuentes": "- Tratar DOCTYPE como etiqueta con cierre.\n- Colocarlo dentro de html o head.\n- Creer que valida el documento completo.\n- Confundirlo con charset o lang.\n- Usar declaraciones antiguas de HTML 4 en documentos nuevos sin una razón de compatibilidad.",
+      "evaluacion_aprendizaje": "Entrega un documento que comience con DOCTYPE y demuestra mediante document.compatMode que el navegador utiliza modo estándar. Explica qué no garantiza la declaración y diferencia el modo estándar del modo quirks. La evaluación debe comprobar ubicación y comprensión, no solo la presencia del texto.",
+      "bibliografia_complementaria": "Consulta la sintaxis HTML del WHATWG y la guía de estructura de MDN. Para comprobar el modo de compatibilidad, usa documentación del navegador y herramientas de desarrollo; no confundas modo estándar con validación completa. Las referencias son material de consulta, no texto fuente para copiar.",
+      "ejemplos": [
+        {
+          "titulo": "Documento con declaración moderna",
+          "contexto": "Crear un documento nuevo y comprobar el modo de procesamiento.",
+          "lenguaje": "HTML",
+          "codigo": "<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Prueba de documento</title>\n</head>\n<body>\n  <h1>Modo estándar</h1>\n</body>\n</html>",
+          "salida_esperada": "El documento solicita modo estándar. En la consola, document.compatMode debe devolver CSS1Compat.",
+          "explicacion": "DOCTYPE precede a html y no es un elemento visible. La validación del marcado se realiza por separado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Nombre de la declaración",
+          "enunciado": "¿Cómo se llama la declaración que solicita el modo estándar de un documento HTML moderno?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "doctype",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Comprobar el modo estándar",
+          "enunciado": "Crea un documento HTML cuya primera línea sea DOCTYPE. Incluye html, head y body; explica cómo comprobarías el modo del documento.",
+          "instrucciones": "Entrega el documento HTML y explica tus decisiones. El evaluador automático solo comprueba fragmentos y no demuestra validez semántica; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<!doctype html>",
+                "<html",
+                "<head>",
+                "<body>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Head.",
+      "nivel": "basico",
+      "objetivos": "- Diferenciar metadatos de contenido visible.\n- Seleccionar elementos habituales de head según su propósito.\n- Configurar charset, viewport, title y descripción.\n- Evitar ubicar contenido de página dentro de head.",
+      "conocimientos_previos": "Conocer DOCTYPE y la estructura raíz html.",
+      "introduccion": "La pestaña del navegador, la codificación del texto, la descripción de la página y los recursos CSS no son el contenido principal que una persona lee dentro de la página, pero influyen en cómo se interpreta y presenta el documento. head reúne esa información descriptiva y las referencias necesarias para procesar el contenido.",
+      "teoria_tecnica": "head contiene metadatos y elementos que describen el documento o enlazan recursos. No es una región para colocar encabezados visibles, párrafos, formularios o imágenes de contenido. El orden puede importar para algunos metadatos: charset debe declararse pronto en el documento para que el navegador interprete correctamente los caracteres.\n\n`<meta charset=\"UTF-8\">` declara la codificación. `<title>` proporciona el título del documento utilizado en la pestaña y otros contextos; no es el encabezado principal visible. `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` configura el viewport inicial en dispositivos; no crea por sí solo un diseño responsive. `<meta name=\"description\" content=\"...\">` puede proporcionar una descripción usada por motores de búsqueda u otras herramientas, aunque su utilización final no está garantizada.\n\n`<link rel=\"stylesheet\" href=\"...\">` enlaza una hoja de estilos externa. El elemento link puede tener otros usos, como iconos y precarga, con relaciones y atributos específicos. `<script>` puede cargar JavaScript externo o incluir código; los atributos defer y async modifican el momento y orden de ejecución para scripts externos clásicos. No son intercambiables: defer conserva el orden entre scripts diferidos y ejecuta tras el análisis del documento; async ejecuta cuando el recurso está disponible y no garantiza el orden entre varios scripts async. Los módulos tienen reglas propias de carga diferida.\n\n`<base>` establece una URL base para resolver URLs relativas y puede alterar el destino predeterminado de enlaces; debe utilizarse con cuidado porque afecta a todo el documento. `meta` no es una etiqueta universal para cualquier dato: usa nombres y atributos definidos o convenciones documentadas. Los metadatos deben describir realmente el documento y no incluir promesas engañosas o palabras clave sin relación.",
+      "explicacion_sencilla": "head es la ficha técnica de la página. Guarda el título de la pestaña, la codificación del texto, la configuración inicial para móviles y enlaces a archivos como CSS. El contenido que la persona lee pertenece al body. Si pones un párrafo dentro de head, estás mezclando la descripción del documento con su contenido.",
+      "conceptos_fundamentales": "- **head:** contenedor de metadatos y referencias a recursos.\n- **charset:** codificación de caracteres.\n- **title:** título del documento, distinto del h1 visible.\n- **viewport:** configuración inicial del área de visualización.\n- **description:** metadato descriptivo del documento.\n- **link:** referencia a recursos externos.\n- **defer:** ejecuta script clásico externo tras analizar el documento, manteniendo orden diferido.\n- **async:** ejecuta script externo cuando esté disponible, sin garantizar orden entre scripts async.",
+      "aplicaciones_practicas": "1. Crea head con charset al inicio, viewport y title descriptivo.\n2. Añade una descripción breve y fiel al contenido.\n3. Enlaza un archivo CSS externo.\n4. Compara scripts defer y async con dos recursos de prueba y observa su orden.\n5. Verifica que no hay texto visible ni encabezados de página dentro de head.\n6. Prueba la página con viewport móvil y comprueba que CSS también adapta el diseño.",
+      "errores_frecuentes": "- Confundir title con h1.\n- Colocar contenido visible en head.\n- Creer que viewport sustituye responsive CSS.\n- Declarar charset demasiado tarde.\n- Añadir metadatos que no describen la página.\n- Suponer que async conserva orden de ejecución.",
+      "evaluacion_aprendizaje": "Entrega head para una página informativa con charset, viewport, title, description y hoja CSS. Justifica cada elemento y diferencia title de h1. Explica cuándo usar defer y async y cómo probarías el comportamiento. Se debe revisar la ubicación y propósito de cada metadato.",
+      "bibliografia_complementaria": "WHATWG define la sintaxis y los elementos permitidos en head; MDN documenta metadatos y carga de recursos. Consulta la documentación de scripts para entender diferencias de orden y ejecución. Las referencias son material de consulta, no texto fuente para copiar.",
+      "ejemplos": [
+        {
+          "titulo": "Head para una página de servicios",
+          "contexto": "Configurar metadatos y hoja de estilos de un sitio de servicios.",
+          "lenguaje": "HTML",
+          "codigo": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Servicios de diseño web | Estudio Norte</title>\n  <meta name=\"description\" content=\"Diseño y desarrollo de sitios web accesibles y adaptables.\">\n  <link rel=\"stylesheet\" href=\"/css/site.css\">\n</head>",
+          "salida_esperada": "La pestaña muestra el título del documento y el navegador carga la hoja de estilos referenciada.",
+          "explicacion": "Cada elemento tiene un propósito distinto. La descripción debe corresponder al contenido real; viewport necesita CSS responsive para adaptar la interfaz."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elemento para título de pestaña",
+          "enunciado": "¿Qué elemento de head define el título del documento?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "title",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir metadatos",
+          "enunciado": "Crea head con charset UTF-8, viewport, title, description y enlace a CSS. Explica qué no hace viewport por sí solo.",
+          "instrucciones": "Entrega el documento HTML y explica tus decisiones. El evaluador automático solo comprueba fragmentos y no demuestra validez semántica; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<head>",
+                "<meta charset=\"UTF-8\">",
+                "name=\"viewport\"",
+                "<title>",
+                "name=\"description\"",
+                "rel=\"stylesheet\""
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Body.",
+      "nivel": "basico",
+      "objetivos": "- Explicar la función de body dentro del documento.\n- Organizar contenido visible mediante elementos apropiados.\n- Diferenciar contenido, metadatos y scripts asociados.\n- Mantener un orden del documento comprensible sin depender del CSS.",
+      "conocimientos_previos": "Conocer DOCTYPE, html y head.",
+      "introduccion": "body contiene el contenido del documento con el que interactúa o que consulta la persona: encabezados, párrafos, enlaces, imágenes, formularios y regiones. La estructura del body debe tener sentido incluso antes de aplicar colores, columnas o efectos. Una página sólida comienza con contenido bien organizado y después recibe presentación visual.",
+      "teoria_tecnica": "body representa el contenido del documento. En un documento HTML, el elemento raíz html contiene head y body. Aunque algunos elementos de cierre pueden omitirse en circunstancias definidas por la sintaxis, conviene escribir el marcado explícito y consistente para mejorar mantenimiento y revisión.\n\nEl orden de los elementos dentro de body forma parte de la estructura que interpretan navegadores, lectores de pantalla, motores de búsqueda y scripts. CSS puede modificar la presentación visual, pero no debería usarse para ocultar una estructura semántica desordenada o para simular un orden de lectura distinto al del documento. La navegación por teclado y el orden de lectura deben resultar lógicos.\n\nDentro de body pueden aparecer elementos de contenido como main, header, nav, article, section, footer, headings, paragraphs, lists, images, forms y controls. La elección debe responder al significado. No todo debe ser div; tampoco cada bloque visual necesita un elemento semántico específico. El elemento main suele identificar el contenido dominante de la página y debe utilizarse con criterio.\n\nLos scripts pueden colocarse en body, aunque normalmente se recomienda cargar scripts externos con defer en head cuando corresponda, o usar módulos. El lugar y los atributos de carga influyen en cuándo el script encuentra los elementos del DOM. No asumas que un script ejecutado antes del análisis del documento puede consultar elementos que todavía no existen.\n\nEl contenido de body debe ser significativo sin CSS. Si se desactiva CSS, la secuencia de títulos, párrafos, enlaces y controles debe permitir comprender y utilizar la página. Si se utiliza JavaScript para insertar contenido, el contenido dinámico debe conservar semántica, anunciar cambios importantes cuando corresponda y no romper el foco.",
+      "explicacion_sencilla": "body es el espacio donde vive el contenido de la página. Allí aparecen los títulos, textos, imágenes, formularios y navegación que la persona utiliza. CSS puede cambiar cómo se ve, pero el orden y el significado del contenido deben seguir teniendo sentido sin los estilos.",
+      "conceptos_fundamentales": "- **body:** contenedor del contenido del documento.\n- **DOM:** árbol de nodos que representa el documento analizado.\n- **Orden del documento:** secuencia estructural que afecta lectura y navegación.\n- **main:** región del contenido dominante.\n- **Contenido visible:** información que se presenta a la persona.\n- **Script diferido:** código que se ejecuta cuando el análisis del documento ha avanzado o terminado según el mecanismo de carga.",
+      "aplicaciones_practicas": "1. Construye body con cabecera, navegación, main y footer.\n2. Dentro de main coloca un h1, párrafos y una lista.\n3. Desactiva CSS y lee la página en orden.\n4. Navega con teclado y revisa el orden del foco.\n5. Inspecciona el DOM y distingue nodos de contenido y scripts.\n6. Mueve un script de prueba entre head y body y comprueba cuándo encuentra un elemento; después aplica defer si corresponde.",
+      "errores_frecuentes": "- Colocar contenido visible dentro de head.\n- Usar CSS para corregir un orden de lectura estructuralmente incorrecto.\n- Construir toda la página con contenedores genéricos sin evaluar semántica.\n- Insertar scripts antes de que existan los elementos que consultan.\n- Crear más de una región main visible sin una razón justificada.",
+      "evaluacion_aprendizaje": "Entrega un body estructurado para una página informativa. Debe tener orden de lectura lógico, contenido principal identificable y elementos apropiados para cada propósito. Demuestra comprensión desactivando CSS y navegando por teclado; no basta con que la página se vea correcta.",
+      "bibliografia_complementaria": "WHATWG describe el modelo de documento y MDN documenta body y estructura del contenido. W3C WAI ofrece técnicas para organizar regiones y navegación accesible. Las referencias son material de consulta, no texto fuente para copiar.",
+      "ejemplos": [
+        {
+          "titulo": "Cuerpo de una página de servicios",
+          "contexto": "Crear el contenido principal de una página institucional.",
+          "lenguaje": "HTML",
+          "codigo": "<body>\n  <header>\n    <a href=\"/\">Estudio Norte</a>\n  </header>\n  <nav aria-label=\"Principal\">\n    <a href=\"/servicios\">Servicios</a>\n    <a href=\"/contacto\">Contacto</a>\n  </nav>\n  <main>\n    <h1>Diseño web para proyectos reales</h1>\n    <p>Construimos sitios accesibles y adaptables.</p>\n    <ul><li>Diseño</li><li>Desarrollo</li></ul>\n  </main>\n  <footer><p>Información de contacto</p></footer>\n</body>",
+          "salida_esperada": "La página tiene cabecera, navegación, contenido principal y pie, con una secuencia comprensible.",
+          "explicacion": "El ejemplo separa regiones por función. CSS podrá cambiar disposición sin alterar la jerarquía del documento."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contenedor del contenido",
+          "enunciado": "¿Qué elemento contiene el contenido principal del documento HTML?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "body",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Estructurar el body",
+          "enunciado": "Crea body con header, nav, main, h1, párrafo, lista y footer. Explica cómo comprobarías el orden sin CSS.",
+          "instrucciones": "Entrega el documento HTML y explica tus decisiones. El evaluador automático solo comprueba fragmentos y no demuestra validez semántica; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<body>",
+                "<header>",
+                "<nav",
+                "<main>",
+                "<h1>",
+                "<p>",
+                "<ul>",
+                "<footer>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Etiquetas.",
+      "nivel": "basico",
+      "objetivos": "- Diferenciar etiqueta de elemento HTML.\n- Reconocer etiquetas de apertura, cierre y elementos vacíos.\n- Anidar elementos respetando el modelo de contenido.\n- Diagnosticar errores de anidamiento y marcado.",
+      "conocimientos_previos": "Conocer estructura básica del documento HTML.",
+      "introduccion": "Las etiquetas son la sintaxis visible con la que escribimos el marcado, pero el navegador construye elementos y un árbol de documento. Comprender esa diferencia ayuda a escribir HTML válido, evitar cierres incorrectos y entender por qué algunos elementos no admiten cualquier contenido dentro.",
+      "teoria_tecnica": "Una etiqueta es una construcción sintáctica delimitada por signos angulares, como `<p>` o `</p>`. Un elemento HTML es la unidad del documento que resulta del marcado: puede incluir etiqueta de apertura, atributos, contenido y etiqueta de cierre. En elementos vacíos, como img, meta, link, input y br, no existe contenido ni etiqueta de cierre en HTML. La barra final opcional en sintaxis de elemento vacío no tiene el significado de cierre XML.\n\nEl anidamiento debe respetar las reglas de contenido de cada elemento. Un elemento de bloque puede contener determinados elementos de flujo, mientras que un elemento de frase tiene restricciones distintas. No se deben cruzar cierres: abrir p, luego strong, cerrar p y finalmente strong produce una estructura mal formada que el parser puede reparar de manera distinta a lo esperado. Escribe el marcado con indentación para visualizar qué elemento contiene a cuál.\n\nHTML define reglas para omitir algunas etiquetas de cierre en contextos concretos, pero no conviene omitirlas al aprender o en proyectos donde la claridad es prioritaria. La omisión puede ser válida en ciertos casos, pero no es una autorización para dejar elementos abiertos arbitrariamente. Los elementos vacíos no deben recibir etiquetas de cierre.\n\nLos nombres de etiquetas HTML no distinguen mayúsculas y minúsculas en documentos text/html, pero la convención de escribirlos en minúsculas mejora consistencia. El navegador analiza HTML y crea el DOM; si encuentra errores, aplica reglas de recuperación. Que la página aparezca en pantalla no significa que el marcado sea correcto. Usa validadores y DevTools para detectar errores, y revisa el DOM resultante cuando la estructura parece diferente del código fuente.",
+      "explicacion_sencilla": "La etiqueta es como el par de instrucciones que escribes; el elemento es la pieza que existe dentro del documento. Algunas piezas tienen apertura y cierre con contenido, como p. Otras son vacías, como img o input. Las piezas deben encajar sin cruzar sus cierres, igual que cajas dentro de cajas.",
+      "conceptos_fundamentales": "- **Etiqueta de apertura:** marca el inicio de un elemento no vacío.\n- **Etiqueta de cierre:** marca el final del contenido de un elemento.\n- **Elemento:** nodo estructural creado por el marcado.\n- **Elemento vacío:** elemento que no admite contenido ni etiqueta de cierre en HTML.\n- **Anidamiento:** relación de contención entre elementos.\n- **DOM:** árbol construido por el parser del navegador.\n- **Recuperación de errores:** reglas del parser para procesar marcado incorrecto.",
+      "aplicaciones_practicas": "1. Escribe un párrafo con strong y em correctamente anidados.\n2. Compara el código fuente con el DOM inspeccionado.\n3. Identifica elementos vacíos como img, input, meta y link.\n4. Introduce un cierre cruzado en una copia y observa cómo repara el navegador.\n5. Corrige el marcado con indentación consistente.\n6. Ejecuta un validador HTML y soluciona los errores.",
+      "errores_frecuentes": "- Confundir etiqueta y elemento.\n- Cerrar elementos en orden incorrecto.\n- Añadir cierre a elementos vacíos.\n- Creer que el navegador mostrando la página demuestra validez.\n- Usar etiquetas solo por su apariencia.\n- Omitir cierres permitidos sin entender el contexto.",
+      "evaluacion_aprendizaje": "Entrega un fragmento HTML con elementos correctamente anidados y señala etiquetas de apertura, cierre y elementos vacíos. Corrige un ejemplo con cierres cruzados y compara el DOM resultante. La revisión debe comprobar estructura, no solo sintaxis superficial.",
+      "bibliografia_complementaria": "Consulta la sintaxis HTML del WHATWG para reglas de etiquetas y elementos vacíos. MDN explica elementos, contenido y anidamiento con ejemplos didácticos. Las referencias son material de consulta, no texto fuente para copiar.",
+      "ejemplos": [
+        {
+          "titulo": "Anidamiento correcto",
+          "contexto": "Un párrafo contiene énfasis y una palabra destacada.",
+          "lenguaje": "HTML",
+          "codigo": "<p>Aprender HTML requiere <strong>práctica <em>deliberada</em></strong> y revisión.</p>\n<img src=\"/images/logo.svg\" alt=\"Logotipo del proyecto\">",
+          "salida_esperada": "El párrafo contiene strong y em anidados correctamente. img es un elemento vacío y tiene texto alternativo.",
+          "explicacion": "El cierre de em ocurre antes del cierre de strong. img no tiene etiqueta de cierre y su alt comunica la imagen."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elemento vacío",
+          "enunciado": "¿Qué tipo de elemento HTML no admite contenido ni etiqueta de cierre?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "elemento vacío",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Corregir anidamiento",
+          "enunciado": "Escribe un párrafo con strong y em anidados correctamente y añade una imagen con alt. Explica cuáles son los elementos vacíos.",
+          "instrucciones": "Entrega el documento HTML y explica tus decisiones. El evaluador automático solo comprueba fragmentos y no demuestra validez semántica; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<p>",
+                "<strong>",
+                "<em>",
+                "</em>",
+                "</strong>",
+                "<img",
+                "alt="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "leccion": "Atributos.",
+      "nivel": "basico",
+      "objetivos": "- Explicar la función de los atributos HTML.\n- Diferenciar atributos globales y específicos.\n- Utilizar id, class, lang, title, data-* y atributos booleanos con criterio.\n- Evitar atributos obsoletos y valores ambiguos.",
+      "conocimientos_previos": "Conocer elementos y etiquetas HTML, y la estructura de un documento.",
+      "introduccion": "Los elementos describen qué tipo de contenido existe; los atributos aportan información adicional sobre ese elemento. Un enlace necesita href para definir su destino, una imagen necesita src y alt, y un control necesita name para participar en el envío. Aprender atributos significa entender qué información necesita cada elemento para cumplir su función.",
+      "teoria_tecnica": "Un atributo se escribe dentro de la etiqueta de apertura y normalmente tiene nombre y valor, por ejemplo `href=\"/contacto\"`. Algunos atributos son globales y pueden utilizarse en muchos elementos, como id, class, lang, title, hidden, tabindex y data-*. Otros son específicos, como href en enlaces, src y alt en imágenes, type en input y name en controles de formulario.\n\nid debe ser único en el documento y permite referencias, asociación de labels, fragmentos y scripts. class permite agrupar elementos para CSS y JavaScript; un elemento puede tener varias clases separadas por espacios. data-* permite adjuntar datos personalizados al elemento y se expone mediante dataset en JavaScript. No uses data-* para duplicar atributos semánticos ya existentes ni para almacenar secretos: el contenido es visible para el cliente.\n\nLos atributos booleanos se activan por presencia. Por ejemplo, required, disabled, checked y multiple no necesitan el texto `true`; si el atributo está presente, se considera verdadero. Escribir required=\"false\" no lo desactiva: sigue presente. Para desactivarlo, elimina el atributo o modifica la propiedad correspondiente mediante DOM.\n\nlang identifica el idioma del contenido del elemento y puede heredarse desde ancestros. title puede proporcionar información consultiva, pero no debe ser la única fuente de instrucciones o nombres accesibles porque su disponibilidad es inconsistente en dispositivos táctiles y tecnologías de asistencia. tabindex modifica la navegación por teclado; evita valores positivos porque crean un orden artificial difícil de mantener. En la mayoría de casos, conserva el orden natural del documento.\n\nLos atributos obsoletos de presentación como bgcolor o align no deben usarse para diseñar; CSS se encarga de la presentación. Los valores deben estar entre comillas por consistencia y seguridad de mantenimiento. No construyas atributos con datos no confiables sin escapar correctamente: el marcado dinámico puede introducir vulnerabilidades. Los atributos no convierten datos del usuario en contenido seguro.",
+      "explicacion_sencilla": "Un atributo es información adicional que acompaña a un elemento. Un enlace necesita saber a dónde va; una imagen necesita saber qué archivo cargar y qué alternativa textual ofrecer; un control necesita un nombre para enviar su dato. Algunos atributos sirven en casi todos los elementos y otros solo tienen sentido en ciertos elementos.",
+      "conceptos_fundamentales": "- **Atributo:** información adicional dentro de la etiqueta de apertura.\n- **Atributo global:** atributo aplicable a muchos elementos.\n- **id:** identificador único dentro del documento.\n- **class:** conjunto de clases para agrupar elementos.\n- **data-\\*:** atributo personalizado para datos no sensibles.\n- **Atributo booleano:** se activa por presencia, no por texto true/false.\n- **lang:** idioma del contenido.\n- **tabindex:** participación y orden de foco; valores positivos suelen evitarse.",
+      "aplicaciones_practicas": "1. Añade id único y class a una estructura de página.\n2. Usa lang para marcar una cita en otro idioma.\n3. Añade data-* a un botón para un identificador no sensible y léelo mediante dataset.\n4. Prueba required=\"false\" y observa que sigue activo por presencia.\n5. Revisa tabindex y elimina valores positivos innecesarios.\n6. Sustituye atributos de presentación antiguos por reglas CSS.\n7. Inspecciona los atributos en DevTools y comprueba qué datos quedan visibles al cliente.",
+      "errores_frecuentes": "- Reutilizar id en varios elementos.\n- Creer que required=\"false\" desactiva un atributo booleano.\n- Guardar tokens o secretos en data-*.\n- Usar title como única etiqueta o instrucción.\n- Crear orden de tabulación con tabindex positivo.\n- Usar atributos obsoletos para presentación.\n- Insertar datos no confiables dentro de atributos sin escape adecuado.",
+      "evaluacion_aprendizaje": "Entrega un fragmento con id único, class, lang, data-* no sensible y un atributo booleano. Demuestra por qué required=\"false\" sigue activando la restricción y explica por qué no almacenarías secretos en data-*. La evaluación debe incluir inspección del DOM y prueba de teclado.",
+      "bibliografia_complementaria": "WHATWG define los atributos globales y específicos. MDN ofrece referencia de atributos HTML y dataset. Consulta guías de seguridad para evitar introducir datos no confiables en marcado dinámico. Las referencias son material de consulta, no texto fuente para copiar.",
+      "ejemplos": [
+        {
+          "titulo": "Atributos globales y específicos",
+          "contexto": "Un botón registra una acción no sensible y una frase en otro idioma.",
+          "lenguaje": "HTML",
+          "codigo": "<button id=\"guardar\" class=\"accion primaria\" type=\"button\" data-action=\"save\">\n  Guardar\n</button>\n<p lang=\"en\">Save your changes before leaving.</p>",
+          "salida_esperada": "El botón tiene un identificador único, dos clases, un tipo explícito y un dato personalizado. El párrafo declara que su contenido está en inglés.",
+          "explicacion": "data-action se puede leer desde JavaScript mediante dataset.action. No almacena secretos. lang ayuda a tecnologías que pronuncian el texto."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Atributo booleano",
+          "enunciado": "¿Cómo se activa un atributo booleano HTML: por presencia o por escribir el texto true?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "por presencia",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar atributos",
+          "enunciado": "Crea un botón con id, class, type y data-action, además de un párrafo con lang. Explica por qué required=\"false\" continúa activado y por qué data-* no es un almacén de secretos.",
+          "instrucciones": "Entrega el documento HTML y explica tus decisiones. El evaluador automático solo comprueba fragmentos y no demuestra validez semántica; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "id=",
+                "class=",
+                "type=",
+                "data-action=",
+                "lang="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ]
+    }
+  ]
+}
