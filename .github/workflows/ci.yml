@@ -63,6 +63,19 @@ jobs:
       - name: Check for missing migrations
         run: python manage.py makemigrations --check --dry-run --settings=config.settings.development
 
+      - name: Validate academic authoring against ASCENSO
+        run: |
+          python scripts/validate-academic-authoring.py
+          files=(apps/roadmaps/data/contenido_academico_*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No se encontraron archivos de authoring académico."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            echo "Validando ${file}"
+            python manage.py cargar_contenido_academico --ruta "${file}" --dry-run --settings=config.settings.development
+          done
+
       - name: Run Django test suite
         run: |
           python manage.py test \
