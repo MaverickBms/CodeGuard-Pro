@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
+      "leccion": "Variables.",
+      "objetivos": "- Declarar variables con let y const según su intención.\n- Diferenciar alcance de bloque y comportamiento histórico de var.\n- Explicar reasignación y mutabilidad de referencias.\n- Elegir nombres descriptivos y evitar variables globales innecesarias.",
+      "conocimientos_previos": "Conocer archivos de texto, instrucciones secuenciales y conceptos básicos de programación.",
+      "introduccion": "Un programa necesita recordar datos para trabajar con ellos. Una variable permite asociar un nombre a un valor y utilizarlo en distintas partes del código. Elegir cómo declararla y dónde hacerla visible ayuda a evitar errores, dependencias ocultas y cambios inesperados.",
+      "teoria_tecnica": "JavaScript utiliza bindings para asociar identificadores con valores. `let` declara una variable cuyo valor puede reasignarse; `const` declara un binding que no puede reasignarse después de inicializarse. Ambas tienen alcance de bloque y no pueden redeclararse en el mismo ámbito léxico. `const` debe inicializarse al declararse.\n\n`var` tiene alcance de función o global según el contexto y permite redeclaración. Su comportamiento de hoisting es diferente: la declaración se procesa antes de ejecutar el código del ámbito, pero la inicialización ocurre en su posición. `let` y `const` también se registran antes de ejecutar el bloque, pero no pueden utilizarse antes de su inicialización debido a la temporal dead zone. En código moderno, suele preferirse const por defecto y let cuando la reasignación es necesaria; var se mantiene principalmente al leer código legado.\n\n`const` no vuelve inmutable el objeto al que apunta. Impide reasignar el binding, pero las propiedades de un objeto o los elementos de un array pueden modificarse si el objeto lo permite. Para impedir modificaciones superficiales puede usarse Object.freeze(), aunque es superficial y no congela automáticamente objetos anidados. La inmutabilidad profunda requiere una estrategia específica.\n\nLos nombres deben comunicar el propósito y usar convenciones consistentes, normalmente camelCase para variables y funciones. Evita nombres ambiguos, abreviaturas crípticas y variables globales. Declara una variable en el ámbito más pequeño que permita su uso. Esto reduce colisiones, dependencias ocultas y efectos secundarios.\n\nJavaScript es un lenguaje con tipado dinámico: el binding no tiene un tipo fijo declarado y puede referenciar valores de distintos tipos. Esto no significa que todos los valores sean intercambiables ni que el programa no tenga reglas de tipo. Comprender los tipos y conversiones será esencial para evitar errores al operar con variables.",
+      "explicacion_sencilla": "Una variable es una etiqueta que permite volver a utilizar un valor. const sirve cuando no vas a reasignar esa etiqueta; let cuando necesitas cambiar el valor. Aunque uses const con un objeto, sus propiedades todavía pueden cambiar.",
+      "conceptos_fundamentales": "- **Binding:** asociación entre un nombre y un valor.\n- **let:** declaración reasignable con alcance de bloque.\n- **const:** binding no reasignable con alcance de bloque.\n- **var:** declaración de alcance de función o global, con reglas históricas.\n- **Scope:** región donde un identificador está disponible.\n- **Temporal Dead Zone:** periodo antes de inicialización de let/const.\n- **Mutabilidad:** posibilidad de cambiar el estado de un valor u objeto.",
+      "aplicaciones_practicas": "1. Declara una constante para el nombre de una aplicación.\n2. Usa let para un contador que aumenta.\n3. Prueba reasignar const y observa el error.\n4. Declara un objeto con const y modifica una propiedad.\n5. Compara var, let y const dentro de un bloque.\n6. Renombra variables ambiguas para expresar intención.\n7. Reduce el alcance de variables al bloque más pequeño posible.",
+      "errores_frecuentes": "- Usar var por costumbre en código nuevo.\n- Creer que const hace inmutable el objeto.\n- Declarar let cuando nunca se reasigna.\n- Utilizar let/const antes de inicializarlas.\n- Crear variables globales para compartir datos sin necesidad.\n- Usar nombres como x1, dato2 o temp sin contexto.",
+      "evaluacion_aprendizaje": "Entrega un programa que use const para datos estables y let para un contador reasignable. Demuestra que const no permite reasignar el binding, pero sí modificar una propiedad del objeto. Explica el alcance de bloque y evita variables globales innecesarias.",
+      "ejemplos": [
+        {
+          "titulo": "Contador de lecciones",
+          "contexto": "Una aplicación necesita registrar el nombre de una ruta y cuántas lecciones se han completado.",
+          "lenguaje": "JavaScript",
+          "codigo": "const ruta = 'Frontend';\nlet leccionesCompletadas = 0;\n\nleccionesCompletadas += 1;\nleccionesCompletadas += 1;\n\nconst progreso = { ruta, leccionesCompletadas };\nprogreso.leccionesCompletadas += 1;\n\nconsole.log(progreso);",
+          "salida_esperada": "Se imprime un objeto con ruta Frontend y tres lecciones completadas.",
+          "explicacion": "ruta y progreso son bindings const que no se reasignan. leccionesCompletadas es let porque cambia. La propiedad del objeto puede modificarse aunque progreso sea const."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Declaración no reasignable",
+          "enunciado": "¿Qué palabra clave declara un binding que no puede reasignarse después de inicializarse?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "const",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear registro de progreso",
+          "enunciado": "Declara const para el nombre de una ruta y let para un contador. Incrementa el contador dos veces y crea un objeto const que almacene ambos valores.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica las decisiones. La coincidencia de fragmentos no demuestra que el programa sea correcto; requiere ejecutar casos normales y límites y revisar el resultado.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "const ",
+                "let ",
+                "+=",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Grammar and types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
+      "leccion": "Tipos.",
+      "objetivos": "- Diferenciar tipos primitivos y objetos.\n- Reconocer string, number, bigint, boolean, undefined, null y symbol.\n- Utilizar typeof conociendo sus límites.\n- Evitar conversiones implícitas que producen resultados inesperados.",
+      "conocimientos_previos": "Conocer variables, asignación y operaciones básicas.",
+      "introduccion": "Una variable puede guardar texto, números, valores lógicos, ausencia de valor y estructuras complejas. El tipo de dato determina qué operaciones tienen sentido y cómo JavaScript interpreta el valor. Conocer los tipos evita comparar o combinar datos de manera incorrecta.",
+      "teoria_tecnica": "JavaScript tiene tipos primitivos: undefined, null, boolean, number, bigint, string y symbol. Los objetos forman otra categoría e incluyen arrays, funciones, fechas y estructuras creadas por el programador. Las variables no declaran un tipo fijo; el valor que contienen tiene un tipo en tiempo de ejecución.\n\nnumber utiliza el formato IEEE 754 de doble precisión e incluye valores especiales como NaN, Infinity y -Infinity. Los enteros exactos están limitados por Number.MAX_SAFE_INTEGER; para enteros mayores se utiliza bigint, escrito con sufijo n, con restricciones para mezclarlo directamente con number. string representa texto; boolean representa true o false. undefined suele indicar valor no asignado o propiedad inexistente; null representa ausencia intencional de valor. symbol crea identificadores únicos.\n\ntypeof devuelve una cadena que describe el tipo de un valor, pero tiene excepciones históricas: `typeof null` devuelve \"object\" aunque null es un valor primitivo. Los arrays también devuelven \"object\"; Array.isArray() permite reconocerlos. Las funciones devuelven \"function\". Para comprobar NaN utiliza Number.isNaN(), no comparaciones directas con NaN.\n\nLa conversión de tipos puede ser explícita, por ejemplo Number(\"42\"), String(42) y Boolean(value), o implícita por operadores y contextos. La conversión implícita puede ser sorprendente: `\"5\" + 2` produce \"52\", mientras `\"5\" - 2` produce 3. Diseña el código para que las conversiones sean claras y valida datos externos antes de operar.\n\nLa igualdad estricta `===` compara sin conversión de tipos automática y suele ser preferible a `==`. Aun así, comparar objetos compara referencias, no su contenido estructural. Para comparar estructuras se necesita una estrategia específica. Nunca asumas que dos objetos con las mismas propiedades son iguales mediante ===.",
+      "explicacion_sencilla": "El tipo describe qué clase de valor guardas: texto, número, verdadero/falso o un objeto. JavaScript puede cambiar el tipo de valor asociado a una variable, pero las operaciones siguen teniendo reglas. Convierte los datos explícitamente cuando necesites operar con ellos.",
+      "conceptos_fundamentales": "- **Primitivos:** undefined, null, boolean, number, bigint, string y symbol.\n- **Object:** estructura compuesta y referencia.\n- **typeof:** operador que devuelve una descripción textual del tipo.\n- **NaN:** valor numérico que representa resultado no numérico.\n- **Conversión:** transformación de un valor a otro tipo.\n- **Igualdad estricta:** comparación con === sin coerción de tipos.\n- **Array.isArray():** comprobación de arrays.",
+      "aplicaciones_practicas": "1. Declara una variable de cada tipo primitivo.\n2. Ejecuta typeof sobre distintos valores.\n3. Comprueba typeof null y explica su excepción histórica.\n4. Convierte una cadena numérica con Number().\n5. Compara \"5\" + 2 y \"5\" - 2.\n6. Usa Number.isNaN() para comprobar una operación inválida.\n7. Compara dos objetos con === y explica el resultado.",
+      "errores_frecuentes": "- Creer que typeof null devuelve null.\n- Creer que arrays tienen typeof array.\n- Mezclar bigint y number sin conversión explícita.\n- Confiar en coerción implícita.\n- Comparar objetos por contenido con ===.\n- Comprobar NaN usando valor === NaN.",
+      "evaluacion_aprendizaje": "Entrega un pequeño informe con ejemplos de los tipos primitivos, typeof, Array.isArray y conversiones explícitas. Explica los casos especiales de null y NaN y predice el resultado de operaciones con string y number.",
+      "ejemplos": [
+        {
+          "titulo": "Conversión controlada de entrada",
+          "contexto": "Una persona introduce una cantidad en un campo de texto y el programa necesita calcular el total.",
+          "lenguaje": "JavaScript",
+          "codigo": "const entrada = '125';\nconst cantidad = Number(entrada);\n\nif (Number.isFinite(cantidad)) {\n  const total = cantidad * 1.19;\n  console.log(total);\n} else {\n  console.log('La cantidad no es válida.');\n}",
+          "salida_esperada": "Se calcula un total numérico si la conversión produce un número finito; de lo contrario se muestra un mensaje de error.",
+          "explicacion": "Los campos suelen entregar strings. Number convierte explícitamente y Number.isFinite comprueba que el resultado es un número finito."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Tipo lógico",
+          "enunciado": "¿Qué tipo primitivo representa los valores true y false?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "boolean",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Validar tipos de entrada",
+          "enunciado": "Convierte la cadena '42' a number, verifica que sea finito y calcula el doble. Incluye un caso de entrada inválida.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica las decisiones. La coincidencia de fragmentos no demuestra que el programa sea correcto; requiere ejecutar casos normales y límites y revisar el resultado.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Number(",
+                "Number.isFinite(",
+                "* 2",
+                "else"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Grammar and types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
+      "leccion": "Operadores.",
+      "objetivos": "- Utilizar operadores aritméticos, de asignación, comparación y lógicos.\n- Explicar igualdad estricta y coerción.\n- Diferenciar || y ?? según el valor que se considera ausente.\n- Comprender precedencia y cortocircuito en expresiones.",
+      "conocimientos_previos": "Conocer variables, tipos primitivos y expresiones.",
+      "introduccion": "Los operadores permiten calcular, comparar y combinar valores. Una expresión puede parecer sencilla y aun así producir un resultado inesperado si se mezclan tipos o no se considera la precedencia. Escribir operaciones claras ayuda a evitar errores lógicos difíciles de detectar.",
+      "teoria_tecnica": "Los operadores aritméticos incluyen +, -, *, /, %, ** e incremento/decremento. El operador + también concatena strings, por lo que la conversión de tipos influye en su resultado. Los operadores de asignación como =, +=, -= y *= asignan o actualizan bindings. Los operadores de comparación incluyen <, >, <=, >=, === y !==.\n\nLa igualdad estricta compara sin coerción automática y es la opción recomendada en la mayoría de casos. `==` realiza conversiones que pueden producir resultados contraintuitivos. Las comparaciones entre strings son lexicográficas; no equivalen necesariamente a comparar números escritos como texto. Convierte explícitamente cuando el dominio requiere números.\n\nLos operadores lógicos &&, || y ! trabajan con valores truthy/falsy. && y || realizan cortocircuito y devuelven uno de sus operandos, no necesariamente un boolean. `a && b` evalúa b solo si a es truthy; `a || b` evalúa b solo si a es falsy. El operador nullish coalescing `??` utiliza el valor de la derecha solo cuando el izquierdo es null o undefined. Por eso `0 || 10` devuelve 10, mientras `0 ?? 10` devuelve 0.\n\nLa precedencia define qué operaciones se agrupan primero. Usa paréntesis para expresar intención y evitar que quien lee tenga que memorizar toda la tabla. No mezcles `??` con `&&` o `||` sin paréntesis: la gramática exige agrupar explícitamente. Los operadores de incremento pueden hacer expresiones difíciles de leer; prefiere instrucciones separadas cuando la claridad importa.\n\nLos operadores no validan datos por sí solos. Antes de calcular, comprueba tipos, rangos y valores permitidos. La entrada del usuario y los datos de red no deben considerarse numéricos solo porque se muestren como dígitos.",
+      "explicacion_sencilla": "Un operador es un símbolo que realiza una operación: sumar, comparar o combinar condiciones. === compara sin convertir tipos; && y || pueden devolver uno de los valores originales; ?? solo reemplaza null o undefined.",
+      "conceptos_fundamentales": "- **Aritméticos:** +, -, *, /, %, **.\n- **Asignación:** =, +=, -=, *=.\n- **Comparación:** ===, !==, <, >, <=, >=.\n- **Lógicos:** &&, ||, !.\n- **Cortocircuito:** evita evaluar el segundo operando cuando no hace falta.\n- **Truthy/falsy:** valores que se comportan como verdaderos o falsos en contextos booleanos.\n- **Nullish coalescing:** ?? utiliza fallback solo para null/undefined.\n- **Precedencia:** orden de evaluación de operadores.",
+      "aplicaciones_practicas": "1. Calcula subtotal, impuesto y total.\n2. Compara number y string con === y ==.\n3. Prueba cortocircuito con && y ||.\n4. Compara || y ?? con 0 y cadena vacía.\n5. Usa paréntesis para expresar una condición compleja.\n6. Valida tipos antes de hacer cálculos.\n7. Reescribe expresiones difíciles en varias instrucciones.",
+      "errores_frecuentes": "- Usar == sin comprender coerción.\n- Creer que && y || siempre devuelven boolean.\n- Usar || cuando 0 o '' son valores válidos.\n- Mezclar ?? con &&/|| sin paréntesis.\n- Depender de precedencia poco obvia.\n- Suponer que + siempre suma números.",
+      "evaluacion_aprendizaje": "Entrega una calculadora de subtotal e impuesto con validación numérica. Incluye comparaciones estrictas, una condición lógica y un fallback que preserve cero como valor válido. Explica los resultados de cada operador.",
+      "ejemplos": [
+        {
+          "titulo": "Cálculo de compra",
+          "contexto": "Una tienda calcula total y utiliza descuento solo cuando existe un porcentaje válido.",
+          "lenguaje": "JavaScript",
+          "codigo": "const precio = 80;\nconst cantidad = 2;\nconst descuento = 0;\n\nconst subtotal = precio * cantidad;\nconst porcentaje = descuento ?? 0;\nconst total = subtotal - subtotal * (porcentaje / 100);\n\nconsole.log(total);",
+          "salida_esperada": "El total es 160. El valor cero de descuento se conserva porque ?? solo usa fallback para null o undefined.",
+          "explicacion": "El ejemplo separa cálculo en variables y utiliza ?? para preservar cero como valor válido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Fallback nullish",
+          "enunciado": "¿Qué operador utiliza un valor alternativo solo cuando el operando izquierdo es null o undefined?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "??",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir cálculo seguro",
+          "enunciado": "Crea una calculadora de precio por cantidad, aplica un descuento opcional con ?? y valida que precio/cantidad sean números finitos.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica las decisiones. La coincidencia de fragmentos no demuestra que el programa sea correcto; requiere ejecutar casos normales y límites y revisar el resultado.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Number.isFinite(",
+                "??",
+                "*",
+                "/ 100",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Expressions and operators",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
+      "leccion": "Condicionales.",
+      "objetivos": "- Controlar el flujo con if, else if y else.\n- Utilizar switch y operador ternario con claridad.\n- Diferenciar truthy/falsy de comparaciones explícitas.\n- Diseñar ramas que cubran casos válidos, inválidos y límites.",
+      "conocimientos_previos": "Conocer variables, tipos y operadores lógicos/comparación.",
+      "introduccion": "Un programa necesita tomar decisiones según los datos y el estado actual. Los condicionales permiten ejecutar instrucciones diferentes cuando se cumplen determinadas condiciones. La clave es escribir condiciones claras y cubrir también los casos que no encajan en el escenario esperado.",
+      "teoria_tecnica": "if evalúa una expresión y ejecuta su bloque si el resultado es truthy. else if permite evaluar condiciones adicionales y else cubre el resto de casos. Las condiciones pueden combinar comparaciones y operadores lógicos, pero conviene mantenerlas pequeñas y legibles. Cuando la regla es compleja, extrae funciones con nombres que expliquen la decisión.\n\nJavaScript convierte valores a boolean en contextos condicionales. Valores falsy incluyen false, 0, -0, 0n, NaN, cadena vacía, null, undefined y document.all en entornos que lo implementan como caso especial legado. Los objetos y arrays vacíos son truthy. No confundas un array vacío con ausencia de valor.\n\nswitch compara la expresión con cada case mediante comparación estricta (===) y puede ejecutar casos consecutivos si falta break o return. default cubre los casos restantes. switch puede ser útil cuando una expresión se compara con varios valores discretos; para rangos y condiciones compuestas, if/else suele ser más claro.\n\nEl operador ternario `condicion ? valorA : valorB` es una expresión que devuelve uno de dos valores. Es apropiado para decisiones simples dentro de una asignación o renderizado; los ternarios anidados dificultan lectura y deben evitarse o extraerse a lógica más explícita.\n\nUn buen condicional define casos válidos, límites y errores. No uses `if (cantidad)` si cero es un valor válido que debe tratarse de forma distinta a ausencia. Comprueba null/undefined explícitamente o utiliza una validación apropiada. Evita condiciones que dependan de coerción accidental.",
+      "explicacion_sencilla": "Un condicional es una bifurcación: si pasa algo, ejecuta un bloque; si no, ejecuta otro. Los objetos y arrays vacíos cuentan como verdaderos, mientras 0 y cadena vacía cuentan como falsos. Piensa qué ocurre con cada caso, no solo con el caso ideal.",
+      "conceptos_fundamentales": "- **if/else:** selección de bloques por condición.\n- **else if:** condición alternativa.\n- **switch:** selección entre valores discretos.\n- **case/default:** rama de switch.\n- **Ternario:** expresión condicional compacta.\n- **Truthy/falsy:** conversión a boolean en contexto condicional.\n- **Cobertura de casos:** contemplar válidos, inválidos y límites.",
+      "aplicaciones_practicas": "1. Clasifica una nota en aprobado/reprobado.\n2. Añade un caso de dato inválido.\n3. Utiliza switch para seleccionar un estado.\n4. Usa ternario para una etiqueta simple.\n5. Comprueba comportamiento con 0, '', null y [].\n6. Evita ternarios anidados y extrae lógica compleja.\n7. Prueba cada rama con valores representativos.",
+      "errores_frecuentes": "- Suponer que [] o {} son falsy.\n- Usar if(valor) cuando 0 es un valor válido.\n- Olvidar break en switch cuando se necesita.\n- Crear ternarios anidados difíciles de leer.\n- No cubrir else o default.\n- Mezclar comparación débil y estricta sin intención.",
+      "evaluacion_aprendizaje": "Entrega un programa que clasifique una puntuación con rangos, gestione entradas inválidas y use switch para estados discretos. Incluye pruebas para cero, límite inferior, límite superior y valores no numéricos.",
+      "ejemplos": [
+        {
+          "titulo": "Clasificar resultado de evaluación",
+          "contexto": "Una plataforma decide si una puntuación es válida y qué estado mostrar.",
+          "lenguaje": "JavaScript",
+          "codigo": "const puntuacion = 78;\nlet estado;\n\nif (!Number.isFinite(puntuacion) || puntuacion < 0 || puntuacion > 100) {\n  estado = 'inválida';\n} else if (puntuacion >= 60) {\n  estado = 'aprobada';\n} else {\n  estado = 'pendiente de refuerzo';\n}\n\nconsole.log(estado);",
+          "salida_esperada": "Con puntuación 78, el estado es aprobada. Los valores fuera de 0–100 o no numéricos se marcan como inválidos.",
+          "explicacion": "La primera rama valida el rango; las siguientes clasifican valores válidos. El orden evita que un dato inválido se clasifique como reprobado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Bloque alternativo",
+          "enunciado": "¿Qué palabra clave define el bloque que se ejecuta cuando ninguna condición previa de if/else if se cumple?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "else",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Clasificar niveles",
+          "enunciado": "Crea condicional para clasificar una puntuación entre 0 y 100. Maneja valores inválidos y define tres rangos de resultado.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica las decisiones. La coincidencia de fragmentos no demuestra que el programa sea correcto; requiere ejecutar casos normales y límites y revisar el resultado.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "if (",
+                "else if",
+                "else {",
+                "Number.isFinite",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Control flow and error handling",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
+      "leccion": "Bucles.",
+      "objetivos": "- Utilizar for, while y do...while según la condición de repetición.\n- Diferenciar for...of y for...in.\n- Controlar iteraciones con break y continue.\n- Evitar bucles infinitos y errores de límite.",
+      "conocimientos_previos": "Conocer variables, arrays básicos, operadores y condicionales.",
+      "introduccion": "Cuando una tarea debe repetirse, un bucle evita copiar las mismas instrucciones muchas veces. Se utiliza para recorrer colecciones, contar elementos, buscar valores o repetir una operación mientras se cumpla una condición. Un bucle correcto debe tener una condición de salida clara.",
+      "teoria_tecnica": "for suele utilizarse cuando se conoce o controla una variable de iteración. Incluye inicialización, condición y actualización. while repite mientras la condición sea truthy y comprueba antes de ejecutar el cuerpo; puede ejecutar cero veces. do...while ejecuta primero el cuerpo y evalúa la condición después, por lo que se ejecuta al menos una vez.\n\nfor...of itera sobre valores de objetos iterables como arrays, strings, Map y Set. for...in itera sobre claves enumerables propias y heredadas de un objeto; no es la opción habitual para recorrer valores de un array porque el orden y las propiedades enumerables pueden no corresponder al recorrido esperado. Para arrays, usa for, for...of o métodos como map/forEach según el propósito.\n\nbreak termina el bucle actual; continue salta a la siguiente iteración. En bucles anidados, break y continue afectan al bucle más cercano salvo que se utilicen etiquetas, que conviene evitar si hacen el flujo difícil de seguir. Una condición que nunca cambia puede crear un bucle infinito. Comprueba que cada iteración acerca el estado a la condición de salida.\n\nLos errores de límite aparecen al usar `<` frente a `<=`, iniciar en índice incorrecto o recorrer longitud que cambia durante la iteración. Cuando modificas una colección mientras la recorres, los índices y elementos pueden desplazarse. Decide si debes iterar sobre una copia, recorrer hacia atrás o construir una nueva colección.\n\nNo bloquees el hilo principal con bucles largos en aplicaciones de navegador. Operaciones pesadas pueden congelar la interfaz; divide el trabajo o usa mecanismos adecuados como Web Workers cuando el caso lo requiera. La asincronía y concurrencia se estudiarán en un módulo posterior.",
+      "explicacion_sencilla": "Un bucle repite instrucciones mientras se cumpla una condición o hasta recorrer una colección. for es útil para contar; for...of para recorrer valores; for...in para recorrer claves de objetos. Siempre debes saber cuándo termina.",
+      "conceptos_fundamentales": "- **for:** bucle con inicialización, condición y actualización.\n- **while:** repite mientras la condición sea verdadera.\n- **do...while:** ejecuta al menos una vez.\n- **for...of:** recorre valores iterables.\n- **for...in:** recorre claves enumerables de objetos.\n- **break:** termina el bucle.\n- **continue:** salta a la siguiente iteración.\n- **Bucle infinito:** repetición sin condición de salida alcanzable.",
+      "aplicaciones_practicas": "1. Cuenta del 1 al 10 con for.\n2. Recorre un array con for...of.\n3. Recorre claves de un objeto con for...in.\n4. Usa while para repetir hasta cumplir una condición.\n5. Usa continue para omitir elementos inválidos.\n6. Usa break para detener una búsqueda.\n7. Prueba arrays vacíos y límites de índice.",
+      "errores_frecuentes": "- Olvidar actualizar la variable de control.\n- Usar <= y acceder a un índice fuera de rango.\n- Usar for...in para recorrer valores de un array.\n- Modificar una colección y saltar elementos sin querer.\n- Crear bucles que bloquean la interfaz.\n- No probar el caso de colección vacía.",
+      "evaluacion_aprendizaje": "Entrega un programa que recorra una lista de puntuaciones, ignore valores inválidos, acumule un total y detenga una búsqueda al encontrar un valor. Justifica el bucle elegido y prueba lista vacía y límites.",
+      "ejemplos": [
+        {
+          "titulo": "Recorrer puntuaciones",
+          "contexto": "Una plataforma calcula el total de puntuaciones válidas de una lista.",
+          "lenguaje": "JavaScript",
+          "codigo": "const puntuaciones = [80, 95, null, 72, 'error'];\nlet total = 0;\nlet validas = 0;\n\nfor (const valor of puntuaciones) {\n  if (!Number.isFinite(valor)) {\n    continue;\n  }\n  total += valor;\n  validas += 1;\n}\n\nconst promedio = validas > 0 ? total / validas : null;\nconsole.log({ total, validas, promedio });",
+          "salida_esperada": "Se suman 247 puntos válidos en tres valores y se calcula su promedio. null y 'error' se omiten.",
+          "explicacion": "for...of recorre valores, continue omite los inválidos y la condición evita dividir entre cero."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Recorrer valores",
+          "enunciado": "¿Qué bucle permite recorrer directamente los valores de un array iterable?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "for...of",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Procesar una lista",
+          "enunciado": "Recorre un array de números con for...of, ignora valores no finitos, calcula suma y promedio y maneja el array vacío.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica las decisiones. La coincidencia de fragmentos no demuestra que el programa sea correcto; requiere ejecutar casos normales y límites y revisar el resultado.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "for (const",
+                "of ",
+                "Number.isFinite",
+                "continue",
+                "total +=",
+                "promedio"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Loops and iteration",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
+      "leccion": "Funciones.",
+      "objetivos": "- Declarar funciones y expresiones de función.\n- Diferenciar parámetros, argumentos y valor de retorno.\n- Utilizar funciones flecha en casos apropiados.\n- Crear funciones pequeñas, reutilizables y con efectos secundarios controlados.",
+      "conocimientos_previos": "Conocer variables, tipos, operadores, condicionales y bucles.",
+      "introduccion": "Una función agrupa instrucciones para realizar una tarea y puede ejecutarse cuando el programa la necesita. Permite reutilizar lógica, dividir problemas y dar nombres a operaciones. Una función bien diseñada recibe datos, produce un resultado claro y evita depender de variables externas sin necesidad.",
+      "teoria_tecnica": "Una declaración de función utiliza `function nombre(parametros) { ... }`. Puede invocarse mediante su nombre y recibe argumentos que se asignan a parámetros. `return` devuelve un valor y termina la ejecución de esa invocación; si no hay return explícito, el resultado es undefined. Los parámetros son nombres definidos en la función; los argumentos son valores entregados al invocarla.\n\nUna expresión de función asigna una función a una variable. Las funciones flecha usan sintaxis `const sumar = (a, b) => a + b`; si el cuerpo contiene una sola expresión, el resultado se devuelve implícitamente. Si se utilizan llaves, se necesita return explícito para devolver un valor. Las arrow functions no tienen su propio this, arguments, super o new.target; heredan this léxicamente. Por eso no son sustituto universal de las funciones tradicionales, especialmente para métodos que necesitan this dinámico o constructores.\n\nLos parámetros pueden tener valores por defecto, por ejemplo `function saludar(nombre = 'Estudiante')`. Los argumentos se pasan por valor; cuando el valor es una referencia a objeto, se copia el valor de esa referencia, por lo que la función puede modificar el objeto compartido. No se pasa «por referencia» en el sentido clásico de poder reasignar la variable del llamador.\n\nUna función debe tener una responsabilidad clara y un nombre que exprese acción o resultado. Evita funciones demasiado largas, parámetros booleanos que cambian muchos comportamientos y dependencias globales ocultas. Si una función modifica estado externo, realiza I/O o cambia objetos, documenta el efecto. Las funciones puras facilitan pruebas: mismo input produce mismo output y no cambian estado externo.\n\nLa recursión ocurre cuando una función se invoca a sí misma; requiere caso base para terminar y puede agotar la pila si la profundidad es excesiva. No es necesaria para todo problema repetitivo: bucles pueden ser más claros. Los cierres y el alcance léxico se estudiarán con mayor profundidad después.",
+      "explicacion_sencilla": "Una función es una receta con nombre. Recibe ingredientes (argumentos), realiza una tarea y puede devolver un resultado. Si la tarea se necesita en varios lugares, la escribes una vez y la llamas cuando haga falta.",
+      "conceptos_fundamentales": "- **Declaración:** función definida con function nombre().\n- **Expresión:** función tratada como valor.\n- **Arrow function:** función con sintaxis => y this léxico.\n- **Parámetro:** nombre que recibe un valor.\n- **Argumento:** valor entregado al invocar.\n- **return:** devuelve resultado y termina la invocación.\n- **Función pura:** mismo input, mismo output, sin efectos externos.\n- **Recursión:** función que se invoca a sí misma.",
+      "aplicaciones_practicas": "1. Crea función que calcule un subtotal.\n2. Añade parámetros y return.\n3. Compara declaración y expresión.\n4. Reescribe una función simple como arrow function.\n5. Prueba un parámetro por defecto.\n6. Divide una función larga en tareas pequeñas.\n7. Prueba entradas límite y documenta efectos secundarios.",
+      "errores_frecuentes": "- Confundir parámetros y argumentos.\n- Olvidar return y obtener undefined.\n- Usar llaves en arrow function sin return.\n- Creer que arrow function tiene this propio.\n- Crear funciones que dependen de variables globales.\n- Usar recursión sin caso base.",
+      "evaluacion_aprendizaje": "Entrega un conjunto de funciones que validen un precio, calculen un subtotal y devuelvan un total con impuesto. Utiliza parámetros, return y una función flecha para una transformación simple. Incluye pruebas de entradas válidas e inválidas.",
+      "ejemplos": [
+        {
+          "titulo": "Funciones para calcular una compra",
+          "contexto": "Una tienda necesita reutilizar la lógica de subtotal e impuesto.",
+          "lenguaje": "JavaScript",
+          "codigo": "function calcularSubtotal(precio, cantidad) {\n  if (!Number.isFinite(precio) || !Number.isInteger(cantidad) || precio < 0 || cantidad < 0) {\n    return null;\n  }\n  return precio * cantidad;\n}\n\nconst aplicarImpuesto = (subtotal, tasa = 0.19) => subtotal * (1 + tasa);\n\nconst subtotal = calcularSubtotal(25000, 2);\nconst total = subtotal === null ? null : aplicarImpuesto(subtotal);\nconsole.log(total);",
+          "salida_esperada": "El subtotal es 50 000 y el total con impuesto del 19% es 59 500.",
+          "explicacion": "La función tradicional valida entradas y devuelve null si son inválidas. La arrow function aplica impuesto con una tasa por defecto."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Palabra de retorno",
+          "enunciado": "¿Qué palabra clave devuelve un valor desde una función y termina esa invocación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "return",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear funciones reutilizables",
+          "enunciado": "Escribe una función calcularSubtotal(precio, cantidad) que valide datos y devuelva resultado. Crea una arrow function que aplique una tasa de impuesto con valor por defecto.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica las decisiones. La coincidencia de fragmentos no demuestra que el programa sea correcto; requiere ejecutar casos normales y límites y revisar el resultado.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function calcularSubtotal",
+                "return",
+                "=>",
+                "tasa =",
+                "Number.isFinite"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Functions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "ECMA International",
+          "titulo": "ECMAScript Language Specification",
+          "url": "https://tc39.es/ecma262/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://tc39.es/ecma262/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}

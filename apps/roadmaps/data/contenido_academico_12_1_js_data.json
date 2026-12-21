@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para ejemplos y ECMAScript para referencia normativa. Comprueba si cada método muta o crea una nueva estructura, y prueba arrays/objetos vacíos, valores ausentes y datos anidados.",
+      "leccion": "Objetos.",
+      "objetivos": "- Crear objetos con propiedades y métodos.\n- Acceder y modificar propiedades con notación de punto y corchetes.\n- Utilizar propiedades abreviadas y nombres calculados.\n- Explicar identidad de objeto, referencias y copias superficiales.",
+      "conocimientos_previos": "Conocer variables, tipos primitivos, funciones y operadores.",
+      "introduccion": "Los objetos permiten agrupar datos relacionados bajo nombres descriptivos. Una persona puede tener nombre, correo y estado; un curso puede tener título, duración y lecciones. Los objetos también pueden incluir funciones como métodos. Comprender cómo se accede y modifica su información es fundamental para trabajar con aplicaciones reales.",
+      "teoria_tecnica": "Un objeto en JavaScript es una colección de propiedades, donde cada propiedad asocia una clave con un valor. Las claves suelen ser strings o symbols; otros valores usados como claves en notación de corchetes se convierten a string salvo que sean Symbol. Los valores pueden ser primitivos, arrays, funciones u otros objetos. Un objeto se crea con literal `{}` o con otros mecanismos como Object.create().\n\nLa notación de punto (`usuario.nombre`) es cómoda cuando la clave es un identificador conocido. La notación de corchetes (`usuario[campo]`) permite usar claves dinámicas, strings con espacios o símbolos. Una propiedad puede crearse, modificarse o eliminarse. `in` comprueba si una propiedad existe en el objeto o su cadena de prototipos; Object.hasOwn() comprueba si es propia del objeto.\n\nLos literales permiten propiedades abreviadas cuando el nombre de variable coincide con la clave (`{ nombre, edad }`), métodos y propiedades calculadas (`{ [clave]: valor }`). Un método es una propiedad cuyo valor es una función. El valor de this dentro de un método depende de cómo se invoca la función; no debe separarse el método del objeto y asumir que conservará el mismo this.\n\nLos objetos se comparan por identidad de referencia. Dos literales con las mismas propiedades no son iguales con ===. Asignar un objeto a otra variable copia la referencia, no crea otro objeto. Spread y Object.assign pueden crear copias superficiales: el objeto exterior es nuevo, pero los objetos anidados siguen compartidos. Para copias profundas se necesita una estrategia consciente, por ejemplo structuredClone cuando los datos y el entorno lo permiten.\n\nNo uses objetos como diccionarios sin considerar claves heredadas y prototipos. Para mapas arbitrarios, Map suele ser más apropiado; para objetos sin prototipo puede utilizarse Object.create(null) en casos específicos. Valida datos externos y evita asignar claves no confiables que puedan interactuar con propiedades especiales.",
+      "explicacion_sencilla": "Un objeto es una ficha con campos: nombre, correo, nivel. Puedes leer o cambiar cada campo por su nombre. Si copias el objeto en otra variable, normalmente copias la referencia a la misma ficha, no una ficha nueva.",
+      "conceptos_fundamentales": "- **Objeto:** colección de propiedades clave-valor.\n- **Propiedad:** asociación entre clave y valor.\n- **Método:** función almacenada como propiedad.\n- **Notación de punto:** acceso mediante nombre literal.\n- **Notación de corchetes:** acceso mediante clave dinámica.\n- **Referencia:** identidad que apunta al mismo objeto.\n- **Copia superficial:** copia la capa exterior y comparte objetos anidados.\n- **Object.hasOwn():** comprueba propiedad propia.",
+      "aplicaciones_practicas": "1. Crea objeto usuario con nombre, correo y estado.\n2. Lee y modifica propiedades con punto.\n3. Accede a una propiedad cuyo nombre está en una variable.\n4. Añade método que devuelva un resumen.\n5. Compara dos objetos literales con ===.\n6. Asigna un objeto a otra variable y modifica una propiedad.\n7. Crea una copia superficial y comprueba objetos anidados.",
+      "errores_frecuentes": "- Confundir copia de referencia con clonación.\n- Usar punto cuando la clave es dinámica.\n- Suponer que dos objetos con mismos campos son iguales.\n- Creer que spread copia profundamente.\n- Separar un método y asumir que this se conserva.\n- Usar objetos simples para todos los mapas sin revisar prototipos.",
+      "evaluacion_aprendizaje": "Entrega objeto con propiedades, método y una clave dinámica. Demuestra diferencia entre referencia compartida y copia superficial con un objeto anidado. Explica cuándo usarías Map en lugar de un objeto.",
+      "ejemplos": [
+        {
+          "titulo": "Ficha de estudiante",
+          "contexto": "Una plataforma guarda perfil y calcula un nombre visible.",
+          "lenguaje": "JavaScript",
+          "codigo": "const estudiante = {\n  nombre: 'Lucía',\n  apellido: 'Pérez',\n  progreso: { completadas: 4 },\n  nombreVisible() {\n    return `${this.nombre} ${this.apellido}`;\n  }\n};\n\nconst campo = 'nombre';\nconsole.log(estudiante[campo]);\nconsole.log(estudiante.nombreVisible());",
+          "salida_esperada": "Se imprime Lucía y después Lucía Pérez.",
+          "explicacion": "La clave dinámica se lee con corchetes. El método se invoca sobre el objeto, por lo que this se refiere a estudiante en esta llamada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Acceso dinámico",
+          "enunciado": "¿Qué notación permite acceder a una propiedad cuyo nombre está guardado en una variable?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "corchetes",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear ficha con método",
+          "enunciado": "Crea objeto de curso con nombre, duración, progreso y método resumen. Lee una propiedad mediante clave dinámica y crea una copia superficial.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica mutaciones, copias y valores devueltos. La coincidencia de fragmentos no demuestra corrección; prueba datos vacíos, repetidos y anidados.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "const curso = {",
+                "resumen()",
+                "this.",
+                "[campo]",
+                "...curso"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Working with objects",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para ejemplos y ECMAScript para referencia normativa. Comprueba si cada método muta o crea una nueva estructura, y prueba arrays/objetos vacíos, valores ausentes y datos anidados.",
+      "leccion": "Arrays.",
+      "objetivos": "- Crear y recorrer arrays ordenados.\n- Diferenciar métodos mutables y no mutables.\n- Utilizar map, filter, find, some, every y reduce según la tarea.\n- Evitar errores con índices, referencias y arrays vacíos.",
+      "conocimientos_previos": "Conocer variables, objetos, bucles, funciones y callbacks básicos.",
+      "introduccion": "Un array almacena una secuencia ordenada de valores. Se utiliza para listas de cursos, resultados, usuarios o elementos de una interfaz. JavaScript ofrece métodos para transformar, filtrar y buscar elementos, pero no todos se comportan igual: algunos modifican el array original y otros crean uno nuevo.",
+      "teoria_tecnica": "Los arrays son objetos especiales con índices numéricos y una propiedad length. Se crean con literales `[]` y se accede a elementos mediante índices que comienzan en cero. length representa el índice más alto existente más uno, aunque los arrays pueden contener huecos. Un array puede guardar valores de tipos distintos, pero en aplicaciones suele ser más mantenible mantener una estructura de datos consistente.\n\nMétodos mutables como push, pop, shift, unshift, splice, sort y reverse modifican el array original. Métodos como map, filter, slice, concat y toSorted (cuando está disponible) crean nuevos arrays o valores sin modificar el original. Comprueba la documentación y compatibilidad antes de asumir el comportamiento de un método. `slice` copia una porción; `splice` elimina, inserta o reemplaza elementos dentro del array original.\n\nmap transforma cada elemento y devuelve un array de igual longitud; filter conserva elementos que cumplen una condición; find devuelve el primer elemento que cumple o undefined; some comprueba si al menos uno cumple; every comprueba si todos cumplen; reduce acumula un resultado a partir de los elementos. Elige el método que expresa la intención y evita usar reduce para todo si map/filter son más claros.\n\nLos arrays se iteran con for...of, bucles indexados o métodos de iteración. forEach ejecuta una función por elemento, pero no devuelve un array transformado y no permite break normal. No uses for...in como mecanismo habitual para recorrer valores de arrays. Si necesitas modificar mientras iteras, piensa cómo cambian los índices y elementos.\n\nLos arrays se comparan por referencia, no por contenido. Copiar con spread o slice crea una copia superficial; los objetos anidados permanecen compartidos. Para comparar o clonar estructuras, define una estrategia acorde a los datos. Comprueba arrays vacíos y resultados undefined, especialmente con find y reduce sin valor inicial.",
+      "explicacion_sencilla": "Un array es una lista ordenada. map crea otra lista transformada; filter crea una lista con los elementos que cumplen una condición; find busca uno; push agrega al final y modifica la lista original.",
+      "conceptos_fundamentales": "- **Índice:** posición numérica que comienza en cero.\n- **length:** longitud del array.\n- **map:** transforma cada elemento y devuelve nuevo array.\n- **filter:** conserva elementos que cumplen condición.\n- **find:** devuelve primer elemento coincidente o undefined.\n- **reduce:** acumula un resultado.\n- **Mutación:** cambio del array original.\n- **Copia superficial:** nuevo array que comparte referencias anidadas.",
+      "aplicaciones_practicas": "1. Crea lista de cursos y accede al primero.\n2. Agrega y elimina elementos con push/pop.\n3. Usa map para obtener títulos.\n4. Usa filter para cursos publicados.\n5. Usa find para buscar por id.\n6. Usa reduce para sumar duraciones.\n7. Compara slice y splice y verifica si cambia el original.",
+      "errores_frecuentes": "- Confundir slice y splice.\n- Creer que map modifica el array original.\n- Usar for...in para recorrer valores.\n- No manejar find cuando devuelve undefined.\n- Usar reduce sin acumulador inicial en arrays vacíos.\n- Mutar arrays compartidos sin intención.",
+      "evaluacion_aprendizaje": "Entrega un conjunto de operaciones sobre una lista de cursos: map para títulos, filter para publicados, find por id y reduce para duración total. Demuestra cuáles operaciones mutan y cuáles devuelven nuevas estructuras; incluye array vacío.",
+      "ejemplos": [
+        {
+          "titulo": "Procesar catálogo de cursos",
+          "contexto": "Una plataforma necesita listar títulos publicados y calcular duración total.",
+          "lenguaje": "JavaScript",
+          "codigo": "const cursos = [\n  { id: 1, titulo: 'HTML', publicado: true, minutos: 45 },\n  { id: 2, titulo: 'CSS', publicado: false, minutos: 60 },\n  { id: 3, titulo: 'JavaScript', publicado: true, minutos: 90 }\n];\n\nconst publicados = cursos.filter(curso => curso.publicado);\nconst titulos = publicados.map(curso => curso.titulo);\nconst minutosTotales = publicados.reduce((total, curso) => total + curso.minutos, 0);\nconsole.log({ titulos, minutosTotales });",
+          "salida_esperada": "Se obtiene HTML y JavaScript como títulos publicados y 135 minutos en total.",
+          "explicacion": "filter selecciona, map transforma y reduce acumula. Ninguno de estos métodos modifica el array original."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Transformación de elementos",
+          "enunciado": "¿Qué método de array crea un nuevo array aplicando una función a cada elemento?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "map",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Filtrar y resumir datos",
+          "enunciado": "Crea array de objetos con título y estado. Usa filter para seleccionar activos, map para extraer títulos y reduce para contar o sumar un valor.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica mutaciones, copias y valores devueltos. La coincidencia de fragmentos no demuestra corrección; prueba datos vacíos, repetidos y anidados.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                ".filter(",
+                ".map(",
+                ".reduce(",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Indexed collections",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para ejemplos y ECMAScript para referencia normativa. Comprueba si cada método muta o crea una nueva estructura, y prueba arrays/objetos vacíos, valores ausentes y datos anidados.",
+      "leccion": "Strings.",
+      "objetivos": "- Crear y combinar cadenas con comillas y template literals.\n- Utilizar métodos comunes de búsqueda, extracción y transformación.\n- Explicar inmutabilidad de strings y longitud UTF-16.\n- Evitar errores al procesar espacios, mayúsculas y Unicode.",
+      "conocimientos_previos": "Conocer variables, tipos primitivos, operadores y funciones.",
+      "introduccion": "Las cadenas de texto aparecen en nombres, mensajes, búsquedas, formularios y contenido de una aplicación. JavaScript incluye métodos para localizar, recortar y transformar texto. Sin embargo, una cadena no es un array de caracteres simple: Unicode y UTF-16 introducen detalles que debes conocer para no cortar texto de forma incorrecta.",
+      "teoria_tecnica": "Un string es una secuencia inmutable de unidades de código UTF-16. Puede escribirse con comillas simples, dobles o backticks. Los template literals permiten interpolar expresiones con `${...}` y escribir cadenas multilínea. Las cadenas son inmutables: métodos como trim, toUpperCase, replace y slice devuelven nuevas cadenas, no modifican la original.\n\nMétodos frecuentes incluyen includes para comprobar una subcadena, startsWith/endsWith para prefijos y sufijos, indexOf para localizar, slice para extraer, trim para eliminar espacios al inicio/final, replace/replaceAll para sustitución y split para dividir en un array. Algunos métodos aceptan expresiones regulares. La comparación lexicográfica depende de unidades de código; para orden lingüístico utiliza Intl.Collator o localeCompare con locale adecuado.\n\nLa propiedad length cuenta unidades de código UTF-16, no necesariamente caracteres percibidos. Algunos símbolos Unicode, como emojis fuera del plano básico, ocupan dos unidades (un par sustituto), y grafemas combinados pueden incluir varias unidades o puntos de código. `Array.from()` itera por puntos de código, pero tampoco garantiza contar grafemas percibidos. Para segmentación de grafemas puede utilizarse Intl.Segmenter en entornos compatibles.\n\nNo concatenes datos no confiables en HTML mediante innerHTML. Una cadena puede contener markup o scripts; utiliza textContent para insertar texto de forma segura y APIs de DOM para construir elementos. El escape depende del contexto: HTML, atributo, URL y JavaScript tienen reglas distintas. No uses replace manual como estrategia general de seguridad.\n\nNormalizar, recortar o cambiar mayúsculas puede afectar datos de usuario, códigos y contraseñas. Aplica transformaciones según el propósito y locale. No asumas que lower-case universal produce comparación correcta en todos los idiomas.",
+      "explicacion_sencilla": "Un string es texto. Puedes buscar palabras, recortar espacios o cambiar mayúsculas, pero los métodos devuelven una cadena nueva. Además, length cuenta unidades internas UTF-16, no siempre los caracteres que una persona percibe.",
+      "conceptos_fundamentales": "- **String:** secuencia inmutable de unidades UTF-16.\n- **Template literal:** cadena con backticks e interpolación.\n- **includes/indexOf:** búsqueda de subcadena.\n- **slice:** extracción de parte del texto.\n- **trim:** eliminación de espacios extremos.\n- **split:** división en array.\n- **UTF-16:** codificación usada por strings de JavaScript.\n- **Intl.Segmenter:** segmentación por unidades lingüísticas en entornos compatibles.",
+      "aplicaciones_practicas": "1. Crea template literal con nombre y puntuación.\n2. Busca una palabra con includes.\n3. Limpia espacios con trim.\n4. Extrae una parte con slice.\n5. Divide texto con split.\n6. Compara length de una letra y un emoji.\n7. Inserta texto no confiable mediante textContent, no innerHTML.",
+      "errores_frecuentes": "- Creer que los strings se modifican en sitio.\n- Confundir length con número de grafemas.\n- Usar toLowerCase como comparación universal de idiomas.\n- Insertar datos no confiables con innerHTML.\n- Cortar emojis o caracteres combinados con slice sin considerar Unicode.\n- Normalizar datos sensibles sin entender el requisito.",
+      "evaluacion_aprendizaje": "Entrega función que normalice espacios, busque una palabra y genere un mensaje mediante template literal. Demuestra que los strings son inmutables y explica por qué length puede diferir del número de caracteres percibidos.",
+      "ejemplos": [
+        {
+          "titulo": "Formatear mensaje de progreso",
+          "contexto": "Una aplicación presenta el nombre de una persona y el número de cursos completados.",
+          "lenguaje": "JavaScript",
+          "codigo": "const nombre = '  Ana Ruiz  ';\nconst completados = 3;\nconst nombreLimpio = nombre.trim();\nconst mensaje = `${nombreLimpio} ha completado ${completados} cursos.`;\n\nconsole.log(mensaje);\nconsole.log('🚀'.length);",
+          "salida_esperada": "Se imprime «Ana Ruiz ha completado 3 cursos.» y el length del emoji puede ser 2 por la representación UTF-16.",
+          "explicacion": "trim devuelve un string nuevo. Template literal interpola valores. length mide unidades de código UTF-16, no grafemas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Interpolación",
+          "enunciado": "¿Qué delimitadores se utilizan para crear template literals en JavaScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "backticks",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Procesar texto con seguridad",
+          "enunciado": "Crea función que recorte espacios, compruebe includes y genere mensaje con template literal. Explica por qué insertarías texto de usuario con textContent y no innerHTML.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica mutaciones, copias y valores devueltos. La coincidencia de fragmentos no demuestra corrección; prueba datos vacíos, repetidos y anidados.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                ".trim()",
+                ".includes(",
+                "`",
+                "textContent"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Text formatting",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Text_formatting",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Text_formatting",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para ejemplos y ECMAScript para referencia normativa. Comprueba si cada método muta o crea una nueva estructura, y prueba arrays/objetos vacíos, valores ausentes y datos anidados.",
+      "leccion": "Destructuring.",
+      "objetivos": "- Extraer valores de arrays y propiedades de objetos mediante patrones.\n- Renombrar propiedades y asignar valores por defecto.\n- Aplicar destructuring en parámetros de funciones.\n- Evitar errores con null, undefined y valores ausentes.",
+      "conocimientos_previos": "Conocer arrays, objetos, variables y funciones.",
+      "introduccion": "Los datos de una aplicación suelen llegar agrupados en arrays u objetos. Destructuring permite extraer sus partes y asignarlas a nombres de forma concisa. Bien utilizado mejora legibilidad; mal utilizado puede ocultar de dónde viene cada valor o producir errores cuando la estructura no existe.",
+      "teoria_tecnica": "Destructuring assignment utiliza patrones de arrays u objetos para extraer valores de una estructura. En arrays, la posición determina qué valor se asigna; puedes omitir posiciones con comas y capturar el resto con `...rest`. En objetos, los nombres de propiedades determinan la extracción y puedes renombrar mediante `propiedad: nuevoNombre`.\n\nLos valores por defecto se aplican cuando la propiedad o posición produce undefined, no cuando el valor es null. Por ejemplo `{ nombre = 'Invitado' }` utiliza el valor por defecto si nombre no existe o vale undefined, pero conserva null. Si el objeto fuente es null o undefined, destructuring falla; comprueba la existencia o usa un valor alternativo seguro.\n\nLa sintaxis de asignación a variables existentes requiere paréntesis alrededor de un patrón de objeto para evitar que el parser lo interprete como bloque. Destructuring puede utilizarse en parámetros de función para extraer propiedades de objetos de configuración, pero demasiada desestructuración anidada puede hacer que la función dependa de una estructura difícil de reconocer.\n\nEn arrays, destructuring es útil para intercambiar variables, obtener el primer elemento o separar cabecera y resto. En objetos, resulta útil para extraer datos de API y renombrarlos. La estructura debe coincidir con los datos reales; no supongas que una propiedad siempre existe.\n\nDestructuring no clona el objeto ni crea copias profundas. Si extraes una propiedad que contiene otro objeto, obtienes la misma referencia. Los valores por defecto y renombrados solo afectan a la asignación local.",
+      "explicacion_sencilla": "Destructuring permite sacar valores de una lista o de una ficha y asignarlos a variables en una sola instrucción. En arrays importa la posición; en objetos importa el nombre de la propiedad.",
+      "conceptos_fundamentales": "- **Array destructuring:** extracción por posición.\n- **Object destructuring:** extracción por nombre de propiedad.\n- **Renombrado:** asigna una propiedad a otro identificador.\n- **Default value:** se utiliza cuando el resultado es undefined.\n- **Rest pattern:** recoge elementos o propiedades restantes.\n- **Parámetro desestructurado:** extrae propiedades en la firma de función.",
+      "aplicaciones_practicas": "1. Extrae nombre y correo de un objeto usuario.\n2. Renombra una propiedad al extraerla.\n3. Define valor por defecto para propiedad ausente.\n4. Compara undefined y null con default values.\n5. Extrae primer elemento y resto de un array.\n6. Desestructura un objeto de configuración en parámetros.\n7. Maneja objeto fuente opcional antes de desestructurar.",
+      "errores_frecuentes": "- Creer que default se aplica a null.\n- Desestructurar null/undefined sin fallback.\n- Confundir orden de arrays con nombres de objetos.\n- Olvidar paréntesis al asignar patrón de objeto existente.\n- Creer que destructuring clona objetos anidados.\n- Crear patrones anidados demasiado complejos.",
+      "evaluacion_aprendizaje": "Entrega función que recibe un objeto de configuración y extrae propiedades, renombra una y asigna defaults. Incluye casos con propiedad ausente, undefined y null y explica los resultados.",
+      "ejemplos": [
+        {
+          "titulo": "Leer configuración de perfil",
+          "contexto": "Una pantalla recibe datos opcionales de una persona.",
+          "lenguaje": "JavaScript",
+          "codigo": "const perfil = {\n  nombre: 'María',\n  correo: 'maria@example.com'\n};\n\nconst { nombre, correo: email, idioma = 'es' } = perfil;\nconsole.log({ nombre, email, idioma });",
+          "salida_esperada": "Se obtiene nombre María, email maria@example.com e idioma es.",
+          "explicacion": "correo se renombra a email. El valor por defecto se usa porque idioma es undefined/ausente; si fuera null, se conservaría null."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Extracción de objeto",
+          "enunciado": "En destructuring de objetos, ¿qué determina qué propiedad se extrae: su posición o su nombre?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "nombre",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Desestructurar configuración",
+          "enunciado": "Crea objeto con nombre, correo y preferencias opcionales. Extrae nombre, renombra correo a email y define idioma por defecto.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica mutaciones, copias y valores devueltos. La coincidencia de fragmentos no demuestra corrección; prueba datos vacíos, repetidos y anidados.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "const {",
+                "correo: email",
+                "idioma =",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Destructuring assignment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para ejemplos y ECMAScript para referencia normativa. Comprueba si cada método muta o crea una nueva estructura, y prueba arrays/objetos vacíos, valores ausentes y datos anidados.",
+      "leccion": "Spread.",
+      "objetivos": "- Utilizar spread para expandir iterables y propiedades enumerables.\n- Copiar y combinar arrays y objetos de forma superficial.\n- Explicar el orden de sobrescritura de propiedades.\n- Evitar confundir spread con copia profunda.",
+      "conocimientos_previos": "Conocer arrays, objetos, referencias y destructuring.",
+      "introduccion": "Spread permite expandir los elementos de un iterable o las propiedades enumerables de un objeto dentro de un nuevo literal o una llamada. Se utiliza para combinar listas, crear copias superficiales y construir objetos actualizados. Su sintaxis parece una copia, pero no clona profundamente los datos anidados.",
+      "teoria_tecnica": "El operador spread se escribe con tres puntos (`...`). En llamadas a funciones expande los elementos de un iterable como argumentos. En literales de arrays expande valores iterables; en literales de objetos copia propiedades propias enumerables del objeto fuente hacia el nuevo objeto. El contexto determina qué se expande.\n\nEn arrays, `[...a, ...b]` crea un nuevo array con elementos de ambos. En objetos, `{ ...base, activo: true }` crea un objeto nuevo y agrega o sobrescribe propiedades. Si dos fuentes tienen la misma clave, la propiedad que aparece más tarde en el literal gana. El orden importa para el resultado.\n\nSpread crea copias superficiales. Si un array contiene objetos, la copia tiene un array exterior distinto, pero cada objeto interno mantiene la misma referencia. Modificar un objeto anidado desde una copia afecta a la estructura compartida. Para actualizar estado de forma inmutable, copia también los niveles que cambian o utiliza una estrategia de clonación adecuada.\n\nEn objetos, spread copia propiedades propias enumerables, no prototipo ni propiedades no enumerables. No debe utilizarse como clon universal de instancias con métodos de prototipo, fechas, mapas u otros tipos especiales. Para esos tipos, usa constructores o métodos de copia apropiados.\n\nSpread sobre strings expande puntos de código iterables, no necesariamente grafemas visuales. Spread sobre objetos null/undefined en literales de objeto se ignora en versiones modernas del lenguaje, pero no lo uses como sustituto de validación. En arrays y llamadas a funciones, el operando debe ser iterable.",
+      "explicacion_sencilla": "Spread abre una lista o un objeto para colocar sus elementos o propiedades dentro de otra estructura. Sirve para combinar y copiar, pero la copia es superficial: los objetos que están dentro pueden seguir siendo compartidos.",
+      "conceptos_fundamentales": "- **Spread:** operador `...` que expande iterables o propiedades.\n- **Iterable:** valor que puede producir elementos mediante iteración.\n- **Copia superficial:** copia el nivel exterior.\n- **Sobrescritura:** propiedad posterior reemplaza una anterior.\n- **Propiedad enumerable propia:** propiedad que spread de objeto copia.\n- **Referencia compartida:** dos estructuras apuntan al mismo objeto interno.",
+      "aplicaciones_practicas": "1. Combina dos arrays con spread.\n2. Crea copia superficial de un objeto.\n3. Sobrescribe una propiedad al final del literal.\n4. Comprueba qué ocurre con objetos anidados compartidos.\n5. Expande un array como argumentos de una función.\n6. Evita usar spread como clon de Date o Map.\n7. Actualiza un objeto anidado copiando cada nivel necesario.",
+      "errores_frecuentes": "- Creer que spread realiza copia profunda.\n- No revisar orden de propiedades al combinar objetos.\n- Usar spread de objeto para clonar instancias especiales.\n- Expandir un valor que no es iterable en arrays o llamadas.\n- Modificar referencias anidadas compartidas sin intención.",
+      "evaluacion_aprendizaje": "Entrega combinación de arrays y objetos usando spread. Demuestra el orden de sobrescritura y explica con un objeto anidado por qué la copia es superficial. Implementa una actualización que copie cada nivel que cambia.",
+      "ejemplos": [
+        {
+          "titulo": "Actualizar preferencias sin mutar el objeto exterior",
+          "contexto": "Una aplicación cambia el tema de una persona conservando otras preferencias.",
+          "lenguaje": "JavaScript",
+          "codigo": "const preferencias = {\n  tema: 'claro',\n  accesibilidad: { movimientoReducido: true }\n};\n\nconst actualizadas = {\n  ...preferencias,\n  tema: 'oscuro'\n};\n\nconsole.log(actualizadas);",
+          "salida_esperada": "Se crea un nuevo objeto exterior con tema oscuro y se conservan las demás propiedades.",
+          "explicacion": "Spread crea un nuevo objeto exterior, pero accesibilidad sigue apuntando al mismo objeto interno. Si se modifica, debe copiarse también ese nivel."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Operador de expansión",
+          "enunciado": "¿Qué operador de tres puntos expande los elementos de un iterable o propiedades de un objeto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "...",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Combinar y copiar estructuras",
+          "enunciado": "Combina dos arrays y crea objeto nuevo sobrescribiendo una propiedad. Añade un objeto anidado y demuestra que spread es copia superficial.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica mutaciones, copias y valores devueltos. La coincidencia de fragmentos no demuestra corrección; prueba datos vacíos, repetidos y anidados.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "...",
+                "const nuevo = [",
+                "const combinado = {",
+                "tema:",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Spread syntax",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para ejemplos y ECMAScript para referencia normativa. Comprueba si cada método muta o crea una nueva estructura, y prueba arrays/objetos vacíos, valores ausentes y datos anidados.",
+      "leccion": "Rest.",
+      "objetivos": "- Utilizar rest parameters para reunir argumentos en un array.\n- Diferenciar rest de spread por el contexto.\n- Aplicar rest pattern en destructuring de arrays y objetos.\n- Respetar la posición final del parámetro rest.",
+      "conocimientos_previos": "Conocer funciones, argumentos, arrays, objetos y destructuring.",
+      "introduccion": "A veces una función necesita aceptar una cantidad variable de argumentos. O un objeto contiene muchas propiedades y solo quieres extraer algunas, dejando el resto agrupado. Rest permite reunir esos valores restantes en una estructura que puedes recorrer y procesar.",
+      "teoria_tecnica": "Rest parameters utilizan tres puntos antes del último parámetro de una función: `function sumar(...numeros)`. Los argumentos restantes se recopilan en un array real, lo que permite utilizar map, reduce y otras operaciones. El parámetro rest debe ser el último parámetro formal; no puede tener un valor por defecto y no puede incluir una coma final después de él.\n\nAntes de rest parameters, las funciones tradicionales podían acceder al objeto arguments, que es similar a un array pero no es un array real y tiene particularidades. Rest suele ser más claro y evita conversiones manuales. Las arrow functions no tienen su propio arguments, pero pueden recibir rest parameters.\n\nRest también aparece en patrones de destructuring. En arrays, `const [primero, ...resto] = valores` recoge los elementos restantes en un nuevo array. En objetos, `const { id, ...datos } = registro` recoge las propiedades propias enumerables restantes en un nuevo objeto. El rest de objeto excluye las propiedades ya extraídas.\n\nRest y spread utilizan los mismos tres puntos, pero cumplen funciones opuestas según el contexto. Rest recoge muchos valores en una estructura; spread expande una estructura en elementos o propiedades. Identifica la sintaxis alrededor para saber cuál se está utilizando.\n\nAl igual que spread, rest de arrays y objetos crea una nueva estructura superficial. Si los elementos restantes contienen objetos, sus referencias siguen compartidas. No confundas rest con eliminar propiedades del objeto original: el objeto fuente permanece sin cambios.",
+      "explicacion_sencilla": "Rest recoge los valores que sobran y los guarda en un array u objeto nuevo. En una función, puede reunir todos los argumentos adicionales. En destructuring, permite quedarte con algunas propiedades y agrupar las demás.",
+      "conceptos_fundamentales": "- **Rest parameter:** reúne argumentos restantes en un array.\n- **Rest pattern:** reúne elementos o propiedades restantes en destructuring.\n- **Último parámetro:** posición obligatoria del rest parameter.\n- **arguments:** objeto disponible en funciones tradicionales, distinto de un array real.\n- **Rest vs spread:** recoger valores frente a expandirlos.\n- **Copia superficial:** el resultado conserva referencias anidadas.",
+      "aplicaciones_practicas": "1. Crea función que reciba cantidad variable de números.\n2. Usa reduce sobre el array rest.\n3. Extrae primer elemento y recoge el resto de un array.\n4. Extrae id y agrupa otras propiedades de un objeto.\n5. Compara rest parameter con arguments.\n6. Comprueba que rest debe ser el último parámetro.\n7. Verifica que la fuente original no cambia.",
+      "errores_frecuentes": "- Colocar rest antes de otros parámetros.\n- Confundir rest con spread.\n- Creer que rest elimina propiedades del objeto original.\n- Creer que la copia es profunda.\n- Suponer que arguments es un array real.\n- Utilizar arguments en arrow function esperando que exista localmente.",
+      "evaluacion_aprendizaje": "Entrega función con rest parameter que calcule una suma y destructuring de objeto que extraiga id y agrupe propiedades restantes. Demuestra que el origen no cambia y explica la diferencia entre rest y spread.",
+      "ejemplos": [
+        {
+          "titulo": "Sumar argumentos variables",
+          "contexto": "Una utilidad debe sumar cualquier cantidad de números recibidos.",
+          "lenguaje": "JavaScript",
+          "codigo": "function sumar(...numeros) {\n  return numeros.reduce((total, numero) => total + numero, 0);\n}\n\nconsole.log(sumar(2, 3));\nconsole.log(sumar(5, 10, 15));",
+          "salida_esperada": "La primera llamada devuelve 5 y la segunda 30.",
+          "explicacion": "Rest reúne argumentos en un array real. reduce calcula la suma y el valor inicial 0 permite manejar también una llamada sin argumentos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Posición de rest",
+          "enunciado": "¿En qué posición debe aparecer un parámetro rest dentro de la lista de parámetros de una función?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "última",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Procesar argumentos y propiedades restantes",
+          "enunciado": "Crea función sumar(...valores) y desestructura objeto para extraer id y agrupar el resto de propiedades. Explica por qué el objeto original no se modifica.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica mutaciones, copias y valores devueltos. La coincidencia de fragmentos no demuestra corrección; prueba datos vacíos, repetidos y anidados.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function sumar(...",
+                "reduce(",
+                "const { id, ...",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Rest parameters",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "ECMA International",
+          "titulo": "ECMAScript Language Specification",
+          "url": "https://tc39.es/ecma262/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://tc39.es/ecma262/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
