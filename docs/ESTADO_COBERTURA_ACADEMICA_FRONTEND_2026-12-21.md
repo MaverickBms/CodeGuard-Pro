@@ -1,78 +1,67 @@
 # Estado de cobertura académica: piloto Frontend Developer
 
 **Corte:** 2026-12-21  
-**Estado:** authoring curricular en ramas de trabajo; no habilita publicación ni declara lista la especialización.  
-**Manifiesto:** `apps/roadmaps/data/ascenso_3_1.json` (ASCENSO 3.1).
+**Estado:** authoring curricular en ramas draft; no habilita publicación ni declara lista la especialización.  
+**Manifiesto:** `apps/roadmaps/data/ascenso_3_1.json` (ASCENSO 3.1).  
+**Rama de auditoría:** `docs/frontend-pilot-readiness`.
 
 ## 1. Resumen ejecutivo
 
-Se completó el authoring estructurado de los cinco módulos de la etapa 11 que sirven como base inicial de Frontend:
+Se completó el authoring estructurado de las etapas 11 y 12 de ASCENSO 3.1:
 
-| Módulo ASCENSO | Lecciones del manifiesto | Lecciones con authoring | Estado del authoring |
-|---|---:|---:|---|
-| 11.1 HTML | 21 | 21 | Completo |
-| 11.2 Accesibilidad | 8 | 8 | Completo |
-| 11.3 CSS | 17 | 17 | Completo |
-| 11.4 Diseño de interfaces | 8 | 8 | Completo |
-| 11.5 SEO | 6 | 6 | Completo |
-| **Total** | **60** | **60** | **Completo** |
+| Etapa | Área | Lecciones del manifiesto | Lecciones con authoring | Estado |
+|---|---|---:|---:|---|
+| 11 | HTML, accesibilidad, CSS, diseño de interfaces y SEO | 60 | 60 | Authoring completo |
+| 12 | JavaScript, DOM, asincronía, Web APIs, TypeScript, React, Next.js y herramientas | 89 | 89 | Authoring completo |
+| **Total** | | **149** | **149** | **Authoring completo** |
 
-Las 60 lecciones están distribuidas en lotes JSON versionados. Cada una incluye objetivos, prerrequisitos, introducción, teoría técnica, explicación sencilla, conceptos, aplicaciones, errores frecuentes, evaluación, un ejemplo guiado, dos ejercicios y fuentes HTTPS de referencia.
+El inventario verificado en el árbol de trabajo contiene 28 archivos de authoring académico (12 para etapa 11 y 16 para etapa 12), además del manifiesto. La revisión estructural encontró correspondencia exacta entre los títulos de estos módulos y el manifiesto, sin títulos faltantes, extras ni duplicados. Las 149 lecciones contienen un ejemplo guiado y dos ejercicios cada una: **149 ejemplos y 298 ejercicios**.
 
-El inventario de estos tres módulos contiene **60 ejemplos guiados, 120 ejercicios y 183 entradas de fuentes**. Las entradas de fuentes no representan 146 documentos independientes ni una revisión legal; son referencias atribuidas dentro de las lecciones.
+Este estado significa que existe authoring estructurado en ramas de trabajo. No significa que las lecciones estén importadas, aprobadas, publicadas, disponibles para estudiantes ni que la ruta profesional esté lista.
 
-## 2. Archivos de authoring
+## 2. Cobertura de la etapa 11
 
-### HTML — módulo 11.1
+| Módulo | Área | Lecciones |
+|---|---|---:|
+| 11.1 | HTML | 21 |
+| 11.2 | Accesibilidad | 8 |
+| 11.3 | CSS | 17 |
+| 11.4 | Diseño de interfaces | 8 |
+| 11.5 | SEO | 6 |
+| **Total** | | **60** |
+
+Archivos:
 
 - `contenido_academico_11_1.json`
-- `contenido_academico_11_1_forms.json`
 - `contenido_academico_11_1_document_structure.json`
+- `contenido_academico_11_1_forms.json`
 - `contenido_academico_11_1_semantic_regions.json`
 - `contenido_academico_11_1_media_graphics.json`
-
-Cobertura: estructura del documento, semántica, encabezados, formularios, inputs, select, textarea, tablas, multimedia, SVG y Canvas.
-
-### Accesibilidad — módulo 11.2
-
 - `contenido_academico_11_2_accessibility.json`
-
-Cobertura: WCAG 2.2, ARIA, navegación por teclado, etiquetas accesibles, contraste, lectores de pantalla, formularios accesibles y aplicación de HTML semántico.
-
-### CSS — módulo 11.3
-
 - `contenido_academico_11_3_css_foundations.json`
 - `contenido_academico_11_3_css_layout.json`
 - `contenido_academico_11_3_css_states_tokens.json`
 - `contenido_academico_11_3_css_responsive_motion.json`
-
-Cobertura: selectores, cascada, especificidad, herencia, modelo de caja, display, position, Flexbox, Grid, pseudoclases, pseudoelementos, variables, media queries, responsive design, animaciones, transiciones y transformaciones.
-
-### Diseño de interfaces — módulo 11.4
-
 - `contenido_academico_11_4_interface_design.json`
-
-Cobertura: jerarquía visual, espaciado, tipografía, layouts, componentes, Design Systems, consistencia visual y Mobile-first.
-
-### SEO — módulo 11.5
-
 - `contenido_academico_11_5_seo.json`
 
-Cobertura: metadatos, títulos, descripciones, estructura semántica, rastreo/indexación y datos estructurados introductorios.
+La cobertura abarca estructura HTML, semántica, formularios, medios y gráficos, WCAG/ARIA, teclado, contraste, lectores de pantalla, fundamentos y layout CSS, responsive design, movimiento, sistemas de diseño y SEO técnico introductorio.
 
+## 3. Cobertura de la etapa 12
 
-## 2.1. Etapa 12 — JavaScript, DOM y asincronía
+| Módulo | Área | Lecciones |
+|---|---|---:|
+| 12.1 | JavaScript | 19 |
+| 12.2 | DOM | 9 |
+| 12.3 | Asincronía | 10 |
+| 12.4 | Web APIs | 7 |
+| 12.5 | TypeScript | 11 |
+| 12.6 | React | 16 |
+| 12.7 | Next.js | 10 |
+| 12.8 | Herramientas | 7 |
+| **Total** | | **89** |
 
-Se completó el authoring de los tres primeros módulos de la etapa 12:
-
-| Módulo ASCENSO | Lecciones del manifiesto | Lecciones con authoring | Estado |
-|---|---:|---:|---|
-| 12.1 JavaScript | 19 | 19 | Completo |
-| 12.2 DOM | 9 | 9 | Completo |
-| 12.3 Asincronía | 10 | 10 | Completo |
-| **Subtotal etapa 12** | **38** | **38** | **Completo** |
-
-Archivos adicionales:
+Archivos:
 
 - `contenido_academico_12_1_js_core.json`
 - `contenido_academico_12_1_js_data.json`
@@ -81,52 +70,82 @@ Archivos adicionales:
 - `contenido_academico_12_2_dom_forms.json`
 - `contenido_academico_12_3_async_basics.json`
 - `contenido_academico_12_3_async_runtime.json`
+- `contenido_academico_12_4_web_apis.json`
+- `contenido_academico_12_5_typescript_core.json`
+- `contenido_academico_12_5_typescript_advanced.json`
+- `contenido_academico_12_6_react_core.json`
+- `contenido_academico_12_6_react_hooks_forms_routing.json`
+- `contenido_academico_12_6_react_architecture.json`
+- `contenido_academico_12_7_next_core.json`
+- `contenido_academico_12_7_next_rendering_deploy.json`
+- `contenido_academico_12_8_tooling.json`
 
-Cobertura: variables, tipos, operadores, condicionales, bucles, funciones, objetos, arrays, strings, destructuring, spread/rest, scope, closures, hoisting, prototipos, this, ES6+, módulos ES, DOM, selección/manipulación, eventos, listeners, delegación, formularios, validación, callbacks, promesas, async/await, event loop, microtareas, tareas, manejo de errores y condiciones de carrera.
+La secuencia cubre JavaScript y módulos, DOM y formularios, asincronía y event loop, Web APIs, TypeScript, React y Hooks, Next.js App Router, rendering/data fetching, autenticación, metadatos, despliegue y herramientas de desarrollo.
 
-## 2.2. Inventario combinado de authoring
+### 3.1. Entregas recientes
 
-En los 19 archivos de etapa 11 y módulos 12.1–12.3 hay **98 lecciones, 98 ejemplos guiados, 196 ejercicios y 252 entradas de fuentes**. Son entradas de referencia atribuidas, no 252 documentos únicos ni una revisión legal de licencias.
+- **PR #59 — Next.js App Router y despliegue:** 10 lecciones del módulo 12.7. Rama `content/frontend-nextjs-rendering-data`, base `content/frontend-react-architecture`. [Abrir PR #59](https://github.com/MaverickBms/CodeGuard-Pro/pull/59).
+- **PR #60 — Herramientas frontend:** 7 lecciones del módulo 12.8. Rama `content/frontend-tooling`, base `content/frontend-nextjs-rendering-data`. [Abrir PR #60](https://github.com/MaverickBms/CodeGuard-Pro/pull/60).
 
-## 3. Calidad y límites de evaluación
+Ambos PR se crearon en borrador y permanecen sin fusionar. El PR #60 depende del contenido incorporado por la rama/PR #59. No se debe afirmar que sus checks CI están aprobados hasta revisar las ejecuciones asociadas a los commits finales.
 
-- Los títulos de las 98 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
-- Se verificaron los campos obligatorios y los mínimos de longitud académica definidos por el proyecto.
-- Cada lección contiene al menos una fuente HTTPS, un ejemplo guiado y dos ejercicios.
-- Las preguntas de respuesta exacta se reservan para conceptos cerrados.
-- Los ejercicios de código usan `codigo_contiene` solo como comprobación superficial de fragmentos y tienen `permite_completar_leccion=false`. No se consideran prueba de corrección, semántica, accesibilidad, seguridad ni competencia profesional.
-- La revisión humana técnica, pedagógica, de accesibilidad y de fuentes sigue siendo obligatoria antes de aprobar o publicar.
-- No se incorporaron vídeos en estos lotes: no se debe asociar un vídeo a una lección sin comprobar directamente idioma, contenido, vigencia y correspondencia pedagógica.
+## 4. Validación editorial y límites
 
-## 4. Validación automatizada incorporada
+En la auditoría estructural de los archivos de etapas 11 y 12 se verificó:
 
-Se añadió `scripts/validate-academic-authoring.py`, que recorre los archivos `contenido_academico_*.json` y comprueba que cada lección existe exactamente en el manifiesto, sin duplicados entre lotes.
+- Los títulos coinciden con las lecciones declaradas en los módulos correspondientes del manifiesto ASCENSO 3.1.
+- No hay títulos faltantes, extras ni duplicados en los lotes inspeccionados.
+- Los lotes incluyen los campos académicos requeridos y longitudes de contenido por encima de los mínimos del chequeo editorial usado en la revisión.
+- Cada lección incluye un ejemplo guiado, dos ejercicios y referencias HTTPS.
+- Los ejercicios de código con `codigo_contiene` solo comprueban fragmentos de texto; no prueban ejecución, corrección, seguridad, accesibilidad ni comprensión. Deben mantener `permite_completar_leccion=false` y requerir revisión humana.
+- Las referencias son atribuciones editoriales, no una auditoría de disponibilidad de URLs ni una revisión jurídica de licencias.
+- Los vídeos no se dan por cubiertos. Solo deben añadirse tras verificar directamente idioma, vigencia, contenido y correspondencia exacta con la lección.
 
-El workflow `.github/workflows/ci.yml` ejecuta además:
+La revisión aquí documentada es estática/estructural. No sustituye el dry-run del importador ni las pruebas CI de cada commit final, la revisión humana técnica/pedagógica ni la aprobación editorial.
 
-1. El chequeo de correspondencia con el manifiesto.
-2. `python manage.py cargar_contenido_academico --ruta <archivo> --dry-run` para cada lote.
-3. La suite Django, las comprobaciones de migraciones, auditorías de dependencias, pruebas Electron y empaquetado Linux.
+## 5. Brechas del piloto Frontend: hallazgo principal
 
-Las ejecuciones completas de los PR #41, #42, #43, #44, #46, #48, #49, #51 y #52 finalizaron correctamente. El PR #53 seguía en ejecución en el último corte, aunque su paso de validación de authoring ya había pasado; el PR #54 también seguía en ejecución y su validación estaba pendiente. Cada nuevo lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente. Las ramas de trabajo no ejecutan el paquete Windows x64, reservado para la validación de integración/release.
+La matriz de rutas propone como candidato Frontend las etapas 0, 2–5, 11–13, 17–19 y 32. La cobertura actual de etapas 11 y 12 es un avance considerable, pero **no basta para publicar la especialización**.
 
-El modo `--dry-run` valida el contrato del importador sin escribir en la base de datos, crear versiones ni publicar contenido.
+La inspección recursiva del árbol de la rama `content/frontend-tooling` encontró:
 
-## 5. Estado de integración y publicación
+| Bloque de la ruta candidata | Estado de authoring en esa rama | Consecuencia |
+|---|---|---|
+| Etapa 0 | Solo está el archivo del módulo 0.1 | Falta auditar/desarrollar el resto de módulos de preparación, herramientas e investigación |
+| Etapas 2–5 | No hay lotes `contenido_academico_*.json` de estas etapas en el árbol inspeccionado | No contabilizar sus títulos del manifiesto como contenido académico desarrollado |
+| Etapas 11–12 | 149/149 lecciones | Authoring estructural completo; pendiente aprobación/publicación |
+| Etapa 13 — HTTP/APIs | No hay lotes de authoring de etapa 13 en el árbol inspeccionado | Brecha crítica: consumo de APIs, HTTP, autenticación, CORS y seguridad web |
+| Etapa 17 — Testing | No hay lotes de authoring de etapa 17 | Brecha crítica: unit, integración, E2E, accesibilidad y pruebas de API |
+| Etapa 18 — Arquitectura | No hay lotes de authoring de etapa 18 | Brecha: diseño de componentes, arquitectura, patrones y documentación |
+| Etapa 19 — DevOps/CI/CD | No hay lotes de authoring de etapa 19 | Brecha: build, pipelines, secretos, hosting, despliegue y rollback |
+| Etapa 32 — Proyecto profesional | No hay lotes de authoring de etapa 32 | Brecha de salida: proyecto integrador, demo, documentación y portafolio |
 
-Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #54. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
+La ausencia indicada se refiere al árbol de la rama auditada, no a que el manifiesto carezca de esos temas ni a que no puedan existir otros trabajos fuera de esa rama. Antes de crear lotes nuevos, se debe comprobar si hay authoring previo en otras ramas para evitar duplicar trabajo.
 
-El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 98 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
+## 6. Orden recomendado para cerrar la ruta Frontend
 
-## 6. Qué falta para una especialización Frontend profesional
+1. **Auditar y completar 0, 2–5:** fundamentos de aprendizaje, pensamiento computacional, programación, POO, Git y terminal. Reutilizar contenido aprobado si existe; no copiar títulos sin material.
+2. **Desarrollar etapa 13:** HTTP, requests/responses, REST, JSON, Fetch, estados de red, CORS, cookies, tokens, autenticación/autorización y seguridad del navegador. Dar prioridad a los módulos 13.1–13.4 y 13.6.
+3. **Desarrollar etapa 17:** Vitest/Jest, Testing Library, Playwright, unit/integration/E2E, pruebas de API, accesibilidad y regresión.
+4. **Desarrollar etapa 18 enfocada a frontend:** arquitectura de componentes, separación de responsabilidades, estado, diseño de sistemas, documentación y decisiones arquitectónicas.
+5. **Desarrollar etapa 19 enfocada a entrega frontend:** build reproducible, CI, gestión de secretos, hosting/CDN, variables de entorno, despliegue, observabilidad y rollback.
+6. **Diseñar etapa 32 como proyecto integrador:** aplicación accesible y responsive, integración API, autenticación segura, pruebas automatizadas, despliegue real, README, documentación técnica y demo.
+7. Ejecutar validadores de manifiesto, dry-run de importación, CI y revisión humana; publicar solo después de superar todos los gates.
 
-Completar los cinco módulos de la etapa 11 y los tres primeros de la etapa 12 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. Continúan pendientes, entre otros:
+No es necesario incluir cada tema de etapas 18 y 19 si no aporta a la competencia Frontend; la ruta debe seleccionar pasos y prerrequisitos explícitos sin convertir etapas completas en relleno.
 
-- Módulos 12.4 (Web APIs), 12.5 (TypeScript), 12.6 (React), 12.7 (Next.js) y 12.8 (herramientas y flujo de trabajo).
-- TypeScript y React con secuencia pedagógica correcta.
-- HTTP, APIs, seguridad del lado cliente y estados de red.
-- Testing unitario, integración y E2E.
-- Arquitectura de frontend, rendimiento y observabilidad.
-- CI/CD, despliegue, documentación y proyecto final de portafolio.
+## 7. Salvaguardas de publicación
 
-La ruta solo podrá publicarse cuando sus pasos obligatorios tengan contenido aprobado, evaluación válida, fuentes y licencias revisadas, dependencias coherentes y proyectos verificables. ASCENSO integral permanece intacto; las especializaciones deben reutilizar competencias compartidas sin fingir equivalencias entre tecnologías distintas.
+- No cambiar el manifiesto ASCENSO para simular cobertura.
+- No crear rutas profesionales publicadas hasta que todos sus pasos obligatorios estén aprobados y disponibles.
+- No convertir el porcentaje de authoring en progreso del estudiante.
+- No permitir que ejercicios de coincidencia de texto aprueben competencias.
+- Mantener fuentes y licencias revisables, versiones de frameworks fijadas y referencias actualizadas.
+- Reutilizar recursos compartidos mediante identificadores canónicos y evitar duplicar contenido entre ASCENSO y especializaciones.
+- Mantener la ruta ASCENSO integral como alternativa independiente a las especializaciones.
+
+## 8. Decisión
+
+**La etapa 11 y la etapa 12 están completas a nivel de authoring estructural (149 lecciones), pero el piloto Frontend todavía no está listo para publicación.** Las brechas más importantes son fundamentos transversales de etapas 0 y 2–5, HTTP/APIs (13), testing (17), arquitectura (18), CI/CD/despliegue (19) y el proyecto profesional (32).
+
+La siguiente entrega curricular de mayor impacto debe abordar la etapa 13 y la etapa 17, tras revisar ramas previas para recuperar cualquier trabajo existente. No crear una especialización publicada hasta que las brechas estén cerradas y validadas.
