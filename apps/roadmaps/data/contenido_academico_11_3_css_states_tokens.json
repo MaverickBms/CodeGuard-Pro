@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Verifica estados interactivos, preferencias del usuario y breakpoints en dispositivos y navegadores reales.",
+      "leccion": "Pseudoclases.",
+      "objetivos": "- Explicar qué selecciona una pseudoclase.\n- Aplicar estados de interacción, formulario y estructura.\n- Diseñar estados hover, focus-visible, checked y disabled.\n- Evitar depender exclusivamente de hover o color para comunicar estado.",
+      "conocimientos_previos": "Conocer selectores CSS, elementos interactivos, formularios y teclado.",
+      "introduccion": "Un botón no tiene siempre el mismo estado: puede estar enfocado, presionado, deshabilitado o señalado por el puntero. Las pseudoclases permiten aplicar estilos según el estado o la posición de un elemento sin añadir clases manuales para cada situación. Son fundamentales para interfaces interactivas y accesibles.",
+      "teoria_tecnica": "Una pseudoclase es una palabra clave que se añade a un selector para seleccionar elementos según un estado, relación o condición especial. Se escribe con dos puntos, por ejemplo :hover, :focus, :focus-visible, :checked, :disabled, :required, :valid, :invalid, :first-child y :nth-child(). No crea un elemento nuevo; selecciona nodos existentes que cumplen la condición.\n\n:hover coincide cuando el dispositivo apunta sobre un elemento, pero no es una interacción disponible de forma equivalente en todos los dispositivos táctiles. No escondas información esencial detrás de hover. :focus selecciona el elemento que tiene foco; :focus-visible permite que el navegador determine cuándo mostrar un indicador de foco especialmente útil para navegación por teclado. No elimines outline sin proporcionar un indicador visible alternativo con contraste suficiente.\n\n:checked selecciona controles marcados; :disabled y :enabled identifican controles según su disponibilidad; :required, :optional, :valid e :invalid permiten reflejar estados de formulario. Estos estilos deben complementar etiquetas y mensajes de error, no sustituirlos. :first-child, :last-child, :nth-child() y :nth-of-type() seleccionan por posición entre hermanos; asegúrate de entender si se cuenta cualquier elemento o solo un tipo específico.\n\nPseudoclases funcionales como :not(), :is(), :where() y :has() permiten expresar condiciones complejas. :where() aporta especificidad cero; otras funciones toman la especificidad más alta de sus argumentos. Usa selectores que describan una intención estable y evita cadenas difíciles de depurar.\n\nLos estados visuales deben ser distinguibles y no depender solo del color. Un control deshabilitado debe comunicar que no puede activarse y el texto de ayuda puede explicar por qué. Un error de formulario necesita texto y asociación con el campo, no solo :invalid con borde rojo.",
+      "explicacion_sencilla": "Una pseudoclase permite decir: pinta este botón cuando tenga foco, este campo cuando sea inválido o esta casilla cuando esté marcada. No tienes que añadir manualmente una clase cada vez que cambia el estado; el navegador ya conoce muchas de esas condiciones.",
+      "conceptos_fundamentales": "- **Pseudoclase:** selector de estado o condición.\n- **:hover:** puntero sobre elemento.\n- **:focus/:focus-visible:** elemento enfocado e indicador visible apropiado.\n- **:checked:** control marcado.\n- **:disabled/:enabled:** control inactivo o activo.\n- **:valid/:invalid:** estado de validación nativa.\n- **:nth-child():** selección por posición entre hermanos.",
+      "aplicaciones_practicas": "1. Estiliza enlaces en hover y focus-visible.\n2. Diseña checkbox marcado con :checked.\n3. Muestra estado de campo inválido junto a mensaje textual.\n4. Prueba disabled y enabled.\n5. Selecciona filas alternas con nth-child.\n6. Navega solo con teclado y revisa foco.\n7. Comprueba que la información no dependa solo de hover.",
+      "errores_frecuentes": "- Ocultar información esencial solo en hover.\n- Eliminar outline sin reemplazo.\n- Usar :invalid como único mensaje de error.\n- Confundir nth-child con nth-of-type.\n- Depender del color para indicar estados.\n- Crear selectores funcionales tan complejos que nadie pueda mantenerlos.",
+      "evaluacion_aprendizaje": "Entrega estados CSS para hover, focus-visible, checked, disabled e invalid. Incluye mensajes no dependientes del color y prueba con teclado. La revisión debe comprobar que la interfaz funciona también sin hover y que el foco se distingue.",
+      "ejemplos": [
+        {
+          "titulo": "Estados de un botón y un campo",
+          "contexto": "Un formulario necesita foco visible y feedback de validación.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<label for=\"correo\">Correo electrónico</label>\n<input id=\"correo\" type=\"email\" required placeholder=\"nombre@dominio.com\">\n<button type=\"submit\">Enviar</button>\n<style>\nbutton:hover { background: #1d4ed8; }\nbutton:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }\ninput:invalid:not(:placeholder-shown) { border-color: #b42318; }\ninput:disabled { opacity: .6; }\n</style>",
+          "salida_esperada": "El botón tiene estado hover y foco visible; el campo puede reflejar invalidez y el control deshabilitado se distingue.",
+          "explicacion": "La regla visual no reemplaza un mensaje de error asociado. La condición placeholder-shown solo es adecuada si el diseño utiliza placeholder como pista, nunca como label."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estado de foco",
+          "enunciado": "¿Qué pseudoclase permite seleccionar el estado de foco con indicador pensado para interacción de teclado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "focus-visible",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Estados interactivos completos",
+          "enunciado": "Crea estilos para :hover, :focus-visible, :checked, :disabled y :invalid. Explica cómo garantizarías que los estados se entienden sin depender solo del color.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra interacción ni adaptación real; requiere pruebas con teclado, preferencias y tamaños distintos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                ":hover",
+                ":focus-visible",
+                ":checked",
+                ":disabled",
+                ":invalid"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Pseudo-classes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Verifica estados interactivos, preferencias del usuario y breakpoints en dispositivos y navegadores reales.",
+      "leccion": "Pseudoelementos.",
+      "objetivos": "- Diferenciar pseudoelementos de pseudoclases.\n- Aplicar ::before y ::after a decoración no esencial.\n- Utilizar ::placeholder, ::marker y ::selection con criterio.\n- Evitar introducir información esencial solo mediante contenido generado.",
+      "conocimientos_previos": "Conocer selectores, pseudoclases y contenido HTML semántico.",
+      "introduccion": "CSS puede seleccionar partes específicas de un elemento o generar contenido decorativo sin añadir nodos HTML. Los pseudoelementos son útiles para adornos, marcadores y detalles visuales. Pero el contenido que comunica información importante debe seguir disponible en el documento y no depender exclusivamente de CSS.",
+      "teoria_tecnica": "Un pseudoelemento representa una parte de un elemento o una caja generada asociada a él. La sintaxis moderna utiliza doble dos puntos, por ejemplo ::before, ::after, ::first-line, ::first-letter, ::marker, ::placeholder y ::selection. Algunos navegadores conservan compatibilidad con sintaxis antigua de un solo dos puntos para ciertos pseudoelementos históricos, pero se recomienda doble dos puntos.\n\n::before y ::after generan cajas como primeros o últimos hijos del elemento al que se aplican, y normalmente requieren la propiedad content. Son apropiados para decoración, iconos no esenciales, separadores y detalles visuales. No deben ser el único lugar donde se coloca una instrucción, una etiqueta o información que el usuario necesita comprender, porque el contenido generado puede no estar disponible o anunciarse igual en todas las tecnologías de asistencia.\n\n::marker permite estilizar el marcador de elementos de lista. ::placeholder estiliza el texto de sugerencia de controles; no convierte el placeholder en una etiqueta. ::selection modifica la apariencia del texto seleccionado, pero debe mantener contraste suficiente. ::first-letter y ::first-line permiten tratar partes tipográficas del texto.\n\nLos pseudoelementos no son nodos HTML normales que puedas seleccionar mediante querySelector. Su interacción y disponibilidad en el árbol de accesibilidad varía según el uso y el navegador. No construyas controles interactivos con ::before/::after. Para contenido con significado, usa HTML; para decoración, CSS puede ser apropiado.\n\nLa propiedad content puede introducir texto, contadores o imágenes. Si el texto es esencial, debe existir también en HTML. No uses pseudo-elementos para añadir iconos sin nombre a botones de acción ni para indicar error únicamente con un símbolo generado.",
+      "explicacion_sencilla": "Un pseudoelemento permite decorar una parte de un elemento o añadir un detalle visual antes o después de su contenido. Es como una pegatina decorativa: no debería ser el único lugar donde escribes una instrucción importante o el nombre de un botón.",
+      "conceptos_fundamentales": "- **Pseudoelemento:** selecciona una parte o caja generada.\n- **::before/::after:** cajas generadas antes o después del contenido.\n- **content:** define contenido generado.\n- **::marker:** marcador de lista.\n- **::placeholder:** texto de sugerencia de control.\n- **::selection:** texto seleccionado.\n- **Contenido esencial:** debe estar disponible en HTML, no solo CSS.",
+      "aplicaciones_practicas": "1. Añade un separador decorativo con ::after.\n2. Estiliza marcadores de lista con ::marker.\n3. Ajusta placeholder sin eliminar label.\n4. Personaliza selección de texto y comprueba contraste.\n5. Verifica que instrucciones siguen presentes sin CSS.\n6. No construyas controles con pseudoelementos.",
+      "errores_frecuentes": "- Confundir pseudoclase con pseudoelemento.\n- Poner información esencial solo en content.\n- Usar ::before como botón interactivo.\n- Creer que placeholder sustituye label.\n- Añadir símbolos que no tienen alternativa textual cuando son informativos.",
+      "evaluacion_aprendizaje": "Entrega un componente con decoración ::before/::after y marcador ::marker. Demuestra que el contenido importante permanece en HTML y explica por qué no usarías pseudoelementos para crear un control.",
+      "ejemplos": [
+        {
+          "titulo": "Decoración sin reemplazar contenido",
+          "contexto": "Una tarjeta necesita una barra decorativa lateral y un indicador textual.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<article class=\"notice\">\n  <h2>Importante</h2>\n  <p>Guarda tus cambios antes de salir.</p>\n</article>\n<style>\n.notice { position: relative; padding: 1rem 1rem 1rem 1.5rem; }\n.notice::before { content: \"\"; position: absolute; inset-block: 0; inset-inline-start: 0; width: .25rem; background: #2563eb; }\n</style>",
+          "salida_esperada": "La barra se dibuja como decoración; el título y la instrucción siguen siendo contenido HTML.",
+          "explicacion": "El pseudoelemento no transporta información esencial. Si el color indica estado, añade también texto o icono con nombre."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Pseudoelemento posterior",
+          "enunciado": "¿Qué pseudoelemento crea una caja generada después del contenido del elemento?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "::after",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Decoración accesible",
+          "enunciado": "Crea una tarjeta con decoración mediante ::before y estilo de lista con ::marker. Asegura que todo el texto importante exista en HTML.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra interacción ni adaptación real; requiere pruebas con teclado, preferencias y tamaños distintos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "::before",
+                "::marker",
+                "content:",
+                "<h2>",
+                "<p>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Pseudo-elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Verifica estados interactivos, preferencias del usuario y breakpoints en dispositivos y navegadores reales.",
+      "leccion": "Variables.",
+      "objetivos": "- Declarar y consumir custom properties CSS.\n- Explicar herencia y ámbito de variables.\n- Utilizar var() con valores de respaldo.\n- Diseñar tokens reutilizables y evitar duplicación de valores.",
+      "conocimientos_previos": "Conocer reglas CSS, cascada, herencia y selectores.",
+      "introduccion": "Un sistema de interfaz suele repetir colores, espacios, radios y tipografías. Si cada componente define esos valores de forma independiente, cambiar la identidad visual se vuelve lento y propenso a errores. Las custom properties permiten definir tokens reutilizables y adaptarlos por contexto.",
+      "teoria_tecnica": "Las custom properties son propiedades CSS cuyo nombre comienza con dos guiones, por ejemplo `--color-primario`. Se declaran dentro de una regla y se consumen mediante `var(--color-primario)`. Por convención, los tokens globales suelen declararse en :root para que estén disponibles en el árbol del documento.\n\nLas custom properties participan en la cascada y normalmente heredan. Una variable declarada en un componente puede sobrescribir el valor global para ese componente y sus descendientes. Esto permite temas, variantes y componentes configurables. El ámbito depende de dónde se declara y de la cascada; una variable declarada en un selector no está disponible fuera de sus descendientes.\n\nvar() admite un valor de respaldo: `var(--espacio, 1rem)`. El respaldo se usa cuando la custom property no tiene un valor válido para esa sustitución, pero no es una validación general de tipo de la propiedad. Una variable puede existir y aun así generar un valor inválido para la propiedad donde se utiliza; en ese caso, la declaración puede volverse inválida en tiempo de valor calculado.\n\nLas custom properties son valores que se sustituyen en el momento de resolver estilos; no son macros de preprocesador. Pueden utilizarse en cálculos con calc() cuando el tipo y sintaxis lo permiten. No todas las custom properties tienen un tipo registrado; @property permite registrar sintaxis, herencia y valor inicial, lo que habilita animación e interpretación tipada en navegadores compatibles.\n\nNombra tokens por función y escala, por ejemplo --color-texto, --espacio-md o --radio-card. Evita nombres que describan solo un color literal si el token expresa un rol de diseño. Documenta el contrato de tokens y define variantes por tema sin duplicar reglas. No uses variables para ocultar valores arbitrarios que nadie comprende.",
+      "explicacion_sencilla": "Una variable CSS guarda un valor con nombre para reutilizarlo. Si el color principal aparece en veinte componentes, puedes cambiar una sola variable en lugar de editar veinte reglas. También puedes sobrescribirla en un componente para darle una variante.",
+      "conceptos_fundamentales": "- **Custom property:** propiedad CSS personalizada con prefijo --.\n- **:root:** ámbito habitual para tokens globales.\n- **var():** función que consume una variable.\n- **Fallback:** valor alternativo dentro de var().\n- **Herencia:** las variables suelen pasar a descendientes.\n- **Ámbito:** parte del árbol donde una variable está disponible.\n- **@property:** registra sintaxis, herencia y valor inicial de una variable.",
+      "aplicaciones_practicas": "1. Define tokens de color, espacio y radio en :root.\n2. Utiliza var() en varios componentes.\n3. Sobrescribe un token en una variante de tarjeta.\n4. Añade fallback para un token opcional.\n5. Crea tema alternativo con una clase en un contenedor.\n6. Comprueba herencia y valores calculados en DevTools.\n7. Documenta el nombre y propósito de cada token.",
+      "errores_frecuentes": "- Declarar una variable en un selector que no alcanza al componente.\n- Creer que var() funciona como macro de compilación.\n- Usar fallback como validador de tipos.\n- Nombrar tokens solo por valor literal y no por función.\n- Duplicar tokens globales dentro de cada componente.",
+      "evaluacion_aprendizaje": "Entrega un conjunto de tokens globales y una variante local. Demuestra herencia, sobrescritura y fallback. La revisión debe comprobar que el sistema reduce duplicación y que los nombres describen función.",
+      "ejemplos": [
+        {
+          "titulo": "Tokens globales y variante",
+          "contexto": "Una aplicación define colores y espacios compartidos.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<div class=\"card\">Tarjeta principal</div>\n<div class=\"card card--featured\">Tarjeta destacada</div>\n<style>\n:root {\n  --color-texto: #172033;\n  --color-acento: #2563eb;\n  --espacio-card: 1rem;\n  --radio-card: .75rem;\n}\n.card { color: var(--color-texto); padding: var(--espacio-card, 1rem); border-radius: var(--radio-card); border: 1px solid #cbd5e1; }\n.card--featured { --color-acento: #7c3aed; border-color: var(--color-acento); }\n</style>",
+          "salida_esperada": "Ambas tarjetas comparten tokens; la variante destacada sobrescribe el color de acento solo dentro de su ámbito.",
+          "explicacion": "Las variables se heredan y pueden sobrescribirse en descendientes. El fallback se utiliza cuando la custom property no está disponible o no produce valor válido para sustitución."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Prefijo de variable",
+          "enunciado": "¿Con qué prefijo comienzan los nombres de custom properties CSS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "--",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear sistema de tokens",
+          "enunciado": "Define en :root variables de color, espacio y radio. Úsalas en una tarjeta y sobrescribe una en una variante local. Incluye un fallback en var().",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra interacción ni adaptación real; requiere pruebas con teclado, preferencias y tamaños distintos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "--color-",
+                "--espacio-",
+                "--radio-",
+                "var(--",
+                ":root"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using CSS custom properties (variables)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Verifica estados interactivos, preferencias del usuario y breakpoints en dispositivos y navegadores reales.",
+      "leccion": "Media Queries.",
+      "objetivos": "- Explicar cómo una media query condiciona la aplicación de estilos.\n- Utilizar rangos de viewport sin depender de modelos de dispositivo.\n- Aplicar preferencias como reduced-motion y color-scheme.\n- Combinar condiciones con sintaxis comprensible y probar los límites.",
+      "conocimientos_previos": "Conocer CSS, unidades, viewport y layout con flex/grid.",
+      "introduccion": "Una interfaz debe adaptarse a contextos distintos: ancho disponible, orientación, tipo de puntero o preferencias del sistema. Las media queries permiten aplicar estilos cuando se cumple una condición. Su propósito no es detectar un modelo concreto de teléfono, sino responder a las capacidades y necesidades del entorno.",
+      "teoria_tecnica": "Una media query evalúa una condición del entorno de visualización y aplica reglas CSS cuando se cumple. La forma habitual es `@media (min-width: 48rem) { ... }`. Las características pueden describir viewport, orientación, resolución, tipo de puntero, capacidad de hover, esquema de color o preferencias de movimiento. Las consultas pueden combinar condiciones con and, not y listas separadas por comas.\n\nLos breakpoints deben derivarse del contenido y del layout. No existe una lista universal de anchos que represente todos los dispositivos. Una estrategia mobile-first suele definir primero estilos base para espacios estrechos y añadir mejoras con min-width a medida que el contenido necesita más espacio. También puede utilizarse max-width o rangos cuando el diseño lo requiere; evita reglas contradictorias y solapamientos innecesarios.\n\n`prefers-reduced-motion: reduce` permite adaptar o reducir animaciones y desplazamientos no esenciales según la preferencia del sistema. `prefers-color-scheme: dark` detecta preferencia de esquema oscuro. `hover` y `pointer` ayudan a distinguir capacidades del dispositivo de entrada, pero no sustituyen pruebas táctiles ni teclado. `orientation` indica orientación del viewport, no el tipo físico de dispositivo.\n\nLas media queries no reemplazan layouts fluidos. Usa porcentajes, unidades relativas, minmax, flex y grid para adaptarse continuamente; reserva media queries para cambios de composición o reglas que realmente dependen de condiciones. El viewport meta en HTML es importante para que el ancho CSS del dispositivo móvil se interprete correctamente.\n\nPrueba justo antes, en y después de cada breakpoint. Revisa zoom, texto largo, idiomas, controles, foco y preferencias. No bloquees orientación salvo que la función lo requiera esencialmente. Asegúrate de que la interfaz no pierde contenido ni funcionalidad cuando el usuario aumenta tamaño de texto o reduce movimiento.",
+      "explicacion_sencilla": "Una media query es una condición: si la pantalla tiene suficiente ancho, cambia la distribución; si la persona prefiere menos movimiento, reduce animaciones. No pregunta si el dispositivo es un iPhone o una tablet, sino qué espacio y capacidades hay disponibles.",
+      "conceptos_fundamentales": "- **Media query:** condición que activa reglas CSS.\n- **Viewport:** área visible de la página.\n- **min-width/max-width:** rangos de anchura.\n- **prefers-reduced-motion:** preferencia de movimiento reducido.\n- **prefers-color-scheme:** preferencia de esquema claro/oscuro.\n- **pointer/hover:** capacidades del dispositivo de entrada.\n- **Breakpoint:** punto donde el layout necesita cambiar.",
+      "aplicaciones_practicas": "1. Crea estilos base mobile-first.\n2. Añade breakpoint cuando el contenido necesite dos columnas.\n3. Prueba justo antes y después del breakpoint.\n4. Añade prefers-reduced-motion para animaciones no esenciales.\n5. Prueba esquema oscuro y revisa contraste.\n6. Compara pointer coarse/fine sin asumir dispositivo.\n7. Verifica viewport y zoom.",
+      "errores_frecuentes": "- Usar breakpoints basados solo en marcas de dispositivos.\n- Crear muchos rangos sin necesidad.\n- Usar media queries como sustituto de layout fluido.\n- Ignorar prefers-reduced-motion.\n- Suponer que orientación identifica un modelo de dispositivo.\n- Probar solo anchos exactos y no límites.",
+      "evaluacion_aprendizaje": "Entrega una página mobile-first con un breakpoint basado en el contenido y media queries para reduced-motion y esquema de color. Documenta los anchos probados y demuestra que no se pierde contenido ni funcionalidad.",
+      "ejemplos": [
+        {
+          "titulo": "Layout que cambia según espacio y preferencia",
+          "contexto": "Una lista de cursos pasa de una columna a dos y reduce movimiento si se solicita.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<section class=\"courses\">\n  <article class=\"course-card\">HTML</article>\n  <article class=\"course-card\">CSS</article>\n  <article class=\"course-card\">JavaScript</article>\n</section>\n<style>\n.courses { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n@media (min-width: 48rem) {\n  .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n@media (prefers-reduced-motion: reduce) {\n  html { scroll-behavior: auto; }\n  .course-card { animation: none; transition: none; }\n}\n</style>",
+          "salida_esperada": "La lista empieza en una columna y pasa a dos cuando hay espacio. Con reduced-motion se minimizan movimientos no esenciales.",
+          "explicacion": "El breakpoint responde al espacio. En proyectos reales, respeta animaciones esenciales y revisa una estrategia de reducción que no dependa exclusivamente de !important global."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Preferencia de movimiento",
+          "enunciado": "¿Qué característica de media query detecta que la persona solicita movimiento reducido?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "prefers-reduced-motion",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Adaptar una página con condiciones",
+          "enunciado": "Crea layout mobile-first con un breakpoint por contenido y una media query prefers-reduced-motion. Explica cómo probarías los límites.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra interacción ni adaptación real; requiere pruebas con teclado, preferencias y tamaños distintos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "@media (min-width:",
+                "prefers-reduced-motion",
+                "display: grid",
+                "grid-template-columns:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using media queries",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Media Queries Level 5",
+          "url": "https://www.w3.org/TR/mediaqueries-5/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/mediaqueries-5/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
