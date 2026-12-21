@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para guías y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; comprueba el layout con contenido real, distintos tamaños y navegación accesible.",
+      "leccion": "Display.",
+      "objetivos": "- Diferenciar display block, inline, inline-block, flex, grid y none.\n- Explicar cómo display influye en cajas y flujo del documento.\n- Distinguir display:none de visibility:hidden.\n- Elegir el modo de formato según la estructura del contenido.",
+      "conocimientos_previos": "Conocer HTML, modelo de caja, selectores y propiedades CSS básicas.",
+      "introduccion": "display determina cómo participa una caja en el layout y qué modelo de formato utiliza para sus hijos. Muchas dificultades de CSS vienen de esperar que un elemento se comporte como bloque cuando es inline, o de utilizar flex y grid sin comprender el flujo normal. Antes de crear layouts complejos, conviene dominar las formas básicas de presentación.",
+      "teoria_tecnica": "La propiedad display controla el comportamiento externo e interno de una caja. El valor block suele generar una caja de bloque que participa en el flujo normal y ocupa el ancho disponible de su contenedor; inline participa en el flujo de texto y no acepta width/height de la misma forma; inline-block se coloca en línea pero admite dimensiones de caja. Los detalles dependen del tipo de elemento y del modelo de caja.\n\nEl flujo normal es el comportamiento predeterminado de los elementos en el documento. Los bloques se apilan en dirección de bloque y el contenido inline fluye dentro de líneas. display:flex establece un contenedor flex para organizar hijos en una dimensión principal; display:grid establece un contenedor grid para filas y columnas. Estos valores cambian el contexto de formato de los hijos y permiten controlar distribución y alineación.\n\ndisplay:none elimina la caja del layout y la mayoría de tecnologías de asistencia no exponen ese contenido mientras está oculto. visibility:hidden conserva el espacio de la caja pero la oculta visualmente y normalmente la excluye del árbol de accesibilidad; visibility:visible la restaura. opacity:0 vuelve transparente la caja, pero no la elimina del layout ni necesariamente de la interacción o accesibilidad. Para ocultar contenido por motivos visuales sin eliminarlo de lectores de pantalla se requieren técnicas específicas, no opacity o display arbitrarios.\n\ndisplay:contents hace que la caja del elemento no genere una caja propia y sus hijos participen como si se hubieran promovido en el formato; su comportamiento en árbol de accesibilidad ha tenido diferencias históricas, por lo que debe probarse en navegadores objetivo. No lo uses para eliminar estructura semántica sin verificar.\n\nLa propiedad display no cambia el significado HTML. Convertir un span a block no lo convierte en sección; convertir un div a flex no lo hace semántico. Mantén estructura HTML por propósito y usa display para presentación. Inspecciona el flujo y las cajas con DevTools antes de añadir posicionamiento absoluto.",
+      "explicacion_sencilla": "display decide cómo se coloca una pieza y cómo organiza a sus hijos. block se comporta como bloque; inline fluye con el texto; flex organiza en una dimensión y grid en dos. Ocultar una pieza también tiene efectos distintos: none la saca del layout, visibility oculta pero conserva espacio y opacity solo la vuelve transparente.",
+      "conceptos_fundamentales": "- **block:** caja de bloque en flujo normal.\n- **inline:** caja en el flujo de texto.\n- **inline-block:** participa en línea y admite dimensiones.\n- **flex/grid:** crean contextos de layout para hijos.\n- **none:** no genera caja en el layout.\n- **visibility:hidden:** oculta conservando espacio.\n- **opacity:0:** transparencia sin retirar del layout.\n- **display:contents:** el elemento no genera caja propia.",
+      "aplicaciones_practicas": "1. Compara span, div y inline-block con bordes visibles.\n2. Cambia display y mide las cajas en DevTools.\n3. Crea un menú con flex y una cuadrícula con grid.\n4. Compara none, visibility:hidden y opacity:0.\n5. Comprueba cómo cada estado afecta al foco y al lector de pantalla.\n6. Evita cambiar display para corregir semántica HTML.",
+      "errores_frecuentes": "- Creer que display cambia el significado HTML.\n- Aplicar width/height a inline y esperar comportamiento de bloque.\n- Usar opacity:0 como sinónimo de eliminar contenido.\n- Ocultar controles sin gestionar foco.\n- Usar display:contents sin probar soporte accesible.\n- Aplicar position absolute para resolver un problema de flujo normal.",
+      "evaluacion_aprendizaje": "Entrega una demostración de block, inline, inline-block, flex y grid. Compara tres formas de ocultar contenido y explica su impacto en layout, foco y árbol de accesibilidad. La revisión debe comprobar comportamiento real y no solo valores CSS.",
+      "ejemplos": [
+        {
+          "titulo": "Comparar modelos de display",
+          "contexto": "Una navegación necesita enlaces en línea y un grupo de tarjetas en cuadrícula.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<nav class=\"menu\"><a href=\"/\">Inicio</a><a href=\"/cursos\">Cursos</a></nav>\n<div class=\"cards\"><article>HTML</article><article>CSS</article><article>JavaScript</article></div>\n<style>\n.menu { display: flex; gap: 1rem; }\n.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }\n</style>",
+          "salida_esperada": "Los enlaces se distribuyen en una fila flexible y las tarjetas ocupan tres columnas de grid.",
+          "explicacion": "Flex y grid crean contextos de formato distintos. El HTML conserva significado; CSS organiza la presentación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Display en dos dimensiones",
+          "enunciado": "¿Qué valor de display crea un contexto de cuadrícula de filas y columnas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "grid",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Comparar ocultación y layout",
+          "enunciado": "Crea un ejemplo con display:block, inline-block, flex y grid. Añade un control oculto en tres formas distintas y explica los efectos sobre espacio y accesibilidad.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones de layout. La coincidencia de fragmentos no demuestra el comportamiento en distintos tamaños; requiere inspección y pruebas en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "display: block",
+                "display: inline-block",
+                "display: flex",
+                "display: grid",
+                "display: none",
+                "visibility: hidden",
+                "opacity: 0"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "display",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/display",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/display",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "position",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para guías y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; comprueba el layout con contenido real, distintos tamaños y navegación accesible.",
+      "leccion": "Position.",
+      "objetivos": "- Diferenciar static, relative, absolute, fixed y sticky.\n- Identificar el containing block de un elemento posicionado.\n- Explicar el papel de top/right/bottom/left e inset.\n- Diagnosticar stacking contexts y superposición sin usar z-index a ciegas.",
+      "conocimientos_previos": "Conocer flujo normal, display, modelo de caja y selectores CSS.",
+      "introduccion": "position permite sacar o ajustar elementos respecto a su flujo normal. Se utiliza para etiquetas superpuestas, menús, cabeceras fijas y elementos de referencia. Pero posicionar todo de forma absoluta suele crear interfaces frágiles: es necesario comprender qué elemento sirve de referencia y cómo se apilan las cajas.",
+      "teoria_tecnica": "static es el valor inicial habitual: el elemento participa en el flujo normal y las propiedades inset no lo desplazan. relative conserva su espacio en el flujo y permite desplazar visualmente la caja respecto a su posición normal; también puede establecer un bloque contenedor para descendientes absolute. absolute retira la caja del flujo normal y la posiciona respecto a su containing block, normalmente el ancestro posicionado más cercano, con reglas específicas para otros contextos.\n\nfixed suele posicionarse respecto al viewport y permanece en la misma ubicación al desplazarse la página, aunque ciertos ancestros con propiedades como transform pueden establecer otro bloque contenedor. sticky participa en flujo normal hasta alcanzar un umbral de desplazamiento, y después se mantiene dentro de los límites de su contenedor de desplazamiento. Para que sticky funcione, normalmente se necesita un inset como top y revisar el contenedor de scroll y las dimensiones disponibles.\n\nLas propiedades top, right, bottom, left o el shorthand inset definen desplazamientos desde los bordes del bloque contenedor. No son márgenes. El elemento absolute no reserva espacio en el flujo, por lo que puede solaparse con otros elementos o no acompañar el crecimiento del contenido. Usa position para relaciones de superposición o anclaje, no para construir columnas completas.\n\nz-index participa en el orden de apilamiento dentro de contextos de apilamiento. Un número muy alto no garantiza que un elemento supere a otro si están en contextos distintos. Propiedades como transform, opacity menor que 1, position con z-index distinto de auto y otras pueden crear stacking contexts. Debes identificar el contexto antes de aumentar z-index.\n\nLa superposición puede ocultar contenido o foco. Los encabezados fijos no deben tapar el elemento enfocado; WCAG 2.2 incluye criterios de foco no oculto. Prueba zoom, contenido largo y ventanas pequeñas. Considera `scroll-margin-top` para destinos de ancla bajo cabeceras fijas y evita que elementos fixed impidan operar controles.",
+      "explicacion_sencilla": "position define desde qué referencia se coloca una caja. relative mantiene su espacio; absolute sale del flujo y se ubica respecto a un contenedor; fixed suele seguir al viewport; sticky se pega cuando llega a un límite al desplazarte. z-index solo funciona dentro de las reglas de apilamiento correspondientes.",
+      "conceptos_fundamentales": "- **static:** flujo normal sin desplazamiento posicional.\n- **relative:** conserva espacio y permite desplazamiento visual.\n- **absolute:** sale del flujo y se ubica respecto a containing block.\n- **fixed:** se fija respecto a viewport o bloque contenedor especial.\n- **sticky:** combina flujo normal y anclaje durante scroll.\n- **Containing block:** referencia geométrica de un elemento posicionado.\n- **Stacking context:** contexto independiente de apilamiento.\n- **z-index:** orden de apilamiento dentro del contexto.",
+      "aplicaciones_practicas": "1. Crea un badge absolute dentro de una tarjeta relative.\n2. Compara relative y absolute observando espacio reservado.\n3. Crea una cabecera sticky con top definido.\n4. Crea un botón fixed de volver arriba y revisa que no tape contenido.\n5. Diagnostica dos stacking contexts y ajusta z-index en el contexto correcto.\n6. Prueba foco, zoom y anclas con cabecera fija.",
+      "errores_frecuentes": "- Posicionar todos los elementos con absolute.\n- Olvidar el containing block.\n- Creer que z-index alto siempre gana.\n- No definir top para sticky.\n- Crear cabecera fija que oculta foco o contenido.\n- Confundir inset con margin.",
+      "evaluacion_aprendizaje": "Entrega tarjeta con badge absolute, cabecera sticky y un elemento fixed opcional. Explica qué elementos salen del flujo, qué containing block se utiliza y cómo evitar que el foco quede oculto. La revisión debe probar scroll, zoom y contenido variable.",
+      "ejemplos": [
+        {
+          "titulo": "Badge sobre una tarjeta",
+          "contexto": "Una tarjeta muestra una etiqueta en su esquina superior.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<article class=\"course-card\">\n  <span class=\"badge\">Nuevo</span>\n  <h2>CSS moderno</h2>\n  <p>Aprende layouts y estilos.</p>\n</article>\n<style>\n.course-card { position: relative; padding: 1.5rem; border: 1px solid #cbd5e1; }\n.badge { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; }\n</style>",
+          "salida_esperada": "El badge se coloca en la esquina de la tarjeta porque el ancestro relative establece el containing block.",
+          "explicacion": "El badge sale del flujo, pero la tarjeta conserva su caja. inset-block/inset-inline permiten escribir reglas adaptables a dirección de escritura."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elemento fuera del flujo",
+          "enunciado": "¿Qué valor de position retira normalmente la caja del flujo normal?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "absolute",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir superposición segura",
+          "enunciado": "Crea tarjeta relative con badge absolute y una cabecera sticky. Explica containing block, z-index y cómo comprobar que el foco no queda oculto.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones de layout. La coincidencia de fragmentos no demuestra el comportamiento en distintos tamaños; requiere inspección y pruebas en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "position: relative",
+                "position: absolute",
+                "position: sticky",
+                "top:",
+                "z-index:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "position",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para guías y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; comprueba el layout con contenido real, distintos tamaños y navegación accesible.",
+      "leccion": "Flexbox.",
+      "objetivos": "- Explicar el modelo unidimensional de Flexbox.\n- Diferenciar eje principal y eje transversal.\n- Utilizar flex-direction, flex-wrap, justify-content, align-items y gap.\n- Ajustar crecimiento y reducción de elementos sin fijar dimensiones innecesarias.",
+      "conocimientos_previos": "Conocer display, modelo de caja, selectores y unidades CSS.",
+      "introduccion": "Flexbox facilita distribuir elementos en una dimensión: una fila de navegación, botones alineados, una barra de herramientas o una tarjeta con contenido que ocupa el espacio disponible. Su potencia aparece cuando entiendes los ejes y permites que los elementos crezcan o se reduzcan según el espacio.",
+      "teoria_tecnica": "Flexbox es un modelo de layout unidimensional. Un elemento se convierte en flex container con display:flex o inline-flex; sus hijos directos son flex items. La dirección principal se define con flex-direction: row, row-reverse, column o column-reverse. El eje transversal es perpendicular al principal y cambia con la dirección y el modo de escritura.\n\njustify-content distribuye espacio a lo largo del eje principal; align-items alinea elementos en el eje transversal; align-content distribuye líneas cuando hay varias filas o columnas flexibles. align-self permite sobrescribir la alineación de un elemento. gap establece separación entre filas y columnas sin añadir márgenes individuales. flex-wrap permite que los elementos pasen a nuevas líneas cuando no caben.\n\nLas propiedades flex-grow, flex-shrink y flex-basis determinan cómo se distribuye el espacio libre o la falta de espacio. El shorthand flex suele utilizarse para expresar el comportamiento. Un valor basis como 0 permite distribuir espacio proporcionalmente, mientras que auto considera el tamaño base del contenido o width según el contexto. flex-shrink puede reducir elementos, pero el tamaño mínimo automático basado en contenido puede impedir que se encojan como esperas; min-width:0 puede ser necesario en algunos hijos para permitir contracción.\n\nFlexbox no es un reemplazo de Grid. Flexbox se orienta a una dimensión y al flujo de una línea o conjunto de líneas; Grid organiza filas y columnas en dos dimensiones. Es posible combinar ambos: Grid para estructura de página y Flexbox dentro de componentes.\n\nLa propiedad order cambia el orden visual sin cambiar el orden del DOM ni necesariamente el orden de lectura y foco. No uses order para corregir una secuencia HTML incorrecta. El orden de lectura debe ser lógico en el documento y coincidir con la experiencia visual cuando sea posible. Prueba contenido más largo, zoom y ventanas estrechas.",
+      "explicacion_sencilla": "Flexbox organiza elementos en una dirección principal: fila o columna. Puedes decidir cómo se reparte el espacio y cómo se alinean en el otro eje. Si los elementos no caben, flex-wrap permite que pasen a otra línea.",
+      "conceptos_fundamentales": "- **Flex container:** elemento con display:flex.\n- **Flex item:** hijo directo del contenedor.\n- **Eje principal:** dirección definida por flex-direction.\n- **Eje transversal:** perpendicular al eje principal.\n- **justify-content:** distribución en eje principal.\n- **align-items:** alineación en eje transversal.\n- **flex-grow/shrink/basis:** reglas de tamaño flexible.\n- **gap:** separación entre items o líneas.",
+      "aplicaciones_practicas": "1. Crea navegación horizontal con gap.\n2. Cambia flex-direction a column y observa los ejes.\n3. Prueba align-items y justify-content por separado.\n4. Activa flex-wrap en una fila de tarjetas.\n5. Ajusta flex-grow y flex-basis para distribuir espacio.\n6. Prueba textos largos y min-width:0 cuando exista desbordamiento.\n7. Comprueba que el orden visual no contradiga el orden de lectura.",
+      "errores_frecuentes": "- Confundir justify-content con align-items.\n- Suponer que el eje principal siempre es horizontal.\n- Usar flexbox para una cuadrícula compleja de dos dimensiones.\n- Forzar alturas y anchos fijos sin necesidad.\n- Cambiar order para reparar HTML mal ordenado.\n- Olvidar el tamaño mínimo del contenido y min-width:0.",
+      "evaluacion_aprendizaje": "Entrega una barra de navegación y una lista de tarjetas con Flexbox. Demuestra fila, columna, wrap, alineación y crecimiento flexible. Explica los ejes y comprueba el orden con teclado y contenido largo.",
+      "ejemplos": [
+        {
+          "titulo": "Barra de acciones adaptable",
+          "contexto": "Una barra de acciones distribuye botones y permite envolverlos en pantallas estrechas.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<div class=\"toolbar\">\n  <button type=\"button\">Guardar</button>\n  <button type=\"button\">Vista previa</button>\n  <button type=\"button\">Compartir</button>\n</div>\n<style>\n.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem; }\n.toolbar button { flex: 0 1 auto; }\n</style>",
+          "salida_esperada": "Los botones se alinean al final del eje principal y pasan a otra línea si el espacio no alcanza.",
+          "explicacion": "justify-content trabaja en el eje principal; align-items en el transversal. gap crea separación sin márgenes individuales."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Alineación transversal",
+          "enunciado": "¿Qué propiedad alinea los flex items en el eje transversal del contenedor?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "align-items",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar barra flexible",
+          "enunciado": "Crea barra con display:flex, flex-wrap, gap, justify-content y align-items. Explica qué cambia al usar flex-direction:column.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones de layout. La coincidencia de fragmentos no demuestra el comportamiento en distintos tamaños; requiere inspección y pruebas en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "display: flex",
+                "flex-wrap: wrap",
+                "gap:",
+                "justify-content:",
+                "align-items:",
+                "flex-direction: column"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Basic concepts of flexbox",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para guías y compatibilidad y las especificaciones CSS del W3C para el comportamiento normativo. Los ejemplos son didácticos; comprueba el layout con contenido real, distintos tamaños y navegación accesible.",
+      "leccion": "Grid.",
+      "objetivos": "- Explicar el modelo bidimensional de CSS Grid.\n- Definir columnas y filas con unidades y funciones de track sizing.\n- Utilizar repeat(), minmax(), fr y áreas nombradas.\n- Crear layouts adaptables sin fijar cada tarjeta a una coordenada.",
+      "conocimientos_previos": "Conocer display, modelo de caja, unidades CSS y Flexbox básico.",
+      "introduccion": "Cuando una interfaz necesita controlar filas y columnas a la vez, CSS Grid ofrece un sistema bidimensional. Sirve para estructuras de página, galerías, paneles y tarjetas. Su objetivo no es colocar cada elemento en una coordenada fija, sino definir una cuadrícula que distribuya el espacio y responda al contenido.",
+      "teoria_tecnica": "Grid se activa con display:grid o inline-grid. El contenedor define tracks de columnas y filas mediante grid-template-columns y grid-template-rows. Las unidades fr distribuyen una fracción del espacio libre disponible después de considerar tamaños base y restricciones. repeat() evita repetir definiciones; minmax() define límites mínimo y máximo de un track. `minmax(0, 1fr)` puede ayudar a permitir que un track se reduzca por debajo del tamaño mínimo automático de su contenido.\n\nGrid distingue cuadrícula explícita, definida por grid-template-*, y cuadrícula implícita, creada cuando los elementos necesitan tracks adicionales. grid-auto-rows y grid-auto-columns controlan tamaños implícitos; grid-auto-flow determina cómo se colocan automáticamente los elementos. No dependas de dense si altera el orden visual de manera que contradiga la secuencia de lectura.\n\nLos elementos pueden ubicarse con líneas, spans o áreas. grid-template-areas permite describir regiones con nombres y resulta útil para layouts que cambian por media queries. Los nombres de áreas no cambian el orden del DOM ni el orden de foco. El HTML debe conservar una secuencia lógica.\n\nauto-fit y auto-fill combinados con repeat() y minmax() permiten crear columnas que se adaptan al espacio disponible. auto-fill conserva tracks vacíos cuando hay espacio; auto-fit colapsa tracks vacíos para que los existentes puedan expandirse. La diferencia se aprecia cuando hay menos elementos que columnas potenciales.\n\nGrid y Flexbox se complementan. Grid organiza estructura en dos dimensiones; Flexbox distribuye elementos en una dirección dentro de cada región. No uses Grid para sustituir tablas de datos ni utilices tablas para simular cuadrículas visuales. Prueba el diseño con contenido más largo, zoom y anchuras estrechas, y asegúrate de que el orden visual no contradiga el orden semántico.",
+      "explicacion_sencilla": "Grid es una cuadrícula con filas y columnas. Tú defines el tamaño de las columnas y el navegador coloca las tarjetas dentro. fr reparte espacio disponible; minmax pone un mínimo y un máximo; repeat evita escribir la misma columna muchas veces.",
+      "conceptos_fundamentales": "- **Grid container:** elemento con display:grid.\n- **Grid item:** hijo directo del contenedor.\n- **Track:** fila o columna de la cuadrícula.\n- **fr:** unidad de fracción del espacio disponible.\n- **repeat():** repite una definición de tracks.\n- **minmax():** define límites de tamaño.\n- **Grid area:** región nombrada o delimitada por líneas.\n- **Cuadrícula explícita/implícita:** tracks definidos o creados automáticamente.",
+      "aplicaciones_practicas": "1. Crea grid de tres columnas con repeat y fr.\n2. Añade minmax para limitar el ancho mínimo.\n3. Construye layout con áreas nombradas.\n4. Cambia áreas con media queries sin cambiar el orden DOM.\n5. Compara auto-fit y auto-fill con pocos elementos.\n6. Prueba texto largo y minmax(0, 1fr).\n7. Verifica orden de lectura y foco con teclado.",
+      "errores_frecuentes": "- Usar Grid para datos tabulares en lugar de table.\n- Confundir fr con porcentaje fijo.\n- Fijar alturas rígidas que recortan contenido.\n- Cambiar orden visual sin considerar DOM y foco.\n- No entender tracks implícitos.\n- Olvidar tamaño mínimo automático de contenido.",
+      "evaluacion_aprendizaje": "Entrega una galería adaptable con Grid usando repeat, minmax y fr. Añade áreas nombradas o auto-fit y explica cómo cambia con el ancho. La revisión debe probar contenido largo, zoom y orden de lectura.",
+      "ejemplos": [
+        {
+          "titulo": "Galería adaptable",
+          "contexto": "Una página presenta tarjetas que deben ocupar el espacio disponible sin anchos fijos.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<section class=\"gallery\" aria-label=\"Cursos\">\n  <article>HTML</article><article>CSS</article><article>JavaScript</article><article>Accesibilidad</article>\n</section>\n<style>\n.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }\n.gallery article { min-width: 0; padding: 1rem; border: 1px solid #cbd5e1; }\n</style>",
+          "salida_esperada": "Las tarjetas forman tantas columnas como caben con un mínimo aproximado de 15rem y crecen para ocupar el espacio.",
+          "explicacion": "auto-fit adapta el número de tracks visibles. minmax define el rango; min(100%, 15rem) evita que el mínimo supere un contenedor muy estrecho."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Unidad fr",
+          "enunciado": "¿Qué unidad de Grid reparte una fracción del espacio disponible?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "fr",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear galería adaptable",
+          "enunciado": "Crea galería con display:grid, repeat(auto-fit), minmax y gap. Explica cómo evitar desbordamiento en tarjetas con texto largo.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones de layout. La coincidencia de fragmentos no demuestra el comportamiento en distintos tamaños; requiere inspección y pruebas en navegador.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "display: grid",
+                "repeat(auto-fit",
+                "minmax(",
+                "1fr",
+                "gap:",
+                "min-width: 0"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Basic concepts of grid layout",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Display Module Level 3",
+          "url": "https://www.w3.org/TR/css-display-3/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-display-3/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Flexible Box Layout Module Level 1",
+          "url": "https://www.w3.org/TR/css-flexbox-1/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-flexbox-1/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Grid Layout Module Level 2",
+          "url": "https://www.w3.org/TR/css-grid-2/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-grid-2/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
