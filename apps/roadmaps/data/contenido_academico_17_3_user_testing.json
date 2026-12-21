@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las pruebas con personas complementan las pruebas técnicas. Recluta participantes representativos, define tareas antes de observar, evita inducir respuestas y protege datos personales. Para accesibilidad combina automatización, inspección manual y pruebas con tecnologías de asistencia.",
+      "leccion": "Usability Testing.",
+      "objetivos": "- Explicar usability testing y sus objetivos.\n- Diseñar tareas representativas para observar eficacia, eficiencia y satisfacción.\n- Diferenciar pruebas moderadas y no moderadas.\n- Registrar hallazgos sin inducir respuestas ni generalizar indebidamente.",
+      "conocimientos_previos": "Conocer UX, diseño de interfaces, criterios de aceptación y fundamentos de investigación con usuarios.",
+      "introduccion": "Una interfaz puede funcionar técnicamente y aun así resultar difícil de utilizar. Usability Testing observa cómo personas representativas completan tareas reales y dónde encuentran dificultades. El objetivo no es preguntar si les gusta el diseño, sino comprender si pueden lograr lo que necesitan.",
+      "teoria_tecnica": "Usability testing evalúa cómo personas representativas utilizan un producto para completar tareas en un contexto definido. Observa eficacia (si completan objetivo), eficiencia (esfuerzo/tiempo) y satisfacción, además de errores, dudas y estrategias. La usabilidad depende de usuarios, tareas y contexto; no es una propiedad absoluta aislada.\n\nUna sesión moderada cuenta con facilitador que observa y puede hacer preguntas neutrales; una no moderada se realiza sin facilitador directo, normalmente con tareas y herramientas de grabación. Ambas tienen ventajas y limitaciones. Moderada permite profundizar; no moderada puede ampliar escala pero reduce capacidad de aclarar dudas.\n\nDefine objetivo de investigación, preguntas, tareas, participantes, entorno, consentimiento y método de registro. Recluta perfiles que reflejen uso real, incluyendo diversidad de experiencia, dispositivos y capacidades. Una muestra pequeña puede descubrir problemas cualitativos, pero no representa estadísticamente a toda la población.\n\nEscribe tareas neutrales que describan un objetivo sin indicar pasos. «Encuentra un curso de JavaScript e inscríbete» es mejor que «haz clic en Cursos y luego en Inscribirme». Evita guiar al participante o corregirlo durante la tarea, salvo que el protocolo contemple ayuda.\n\nRegistra éxito, tiempo, errores, retrocesos, comentarios y observaciones. Combina métricas cuantitativas con evidencia cualitativa. No confundas preferencia declarada con comportamiento observado: una persona puede decir que entiende una pantalla y no completar la tarea.\n\nProtege privacidad: solicita consentimiento, minimiza datos, evita grabar credenciales reales y define retención de grabaciones. Informa a participantes que se evalúa el producto, no su capacidad personal.\n\nLos hallazgos deben priorizarse por impacto y frecuencia, no solo por opiniones aisladas. Repite pruebas tras cambios importantes y documenta limitaciones de muestra y contexto.",
+      "explicacion_sencilla": "Usability Testing observa a personas reales mientras intentan completar tareas. Permite descubrir dónde se confunden, cuánto esfuerzo necesitan y si logran su objetivo. No consiste únicamente en preguntar si les gusta el diseño.",
+      "conceptos_fundamentales": "- **Usability:** eficacia, eficiencia y satisfacción en contexto.\n- **Moderated test:** sesión con facilitador.\n- **Unmoderated test:** sesión sin facilitador directo.\n- **Task scenario:** tarea descrita como objetivo.\n- **Representative participant:** persona que refleja el uso previsto.\n- **Success rate/time on task:** métricas de resultado.\n- **Think aloud:** verbalización de pensamientos.\n- **Research consent:** consentimiento informado.",
+      "aplicaciones_practicas": "1. Define tarea de inscripción a curso.\n2. Recluta participantes representativos.\n3. Prepara prototipo o build de prueba.\n4. Explica consentimiento y privacidad.\n5. Observa sin indicar pasos.\n6. Registra éxito, tiempo y errores.\n7. Prioriza hallazgos y vuelve a probar.",
+      "errores_frecuentes": "- Preguntar «¿te gusta?» en vez de observar tareas.\n- Redactar tareas que revelan dónde hacer clic.\n- Guiar al participante para que termine.\n- Generalizar resultados de muestra pequeña.\n- Evaluar a la persona en vez del producto.\n- Grabar datos sensibles sin necesidad/consentimiento.",
+      "evaluacion_aprendizaje": "Entrega un protocolo de usability test para inscripción: objetivo, perfil de participantes, tarea neutral, método, consentimiento, métricas, notas y criterios de priorización. Incluye límites de interpretación.",
+      "ejemplos": [
+        {
+          "titulo": "Tarea neutral de usabilidad",
+          "contexto": "El equipo quiere comprobar si nuevos estudiantes pueden encontrar y guardar un curso.",
+          "lenguaje": "Research / Accessibility / Testing",
+          "codigo": "Tarea para participante:\n«Estás buscando aprender JavaScript. Encuentra un curso adecuado, revisa sus detalles y guárdalo para continuar después».\n\nObserva:\n- éxito sin ayuda\n- tiempo\n- retrocesos\n- dudas\n- errores\n- comentarios espontáneos",
+          "salida_esperada": "El escenario comunica el objetivo sin indicar controles ni rutas exactas.",
+          "explicacion": "El facilitador no debe guiar. Registra observaciones y distingue conducta observada de opinión declarada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Observación de tareas",
+          "enunciado": "¿Qué método de evaluación observa a personas mientras completan tareas en un producto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Usability Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar sesión de usabilidad",
+          "enunciado": "Escribe tarea neutral, perfil de participantes, consentimiento y métricas para flujo de inscripción. Explica cómo evitar preguntas dirigidas.",
+          "instrucciones": "Entrega un plan de evaluación con participantes, tareas, criterios, evidencia y límites. La coincidencia de fragmentos no demuestra que una experiencia sea usable o accesible; describe método y hallazgos observables.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "objetivo",
+                "participantes",
+                "consentimiento",
+                "tarea",
+                "tiempo",
+                "errores",
+                "observación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Nielsen Norman Group",
+          "titulo": "Usability Testing 101",
+          "url": "https://www.nngroup.com/articles/usability-testing-101/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.nngroup.com/articles/usability-testing-101/",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        },
+        {
+          "publicador": "GOV.UK",
+          "titulo": "How to do a usability test",
+          "url": "https://www.gov.uk/service-manual/user-research/how-to-do-a-usability-test",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.gov.uk/service-manual/user-research/how-to-do-a-usability-test",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las pruebas con personas complementan las pruebas técnicas. Recluta participantes representativos, define tareas antes de observar, evita inducir respuestas y protege datos personales. Para accesibilidad combina automatización, inspección manual y pruebas con tecnologías de asistencia.",
+      "leccion": "Accessibility Testing.",
+      "objetivos": "- Explicar pruebas de accesibilidad y su relación con WCAG.\n- Combinar herramientas automáticas y evaluación manual.\n- Probar teclado, foco, nombres accesibles, contraste y tecnologías de asistencia.\n- Reconocer que una puntuación automática no certifica conformidad.",
+      "conocimientos_previos": "Conocer HTML semántico, ARIA, teclado, lectores de pantalla y WCAG.",
+      "introduccion": "La accesibilidad debe comprobarse con evidencia, no asumirse porque la página utiliza etiquetas semánticas o una herramienta no muestra errores. Accessibility Testing evalúa si personas con distintas capacidades pueden percibir, comprender, navegar e interactuar con el producto.",
+      "teoria_tecnica": "Accessibility testing evalúa barreras que impiden a personas con discapacidad utilizar un producto digital. WCAG 2.2 define criterios de éxito organizados bajo cuatro principios: perceptible, operable, comprensible y robusto. La conformidad requiere evaluar criterios aplicables, nivel y alcance; una herramienta automática no puede comprobar todos.\n\nLas herramientas automáticas detectan ciertos problemas como contraste, nombres accesibles ausentes, atributos inválidos y estructura. No pueden determinar por sí solas si el texto alternativo es adecuado, si el orden de lectura tiene sentido, si los mensajes son comprensibles o si un flujo funciona con lector de pantalla.\n\nLas pruebas manuales incluyen navegación solo con teclado, foco visible y orden lógico, zoom/reflow, contraste, etiquetas, errores de formularios, landmarks, encabezados y mensajes dinámicos. Comprueba controles con nombres accesibles, roles y estados correctos.\n\nPrueba con tecnologías de asistencia representativas, como lectores de pantalla y combinaciones navegador/OS utilizadas por la audiencia. No existe una única combinación que represente a todas las personas. Incluye pruebas con personas con discapacidad cuando sea posible y apropiado.\n\nNo utilices ARIA para reparar una estructura nativa que puede resolverse con HTML semántico. Los roles/estados deben reflejar comportamiento real. Un botón personalizado debe soportar teclado, foco, nombre y activación; asignar role=button no crea ese comportamiento.\n\nRegistra criterio WCAG, página/estado, pasos, tecnología, resultado, severidad y evidencia. Prioriza bloqueos de tareas esenciales. Repite pruebas tras corrección y considera regresiones en componentes compartidos.\n\nUna auditoría automatizada puede formar parte del proceso, pero la declaración de conformidad exige evaluación completa del alcance y criterios. No uses porcentajes de accesibilidad como sustituto de revisión.",
+      "explicacion_sencilla": "Accessibility Testing comprueba que personas con distintas capacidades puedan usar la interfaz. Combina herramientas automáticas, teclado, lector de pantalla, revisión manual y pruebas con usuarios; ningún escáner detecta todos los problemas.",
+      "conceptos_fundamentales": "- **WCAG:** pautas de accesibilidad web.\n- **POUR:** perceptible, operable, comprensible, robusto.\n- **Keyboard testing:** navegación sin ratón.\n- **Focus order/visible:** orden y visibilidad del foco.\n- **Accessible name:** nombre anunciado por tecnología de asistencia.\n- **Screen reader:** lector de pantalla.\n- **Automated audit:** detección parcial automática.\n- **Conformance:** cumplimiento evaluado de criterios aplicables.",
+      "aplicaciones_practicas": "1. Ejecuta auditoría automática.\n2. Navega toda la página con Tab/Shift+Tab.\n3. Comprueba foco visible.\n4. Prueba formularios con lector de pantalla.\n5. Verifica contraste y zoom/reflow.\n6. Revisa nombres, roles y estados.\n7. Documenta criterios WCAG y retesta.",
+      "errores_frecuentes": "- Creer que escáner automático certifica accesibilidad.\n- Usar role ARIA sin implementar teclado.\n- Probar solo con ratón.\n- Omitir foco y mensajes dinámicos.\n- Asumir que un lector de pantalla representa a todos.\n- Reportar solo puntuación sin criterio/evidencia.",
+      "evaluacion_aprendizaje": "Entrega auditoría de un formulario con criterios WCAG aplicables, resultados automáticos y manuales, teclado y lector de pantalla. Incluye defectos, evidencia y retest tras corrección.",
+      "ejemplos": [
+        {
+          "titulo": "Evaluar un formulario con teclado",
+          "contexto": "Se revisa si un usuario puede completar formulario sin ratón.",
+          "lenguaje": "Research / Accessibility / Testing",
+          "codigo": "Checklist manual:\n1. Tab alcanza cada control\n2. Shift+Tab retrocede\n3. Foco es visible\n4. Labels anuncian el propósito\n5. Errores se asocian al campo\n6. Mensajes dinámicos se anuncian\n7. Submit puede activarse con teclado\n\nAutomatización: ejecutar axe o herramienta equivalente",
+          "salida_esperada": "La revisión combina comprobaciones automáticas con tareas manuales de interacción y anuncios accesibles.",
+          "explicacion": "La herramienta automática detecta solo parte de los criterios. Prueba el flujo completo y documenta la tecnología utilizada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Principios WCAG",
+          "enunciado": "¿Cuántos principios fundamentales organiza WCAG mediante el acrónimo POUR?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "4",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar plan de accesibilidad",
+          "enunciado": "Crea plan de prueba con escáner automático, teclado, foco, lector de pantalla, contraste y criterios WCAG.",
+          "instrucciones": "Entrega un plan de evaluación con participantes, tareas, criterios, evidencia y límites. La coincidencia de fragmentos no demuestra que una experiencia sea usable o accesible; describe método y hallazgos observables.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "WCAG",
+                "POUR",
+                "Tab",
+                "Shift+Tab",
+                "foco visible",
+                "lector de pantalla",
+                "contraste"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Evaluating Web Accessibility Overview",
+          "url": "https://www.w3.org/WAI/test-evaluate/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/test-evaluate/",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Easy Checks — A First Review of Web Accessibility",
+          "url": "https://www.w3.org/WAI/test-evaluate/preliminary/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/test-evaluate/preliminary/",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "Web Content Accessibility Guidelines (WCAG) 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las pruebas con personas complementan las pruebas técnicas. Recluta participantes representativos, define tareas antes de observar, evita inducir respuestas y protege datos personales. Para accesibilidad combina automatización, inspección manual y pruebas con tecnologías de asistencia.",
+      "leccion": "Exploratory Testing.",
+      "objetivos": "- Explicar pruebas exploratorias como aprendizaje, diseño y ejecución simultáneos.\n- Utilizar charters y sesiones basadas en tiempo.\n- Registrar observaciones y riesgos sin convertir la exploración en improvisación.\n- Complementar pruebas guionadas con escenarios inesperados.",
+      "conocimientos_previos": "Conocer casos de prueba, defectos, requisitos y funcionamiento de la aplicación.",
+      "introduccion": "Los casos guionados comprueban escenarios conocidos, pero no siempre descubren problemas inesperados. Exploratory Testing permite aprender sobre el producto mientras se diseñan y ejecutan pruebas. La exploración efectiva tiene objetivo, límites y registro de hallazgos.",
+      "teoria_tecnica": "Exploratory testing es un enfoque en el que aprendizaje, diseño de pruebas y ejecución ocurren simultáneamente. El tester utiliza conocimiento, observaciones y resultados para adaptar la siguiente acción. No es simplemente hacer clic al azar: requiere objetivo, pensamiento crítico y documentación.\n\nUna charter o misión delimita qué explorar, por qué y qué riesgos considerar. Por ejemplo: «Explorar recuperación de contraseña con direcciones inválidas, sesiones expiradas y navegación por teclado para identificar barreras de seguridad/usabilidad».\n\nSession-based testing organiza exploración en sesiones con duración y charter. Al terminar se registra cobertura, pruebas ejecutadas, defectos, preguntas, riesgos y tiempo dedicado. Las notas permiten repetir hallazgos y compartir conocimiento.\n\nExploratory testing es útil cuando requisitos son incompletos, hay cambios recientes, nuevas integraciones, estados complejos o se necesita descubrir casos no previstos. Complementa pruebas automatizadas y casos de regresión; no las reemplaza para comportamientos críticos repetibles.\n\nLa calidad depende de habilidades del tester, conocimiento del dominio y variedad de heurísticas. Puedes explorar límites, permisos, estados, navegación, datos raros, red lenta, cambios de orientación, zoom y errores de API.\n\nNo documentar la exploración dificulta reproducir resultados. Registra entorno, build, datos, pasos y evidencia suficiente. Si descubres defecto, conviértelo en reporte y añade prueba automatizada cuando sea viable.\n\nExploración no significa ausencia de cobertura planificada. Revisa qué riesgos ya están cubiertos, qué queda pendiente y qué decisiones necesitan investigación adicional.",
+      "explicacion_sencilla": "Exploratory Testing consiste en aprender sobre la aplicación mientras diseñas y ejecutas pruebas. Se guía por una misión concreta y registra lo que se probó, lo que se descubrió y los riesgos pendientes.",
+      "conceptos_fundamentales": "- **Exploratory testing:** aprendizaje/diseño/ejecución simultáneos.\n- **Charter:** misión o alcance de exploración.\n- **Session-based testing:** exploración en sesiones delimitadas.\n- **Heuristic:** regla de exploración.\n- **Coverage note:** registro de áreas examinadas.\n- **Defect report:** evidencia reproducible.\n- **Risk:** posible impacto no cubierto.",
+      "aplicaciones_practicas": "1. Define charter para checkout.\n2. Explora casos de red lenta.\n3. Prueba permisos y sesión expirada.\n4. Cambia tamaño/orientación.\n5. Usa teclado y lector de pantalla.\n6. Registra sesión y hallazgos.\n7. Convierte defecto en test de regresión.",
+      "errores_frecuentes": "- Explorar sin objetivo ni límite.\n- No registrar pasos/entorno.\n- Confundir exploración con pruebas aleatorias.\n- No convertir defectos repetibles en casos.\n- Reemplazar toda automatización por exploración.\n- No declarar áreas que quedaron sin cubrir.",
+      "evaluacion_aprendizaje": "Entrega charter y registro de una sesión exploratoria para flujo de inscripción. Incluye riesgos, heurísticas, pasos, hallazgos, evidencia y acciones posteriores.",
+      "ejemplos": [
+        {
+          "titulo": "Charter de exploración para login",
+          "contexto": "El equipo cambió autenticación y quiere descubrir fallos fuera de los casos guionados.",
+          "lenguaje": "Research / Accessibility / Testing",
+          "codigo": "Charter:\n«Explorar inicio de sesión y recuperación con sesiones expiradas, varios dispositivos, red lenta y teclado para encontrar fallos de continuidad y accesibilidad».\n\nSesión: 45 min\nNotas:\n- estados probados\n- rutas recorridas\n- defectos\n- preguntas abiertas\n- riesgos pendientes",
+          "salida_esperada": "La charter dirige la exploración y las notas permiten reproducir y continuar el trabajo.",
+          "explicacion": "El tiempo y alcance se acuerdan con el equipo. Los hallazgos deben convertirse en defectos o tareas verificables."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Misión de exploración",
+          "enunciado": "¿Cómo se llama el documento breve que define objetivo y alcance de una sesión exploratoria?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "charter",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Preparar sesión exploratoria",
+          "enunciado": "Escribe charter de 30–45 minutos para login o inscripción con riesgos, heurísticas, entorno y formato de notas.",
+          "instrucciones": "Entrega un plan de evaluación con participantes, tareas, criterios, evidencia y límites. La coincidencia de fragmentos no demuestra que una experiencia sea usable o accesible; describe método y hallazgos observables.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Charter:",
+                "Sesión:",
+                "riesgos",
+                "entorno",
+                "defectos",
+                "preguntas abiertas"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Exploratory Testing — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/exploratory-testing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/exploratory-testing",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las pruebas con personas complementan las pruebas técnicas. Recluta participantes representativos, define tareas antes de observar, evita inducir respuestas y protege datos personales. Para accesibilidad combina automatización, inspección manual y pruebas con tecnologías de asistencia.",
+      "leccion": "User Acceptance Testing (UAT).",
+      "objetivos": "- Explicar UAT como aceptación por usuarios o representantes de negocio.\n- Traducir criterios de aceptación a escenarios reales.\n- Preparar entorno, datos, roles y evidencias de aceptación.\n- Diferenciar UAT de pruebas técnicas y definir sign-off responsable.",
+      "conocimientos_previos": "Conocer requisitos, QA/QC, validación, casos de prueba y procesos de release.",
+      "introduccion": "Antes de aceptar una entrega, los usuarios o responsables de negocio deben comprobar que resuelve el objetivo acordado. User Acceptance Testing (UAT) valida el producto frente a necesidades y criterios de aceptación en un entorno representativo. No sustituye pruebas técnicas previas.",
+      "teoria_tecnica": "User Acceptance Testing es una actividad en la que usuarios finales, representantes de negocio o stakeholders autorizados evalúan si el sistema satisface criterios de aceptación y está listo para uso previsto. Se realiza normalmente después de pruebas de desarrollo/QA y antes de aceptación o despliegue final, según el proceso.\n\nLos escenarios UAT deben derivarse de procesos reales y criterios acordados. En frontend pueden incluir inscripción, gestión de perfil, pagos simulados, consulta de progreso, recuperación de acceso y permisos. Los escenarios deben cubrir condiciones positivas, excepciones y roles relevantes.\n\nEl entorno debe ser lo suficientemente representativo, con configuración y datos controlados. No utilices datos personales reales sin base y controles; crea cuentas y registros de prueba. Define quién ejecuta, quién observa, cómo se registran defectos y quién tiene autoridad para aceptar.\n\nUAT no es una demostración guiada donde el proveedor hace clic y el usuario dice que está bien. Los participantes deben completar tareas y verificar resultados según criterios. El facilitador aclara proceso, no manipula resultados.\n\nLos hallazgos se clasifican por impacto y se decide corregir, aceptar riesgo o diferir con aprobación explícita. Un sign-off debe indicar versión, alcance, criterios, resultados, defectos abiertos, excepciones y responsable. No se debe firmar aceptación si existen riesgos críticos sin decisión.\n\nUAT complementa unit/integration/E2E, accesibilidad y seguridad. No sustituye pruebas técnicas ni garantiza que todos los usuarios tendrán la misma experiencia. Puede requerir pilotos y monitoreo después de lanzamiento.\n\nLa aceptación debe ser trazable: requisito → escenario UAT → resultado → decisión. Cambios de alcance posteriores pueden requerir nueva aceptación.",
+      "explicacion_sencilla": "UAT permite que usuarios o representantes de negocio comprueben que el producto cumple lo acordado y sirve para su trabajo. No reemplaza pruebas técnicas ni consiste en una demostración del equipo desarrollador.",
+      "conceptos_fundamentales": "- **UAT:** User Acceptance Testing.\n- **Acceptance criteria:** condiciones para aceptar.\n- **Business scenario:** tarea real del negocio.\n- **Representative user:** usuario/rol relevante.\n- **Test environment:** entorno controlado.\n- **Sign-off:** aceptación formal documentada.\n- **Risk acceptance:** decisión explícita sobre riesgo residual.\n- **Traceability:** requisito/escenario/resultado/decisión.",
+      "aplicaciones_practicas": "1. Selecciona proceso de inscripción.\n2. Define criterios con negocio.\n3. Prepara staging y cuentas de prueba.\n4. Asigna roles y participantes.\n5. Ejecuta escenarios sin guiar resultados.\n6. Registra defectos y riesgos.\n7. Documenta sign-off y excepciones.",
+      "errores_frecuentes": "- Confundir UAT con E2E automatizado.\n- Hacer demo guiada en lugar de tareas reales.\n- Usar datos productivos sin protección.\n- No definir quién puede aceptar.\n- Firmar sin registrar defectos abiertos.\n- Tratar UAT como sustituto de pruebas técnicas.",
+      "evaluacion_aprendizaje": "Entrega plan UAT para un proceso frontend con stakeholders, escenarios, criterios, ambiente, datos, registro de defectos y plantilla de sign-off. Explica qué pruebas técnicas deben haberse completado antes.",
+      "ejemplos": [
+        {
+          "titulo": "UAT de inscripción académica",
+          "contexto": "Representantes de estudiantes y administración validan el flujo antes del lanzamiento.",
+          "lenguaje": "Research / Accessibility / Testing",
+          "codigo": "Escenario:\n1. Estudiante busca curso\n2. Revisa requisitos\n3. Se inscribe\n4. Consulta confirmación\n5. Administración verifica registro\n\nCriterios:\n- inscripción válida registrada\n- cupo actualizado\n- confirmación accesible\n- permisos correctos\n\nSign-off: versión, resultados y defectos abiertos",
+          "salida_esperada": "UAT verifica el proceso completo desde la perspectiva de usuarios y negocio y documenta la decisión de aceptación.",
+          "explicacion": "Los datos deben ser de prueba y el sign-off debe ser responsabilidad del stakeholder autorizado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Aceptación de negocio",
+          "enunciado": "¿Qué tipo de prueba permite a usuarios o representantes de negocio aceptar el producto frente a criterios acordados?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "User Acceptance Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar UAT",
+          "enunciado": "Prepara escenarios para inscripción, criterios, roles, staging, datos, defectos y plantilla de sign-off con riesgos abiertos.",
+          "instrucciones": "Entrega un plan de evaluación con participantes, tareas, criterios, evidencia y límites. La coincidencia de fragmentos no demuestra que una experiencia sea usable o accesible; describe método y hallazgos observables.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "UAT",
+                "criterios de aceptación",
+                "staging",
+                "participantes",
+                "defectos abiertos",
+                "sign-off"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Exploratory Testing — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/exploratory-testing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/exploratory-testing",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        },
+        {
+          "publicador": "GOV.UK",
+          "titulo": "How to do a usability test",
+          "url": "https://www.gov.uk/service-manual/user-research/how-to-do-a-usability-test",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.gov.uk/service-manual/user-research/how-to-do-a-usability-test",
+          "nota": "Guía oficial/profesional para consulta y atribución; los resultados dependen de usuarios, contexto y método de evaluación."
+        }
+      ]
+    }
+  ]
+}
