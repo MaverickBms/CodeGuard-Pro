@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Test Cases.",
+      "objetivos": "- Diseñar casos de prueba automatizables con estructura clara.\n- Aplicar Arrange-Act-Assert y Given-When-Then.\n- Utilizar pruebas parametrizadas para variaciones de datos.\n- Relacionar casos con requisitos, riesgos y datos controlados.",
+      "conocimientos_previos": "Conocer casos de prueba, JavaScript, testing unitario y criterios de aceptación.",
+      "introduccion": "Un test automatizado traduce un caso de prueba en código ejecutable. Para que sea mantenible debe comunicar qué comportamiento verifica, preparar condiciones explícitas, ejecutar una acción y comprobar un resultado. Una buena estructura permite diagnosticar fallos sin leer toda la implementación.",
+      "teoria_tecnica": "Un test case automatizado describe una condición y un comportamiento esperado mediante código. Puede organizarse con Arrange-Act-Assert (preparar, actuar, comprobar) o Given-When-Then (dado, cuando, entonces). La estructura debe hacer visible el propósito del test y reducir ambigüedad.\n\nEl nombre del test debe describir comportamiento y condición, no método interno. «muestra error cuando email está vacío» comunica más que «test validateEmail». Un caso debe ser específico, independiente y observable.\n\nArrange prepara datos, estado, dependencias y entorno. Act ejecuta la acción bajo prueba. Assert verifica resultado visible o estado relevante. Evita múltiples acciones no relacionadas en un único test; si falla, debe ser fácil localizar el comportamiento roto.\n\nLas pruebas parametrizadas ejecutan el mismo comportamiento con diferentes entradas. Son útiles para particiones de equivalencia y valores límite, pero cada conjunto debe tener nombre y diagnóstico claro. No ocultes diferencias de comportamiento dentro de loops complejos.\n\nTest data debe ser mínima, determinista y no sensible. Utiliza builders/factories para objetos válidos y modifica solo el campo relevante para cada caso. Evita fixtures gigantes con propiedades no necesarias que hacen difícil entender el test.\n\nRelaciona casos con requisito, riesgo o defecto. Un test que no verifica requisito o riesgo puede ser redundante. Al corregir defecto, conserva un test de regresión que falle antes de la corrección.\n\nNo uses snapshots grandes como única aserción de comportamiento; revisa cambios significativos y combina con expectativas específicas.",
+      "explicacion_sencilla": "Un test case automatizado prepara datos, ejecuta una acción y comprueba un resultado. Su nombre debe explicar el comportamiento que protege y cada test debe fallar por una razón comprensible.",
+      "conceptos_fundamentales": "- **Arrange-Act-Assert:** preparar, ejecutar, comprobar.\n- **Given-When-Then:** condición, acción, resultado.\n- **Test name:** descripción del comportamiento.\n- **Parameterized test:** mismo caso con varias entradas.\n- **Test data:** datos de prueba controlados.\n- **Factory/builder:** creación de datos válidos.\n- **Traceability:** relación con requisito/defecto.\n- **Regression case:** protección contra reaparición.",
+      "aplicaciones_practicas": "1. Convierte criterio en test automatizado.\n2. Utiliza AAA.\n3. Crea nombre basado en comportamiento.\n4. Parametriza valores límite.\n5. Construye datos mínimos.\n6. Relaciona test con requisito/defecto.\n7. Comprueba que el test falla ante mutación.",
+      "errores_frecuentes": "- Nombres genéricos como test1.\n- Mezclar varios comportamientos en un test.\n- Preparar objetos enormes e irrelevantes.\n- Utilizar datos aleatorios sin semilla/control.\n- Hacer loops que ocultan qué caso falla.\n- Comprobar snapshots sin revisar comportamiento.",
+      "evaluacion_aprendizaje": "Entrega una suite automatizada para un validador de formulario con AAA, nombres expresivos, casos positivos/negativos/límite y trazabilidad a requisitos. Demuestra que una regresión hace fallar el test.",
+      "ejemplos": [
+        {
+          "titulo": "Estructurar caso automatizado",
+          "contexto": "Se prueba que un campo requerido rechaza una cadena vacía.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "describe('validación de email', () => {\n  it('rechaza un valor vacío', () => {\n    // Arrange\n    const email = '';\n\n    // Act\n    const resultado = validarCorreo(email);\n\n    // Assert\n    expect(resultado).toBe(false);\n  });\n});",
+          "salida_esperada": "El test separa preparación, ejecución y comprobación, y su nombre explica el escenario.",
+          "explicacion": "El caso es unitario y determinista. Añade casos de formato, límites y reglas del producto."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estructura de prueba",
+          "enunciado": "¿Qué patrón organiza un test en preparar, actuar y comprobar?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Arrange-Act-Assert",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear casos automatizados",
+          "enunciado": "Escribe tres tests con nombres descriptivos para validador: válido, vacío y formato inválido. Utiliza Arrange-Act-Assert y datos mínimos.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "describe(",
+                "it(",
+                "Arrange",
+                "Act",
+                "Assert",
+                "expect("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Expect",
+          "url": "https://jestjs.io/docs/expect",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/expect",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Assertions.",
+      "objetivos": "- Explicar assertions como comprobaciones de resultados esperados.\n- Elegir matchers según valor, estado, excepción o interfaz.\n- Verificar operaciones asíncronas correctamente.\n- Evitar assertions débiles, redundantes o que siempre pasan.",
+      "conocimientos_previos": "Conocer JavaScript, tests unitarios, Promises y DOM.",
+      "introduccion": "Una prueba puede ejecutarse sin errores y aun así no comprobar nada importante. Las assertions expresan qué resultado debe cumplirse. Elegir matchers precisos hace que un test detecte regresiones y comunique qué comportamiento dejó de funcionar.",
+      "teoria_tecnica": "Una assertion compara un resultado observado con una expectativa. Los frameworks ofrecen matchers para igualdad, verdad/falsedad, contenido, excepciones, llamadas a mocks, DOM y promesas. Selecciona el matcher más específico que represente el requisito.\n\nIgualdad referencial y profunda son diferentes. En Jest/Vitest, toBe suele comprobar identidad/igualdad estricta, mientras toEqual compara estructura; toStrictEqual aplica reglas más estrictas sobre propiedades y tipos. Elige según semántica y evita convertir todo a string para comparar.\n\nLas assertions de UI deben centrarse en comportamiento accesible: elemento visible, nombre/rol, estado habilitado, mensaje de error o navegación. Testing Library ofrece queries getBy, queryBy y findBy con distintas semánticas: getBy falla si no encuentra, queryBy permite comprobar ausencia y findBy espera aparición asíncrona.\n\nPara Promises, utiliza await con rejects/resolves o assertions que esperen resultado. Sin await/return, el test puede terminar antes de que la expectativa se ejecute. Evita callbacks asíncronos sin control.\n\nUna prueba puede tener múltiples assertions si describen un mismo resultado coherente. Si comprueba comportamientos no relacionados, divídela. Evita assertions triviales como `expect(true).toBe(true)` o comprobar que función existe cuando el requisito es su efecto.\n\nPrueba también ausencia de efectos: no se envía request, no se guarda dato o no se navega cuando la entrada es inválida. Los errores y estados negativos suelen ser críticos.\n\nCuando una assertion falla, el mensaje debe ayudar a identificar expected/actual. Usa mensajes y nombres de test específicos.",
+      "explicacion_sencilla": "Una assertion comprueba que el resultado real coincide con lo esperado. Si no verifica el comportamiento importante, el test puede pasar aunque la funcionalidad esté rota.",
+      "conceptos_fundamentales": "- **Assertion:** comprobación de expectativa.\n- **Matcher:** operador de comparación.\n- **toBe/toEqual:** igualdad estricta frente a estructural.\n- **getBy/queryBy/findBy:** queries de UI con distintos tiempos/ausencia.\n- **Async assertion:** comprobación de promesa/resultado asíncrono.\n- **Negative assertion:** verifica ausencia o rechazo.\n- **False positive:** test pasa sin validar el requisito.",
+      "aplicaciones_practicas": "1. Compara valores primitivos y objetos.\n2. Verifica ausencia de elemento.\n3. Espera mensaje asíncrono con findBy.\n4. Comprueba error con rejects.\n5. Verifica que no se envió request ante input inválido.\n6. Elimina assertions triviales.\n7. Revisa mensajes de fallo.",
+      "errores_frecuentes": "- No esperar una Promise.\n- Utilizar matcher demasiado débil.\n- Confundir toBe y toEqual.\n- Comprobar solo que función existe.\n- No verificar estados negativos.\n- Añadir muchas assertions no relacionadas.",
+      "evaluacion_aprendizaje": "Entrega tests con assertions para resultado válido, ausencia de elemento, error asíncrono y no envío de request ante datos inválidos. Justifica cada matcher y demuestra un test que detecta una mutación.",
+      "ejemplos": [
+        {
+          "titulo": "Comprobar estado asíncrono de UI",
+          "contexto": "Un componente muestra confirmación después de guardar.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "render(<GuardarCurso />);\nawait user.click(screen.getByRole('button', { name: /guardar/i }));\n\nexpect(await screen.findByRole('status')).toHaveTextContent(/guardado/i);\nexpect(screen.queryByRole('alert')).not.toBeInTheDocument();",
+          "salida_esperada": "findBy espera el estado asíncrono; queryBy permite comprobar que no existe alerta de error.",
+          "explicacion": "La assertion debe corresponder al contrato accesible del componente. Asegura que la prueba espera correctamente la operación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación esperada",
+          "enunciado": "¿Cómo se llama la instrucción que compara resultado real con una expectativa en un test?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Assertion",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Elegir matchers adecuados",
+          "enunciado": "Crea assertions para valor, objeto, mensaje asíncrono y ausencia de alerta. Utiliza toBe/toEqual/findBy/queryBy según corresponda.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "expect(",
+                "toBe(",
+                "toEqual(",
+                "findByRole(",
+                "queryByRole(",
+                "not.toBeInTheDocument"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Expect",
+          "url": "https://jestjs.io/docs/expect",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/expect",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Testing Library",
+          "titulo": "About Queries",
+          "url": "https://testing-library.com/docs/queries/about/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://testing-library.com/docs/queries/about/",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Mocking.",
+      "objetivos": "- Explicar mocking como sustitución controlada de dependencias.\n- Diferenciar mock, stub y spy en uso práctico.\n- Simular respuestas, errores y tiempos externos.\n- Evitar mocks excesivos y restaurar estado después de cada test.",
+      "conocimientos_previos": "Conocer pruebas unitarias, módulos, funciones, HTTP y dependencias.",
+      "introduccion": "Al probar una unidad, algunas dependencias pueden ser lentas, inestables o difíciles de controlar. Mocking permite sustituirlas temporalmente para verificar escenarios específicos. Debe utilizarse en límites adecuados sin convertir la prueba en una copia de la implementación.",
+      "teoria_tecnica": "Mocking sustituye una dependencia real por una implementación controlada durante una prueba. Puede permitir devolver valores, lanzar errores, registrar llamadas o controlar secuencias. Se utiliza para aislar red, reloj, servicios externos, módulos costosos o sistemas fuera del alcance.\n\nUn stub proporciona respuestas predeterminadas; un spy observa llamadas y argumentos; un mock suele incluir expectativas de interacción. En la práctica, frameworks utilizan estos términos de forma variable, por lo que importa documentar el comportamiento que se controla.\n\nJest/Vitest ofrecen funciones para crear mocks y reemplazar módulos. Los mocks de módulos pueden estar sujetos a hoisting y orden de importación; consulta documentación de versión. Resetea llamadas, implementaciones y módulos entre tests para evitar contaminación.\n\nMockear HTTP directamente en cada test puede acoplarlo a fetch/axios y dificultar comportamiento de red. Para pruebas de integración frontend, interceptar a nivel de red con MSW puede conservar la interacción real del cliente HTTP y simular el servidor.\n\nEvita mocks excesivos. Si mockeas cada método interno, el test puede pasar aunque el flujo real esté roto. Mantén la lógica propia real y sustituye dependencias externas o no deterministas.\n\nLos mocks deben representar contratos realistas: status, headers, schema y errores. Una respuesta simulada que no se parece al proveedor puede ocultar incompatibilidades.\n\nRestaura timers, spies, módulos y globales después de cada test. No dejes mocks globales que cambien comportamiento de otras suites.",
+      "explicacion_sencilla": "Mocking sustituye una dependencia por una versión controlada durante el test. Sirve para simular éxito, error o demora, pero no debes simular toda la aplicación.",
+      "conceptos_fundamentales": "- **Mocking:** sustitución controlada.\n- **Stub:** devuelve respuesta predefinida.\n- **Spy:** registra llamadas.\n- **Mock:** doble con expectativas/interacciones.\n- **Module mock:** reemplazo de módulo.\n- **MSW:** interceptación de red.\n- **Reset/restore:** limpiar estado del doble.\n- **Over-mocking:** exceso de simulación.",
+      "aplicaciones_practicas": "1. Simula servicio externo.\n2. Devuelve respuesta 200 y 500.\n3. Verifica argumentos de llamada.\n4. Intercepta API con MSW.\n5. Restaura mocks tras cada test.\n6. Comprueba que test falla ante cambio de contrato.\n7. Reduce mocks internos innecesarios.",
+      "errores_frecuentes": "- Mockear todas las dependencias.\n- No limpiar mocks entre tests.\n- Simular respuestas irreales.\n- Verificar llamadas internas en vez de resultado.\n- Mockear fetch de forma distinta en cada suite.\n- Olvidar que mock no prueba integración real.",
+      "evaluacion_aprendizaje": "Entrega tests para servicio frontend con respuestas simuladas de éxito, error y timeout. Utiliza un spy para verificar interacción necesaria y explica por qué una prueba de integración con MSW sigue siendo importante.",
+      "ejemplos": [
+        {
+          "titulo": "Simular servicio de cursos",
+          "contexto": "Una función obtiene cursos desde un módulo API que se sustituye durante el test.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "vi.mock('./api', () => ({\n  obtenerCursos: vi.fn().mockResolvedValue([{ id: '1', titulo: 'HTML' }])\n}));\n\nit('muestra los cursos recibidos', async () => {\n  render(<ListaCursos />);\n  expect(await screen.findByText('HTML')).toBeVisible();\n});",
+          "salida_esperada": "El test controla el resultado de la dependencia y comprueba el comportamiento de UI.",
+          "explicacion": "La sintaxis de mocks depende del framework y su configuración. Añade prueba de integración que use cliente HTTP real con servidor simulado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Respuesta predefinida",
+          "enunciado": "¿Qué tipo de doble de prueba devuelve una respuesta predeterminada?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Stub",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear mocks controlados",
+          "enunciado": "Simula servicio con éxito y error, verifica comportamiento de UI y limpia/restaura mocks entre pruebas.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "vi.mock(",
+                "vi.fn()",
+                "mockResolvedValue",
+                "mockRejectedValue",
+                "restoreAllMocks"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Mock Functions",
+          "url": "https://jestjs.io/docs/mock-functions",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/mock-functions",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Vitest",
+          "titulo": "Mocking",
+          "url": "https://vitest.dev/guide/mocking.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/mocking.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Martin Fowler",
+          "titulo": "Mocks Aren't Stubs",
+          "url": "https://martinfowler.com/articles/mocksArentStubs.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://martinfowler.com/articles/mocksArentStubs.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Fixtures.",
+      "objetivos": "- Explicar fixtures como preparación reutilizable de entorno/datos.\n- Diseñar fixtures pequeñas y específicas.\n- Utilizar setup/teardown y fixtures de Playwright.\n- Evitar datos compartidos mutables y dependencias entre pruebas.",
+      "conocimientos_previos": "Conocer testing automatizado, casos, setup/teardown y datos de prueba.",
+      "introduccion": "Muchas pruebas necesitan preparar usuarios, cursos, configuración, navegador o estado de aplicación. Fixtures permiten definir esa preparación de forma reutilizable. Una fixture bien diseñada hace que cada test sea más claro y reproducible sin ocultar lo que necesita.",
+      "teoria_tecnica": "Una fixture es un conjunto controlado de datos, recursos o configuración que prepara una prueba. Puede ser un usuario de prueba, respuesta API, archivo, estado inicial, navegador, contexto o servidor. En frameworks, fixtures también pueden representar dependencias creadas y limpiadas automáticamente.\n\nLas fixtures deben ser pequeñas, explícitas y alineadas con el escenario. Evita un objeto global gigante con cientos de campos que todos los tests comparten; crea factories/builders que permitan definir solo diferencias relevantes.\n\nSetup prepara estado antes de test; teardown libera recursos después. Limpia base de datos, localStorage, cookies, timers, listeners, mocks y servidores. La limpieza debe ejecutarse incluso cuando el test falla.\n\nPlaywright utiliza fixtures integradas como page, context y browser, y permite crear fixtures personalizadas con dependencias y ciclo de vida. Cada test puede recibir contexto aislado, lo que facilita paralelismo y evita compartir sesión accidentalmente.\n\nLos datos deben ser deterministas y no sensibles. Utiliza usuarios únicos por worker/ejecución, IDs generados, factories y endpoints de preparación. Evita depender de un registro creado manualmente en staging que puede cambiar.\n\nUna fixture no debe ocultar acciones críticas del test. Si un test pretende verificar login, no debe recibir una fixture que ya inicia sesión sin que el caso lo indique. Prepara solo estado previo al escenario.\n\nNo uses fixtures como sustituto de pruebas reales de integración. Una base de datos simulada puede ayudar a unidad; una suite de integración debe verificar persistencia real en entorno controlado.",
+      "explicacion_sencilla": "Una fixture prepara datos o recursos para que una prueba empiece en un estado conocido. Debe ser pequeña, reutilizable y limpiarse al terminar. La prueba debe comenzar con los datos que necesita y dejar el entorno limpio al terminar. Si una fixture es demasiado grande o comparte información mutable, puede ocultar dependencias entre casos y hacer que la suite falle de forma intermitente.",
+      "conceptos_fundamentales": "- **Fixture:** datos/recursos/configuración de prueba.\n- **Setup:** preparación previa.\n- **Teardown:** limpieza posterior.\n- **Factory/builder:** generación de datos.\n- **Worker isolation:** datos independientes por ejecución.\n- **Playwright fixture:** recurso inyectado con ciclo de vida.\n- **Determinism:** estado reproducible.",
+      "aplicaciones_practicas": "1. Crea fixture de usuario de prueba.\n2. Prepara cursos con factory.\n3. Usa page/context de Playwright.\n4. Limpia storage y cookies.\n5. Genera datos únicos por worker.\n6. Simula errores mediante fixture API.\n7. Ejecuta tests en paralelo.",
+      "errores_frecuentes": "- Compartir datos mutables entre tests.\n- Crear fixture demasiado grande.\n- Ocultar login que el test debe comprobar.\n- No limpiar recursos al fallar.\n- Depender de datos manuales en staging.\n- Usar datos personales reales.",
+      "evaluacion_aprendizaje": "Entrega fixtures para usuario y curso de prueba, con setup/teardown y aislamiento por ejecución. Explica qué estado se prepara y qué acciones deben seguir formando parte del test.",
+      "ejemplos": [
+        {
+          "titulo": "Fixture aislada en Playwright",
+          "contexto": "Cada test necesita una cuenta de prueba y un contexto de navegador independiente.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "import { test as base } from '@playwright/test';\n\nexport const test = base.extend({\n  usuarioQA: async ({}, use) => {\n    const usuario = await crearUsuarioDePrueba();\n    await use(usuario);\n    await eliminarUsuarioDePrueba(usuario.id);\n  }\n});",
+          "salida_esperada": "La fixture crea un usuario, lo entrega al test y lo elimina al terminar.",
+          "explicacion": "En producción de tests, asegura limpieza en finally y nombres únicos por worker para soportar ejecución paralela."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Preparación reutilizable",
+          "enunciado": "¿Cómo se llama el recurso o conjunto de datos que prepara el estado inicial de una prueba?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Fixture",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear fixture aislada",
+          "enunciado": "Implementa fixture de usuario con setup/teardown y datos únicos por ejecución. Explica cómo evitar estado compartido.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "test.extend(",
+                "usuarioQA",
+                "await use(",
+                "crearUsuarioDePrueba",
+                "eliminarUsuarioDePrueba"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Playwright",
+          "titulo": "Fixtures",
+          "url": "https://playwright.dev/docs/test-fixtures",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/test-fixtures",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Jest",
+          "titulo": "Setup and Teardown",
+          "url": "https://jestjs.io/docs/setup-teardown",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/setup-teardown",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Test Doubles.",
+      "objetivos": "- Explicar test doubles como sustitutos de dependencias reales.\n- Diferenciar dummy, stub, spy, mock y fake.\n- Elegir doble según objetivo de la prueba.\n- Evitar verificar interacciones internas que no forman parte del contrato.",
+      "conocimientos_previos": "Conocer mocking, unit testing, dependencias y diseño modular.",
+      "introduccion": "Test double es un término general para cualquier objeto o función que sustituye una dependencia real durante una prueba. No todos los dobles hacen lo mismo: algunos solo rellenan un parámetro, otros devuelven datos, registran llamadas o simulan una implementación simplificada.",
+      "teoria_tecnica": "Un test double sustituye un colaborador real por una implementación controlada en una prueba. La terminología clásica distingue dummy (se pasa pero no se utiliza), stub (devuelve respuestas predefinidas), spy (registra cómo se utilizó), mock (verifica expectativas de interacción) y fake (implementación funcional simplificada, como repositorio en memoria).\n\nUn dummy puede satisfacer firma de una función cuando el valor no importa. Un stub permite controlar una respuesta o error. Un spy observa si se llamó con argumentos esperados. Un mock verifica interacciones acordadas. Un fake ofrece comportamiento realista pero no apto para producción.\n\nElige doble según lo que quieres demostrar. Si el requisito es mostrar cursos, puede bastar stub de API; si el requisito es que se envíe una notificación, un spy puede verificar interacción; si necesitas comprobar lógica de persistencia, un fake puede ser útil en unidad, pero integración debe probar base real.\n\nLos mocks pueden acoplar test a implementación. Cambiar una función interna sin cambiar comportamiento no debería romper una prueba de contrato público. Prefiere verificar resultado observable y usa interacción cuando es parte esencial del comportamiento.\n\nNo utilices fake como si fuera equivalente a producción. Un repositorio en memoria puede no reproducir transacciones, índices, concurrencia o restricciones de base de datos.\n\nDocumenta qué comportamiento simula el doble y qué no cubre. Los dobles deben ser simples, controlados y limpiados después de cada test.",
+      "explicacion_sencilla": "Un test double reemplaza una dependencia real durante una prueba. Un stub devuelve datos, un spy registra llamadas, un mock verifica interacciones y un fake ofrece una implementación simplificada.",
+      "conceptos_fundamentales": "- **Test double:** sustituto de colaborador.\n- **Dummy:** valor sin uso relevante.\n- **Stub:** respuesta predefinida.\n- **Spy:** registra interacciones.\n- **Mock:** expectativas de interacción.\n- **Fake:** implementación simplificada funcional.\n- **Contract boundary:** límite que se pretende verificar.\n- **Over-specification:** verificar detalles internos innecesarios.",
+      "aplicaciones_practicas": "1. Usa dummy para dependencia irrelevante.\n2. Usa stub para respuesta API.\n3. Usa spy para evento enviado.\n4. Usa fake repository para lógica unitaria.\n5. Compara fake con base real en integración.\n6. Elimina expectativas internas innecesarias.\n7. Documenta límites del doble.",
+      "errores_frecuentes": "- Llamar mock a todos los dobles sin distinguir objetivo.\n- Usar fake como prueba de base real.\n- Verificar cada llamada interna.\n- Crear dobles más complejos que el sistema real.\n- No documentar comportamiento simulado.\n- No limpiar estado de spies/mocks.",
+      "evaluacion_aprendizaje": "Entrega una tabla que seleccione dummy, stub, spy, mock y fake para cinco escenarios frontend. Implementa al menos dos y explica qué queda fuera de cobertura.",
+      "ejemplos": [
+        {
+          "titulo": "Elegir un doble para notificaciones",
+          "contexto": "Un componente debe enviar una notificación cuando se completa una inscripción.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "// Spy: observar interacción\nconst notificar = vi.fn();\n\ncompletarInscripcion({ cursoId: '42', notificar });\n\nexpect(notificar).toHaveBeenCalledWith({\n  tipo: 'inscripcion-completada',\n  cursoId: '42'\n});",
+          "salida_esperada": "El spy registra la llamada y sus argumentos sin sustituir la lógica principal de la operación.",
+          "explicacion": "Si el requisito es el resultado visual de la notificación, prueba también UI; el spy solo demuestra la interacción."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Implementación simplificada",
+          "enunciado": "¿Qué tipo de test double ofrece una implementación funcional simplificada, como repositorio en memoria?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Fake",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Seleccionar test doubles",
+          "enunciado": "Diseña stub para API, spy para evento y fake repository. Explica qué test de integración real se necesita después.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "vi.fn()",
+                "mockResolvedValue",
+                "toHaveBeenCalledWith",
+                "Fake",
+                "repository"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Martin Fowler",
+          "titulo": "Mocks Aren't Stubs",
+          "url": "https://martinfowler.com/articles/mocksArentStubs.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://martinfowler.com/articles/mocksArentStubs.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Sinon.JS",
+          "titulo": "Sinon.JS Documentation",
+          "url": "https://sinonjs.org/releases/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sinonjs.org/releases/latest/",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Test Coverage.",
+      "objetivos": "- Explicar cobertura de líneas, sentencias, funciones y ramas.\n- Interpretar cobertura sin confundirla con calidad.\n- Definir umbrales razonables por módulo/riesgo.\n- Identificar código y comportamientos críticos no cubiertos.",
+      "conocimientos_previos": "Conocer pruebas unitarias, assertions, CI y herramientas de cobertura.",
+      "introduccion": "La cobertura indica qué partes del código se ejecutaron durante una suite de pruebas. Es útil para descubrir áreas sin ejecutar, pero no demuestra que las pruebas verifiquen resultados correctos. Una suite puede tener cobertura alta y assertions débiles.",
+      "teoria_tecnica": "Test coverage mide qué parte de un artefacto fue ejecutada o evaluada por una suite. Herramientas comunes reportan line coverage, statement coverage, function coverage y branch coverage. Cada métrica observa una dimensión diferente y depende de instrumentación.\n\nLine coverage indica líneas ejecutadas; statement coverage, sentencias; function coverage, funciones invocadas; branch coverage, ramas de decisión recorridas. Una línea puede ejecutarse sin que todas las condiciones se prueben. Branch coverage ayuda a detectar caminos alternativos no cubiertos.\n\nCobertura no mide calidad de assertions, relevancia de casos, datos límite, requisitos no implementados, seguridad ni experiencia de usuario. Un test que llama función y no comprueba resultado puede aumentar cobertura sin proteger comportamiento.\n\nUtiliza cobertura para localizar huecos y orientar revisión, no como único KPI. Define umbrales según criticidad, baseline y tipo de módulo. Una librería de validación puede requerir cobertura de ramas mayor que un archivo generado o adaptador trivial.\n\nRevisa líneas/ramas no cubiertas y decide si deben probarse, excluirse justificadamente o eliminarse. No excluyas código solo para alcanzar umbral. La exclusión debe ser transparente y limitada a código generado o no ejecutable relevante.\n\nMutation testing puede complementar cobertura: introduce cambios artificiales y comprueba si tests los detectan. Un mutante que sobrevive puede indicar assertions débiles o caso ausente, aunque no todo mutante representa defecto real.\n\nEn CI, publica reportes por commit y compara cambios. Evita bloquear PR por fluctuaciones pequeñas sin contexto; prioriza riesgo y comportamiento crítico.",
+      "explicacion_sencilla": "Coverage indica qué partes del código se ejecutaron en los tests. Ayuda a encontrar zonas no probadas, pero no demuestra que las pruebas comprueben lo correcto.",
+      "conceptos_fundamentales": "- **Line coverage:** líneas ejecutadas.\n- **Statement coverage:** sentencias ejecutadas.\n- **Function coverage:** funciones invocadas.\n- **Branch coverage:** ramas recorridas.\n- **Coverage threshold:** umbral acordado.\n- **Uncovered code:** código no ejecutado.\n- **Mutation testing:** cambios artificiales para evaluar tests.\n- **Assertion quality:** fuerza de las comprobaciones.",
+      "aplicaciones_practicas": "1. Genera reporte de cobertura.\n2. Compara line y branch coverage.\n3. Inspecciona ramas no cubiertas.\n4. Añade casos de límites.\n5. Define umbral por módulo.\n6. Revisa exclusiones.\n7. Ejecuta mutation testing si procede.",
+      "errores_frecuentes": "- Buscar 100% como objetivo universal.\n- Interpretar cobertura como calidad.\n- Excluir código para pasar umbral.\n- Ignorar ramas y casos negativos.\n- Medir solo líneas y no assertions.\n- Bloquear PR por porcentaje sin analizar riesgo.",
+      "evaluacion_aprendizaje": "Entrega reporte de cobertura con líneas, funciones y ramas. Identifica huecos importantes y añade pruebas con assertions significativas. Explica qué no demuestra el porcentaje y cómo usarías mutation testing.",
+      "ejemplos": [
+        {
+          "titulo": "Leer reporte de cobertura",
+          "contexto": "Una función tiene dos ramas y solo una se ejecuta en la suite.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "function estadoAcceso(usuario) {\n  if (!usuario) return 'anonimo';\n  if (usuario.activo) return 'activo';\n  return 'suspendido';\n}\n\n// Casos necesarios:\n// usuario null\n// usuario activo\n// usuario inactivo",
+          "salida_esperada": "Los tres escenarios cubren ramas principales; ejecutar solo usuario activo dejaría caminos sin probar.",
+          "explicacion": "La cobertura muestra ejecución, pero las assertions deben comprobar el estado correcto y reglas de autorización."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Ramas de decisión",
+          "enunciado": "¿Qué métrica de cobertura registra si se recorrieron las alternativas de decisiones condicionales?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Branch coverage",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Mejorar cobertura significativa",
+          "enunciado": "Analiza función con tres estados y diseña tests para todas las ramas. Explica por qué cobertura no prueba calidad de assertions.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "if (!usuario)",
+                "usuario.activo",
+                "anonimo",
+                "activo",
+                "suspendido",
+                "Branch coverage"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Vitest",
+          "titulo": "Mocking",
+          "url": "https://vitest.dev/guide/mocking.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/mocking.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Vitest",
+          "titulo": "Coverage",
+          "url": "https://vitest.dev/guide/coverage.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/coverage.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Diseña pruebas con intención: cada caso debe tener una aserción significativa y datos controlados. Utiliza mocks/fixtures para aislar límites, no para simular todo el sistema. La cobertura es una señal, no una medida completa de calidad.",
+      "leccion": "Test Isolation.",
+      "objetivos": "- Explicar aislamiento como independencia entre pruebas.\n- Eliminar estado compartido de DOM, storage, mocks, timers y backend.\n- Diseñar datos únicos y limpieza segura.\n- Ejecutar suites en paralelo y orden aleatorio sin fallos cruzados.",
+      "conocimientos_previos": "Conocer fixtures, setup/teardown, mocks, CI y pruebas automatizadas.",
+      "introduccion": "Una suite puede pasar localmente y fallar en CI cuando los tests se ejecutan en otro orden o en paralelo. Test Isolation asegura que cada caso controla su propio estado y no depende de pruebas anteriores. Esto mejora reproducibilidad y reduce flakiness.",
+      "teoria_tecnica": "Test isolation significa que cada prueba puede ejecutarse de forma independiente y produce el mismo resultado sin depender de estado dejado por otra. Incluye DOM, almacenamiento, cookies, variables globales, mocks, timers, base de datos, archivos, colas y servicios.\n\nLimpia DOM después de cada test, restaura mocks/spies, vuelve a timers reales, reinicia módulos cuando corresponda y elimina listeners/servidores. Las librerías pueden ofrecer cleanup automático, pero verifica configuración.\n\nEn pruebas de API/E2E, utiliza datos únicos por test/worker, transacciones o bases aisladas y operaciones de cleanup. Evita usar un mismo usuario mutable para varias pruebas paralelas. Las fixtures deben tener ciclo de vida definido.\n\nNo dependas del orden de ejecución. Ejecuta suite en orden aleatorio o selecciona tests individualmente para detectar acoplamiento. El paralelismo revela recursos compartidos y nombres duplicados.\n\nRelojes y timers falsos pueden hacer tests deterministas, pero deben restaurarse. Mockear Date/global timers sin cleanup puede afectar otros tests. Controla zona horaria, locale y fecha para pruebas sensibles.\n\nLos tests no deben llamar APIs externas impredecibles ni depender de Internet. Usa mocks controlados para unidad e integración, y entorno dedicado para contract/E2E. Establece timeouts razonables y evita sleeps fijos.\n\nCuando un test falla solo en suite completa, investiga estado global, race conditions, recursos no liberados y dependencia de orden. No resuelvas aumentando timeout sin entender causa.",
+      "explicacion_sencilla": "Test Isolation significa que cada prueba prepara y limpia su propio estado. Así puede ejecutarse sola, en cualquier orden o en paralelo sin depender de otra prueba.",
+      "conceptos_fundamentales": "- **Test isolation:** independencia entre pruebas.\n- **Shared state:** estado compartido.\n- **Cleanup:** liberación de recursos.\n- **Parallel execution:** ejecución simultánea.\n- **Order dependency:** dependencia del orden.\n- **Fake timers:** reloj/timers controlados.\n- **Unique fixture:** datos únicos por prueba.\n- **Flakiness:** resultados inestables.",
+      "aplicaciones_practicas": "1. Ejecuta test individual y suite completa.\n2. Limpia DOM/storage/cookies.\n3. Restaura mocks y timers.\n4. Genera IDs únicos por test.\n5. Ejecuta en paralelo.\n6. Prueba orden aleatorio.\n7. Elimina dependencias externas inestables.",
+      "errores_frecuentes": "- Compartir usuario/registro entre tests.\n- No restaurar fake timers.\n- Depender de orden de ejecución.\n- Dejar listeners o servidores abiertos.\n- Aumentar timeout para ocultar race condition.\n- Usar servicios externos reales en pruebas unitarias.",
+      "evaluacion_aprendizaje": "Entrega suite que pueda ejecutarse individualmente, en orden aleatorio y en paralelo. Documenta cleanup de DOM, storage, mocks, timers y datos backend; demuestra que no hay dependencia entre casos.",
+      "ejemplos": [
+        {
+          "titulo": "Aislar datos de tests paralelos",
+          "contexto": "Dos pruebas crean cursos y no deben modificar el mismo registro.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "test('crea curso A', async () => {\n  const curso = await crearCurso({ titulo: `curso-${crypto.randomUUID()}` });\n  expect(curso.id).toBeTruthy();\n  await eliminarCurso(curso.id);\n});\n\ntest('crea curso B', async () => {\n  const curso = await crearCurso({ titulo: `curso-${crypto.randomUUID()}` });\n  expect(curso.id).toBeTruthy();\n  await eliminarCurso(curso.id);\n});",
+          "salida_esperada": "Cada test utiliza un identificador único y elimina el recurso creado.",
+          "explicacion": "En producción de pruebas, utiliza try/finally o fixtures con teardown para garantizar limpieza incluso cuando falla una assertion."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Independencia entre casos",
+          "enunciado": "¿Cómo se llama la propiedad por la que cada prueba no depende del estado de otras?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Test Isolation",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aislar suite automatizada",
+          "enunciado": "Diseña tests con datos únicos, cleanup en teardown y restauración de mocks/timers. Explica cómo probar orden aleatorio y paralelismo.",
+          "instrucciones": "Entrega pruebas y justifica datos, aserciones, dobles y aislamiento. La coincidencia de fragmentos no demuestra que el test sea correcto; ejecútalo y comprueba que falla ante una regresión real.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "crypto.randomUUID()",
+                "cleanup",
+                "restoreAllMocks",
+                "useRealTimers",
+                "teardown",
+                "parallel"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Setup and Teardown",
+          "url": "https://jestjs.io/docs/setup-teardown",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/setup-teardown",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Vitest",
+          "titulo": "Mocking",
+          "url": "https://vitest.dev/guide/mocking.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/mocking.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Vitest",
+          "titulo": "Coverage",
+          "url": "https://vitest.dev/guide/coverage.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/coverage.html",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        },
+        {
+          "publicador": "Playwright",
+          "titulo": "Fixtures",
+          "url": "https://playwright.dev/docs/test-fixtures",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/test-fixtures",
+          "nota": "Documentación técnica para consulta y atribución; APIs concretas dependen de la versión del framework."
+        }
+      ]
+    }
+  ]
+}
