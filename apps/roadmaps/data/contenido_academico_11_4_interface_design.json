@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Jerarquía visual.",
+      "objetivos": "- Explicar cómo la jerarquía visual orienta la atención.\n- Organizar contenido por importancia y relación.\n- Utilizar tamaño, contraste, posición, agrupación y espacio con intención.\n- Comprobar jerarquía sin depender únicamente del color.",
+      "conocimientos_previos": "Conocer HTML semántico, tipografía, contraste y principios básicos de composición.",
+      "introduccion": "Una interfaz puede contener toda la información correcta y aun así resultar difícil de utilizar si todo parece tener la misma importancia. La jerarquía visual permite reconocer qué es principal, qué es secundario y qué acción conviene realizar. No se trata de decorar: se trata de ayudar a comprender y decidir.",
+      "teoria_tecnica": "La jerarquía visual organiza elementos según importancia y relación. Puede construirse mediante tamaño, peso tipográfico, contraste, posición, alineación, proximidad, repetición y espacio en blanco. La combinación crea rutas de lectura: el título introduce el tema, los subtítulos separan secciones, el texto explica y las acciones principales destacan sin competir con todo lo demás.\n\nLa jerarquía debe partir de objetivos del usuario y del contenido. Identifica la tarea principal, la información necesaria para completarla y las decisiones secundarias. Después agrupa contenido relacionado, diferencia niveles y establece patrones consistentes. La proximidad sugiere relación; la separación sugiere independencia. No uses tamaño grande para todo ni color intenso en cada elemento.\n\nEl contraste visual ayuda a distinguir elementos, pero no reemplaza estructura semántica ni accesibilidad. Los encabezados deben reflejar jerarquía real en HTML; un texto grande no se convierte en h1 por su apariencia. Los controles deben conservar nombres claros, foco visible y estados distinguibles. No comuniques prioridad solo con color o posición.\n\nLa jerarquía se prueba, no se presume. Pide a una persona que encuentre una tarea o explique qué es lo primero que ve. Observa dónde hace clic, qué ignora y qué confunde. Prueba con zoom, texto largo, contraste y móvil. Si la persona no encuentra la acción principal, agregar más sombras o colores probablemente no resolverá el problema; revisa estructura y contenido.\n\nNo existe una única composición correcta para todos los productos. Una interfaz de datos, una plataforma educativa y una página editorial tienen prioridades distintas. Los patrones de diseño son hipótesis reutilizables, pero deben ajustarse a las tareas y a la audiencia.",
+      "explicacion_sencilla": "La jerarquía visual es el orden en que la interfaz invita a mirar y entender. El título debe destacar del texto normal; una acción principal debe ser fácil de encontrar; los detalles secundarios no deberían competir con lo importante.",
+      "conceptos_fundamentales": "- **Jerarquía visual:** orden perceptivo de importancia.\n- **Contraste:** diferencia que ayuda a distinguir elementos.\n- **Proximidad:** cercanía que sugiere relación.\n- **Agrupación:** organización de elementos relacionados.\n- **Espacio en blanco:** separación que mejora comprensión.\n- **Acción principal:** tarea prioritaria de una pantalla.\n- **Prueba de comprensión:** observación de cómo las personas interpretan la interfaz.",
+      "aplicaciones_practicas": "1. Elige una pantalla y define su tarea principal.\n2. Ordena contenido en niveles primario, secundario y auxiliar.\n3. Usa tamaño y peso tipográfico para encabezados.\n4. Agrupa campos relacionados y separa tareas distintas.\n5. Comprueba contraste y jerarquía semántica.\n6. Pide a otra persona localizar una acción sin instrucciones.\n7. Ajusta el diseño según errores observados, no solo preferencias personales.",
+      "errores_frecuentes": "- Dar el mismo peso a todos los elementos.\n- Usar color como único indicador de prioridad.\n- Confundir tamaño visual con jerarquía HTML.\n- Destacar demasiados botones como primarios.\n- Agregar adornos sin mejorar comprensión.\n- No probar la interpretación con personas reales.",
+      "evaluacion_aprendizaje": "Entrega un wireframe anotado con una tarea principal, jerarquía de contenido y acción prioritaria. Justifica tamaño, contraste, agrupación y espaciado. Realiza una prueba breve de localización de tareas y documenta un cambio derivado de la observación.",
+      "ejemplos": [
+        {
+          "titulo": "Jerarquía en una pantalla de curso",
+          "contexto": "Una persona debe entender el curso y comenzar la primera lección.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<main class=\"course-page\">\n  <p class=\"eyebrow\">Ruta Frontend</p>\n  <h1>Fundamentos de HTML</h1>\n  <p class=\"summary\">Aprende a estructurar contenido web con semántica.</p>\n  <a class=\"primary-action\" href=\"/leccion/1\">Comenzar lección</a>\n  <section><h2>Qué aprenderás</h2><ul><li>Estructura</li><li>Elementos</li></ul></section>\n</main>",
+          "salida_esperada": "El título y resumen contextualizan; la acción principal aparece antes de detalles secundarios.",
+          "explicacion": "La jerarquía visual se apoya en estructura semántica. El enlace principal describe una acción y los temas secundarios se agrupan bajo h2."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Relación visual",
+          "enunciado": "¿Qué principio utiliza la cercanía de elementos para sugerir que están relacionados?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "proximidad",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar jerarquía visual",
+          "enunciado": "Diseña wireframe de una pantalla de curso con título, resumen, acción principal y detalles secundarios. Anota qué señales crean la jerarquía y cómo probarías que se entiende.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<h1>",
+                "<h2>",
+                "primary-action",
+                "Comenzar"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Design principles",
+          "url": "https://designsystem.digital.gov/design-principles/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/design-principles/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Web Accessibility for Developers",
+          "url": "https://www.w3.org/WAI/tips/developing/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tips/developing/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Espaciado.",
+      "objetivos": "- Explicar cómo el espacio agrupa y separa contenido.\n- Diseñar una escala de espaciado reutilizable.\n- Diferenciar padding, margin, gap y dimensiones.\n- Aplicar espaciado coherente sin sacrificar densidad ni adaptación.",
+      "conocimientos_previos": "Conocer modelo de caja, Flexbox, Grid y variables CSS.",
+      "introduccion": "El espacio en blanco no es espacio desperdiciado. Ayuda a identificar qué elementos pertenecen juntos, dónde termina una sección y qué acción destaca. Una escala consistente reduce decisiones arbitrarias y facilita mantener la interfaz a medida que crecen los componentes.",
+      "teoria_tecnica": "El espaciado controla relaciones entre elementos y ritmo de lectura. Un sistema puede definir una escala discreta, por ejemplo múltiplos de 4 u 8 unidades, y asignar tokens con significado. No existe una escala universal: el equipo debe escogerla según densidad, plataforma y contenido. Lo importante es reducir valores aleatorios y documentar cuándo se utiliza cada token.\n\npadding crea espacio interno dentro de una caja; margin crea separación exterior; gap establece separación entre filas o columnas en contenedores Flexbox y Grid. La elección afecta al comportamiento: gap evita márgenes individuales que pueden colapsar o requerir reglas de borde; padding mantiene espacio dentro del componente; margin puede separar bloques del flujo normal.\n\nLa proximidad comunica relación. Campos que forman un mismo grupo deben estar más próximos entre sí que respecto al grupo siguiente. El título debe estar visualmente más conectado al contenido que introduce que al contenido anterior. Espacios demasiado pequeños generan ruido; espacios excesivos fragmentan la lectura y aumentan desplazamiento.\n\nEl espaciado debe adaptarse al viewport y al tamaño de texto. Una escala puede ofrecer valores responsive; no fijes todos los espacios en píxeles si el contenido necesita crecer. Utiliza rem, em, clamp o tokens responsive cuando aporten valor. Verifica que el zoom y el contenido traducido no produzcan recortes.\n\nNo uses espaciado como sustituto de estructura. Separar visualmente dos campos no crea un fieldset ni una relación semántica. La agrupación debe expresarse también en HTML cuando sea necesaria. Documenta tokens, ejemplos y excepciones para evitar que cada componente invente sus propias medidas.",
+      "explicacion_sencilla": "El espaciado es como la puntuación de una página: acerca lo que pertenece junto y separa lo que es distinto. Si todos los elementos tienen la misma distancia, cuesta entender grupos. Una escala ayuda a mantener ese ritmo.",
+      "conceptos_fundamentales": "- **Padding:** espacio interior.\n- **Margin:** espacio exterior.\n- **Gap:** separación entre elementos de un layout flex/grid.\n- **Escala de espaciado:** conjunto limitado de valores coherentes.\n- **Token:** nombre semántico asociado a un valor.\n- **Proximidad:** distancia que comunica relación.\n- **Densidad:** cantidad de contenido y controles por área.",
+      "aplicaciones_practicas": "1. Define escala de 4–6 valores con nombres.\n2. Asigna tokens a padding, margin y gap.\n3. Agrupa etiquetas y campos relacionados.\n4. Separa secciones diferentes con mayor espacio.\n5. Prueba contenido largo y zoom.\n6. Revisa si el espacio facilita o dificulta la tarea.\n7. Documenta excepciones de densidad para tablas o paneles de datos.",
+      "errores_frecuentes": "- Elegir cada margen sin escala.\n- Usar margin donde gap resuelve mejor el layout.\n- Crear grandes espacios que separan elementos relacionados.\n- Usar poco espacio y producir ruido visual.\n- Creer que separación visual sustituye fieldset/section.\n- Fijar espacios que fallan al ampliar texto.",
+      "evaluacion_aprendizaje": "Entrega una escala de espaciado con tokens y un componente que utilice padding, gap y margin con propósitos distintos. Justifica la agrupación visual y prueba el componente con texto largo y zoom.",
+      "ejemplos": [
+        {
+          "titulo": "Escala de espaciado con tokens",
+          "contexto": "Una tarjeta y su lista de acciones comparten ritmo.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<article class=\"card\">\n  <h2>Ruta de aprendizaje</h2>\n  <p>Avanza por lecciones cortas y ejercicios.</p>\n  <div class=\"actions\"><a href=\"/ruta\">Ver ruta</a><button type=\"button\">Guardar</button></div>\n</article>\n<style>\n:root { --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem; }\n.card { padding: var(--space-4); }\n.card h2 { margin: 0 0 var(--space-2); }\n.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-3); }\n</style>",
+          "salida_esperada": "La tarjeta utiliza un token de padding, el título se acerca a su texto y las acciones se agrupan con gap.",
+          "explicacion": "Los tokens reducen valores arbitrarios. Cada propiedad cumple un rol distinto en la relación entre componentes."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Separación de layout",
+          "enunciado": "¿Qué propiedad crea separación entre filas o columnas de Flexbox y Grid?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "gap",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear escala de espaciado",
+          "enunciado": "Define cuatro tokens de espaciado y úsalos en tarjeta, encabezado y grupo de acciones. Explica cuándo usar padding, margin y gap.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "--space-1",
+                "--space-2",
+                "--space-3",
+                "--space-4",
+                "padding:",
+                "gap:",
+                "margin:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "GOV.UK Design System",
+          "titulo": "Spacing",
+          "url": "https://design-system.service.gov.uk/styles/spacing/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://design-system.service.gov.uk/styles/spacing/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Design tokens",
+          "url": "https://designsystem.digital.gov/design-tokens/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/design-tokens/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Tipografía.",
+      "objetivos": "- Seleccionar familias, tamaños, pesos y alturas de línea según función.\n- Construir jerarquía tipográfica consistente.\n- Controlar longitud de línea y legibilidad.\n- Probar escalado de texto, zoom e idiomas distintos.",
+      "conocimientos_previos": "Conocer CSS, jerarquía visual, unidades relativas y accesibilidad básica.",
+      "introduccion": "La tipografía no es solo escoger una fuente bonita. Determina cómo se reconoce una jerarquía, cuánto cuesta leer un párrafo y si una etiqueta cabe en un botón. Un sistema tipográfico bien diseñado hace que el contenido sea legible y que los componentes mantengan una identidad coherente.",
+      "teoria_tecnica": "La tipografía de interfaz combina familia, tamaño, peso, estilo, altura de línea, espaciado entre letras y longitud de línea. Una familia debe ser legible en los tamaños utilizados, cubrir caracteres e idiomas del producto y contar con licencia compatible. Las fuentes de sistema pueden ofrecer buen rendimiento y familiaridad; las fuentes web personalizadas requieren optimización y fallback.\n\nDefine una escala tipográfica con roles, no una medida aislada para cada elemento. Por ejemplo, body, label, caption, heading y display. Los encabezados deben expresar jerarquía semántica en HTML y la escala visual debe mantenerse alineada con ella. line-height afecta comodidad y densidad; una línea demasiado estrecha dificulta lectura y una demasiado amplia puede separar palabras de la misma línea.\n\nLa longitud de línea, también llamada measure, influye en el seguimiento visual. Párrafos demasiado anchos hacen difícil regresar al inicio de la línea siguiente; demasiado estrechos provocan saltos frecuentes. Un contenedor con max-width en unidades como ch puede controlar la medida de texto. El tamaño base debe permitir lectura cómoda y adaptarse al zoom; evita fijar altura de contenedor que recorte texto cuando el usuario amplía.\n\nEl peso tipográfico y el contraste deben establecer jerarquía sin depender exclusivamente del color. Evita grandes bloques en mayúsculas, cursivas o negrita. Alineación izquierda suele funcionar bien para texto largo en idiomas de escritura izquierda a derecha; justificado puede generar espacios irregulares. El diseño debe considerar idiomas, signos, caracteres acentuados y traducciones más extensas.\n\nUsa unidades relativas como rem para escalas que respeten preferencias de tamaño de fuente. clamp() permite escalado fluido, pero no debe impedir que la persona aumente el texto. Prueba con zoom y ajustes de tamaño de texto del navegador. Las fuentes variables ofrecen ejes de variación como weight y width, pero requieren soporte y estrategia de fallback.",
+      "explicacion_sencilla": "La tipografía ayuda a saber qué es un título, qué es una instrucción y qué es texto normal. También determina cuánto esfuerzo cuesta leer. No basta con elegir una fuente: debes definir tamaños, pesos, altura de línea y ancho de los párrafos.",
+      "conceptos_fundamentales": "- **Familia tipográfica:** diseño de letras.\n- **Tamaño:** dimensión de los caracteres.\n- **Peso:** grosor del trazo.\n- **Line-height:** altura de línea.\n- **Measure:** longitud de línea de texto.\n- **Escala tipográfica:** roles de tamaño y estilo.\n- **Fallback:** familia alternativa si la fuente principal no está disponible.\n- **Fuente variable:** archivo con ejes tipográficos ajustables.",
+      "aplicaciones_practicas": "1. Define escala para body, label, caption y headings.\n2. Selecciona familia con fallback.\n3. Ajusta line-height para párrafos.\n4. Limita longitud de línea con max-width.\n5. Prueba texto en español y una traducción más larga.\n6. Aumenta zoom y tamaño de fuente.\n7. Verifica contraste y que el texto no se recorta.",
+      "errores_frecuentes": "- Elegir fuente solo por estética.\n- Usar tamaños distintos sin escala ni función.\n- Párrafos demasiado anchos o estrechos.\n- Fijar altura que recorta texto ampliado.\n- Usar mayúsculas extensas para enfatizar.\n- Olvidar fallback, caracteres o licencia de la fuente.",
+      "evaluacion_aprendizaje": "Entrega una escala tipográfica con roles, familia y fallback, tamaños, pesos, line-height y medida de párrafo. Demuestra legibilidad con zoom y contenido traducido. La revisión debe comprobar que la jerarquía visual coincide con el HTML semántico.",
+      "ejemplos": [
+        {
+          "titulo": "Sistema tipográfico sencillo",
+          "contexto": "Una página necesita título, texto principal y nota secundaria.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<main class=\"article\">\n  <h1>Diseña para leer con comodidad</h1>\n  <p class=\"lead\">La tipografía organiza la información y reduce el esfuerzo de lectura.</p>\n  <p>Define una escala clara y prueba el resultado con contenido real.</p>\n  <small>Actualizado en diciembre de 2026</small>\n</main>\n<style>\n:root { --font-body: system-ui, sans-serif; --text-base: 1rem; --text-title: clamp(2rem, 5vw, 3.5rem); }\n.article { font-family: var(--font-body); max-width: 68ch; line-height: 1.6; }\n.article h1 { font-size: var(--text-title); line-height: 1.1; }\n.lead { font-size: 1.2rem; line-height: 1.5; }\n</style>",
+          "salida_esperada": "El título destaca, el lead ofrece contexto y el cuerpo mantiene medida y altura de línea legibles.",
+          "explicacion": "La escala combina tamaño fluido con límites. El max-width controla longitud de línea y rem respeta tamaño base del usuario."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Altura de línea",
+          "enunciado": "¿Qué propiedad CSS controla la altura de línea del texto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "line-height",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar escala tipográfica",
+          "enunciado": "Define roles para body, label, caption y h1. Usa rem, line-height, fallback y max-width para lectura. Explica cómo probarías zoom y traducciones.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "font-family:",
+                "font-size:",
+                "line-height:",
+                "max-width:",
+                "rem"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Typography",
+          "url": "https://designsystem.digital.gov/components/typography/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/components/typography/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Web Accessibility for Developers",
+          "url": "https://www.w3.org/WAI/tips/developing/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tips/developing/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Layouts.",
+      "objetivos": "- Traducir requisitos de contenido en una estructura de página.\n- Elegir entre contenedor, columnas, sidebar y patrones de navegación.\n- Combinar Grid, Flexbox y flujo normal.\n- Mantener orden DOM y legibilidad en pantallas distintas.",
+      "conocimientos_previos": "Conocer CSS Grid, Flexbox, display, modelo de caja y responsive design.",
+      "introduccion": "Un layout organiza regiones y contenido en una página. No es una colección de columnas elegidas al azar: debe reflejar tareas, relaciones y prioridad. El mismo contenido puede necesitar una sola columna para lectura, dos columnas para un panel o una cuadrícula para una galería.",
+      "teoria_tecnica": "El layout define la estructura espacial de una interfaz: contenedor, ancho máximo, columnas, regiones, alineación y flujo. Antes de escribir CSS, identifica contenido principal, navegación, contenido complementario y tareas. Después selecciona un patrón apropiado. Una página editorial puede utilizar una columna de lectura; un panel puede combinar contenido principal y sidebar; una galería puede utilizar Grid.\n\nEl flujo normal debe ser la base siempre que sea posible. Grid resulta útil para controlar filas y columnas; Flexbox para distribuir elementos en una dimensión; position para superposiciones puntuales; width/max-width y márgenes automáticos para limitar y centrar contenedores. No uses floats o tablas para construir layouts modernos salvo necesidades específicas de contenido.\n\nUn contenedor de lectura puede limitar el ancho para que las líneas no se extiendan demasiado. Las páginas de datos pueden necesitar mayor ancho, pero deben conservar jerarquía y navegación. Las columnas deben responder a contenido, no a una proporción fija sin justificar. Usa minmax(0, 1fr) y min-width:0 cuando contenido intrínseco pueda forzar desbordamiento.\n\nEl orden del DOM debe seguir una secuencia lógica de lectura y teclado. Cambiar grid-area, order o posición visual no cambia necesariamente el orden que perciben lectores de pantalla y teclado. No muevas visualmente un botón antes de su contexto si en el DOM aparece al final de otro bloque. Los breakpoints deben activarse cuando el layout deja de funcionar, no por nombre del dispositivo.\n\nPrueba estados vacíos, textos largos, tablas, errores y contenido traducido. Los layouts reales cambian con datos, no solo con texto de ejemplo. Evita alturas rígidas y asegúrate de que el foco no quede oculto por sidebars, cabeceras o elementos fijos.",
+      "explicacion_sencilla": "Un layout es el plano de la página: dónde va la navegación, dónde se lee el contenido y dónde aparecen los detalles. Grid y Flexbox ayudan a organizarlo, pero el orden del contenido debe seguir siendo lógico incluso cuando cambie el tamaño de pantalla.",
+      "conceptos_fundamentales": "- **Contenedor:** limita y organiza el contenido.\n- **Layout de una columna:** patrón de lectura lineal.\n- **Sidebar:** región complementaria.\n- **Grid:** distribución bidimensional.\n- **Flexbox:** distribución unidimensional.\n- **Flujo normal:** base de posicionamiento de documento.\n- **Orden DOM:** secuencia estructural y de lectura.",
+      "aplicaciones_practicas": "1. Dibuja layout antes de escribir CSS.\n2. Identifica main, navegación y regiones complementarias.\n3. Implementa contenedor de lectura con max-width.\n4. Usa Grid para columnas y Flexbox para acciones.\n5. Colapsa sidebar en pantallas estrechas.\n6. Comprueba orden DOM y teclado.\n7. Prueba estados vacíos, texto largo y errores.",
+      "errores_frecuentes": "- Diseñar columnas sin identificar tareas.\n- Usar position absolute para toda la estructura.\n- Cambiar orden visual y romper lectura/foco.\n- Fijar alturas que recortan contenido.\n- No probar datos largos ni estados vacíos.\n- Usar el mismo layout para cualquier tipo de página.",
+      "evaluacion_aprendizaje": "Entrega wireframe y layout implementado de una página con main y región complementaria. Justifica Grid/Flexbox y breakpoints. Demuestra que el orden de lectura y teclado sigue siendo lógico al cambiar a una columna.",
+      "ejemplos": [
+        {
+          "titulo": "Página con contenido y sidebar",
+          "contexto": "Un artículo largo ofrece navegación contextual sin competir con la lectura.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<div class=\"page-layout\">\n  <main><h1>Guía de CSS</h1><p>Contenido principal de lectura...</p></main>\n  <aside><h2>En esta guía</h2><nav aria-label=\"Contenido\"><a href=\"#grid\">Grid</a></nav></aside>\n</div>\n<style>\n.page-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); gap: 2rem; max-width: 72rem; margin-inline: auto; }\n@media (max-width: 48rem) { .page-layout { grid-template-columns: 1fr; } }\n</style>",
+          "salida_esperada": "En escritorio, el artículo y el índice aparecen en columnas; en pantalla estrecha se apilan.",
+          "explicacion": "El DOM coloca main antes del contenido complementario. Grid controla disposición y el breakpoint responde a la disponibilidad de espacio."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Layout bidimensional",
+          "enunciado": "¿Qué modelo CSS resulta adecuado para organizar filas y columnas de una página?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "grid",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar layout editorial",
+          "enunciado": "Crea layout con main, aside, contenedor max-width, Grid y breakpoint a una columna. Explica cómo preservarías el orden DOM.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<main>",
+                "<aside>",
+                "display: grid",
+                "max-width:",
+                "@media",
+                "grid-template-columns:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "GOV.UK Design System",
+          "titulo": "Layout",
+          "url": "https://design-system.service.gov.uk/styles/layout/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://design-system.service.gov.uk/styles/layout/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Componentes.",
+      "objetivos": "- Explicar qué hace que una pieza de interfaz sea un componente reutilizable.\n- Definir anatomía, variantes, estados y comportamiento.\n- Elegir HTML nativo y patrones accesibles.\n- Documentar propiedades, límites y ejemplos de uso.",
+      "conocimientos_previos": "Conocer HTML semántico, CSS, formularios, accesibilidad y layouts.",
+      "introduccion": "Un botón, campo, tarjeta o diálogo aparece en varias partes de un producto. Si cada equipo lo implementa de forma diferente, surgen inconsistencias y defectos. Un componente reutilizable encapsula estructura, estilos y comportamiento con un contrato claro, sin ocultar su semántica ni volverlo imposible de adaptar.",
+      "teoria_tecnica": "Un componente de interfaz es una unidad reutilizable que combina estructura, presentación y, cuando corresponde, comportamiento. Su diseño comienza por el propósito y la tarea: qué problema resuelve, qué contenido admite, qué acciones ofrece y qué estados puede tener. La anatomía describe partes internas como etiqueta, icono, contenido y acción secundaria.\n\nLas variantes representan diferencias intencionales, por ejemplo primary/secondary, tamaño o densidad. Los estados incluyen default, hover, focus, active, disabled, loading, error y success cuando correspondan. No todas las variantes necesitan existir: cada opción aumenta complejidad de mantenimiento y combinaciones posibles.\n\nEl contrato de un componente debe definir propiedades, contenido, eventos, restricciones y accesibilidad. Un botón debe utilizar button con type apropiado; un enlace debe usar a con href; un campo debe tener label; un diálogo debe gestionar foco y cierre. No construyas componentes visuales como div interactivos si existe un elemento nativo que ya resuelve el comportamiento.\n\nLa reutilización no significa forzar todas las interfaces a ser idénticas. Un componente debe ser extensible mediante slots o composición cuando haya variaciones legítimas. Evita APIs con demasiadas propiedades booleanas que crean combinaciones contradictorias. Documenta cuándo usar cada variante y qué casos no están soportados.\n\nPrueba componentes de forma aislada y en contexto. Comprueba teclado, lector de pantalla, contenido largo, traducciones, estados de error y diseño responsive. Una captura estática no demuestra interacción ni accesibilidad. Mantén ejemplos de uso real y cambios de versión para que consumidores sepan cómo migrar.",
+      "explicacion_sencilla": "Un componente es una pieza de interfaz que puedes usar varias veces con el mismo contrato: por ejemplo un botón o una tarjeta. Debe explicar qué partes tiene, qué estados admite y cómo se utiliza. Reutilizar no significa hacer una pieza rígida para todos los casos.",
+      "conceptos_fundamentales": "- **Componente:** unidad reutilizable de interfaz.\n- **Anatomía:** partes que componen la pieza.\n- **Variante:** configuración visual o funcional intencional.\n- **Estado:** condición actual de la interfaz.\n- **Contrato:** propiedades, eventos, contenido y reglas.\n- **Composición:** combinación de piezas para crear experiencias.\n- **Documentación de uso:** reglas, ejemplos y límites.",
+      "aplicaciones_practicas": "1. Define propósito y usuario de un botón.\n2. Documenta anatomía, variantes y estados.\n3. Implementa con button nativo y type explícito.\n4. Añade focus-visible y disabled correctamente.\n5. Crea ejemplos con texto largo y traducciones.\n6. Prueba teclado y lector de pantalla.\n7. Documenta cuándo no debe usarse el componente.",
+      "errores_frecuentes": "- Crear componente solo por apariencia sin contrato.\n- Usar div como botón.\n- Añadir demasiadas variantes y flags.\n- No documentar estados de error/loading.\n- Asumir que reutilización equivale a uniformidad rígida.\n- Validar solo captura y no comportamiento.",
+      "evaluacion_aprendizaje": "Entrega especificación de componente con propósito, anatomía, variantes, estados, contrato y ejemplo accesible. Implementa una versión mínima y prueba teclado, contenido largo y estados. La revisión debe evaluar consistencia y flexibilidad sin combinaciones contradictorias.",
+      "ejemplos": [
+        {
+          "titulo": "Botón reutilizable documentado",
+          "contexto": "Un producto necesita acción principal y secundaria.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<button class=\"button button--primary\" type=\"button\">Guardar cambios</button>\n<button class=\"button button--secondary\" type=\"button\" disabled>Publicar</button>\n<style>\n.button { padding: .75rem 1rem; border-radius: .5rem; font: inherit; }\n.button--primary { background: #1d4ed8; color: white; }\n.button--secondary { background: transparent; border: 1px solid currentColor; }\n.button:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }\n.button:disabled { opacity: .55; cursor: not-allowed; }\n</style>",
+          "salida_esperada": "Los dos botones comparten anatomía y comportamiento base, con variantes distintas y estado disabled.",
+          "explicacion": "El elemento button aporta teclado y semántica. Las variantes son limitadas y documentables; los estilos no sustituyen el contrato."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contrato de componente",
+          "enunciado": "¿Cómo se llama el conjunto de propiedades, eventos, contenido y reglas que define cómo usar un componente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "contrato",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Especificar componente",
+          "enunciado": "Documenta un botón con propósito, variantes, estados y contrato. Implementa button nativo con type, focus-visible y disabled.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<button",
+                "type=",
+                "button--primary",
+                "button--secondary",
+                "focus-visible",
+                ":disabled"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "How to use USWDS",
+          "url": "https://designsystem.digital.gov/how-to-use-uswds/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/how-to-use-uswds/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Components",
+          "url": "https://designsystem.digital.gov/components/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/components/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Web Accessibility for Developers",
+          "url": "https://www.w3.org/WAI/tips/developing/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tips/developing/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Design Systems.",
+      "objetivos": "- Explicar las capas de un sistema de diseño.\n- Diferenciar tokens, componentes, patrones, documentación y gobernanza.\n- Definir un token con nombre semántico y valor.\n- Reconocer cuándo adoptar o adaptar un sistema existente.",
+      "conocimientos_previos": "Conocer componentes, variables CSS, tipografía, espaciado y accesibilidad.",
+      "introduccion": "Cuando un producto crece, las decisiones visuales y de interacción se repiten en muchas pantallas. Un Design System crea un lenguaje compartido para que diseño y desarrollo trabajen con reglas y componentes coherentes. No es solo una librería de botones ni un archivo de estilos: incluye principios, tokens, patrones, documentación y mantenimiento.",
+      "teoria_tecnica": "Un sistema de diseño es un conjunto de recursos y reglas compartidas para diseñar, construir y mantener experiencias digitales. Suele incluir principios, fundamentos visuales, design tokens, componentes, patrones, utilidades, documentación, ejemplos y procesos de contribución. El alcance depende de tamaño y madurez del producto; no todos los equipos necesitan construir una plataforma completa desde el primer día.\n\nLos tokens representan decisiones de diseño con nombres estables: color de texto, color de acción, espacio, tipografía, radios, elevación y breakpoints. El valor puede cambiar por tema o plataforma, mientras que el nombre expresa su propósito. Los tokens evitan valores arbitrarios y facilitan coherencia. No conviertas cada valor CSS en token sin necesidad: el sistema debe mantener una escala comprensible.\n\nLos componentes son implementaciones reutilizables que aplican tokens y contratos. Los patrones describen soluciones completas a tareas frecuentes, por ejemplo formularios, navegación, filtros o pasos de proceso. La documentación debe explicar anatomía, variantes, estados, accesibilidad, cuándo usar y cuándo evitar. Una librería de código sin documentación ni ejemplos no es suficiente para alinear equipos.\n\nLa gobernanza define quién propone cambios, cómo se revisan, cómo se versionan y cómo se anuncian breaking changes. Un sistema vivo necesita feedback de equipos consumidores, pruebas de accesibilidad y métricas de adopción. Evita que el sistema se convierta en una autoridad rígida que impida resolver necesidades reales; consistencia no significa uniformidad ciega.\n\nAntes de crear un sistema propio, evalúa soluciones existentes como USWDS, GOV.UK Design System o Material Design según audiencia, licencia, stack, accesibilidad y necesidades. Puedes adoptar parcialmente tokens y patrones. Si adaptas un sistema, documenta qué se mantiene y qué se modifica para evitar divergencia no controlada.",
+      "explicacion_sencilla": "Un Design System es el lenguaje común de un producto: colores con nombres, escalas de espacio, tipografía, componentes y reglas para usarlos. También explica quién puede cambiar esas reglas y cómo se comunican los cambios.",
+      "conceptos_fundamentales": "- **Design System:** recursos y reglas compartidas para diseñar y construir.\n- **Token:** valor de diseño con nombre semántico.\n- **Componente:** implementación reutilizable.\n- **Patrón:** solución repetible a una tarea.\n- **Documentación:** guía de anatomía, uso y límites.\n- **Gobernanza:** proceso de cambios, revisión y versiones.\n- **Adopción:** uso real por equipos y productos.",
+      "aplicaciones_practicas": "1. Audita colores, tipografía y espacios repetidos.\n2. Define un conjunto pequeño de tokens semánticos.\n3. Documenta botón, campo y tarjeta con estados.\n4. Añade patrón de formulario o navegación.\n5. Define proceso de propuestas y versionado.\n6. Evalúa un sistema existente antes de crear otro.\n7. Recoge feedback y mide adopción.",
+      "errores_frecuentes": "- Confundir Design System con librería de componentes.\n- Crear demasiados tokens sin función clara.\n- No documentar accesibilidad ni límites.\n- No definir gobernanza ni versionado.\n- Forzar componentes a casos para los que no fueron diseñados.\n- Ignorar soluciones existentes y duplicar trabajo.",
+      "evaluacion_aprendizaje": "Entrega un mini sistema con tokens, dos componentes, un patrón, documentación de uso y un proceso básico de cambios. Justifica si conviene construirlo o adoptar una solución existente. La revisión debe comprobar coherencia y posibilidad de mantenimiento.",
+      "ejemplos": [
+        {
+          "titulo": "Mini sistema de diseño",
+          "contexto": "Un equipo define base visual para un portal educativo.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<style>\n:root {\n  --color-text: #172033;\n  --color-action: #1d4ed8;\n  --space-sm: .5rem;\n  --space-md: 1rem;\n  --radius-card: .75rem;\n}\n.button { background: var(--color-action); color: white; padding: var(--space-sm) var(--space-md); }\n.card { color: var(--color-text); padding: var(--space-md); border-radius: var(--radius-card); }\n</style>",
+          "salida_esperada": "Los componentes consumen tokens con nombres semánticos en vez de repetir valores arbitrarios.",
+          "explicacion": "Los tokens forman la base; una entrega completa también requiere componentes, patrones, documentación y proceso de gobernanza."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Valor reutilizable",
+          "enunciado": "¿Cómo se llama un valor de diseño con nombre semántico que puede reutilizarse en varios componentes?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "token",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Proponer un mini Design System",
+          "enunciado": "Define tokens para color, espacio y radio; documenta dos componentes, un patrón y un proceso de cambio/versionado.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                ":root",
+                "--color-",
+                "--space-",
+                "--radius-",
+                "var(--",
+                "button",
+                "card"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Design tokens",
+          "url": "https://designsystem.digital.gov/design-tokens/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/design-tokens/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "How to use USWDS",
+          "url": "https://designsystem.digital.gov/how-to-use-uswds/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/how-to-use-uswds/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Components",
+          "url": "https://designsystem.digital.gov/components/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/components/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Consistencia visual.",
+      "objetivos": "- Explicar cómo la consistencia reduce aprendizaje y errores.\n- Aplicar patrones coherentes a controles, espaciado y tipografía.\n- Distinguir consistencia útil de uniformidad rígida.\n- Detectar divergencias y decidir cuándo una excepción está justificada.",
+      "conocimientos_previos": "Conocer jerarquía visual, componentes y sistemas de diseño.",
+      "introduccion": "Si cada botón, campo o menú se comporta de manera distinta, las personas deben volver a aprender la interfaz en cada pantalla. La consistencia crea expectativas estables. Pero repetir exactamente el mismo patrón en contextos diferentes también puede ser un error; la coherencia debe servir a la tarea y a la audiencia.",
+      "teoria_tecnica": "La consistencia visual y de interacción significa mantener patrones reconocibles para elementos que cumplen funciones equivalentes. Incluye tipografía, escala de espacios, color, iconografía, alineación, nombres, estados, comportamiento y ubicación de controles. Cuando una acción se representa de manera similar en diferentes partes, la persona puede transferir aprendizaje y anticipar resultados.\n\nLa consistencia debe derivarse de reglas y componentes compartidos, no de copiar y pegar valores. Tokens y componentes ayudan a reducir divergencias, mientras que documentación y pruebas permiten identificar excepciones. Las variantes deben tener nombres y propósitos claros; si dos componentes se ven iguales pero se comportan de forma distinta, la interfaz genera expectativas equivocadas.\n\nNo toda diferencia es inconsistencia. Un botón destructivo puede requerir tratamiento distinto a una acción primaria; un flujo de pago puede necesitar confirmación adicional. Las excepciones deben responder a riesgos, jerarquía o contexto y documentarse. Evita uniformidad que elimine señales de importancia o impida adaptar contenido.\n\nLa consistencia también incluye lenguaje. Los mismos conceptos deben usar nombres equivalentes y las etiquetas deben describir acciones de forma estable. Iconos iguales deberían representar acciones iguales; si un icono cambia de significado, añade texto o elige otro. El comportamiento de teclado, foco, validación y mensajes debe ser predecible.\n\nAudita consistencia mediante inventario de componentes y revisión de flujos. Busca diferencias de espaciado, radios, estados, nombres, navegación y comportamiento. Prioriza divergencias que confunden o impiden completar tareas. No conviertas consistencia en una meta estética independiente: mide si reduce errores y facilita aprendizaje.",
+      "explicacion_sencilla": "La consistencia hace que un botón se comporte como esperas y que los campos se vean y funcionen de manera familiar. No significa que todo sea idéntico: una acción peligrosa puede necesitar una señal distinta. Las diferencias deben tener una razón.",
+      "conceptos_fundamentales": "- **Consistencia:** patrones reconocibles entre elementos equivalentes.\n- **Expectativa:** comportamiento que la persona anticipa.\n- **Divergencia:** variación no justificada.\n- **Excepción:** diferencia deliberada por contexto o riesgo.\n- **Token/componente:** mecanismos para compartir decisiones.\n- **Consistencia de lenguaje:** términos y acciones nombrados de forma estable.",
+      "aplicaciones_practicas": "1. Inventaría botones, campos y navegación de tres pantallas.\n2. Compara tamaño, color, foco y comportamiento.\n3. Identifica divergencias sin propósito.\n4. Define variantes justificadas para acciones destructivas.\n5. Alinea etiquetas y mensajes.\n6. Prueba si una persona anticipa el comportamiento.\n7. Documenta excepciones y plan de corrección.",
+      "errores_frecuentes": "- Copiar estilos sin compartir componentes o tokens.\n- Uniformar elementos con funciones diferentes.\n- Cambiar iconos o nombres para la misma acción sin motivo.\n- No mantener estados de foco y error consistentes.\n- Tratar toda excepción como defecto.\n- Priorizar estética sobre comprensión y tareas.",
+      "evaluacion_aprendizaje": "Entrega una auditoría comparativa de tres pantallas, con al menos cinco patrones, divergencias y excepciones justificadas. Propón una corrección con tokens o componentes y valida que mantiene diferencias necesarias por contexto.",
+      "ejemplos": [
+        {
+          "titulo": "Misma acción, mismo patrón",
+          "contexto": "Tres pantallas necesitan una acción principal y una secundaria.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<div class=\"actions\">\n  <button class=\"button button--primary\" type=\"button\">Guardar</button>\n  <button class=\"button button--secondary\" type=\"button\">Cancelar</button>\n</div>\n<style>\n.button { min-height: 2.75rem; padding: .75rem 1rem; border-radius: .5rem; font: inherit; }\n.button--primary { background: #1d4ed8; color: white; }\n.button--secondary { background: transparent; border: 1px solid currentColor; }\n.button:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }\n</style>",
+          "salida_esperada": "Las acciones equivalentes mantienen altura, tipografía y foco; su jerarquía visual diferencia prioridad.",
+          "explicacion": "La consistencia viene de una base común y variantes con propósito, no de copiar CSS de cada pantalla."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Variación sin razón",
+          "enunciado": "¿Cómo se llama una diferencia entre componentes equivalentes que no tiene justificación funcional o contextual?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "divergencia",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar consistencia",
+          "enunciado": "Compara botones y campos de tres pantallas. Define un patrón común y una excepción justificada. Explica cómo compartirías tokens o componentes.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "button--primary",
+                "button--secondary",
+                "focus-visible",
+                "--color-",
+                "--space-"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "Design principles",
+          "url": "https://designsystem.digital.gov/design-principles/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/design-principles/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "U.S. Web Design System",
+          "titulo": "How to use USWDS",
+          "url": "https://designsystem.digital.gov/how-to-use-uswds/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://designsystem.digital.gov/how-to-use-uswds/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Web Accessibility for Developers",
+          "url": "https://www.w3.org/WAI/tips/developing/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tips/developing/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.4",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa los sistemas de diseño públicos como ejemplos de patrones documentados, no como reglas universales. Las decisiones deben responder a usuarios, contenido, producto y requisitos de accesibilidad. Consulta las fuentes originales y valida con pruebas.",
+      "leccion": "Mobile-first.",
+      "objetivos": "- Explicar el enfoque mobile-first y sus límites.\n- Priorizar tareas y contenido en espacios reducidos.\n- Aplicar mejoras progresivas con breakpoints basados en contenido.\n- Probar interacción táctil, teclado, zoom y reflow.",
+      "conocimientos_previos": "Conocer responsive design, Grid, Flexbox y media queries.",
+      "introduccion": "Mobile-first propone comenzar el diseño y la implementación con el espacio reducido y ampliar cuando el contenido lo necesita. No significa que todo el mundo use móviles ni que la versión móvil sea siempre más importante. Es una forma de priorizar contenido y evitar depender de un lienzo amplio para que la experiencia funcione.",
+      "teoria_tecnica": "Mobile-first es un enfoque de diseño y desarrollo donde se define primero una experiencia funcional para espacios estrechos y se añaden mejoras para viewports mayores. Ayuda a priorizar tareas, reducir elementos secundarios y establecer una base adaptable. No debe confundirse con diseñar para un modelo específico de teléfono ni con entregar una versión móvil incompleta.\n\nComienza identificando tareas principales y contenido esencial. En pantallas estrechas, reduce columnas, mantén controles legibles y asegúrate de que navegación y formularios sean operables. Después introduce layouts de mayor complejidad con min-width cuando el contenido disponga de espacio. No ocultes funciones importantes solo para ahorrar espacio; reorganiza o agrupa de forma comprensible.\n\nEl enfoque mobile-first se apoya en layouts fluidos y breakpoints por contenido. Usa rem, %, minmax, clamp y contenedores adaptables. Evita alturas fijas y botones diminutos. Los objetivos táctiles deben ser suficientemente grandes y estar separados para evitar activaciones accidentales; WCAG 2.2 criterio 2.5.8 Target Size (Minimum) AA establece requisitos y excepciones, por lo que no debe reducirse a una única recomendación de píxeles aplicable a todos los casos.\n\nPrueba en dispositivos reales o emulación fiable, pero no te limites a una captura. Comprueba teclado, lectores de pantalla, zoom, orientación, teclado virtual, autofill y conexión lenta. Una pantalla móvil también puede utilizar teclado externo o lector de pantalla; no asumas que móvil equivale a táctil.\n\nNo elimines información contextual necesaria ni cambies el orden de lectura solo para que la composición quepa. El orden DOM debe seguir una secuencia lógica. El diseño debe funcionar con contenido largo, traducciones y estados de error. El objetivo es continuidad de experiencia entre tamaños, no una versión separada con capacidades inferiores.",
+      "explicacion_sencilla": "Mobile-first significa empezar con la versión que tiene menos espacio y asegurarte de que la tarea principal funciona. Después amplías columnas y detalles cuando hay espacio. No significa quitar funciones a móvil ni asumir que todos usan el dedo.",
+      "conceptos_fundamentales": "- **Mobile-first:** base para espacio reducido y mejoras progresivas.\n- **Priorización:** orden de tareas y contenido esencial.\n- **Breakpoint:** punto donde el layout necesita cambiar.\n- **Mejora progresiva:** añadir complejidad sin romper base.\n- **Objetivo táctil:** área interactiva que debe poder activarse con precisión.\n- **Reflow:** reorganización sin pérdida de contenido o funciones.",
+      "aplicaciones_practicas": "1. Define la tarea principal de una pantalla móvil.\n2. Diseña primero una columna con controles visibles.\n3. Añade breakpoint al aparecer espacio suficiente.\n4. Revisa tamaño y separación de objetivos táctiles.\n5. Prueba teclado virtual, autofill y orientación.\n6. Comprueba zoom y reflow.\n7. Verifica que las funciones no desaparecen en móvil.",
+      "errores_frecuentes": "- Confundir mobile-first con mobile-only.\n- Ocultar funciones importantes en pantallas estrechas.\n- Elegir breakpoints por modelos de teléfono.\n- Crear objetivos táctiles demasiado pequeños o juntos.\n- Asumir que móvil significa solo táctil.\n- Cambiar orden visual y romper lectura o foco.",
+      "evaluacion_aprendizaje": "Entrega una pantalla mobile-first con tarea prioritaria, controles utilizables y mejora progresiva a un layout mayor. Documenta pruebas en móvil, teclado, zoom y orientación. Justifica breakpoints y verifica que ninguna función esencial desaparece.",
+      "ejemplos": [
+        {
+          "titulo": "Formulario mobile-first",
+          "contexto": "Un registro debe ser fácil de completar en una pantalla estrecha y aprovechar más espacio en escritorio.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<form class=\"signup\">\n  <label for=\"name\">Nombre</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required>\n  <label for=\"email\">Correo</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n  <button type=\"submit\">Crear cuenta</button>\n</form>\n<style>\n.signup { display: grid; grid-template-columns: 1fr; gap: .75rem; max-width: 36rem; }\n.signup input, .signup button { min-height: 2.75rem; font: inherit; }\n@media (min-width: 48rem) { .signup { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; } .signup button { grid-column: 2; justify-self: start; } }\n</style>",
+          "salida_esperada": "En móvil el formulario fluye en una columna; en pantallas amplias etiqueta y control se organizan en dos columnas.",
+          "explicacion": "La base es operable en espacio estrecho. El breakpoint se añade para mejorar disposición, no para habilitar una función que faltaba."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Enfoque de diseño",
+          "enunciado": "¿Qué enfoque comienza diseñando para espacios estrechos y añade mejoras progresivas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "mobile-first",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar mobile-first",
+          "enunciado": "Crea formulario con layout de una columna como base y breakpoint que reorganice en pantallas amplias. Justifica controles táctiles y pruebas de teclado/zoom.",
+          "instrucciones": "Entrega el esquema o código y justifica las decisiones con base en contenido, tareas y accesibilidad. La coincidencia de fragmentos no valida calidad visual ni usabilidad; requiere revisión humana y pruebas.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "grid-template-columns: 1fr",
+                "@media (min-width:",
+                "min-height:",
+                "<label",
+                "<button"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "GOV.UK Design System",
+          "titulo": "Layout",
+          "url": "https://design-system.service.gov.uk/styles/layout/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://design-system.service.gov.uk/styles/layout/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Web Accessibility for Developers",
+          "url": "https://www.w3.org/WAI/tips/developing/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tips/developing/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Guía oficial o estándar para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
