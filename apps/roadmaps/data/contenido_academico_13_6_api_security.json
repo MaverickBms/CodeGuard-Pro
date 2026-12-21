@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La seguridad de APIs exige defensa en profundidad. CORS no es autenticación; API keys no son autorización de usuario; JWT no está cifrado por defecto; cookies requieren CSRF; refresh tokens necesitan rotación/revocación; rate limits deben existir en servidor/gateway.",
+      "leccion": "CORS.",
+      "objetivos": "- Explicar same-origin policy y el papel de CORS.\n- Diferenciar solicitudes simples y preflight.\n- Configurar orígenes, métodos, headers y credenciales permitidos.\n- Evitar utilizar CORS como sustituto de autenticación o protección CSRF.",
+      "conocimientos_previos": "Conocer HTTP, origins, Fetch API, cookies y autenticación.",
+      "introduccion": "Los navegadores limitan cómo una página puede leer respuestas de otros orígenes. CORS permite que un servidor indique qué orígenes pueden acceder a una respuesta desde navegador. Comprenderlo evita errores de integración y configuraciones demasiado permisivas.",
+      "teoria_tecnica": "Un origin se compone de esquema, host y puerto. Same-Origin Policy limita por defecto el acceso de scripts a recursos de otro origen. Cross-Origin Resource Sharing (CORS) es un mecanismo HTTP mediante el cual un servidor declara qué orígenes, métodos y headers permite a navegadores compartir respuestas.\n\nUna solicitud simple puede enviarse directamente si cumple condiciones de método, headers y Content-Type. Para solicitudes no simples, el navegador realiza preflight OPTIONS con Origin, Access-Control-Request-Method y Access-Control-Request-Headers. El servidor responde Access-Control-Allow-Origin, Methods, Headers y, cuando corresponde, Max-Age.\n\nAccess-Control-Allow-Origin puede ser un origen específico o `*` para recursos públicos sin credenciales. Si la solicitud incluye credenciales (cookies o auth HTTP), el servidor debe devolver origen explícito y Access-Control-Allow-Credentials: true; wildcard no es válido. Vary: Origin ayuda a que caches distingan respuestas según origen.\n\nEl navegador controla el comportamiento CORS. Un cliente como curl puede llamar al endpoint aunque el navegador bloquee lectura de la respuesta. Por eso CORS no autentica ni impide solicitudes desde otros clientes. El servidor debe validar identidad y permisos en cada operación.\n\nCORS tampoco es defensa CSRF completa. Las cookies pueden enviarse en ciertos contextos cross-site aunque el navegador impida leer la respuesta; utiliza SameSite, tokens CSRF, comprobación de Origin/Referer y diseño seguro de mutaciones según el caso.\n\nNo reflejes cualquier Origin recibido en Access-Control-Allow-Origin. Utiliza allowlist exacta, normaliza/valida origen y no permitas `null` sin necesidad. Evita comodines amplios y combina subdominios solo cuando sea necesario.\n\nLos errores CORS se muestran al JavaScript como fallo de acceso, a menudo sin exponer detalles de respuesta. Inspecciona consola y Network para revisar preflight y headers. La corrección suele estar en servidor/gateway, no en añadir headers al frontend.",
+      "explicacion_sencilla": "CORS permite que un servidor indique qué sitios pueden leer sus respuestas desde un navegador. No es una contraseña ni impide que curl u otros clientes llamen a la API.",
+      "conceptos_fundamentales": "- **Origin:** esquema + host + puerto.\n- **Same-Origin Policy:** restricción del navegador.\n- **CORS:** mecanismo de permiso para lectura cross-origin.\n- **Preflight:** solicitud OPTIONS previa.\n- **Access-Control-Allow-Origin:** origen permitido.\n- **Access-Control-Allow-Credentials:** permite credenciales.\n- **Vary: Origin:** separa caché por origen.\n- **CSRF:** amenaza distinta de CORS.",
+      "aplicaciones_practicas": "1. Prueba fetch a otro origen.\n2. Inspecciona preflight OPTIONS.\n3. Configura allowlist de origen.\n4. Añade métodos y headers permitidos.\n5. Prueba credentials include con origen explícito.\n6. Verifica Vary: Origin.\n7. Comprueba que curl puede llamar aunque navegador bloquee lectura.",
+      "errores_frecuentes": "- Creer que CORS autentica usuarios.\n- Configurar Access-Control-Allow-Origin en request cliente.\n- Usar wildcard con credenciales.\n- Reflejar cualquier Origin sin allowlist.\n- Confundir CORS con CSRF.\n- Creer que curl debe respetar CORS.",
+      "evaluacion_aprendizaje": "Entrega configuración CORS para frontend y API con origen explícito, preflight y credenciales. Demuestra comportamiento navegador/curl y explica por qué autorización y CSRF se gestionan aparte.",
+      "ejemplos": [
+        {
+          "titulo": "Configurar CORS con origen permitido",
+          "contexto": "El frontend de desarrollo consulta una API en otro puerto.",
+          "lenguaje": "HTTP / JavaScript / Security",
+          "codigo": "Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Credentials: true\nAccess-Control-Allow-Methods: GET, POST, PATCH\nAccess-Control-Allow-Headers: Content-Type, Authorization\nVary: Origin",
+          "salida_esperada": "El navegador permite lectura desde el origen indicado y acepta credenciales cuando la solicitud lo solicita.",
+          "explicacion": "La configuración debe generarse solo para origen allowlisted. No uses * con credenciales ni confíes en CORS como autenticación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Solicitud previa CORS",
+          "enunciado": "¿Qué método HTTP utiliza el navegador para comprobar permisos CORS antes de una solicitud no simple?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "OPTIONS",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar CORS seguro",
+          "enunciado": "Configura allowlist para https://app.example.com, métodos GET/POST/PATCH, headers y credenciales. Explica por qué wildcard no es válido con credentials.",
+          "instrucciones": "Entrega configuración o flujo de seguridad y explica amenazas y controles. La coincidencia de fragmentos no demuestra protección real; prueba desde navegador y cliente externo, revisa logs y valida en servidor.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Access-Control-Allow-Origin: https://app.example.com",
+                "Access-Control-Allow-Credentials: true",
+                "Access-Control-Allow-Methods:",
+                "Access-Control-Allow-Headers:",
+                "Vary: Origin"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Cross-Origin Resource Sharing (CORS)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La seguridad de APIs exige defensa en profundidad. CORS no es autenticación; API keys no son autorización de usuario; JWT no está cifrado por defecto; cookies requieren CSRF; refresh tokens necesitan rotación/revocación; rate limits deben existir en servidor/gateway.",
+      "leccion": "API Keys.",
+      "objetivos": "- Explicar el propósito y límites de una API key.\n- Diferenciar identificación de aplicación y autorización de usuario.\n- Almacenar, restringir, rotar y revocar claves.\n- Evitar exponer claves privadas en bundles, URLs y repositorios.",
+      "conocimientos_previos": "Conocer APIs, autenticación, HTTP headers, frontend y variables de entorno.",
+      "introduccion": "Una API key permite identificar una aplicación o proyecto ante un proveedor y aplicar cuotas o restricciones. No siempre identifica al usuario final ni concede permisos finos. En frontend, cualquier clave incluida en JavaScript puede ser extraída, por lo que su tipo y alcance deben diseñarse correctamente.",
+      "teoria_tecnica": "Una API key es una credencial que identifica una aplicación, proyecto o consumidor ante una API. Puede utilizarse para cuotas, métricas, restricciones de producto y autenticación básica de cliente, pero no equivale necesariamente a autenticación de usuario ni autorización por recurso.\n\nLas claves secretas deben generarse con entropía suficiente, almacenarse en un secret manager, limitarse por scope, entorno, API y origen cuando el proveedor lo soporte, y rotarse/revocarse ante compromiso. No las incluyas en repositorios, logs, query strings, screenshots o bundles de frontend.\n\nCualquier valor incorporado al JavaScript enviado al navegador puede ser inspeccionado. Una clave diseñada para ser pública (por ejemplo una clave restringida por dominio/servicio) puede utilizarse en cliente si el proveedor la documenta así, pero debe tener restricciones y cuotas. No coloques una clave privada de servidor en VITE_, NEXT_PUBLIC_ o código compilado.\n\nEnvía claves mediante header cuando el proveedor lo permita, no en query string, porque URLs se filtran en historial, logs, analytics y referers. El header exacto depende del contrato, por ejemplo X-API-Key o Authorization. No inventes nombres ni esquemas.\n\nAPI keys no reemplazan autorización por usuario. Si una operación afecta datos personales, el servidor debe comprobar sesión, propiedad del recurso y permisos. Una clave de aplicación puede identificar el proyecto pero no autorizar automáticamente a todos los usuarios a cualquier acción.\n\nConfigura cuotas y alertas de uso, restricciones de IP/origen cuando proceda, expiración/rotación y separación de claves de desarrollo/staging/producción. Revisa exposición en historial Git; borrar la línea actual no invalida una clave ya filtrada. Revócala y genera otra.",
+      "explicacion_sencilla": "Una API key identifica una aplicación o proyecto ante un servicio. Si se incluye en JavaScript del navegador, cualquiera puede verla. Las claves secretas deben permanecer en servidor y limitarse por permisos/cuota.",
+      "conceptos_fundamentales": "- **API key:** credencial de aplicación/proyecto.\n- **Public key:** clave diseñada para exposición con restricciones.\n- **Secret key:** credencial que debe permanecer privada.\n- **Scope:** permisos o APIs permitidas.\n- **Rotation:** reemplazo periódico/ante incidente.\n- **Revocation:** invalidación.\n- **Quota:** límite de uso.\n- **Secret manager:** almacenamiento seguro de credenciales.",
+      "aplicaciones_practicas": "1. Identifica si la clave es pública o secreta.\n2. Configura clave secreta en backend.\n3. Aplica restricción de API/entorno/origen.\n4. Envía clave en header definido por proveedor.\n5. Añade cuota y alerta.\n6. Simula rotación y revocación.\n7. Busca claves en historial y bundles.",
+      "errores_frecuentes": "- Poner clave secreta en frontend.\n- Creer que variable de entorno cliente oculta el valor.\n- Enviar clave en query string.\n- Confundir API key con permiso de usuario.\n- No revocar clave filtrada.\n- Reutilizar misma clave en desarrollo y producción.",
+      "evaluacion_aprendizaje": "Entrega estrategia de API keys para un frontend y backend. Distingue clave pública restringida y secreta, define almacenamiento, scopes, rotación, revocación y cuotas.",
+      "ejemplos": [
+        {
+          "titulo": "Mantener clave privada en servidor",
+          "contexto": "Una aplicación consulta proveedor externo que requiere una clave secreta.",
+          "lenguaje": "HTTP / JavaScript / Security",
+          "codigo": "// Backend: variable protegida en servidor\nconst apiKey = process.env.PROVIDER_API_KEY;\n\nconst response = await fetch('https://provider.example.com/data', {\n  headers: { 'X-API-Key': apiKey }\n});\n\n// Frontend -> backend propio; nunca recibe la clave",
+          "salida_esperada": "El navegador llama al backend propio; el backend añade la clave al request externo.",
+          "explicacion": "La cabecera es ilustrativa y debe coincidir con documentación del proveedor. No uses variable NEXT_PUBLIC_/VITE_ para secretos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Identidad de aplicación",
+          "enunciado": "¿Qué credencial se utiliza habitualmente para identificar una aplicación o proyecto ante una API?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "API key",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Proteger API key",
+          "enunciado": "Implementa pseudocódigo backend que lea API key de variable secreta y llame al proveedor. Explica por qué no debe estar en VITE_ o NEXT_PUBLIC_.",
+          "instrucciones": "Entrega configuración o flujo de seguridad y explica amenazas y controles. La coincidencia de fragmentos no demuestra protección real; prueba desde navegador y cliente externo, revisa logs y valida en servidor.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "process.env.PROVIDER_API_KEY",
+                "X-API-Key",
+                "backend",
+                "NEXT_PUBLIC_",
+                "VITE_"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OWASP",
+          "titulo": "REST Security Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La seguridad de APIs exige defensa en profundidad. CORS no es autenticación; API keys no son autorización de usuario; JWT no está cifrado por defecto; cookies requieren CSRF; refresh tokens necesitan rotación/revocación; rate limits deben existir en servidor/gateway.",
+      "leccion": "JWT.",
+      "objetivos": "- Explicar estructura y propósito de JWT.\n- Diferenciar JWS firmado de JWE cifrado.\n- Validar algoritmo, firma, issuer, audience y expiración.\n- Reconocer riesgos de almacenamiento, revocación y claims excesivos.",
+      "conocimientos_previos": "Conocer OAuth, tokens, HTTP Authorization, JSON y criptografía básica.",
+      "introduccion": "JSON Web Token es un formato compacto para transportar claims entre partes. Puede utilizarse como access token o para otros propósitos, pero su seguridad depende de firma/cifrado, validación y almacenamiento. Decodificar un JWT no significa que sea confiable.",
+      "teoria_tecnica": "JWT es un formato compacto de claims representados como JSON. En JWS, el token se firma o autentica mediante MAC y permite detectar modificaciones; en JWE, el contenido se cifra para confidencialidad. La forma común `header.payload.signature` corresponde a JWT serializado como JWS compacto. El payload normalmente es legible en Base64URL y no está cifrado.\n\nEl header puede incluir typ, alg y kid; el payload incluye claims registrados como iss, sub, aud, exp, nbf, iat y jti, además de claims privados. El servidor debe validar algoritmo permitido, firma, issuer, audience, expiración, not-before y claims requeridos. Nunca confíes en valores decodificados sin verificación criptográfica.\n\nRFC 8725 recomienda prácticas para evitar confusión de algoritmos, validar issuer/audience, impedir aceptación de tokens de contextos equivocados y manejar claves adecuadamente. No aceptes `alg: none` ni selecciones algoritmo a partir de un header no confiable sin allowlist.\n\nkid puede ayudar a seleccionar clave de un conjunto confiable (por ejemplo JWKS), pero el servidor debe controlar origen y rotación de claves. No permitas que un token indique URL arbitraria para descargar claves. Mantén claves privadas fuera de repositorios y rota según política.\n\nJWT firmado no es cifrado. No incluyas contraseñas, secretos, datos personales innecesarios ni información que el consumidor no deba leer. Utiliza scopes mínimos y expiración corta. Si necesitas revocación inmediata, diseña denylist/introspection o utiliza sesiones opacas; JWT autocontenido tiene tradeoffs de revocación.\n\nUn JWT válido no implica permiso sobre cualquier recurso. El backend debe comprobar autorización en cada operación y no confiar en roles antiguos si permisos cambian. El almacenamiento en navegador también importa: XSS puede robar tokens accesibles a JavaScript; BFF/HttpOnly cookie puede reducir exposición con defensa CSRF.",
+      "explicacion_sencilla": "JWT transporta claims en un formato compacto. Un JWT firmado puede detectar modificaciones, pero su contenido normalmente se puede leer. El servidor debe validar firma, emisor, audiencia y expiración antes de confiar en él.",
+      "conceptos_fundamentales": "- **JWT:** formato compacto de claims.\n- **JWS:** firma o MAC de contenido.\n- **JWE:** cifrado de contenido.\n- **Header/Payload/Signature:** partes comunes de JWS compacto.\n- **iss/aud/exp/nbf:** claims de emisor, audiencia y tiempo.\n- **kid/JWKS:** selección y publicación de claves.\n- **Algorithm allowlist:** algoritmos permitidos explícitamente.\n- **Revocation:** invalidación antes de expiración.",
+      "aplicaciones_practicas": "1. Decodifica JWT de prueba sin confiar en claims.\n2. Verifica firma en backend.\n3. Valida iss/aud/exp/nbf.\n4. Configura allowlist de algoritmos.\n5. Gestiona rotación de claves/JWKS.\n6. Diseña revocación o expiración corta.\n7. Excluye secretos del payload.",
+      "errores_frecuentes": "- Creer que Base64URL cifra payload.\n- Confiar en JWT solo porque puede decodificarse.\n- Aceptar alg none o algoritmo no permitido.\n- No validar issuer/audience.\n- Exponer secretos en claims.\n- Creer que JWT válido concede autorización global.",
+      "evaluacion_aprendizaje": "Entrega verificador JWT en backend que valide firma, algoritmo, issuer, audience y expiración. Explica diferencia JWS/JWE y estrategia de revocación/rotación.",
+      "ejemplos": [
+        {
+          "titulo": "Validar JWT en API",
+          "contexto": "La API acepta tokens firmados por un emisor conocido.",
+          "lenguaje": "HTTP / JavaScript / Security",
+          "codigo": "// Pseudocódigo: usar biblioteca mantenida\nconst claims = await jwt.verify(token, clavePublica, {\n  algorithms: ['RS256'],\n  issuer: 'https://id.example.com',\n  audience: 'cursos-api'\n});\n\nif (claims.exp <= Date.now() / 1000) throw new Error('Token expirado');",
+          "salida_esperada": "El servidor verifica firma y claims antes de autorizar la solicitud.",
+          "explicacion": "No implementes criptografía manualmente. La biblioteca debe validar exp/nbf y manejar rotación segura de claves."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "JWT firmado",
+          "enunciado": "¿Qué formato de JWT proporciona integridad/autenticidad mediante firma o MAC?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "JWS",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar verificación JWT",
+          "enunciado": "Diseña verificación con algoritmo allowlist, issuer, audience y expiración. Explica por qué decodificar payload no valida firma.",
+          "instrucciones": "Entrega configuración o flujo de seguridad y explica amenazas y controles. La coincidencia de fragmentos no demuestra protección real; prueba desde navegador y cliente externo, revisa logs y valida en servidor.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "jwt.verify(",
+                "algorithms:",
+                "issuer:",
+                "audience:",
+                "exp",
+                "JWS",
+                "JWE"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 7519 — JSON Web Token",
+          "url": "https://www.rfc-editor.org/rfc/rfc7519",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc7519",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 8725 — JWT Best Current Practices",
+          "url": "https://www.rfc-editor.org/rfc/rfc8725",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc8725",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "JSON Web Token Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La seguridad de APIs exige defensa en profundidad. CORS no es autenticación; API keys no son autorización de usuario; JWT no está cifrado por defecto; cookies requieren CSRF; refresh tokens necesitan rotación/revocación; rate limits deben existir en servidor/gateway.",
+      "leccion": "Cookies seguras.",
+      "objetivos": "- Configurar cookies de sesión con atributos de seguridad.\n- Aplicar prefijos __Host-/__Secure- y alcance apropiado.\n- Mitigar CSRF y reducir impacto de XSS.\n- Diseñar rotación, expiración e invalidación de sesión.",
+      "conocimientos_previos": "Conocer HTTP cookies, TLS, sesiones, CSRF, XSS y autenticación.",
+      "introduccion": "Las cookies se envían automáticamente en solicitudes que coinciden con su alcance. Si contienen un identificador de sesión, su configuración es crítica. Los atributos correctos reducen exposición, pero deben combinarse con autorización, defensa CSRF y prevención de XSS.",
+      "teoria_tecnica": "Una cookie segura de sesión suele utilizar Secure, HttpOnly y SameSite, con Path/Domain/Max-Age adecuados. Secure limita envío a HTTPS; HttpOnly impide lectura desde JavaScript; SameSite reduce envío en contextos cross-site. Ningún atributo por sí solo resuelve todos los riesgos.\n\nEl prefijo __Host- requiere Secure, Path=/ y ausencia de Domain en navegadores compatibles, lo que restringe la cookie al host que la establece. __Secure- exige Secure. Evita Domain amplio cuando no es necesario; un subdominio comprometido puede afectar cookies compartidas.\n\nSameSite=Lax suele ser una opción razonable para muchas sesiones, pero flujos OAuth y navegación externa pueden requerir configuración específica. SameSite=None requiere Secure y puede habilitar envío cross-site; si se utiliza, refuerza CSRF con token anti-CSRF, validación Origin/Referer y métodos/headers adecuados.\n\nHttpOnly reduce extracción de cookie mediante JavaScript, pero un XSS aún puede ejecutar acciones autenticadas desde la página. Prevén XSS mediante escape, sanitización, CSP y dependencias seguras. No guardes tokens de sesión en localStorage para intentar replicar HttpOnly.\n\nRota session ID al iniciar sesión y cambiar privilegios, configura expiración idle/absoluta y revoca del lado servidor al logout. Eliminar cookie del navegador no invalida una sesión robada si el servidor sigue aceptando el ID.\n\nNo registres cookies ni las incluyas en URLs. Utiliza TLS extremo a extremo según arquitectura; si un proxy termina TLS, protege el tramo interno cuando el modelo de amenaza lo requiera. Revisa atributos en DevTools y escáneres.",
+      "explicacion_sencilla": "Una cookie de sesión debe viajar solo por HTTPS, no ser legible desde JavaScript y limitar cuándo se envía. También debes proteger las acciones contra CSRF y revocar la sesión en servidor.",
+      "conceptos_fundamentales": "- **Secure:** envío mediante HTTPS.\n- **HttpOnly:** inaccesible desde document.cookie.\n- **SameSite:** control cross-site.\n- **__Host-:** prefijo con restricciones de host.\n- **CSRF token:** defensa adicional para solicitudes autenticadas.\n- **Session rotation:** cambio de ID tras login.\n- **Idle/absolute expiry:** expiración de sesión.\n- **CSP:** política que ayuda a mitigar XSS.",
+      "aplicaciones_practicas": "1. Configura cookie __Host- de sesión.\n2. Revisa Secure/HttpOnly/SameSite.\n3. Implementa token CSRF para mutaciones.\n4. Comprueba Origin/Referer.\n5. Rota ID al login.\n6. Invalida sesión al logout.\n7. Prueba cookies en DevTools y HTTPS.",
+      "errores_frecuentes": "- Usar cookie de sesión sin HttpOnly/Secure.\n- Configurar SameSite=None sin Secure.\n- Creer que HttpOnly bloquea todas las acciones XSS.\n- Borrar cookie sin invalidar sesión en servidor.\n- Compartir Domain con todos los subdominios sin necesidad.\n- Omitir CSRF al usar cookies.",
+      "evaluacion_aprendizaje": "Entrega configuración de cookie __Host- y flujo de sesión con rotación, expiración, CSRF y logout. Demuestra que JavaScript no puede leerla y que el servidor invalida el ID.",
+      "ejemplos": [
+        {
+          "titulo": "Establecer cookie de sesión protegida",
+          "contexto": "El backend emite un identificador de sesión opaco tras autenticar.",
+          "lenguaje": "HTTP / JavaScript / Security",
+          "codigo": "Set-Cookie: __Host-session=opaque-id; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800\n\n# Mutaciones:\n# - validar sesión en servidor\n# - comprobar token CSRF/Origin\n# - autorizar cada recurso",
+          "salida_esperada": "El navegador envía la cookie en solicitudes permitidas, pero JavaScript no puede leerla y su alcance se limita al host.",
+          "explicacion": "El identificador es opaco y debe validarse en servidor. SameSite no reemplaza por sí solo toda defensa CSRF."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cookie no legible por JS",
+          "enunciado": "¿Qué atributo de cookie impide que JavaScript acceda a su valor?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "HttpOnly",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar sesión segura",
+          "enunciado": "Escribe Set-Cookie con __Host-, Secure, HttpOnly, SameSite=Lax, Path=/ y Max-Age. Añade flujo CSRF y revocación de servidor.",
+          "instrucciones": "Entrega configuración o flujo de seguridad y explica amenazas y controles. La coincidencia de fragmentos no demuestra protección real; prueba desde navegador y cliente externo, revisa logs y valida en servidor.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "__Host-",
+                "Secure",
+                "HttpOnly",
+                "SameSite=Lax",
+                "Path=/",
+                "CSRF",
+                "invalidate"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTTP Cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "Session Management Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La seguridad de APIs exige defensa en profundidad. CORS no es autenticación; API keys no son autorización de usuario; JWT no está cifrado por defecto; cookies requieren CSRF; refresh tokens necesitan rotación/revocación; rate limits deben existir en servidor/gateway.",
+      "leccion": "Refresh tokens.",
+      "objetivos": "- Explicar ciclo de vida de refresh tokens.\n- Aplicar rotación y detección de reutilización.\n- Diseñar revocación, expiración y almacenamiento seguro.\n- Evitar loops de renovación y exposición de credenciales persistentes.",
+      "conocimientos_previos": "Conocer OAuth 2.0, access tokens, JWT, cookies y PKCE.",
+      "introduccion": "Un access token suele tener vida limitada. Un refresh token permite obtener nuevos access tokens sin pedir al usuario que inicie sesión cada vez. Como puede mantener acceso durante más tiempo, debe protegerse especialmente y contar con rotación y revocación.",
+      "teoria_tecnica": "Un refresh token es una credencial utilizada por un cliente autorizado para obtener nuevos access tokens en el token endpoint. En OAuth 2.0, los refresh tokens se emiten según el tipo de cliente y política del servidor de autorización; no deben enviarse a APIs de recursos como si fueran access tokens.\n\nLa rotación reemplaza el refresh token cada vez que se utiliza. El servidor invalida el token anterior y entrega uno nuevo. Si el token antiguo vuelve a utilizarse, puede indicar replay o robo; el servidor puede revocar la familia de tokens y exigir autenticación de nuevo. Implementa almacenamiento seguro y transacciones para evitar carreras entre solicitudes simultáneas.\n\nLos refresh tokens deben tener expiración, revocación y alcance adecuados. RFC 9700 recomienda medidas de protección para clientes públicos, incluyendo rotación o sender-constraining según capacidades. La aplicación debe manejar logout, cambio de contraseña, revocación de sesión y cierre de cuenta.\n\nEn SPA, almacenar refresh token persistente en localStorage lo expone a XSS. Un BFF puede mantener refresh token en servidor y ofrecer cookie de sesión HttpOnly al navegador. Si el cliente es público y maneja tokens directamente, sigue recomendaciones del proveedor y utiliza mecanismos de almacenamiento y rotación adecuados; no inventes soluciones criptográficas.\n\nEl refresh flow debe coordinar múltiples requests que detectan access token expirado para evitar renovar varias veces simultáneamente. Utiliza una única operación en curso, maneja 401 tras renovación y evita bucles infinitos. Si refresh falla o se revoca, limpia sesión local y solicita login.\n\nNo registres refresh token ni lo incluyas en URLs. Protege token endpoint, verifica client binding cuando aplique y utiliza TLS. Revocación de token puede realizarse mediante endpoint RFC 7009 o mecanismo propio del proveedor.",
+      "explicacion_sencilla": "El refresh token permite pedir un access token nuevo cuando el anterior expira. Debe protegerse más, rotarse y poder revocarse; si se reutiliza uno antiguo, puede indicar que fue robado.",
+      "conceptos_fundamentales": "- **Refresh token:** credencial para renovar acceso.\n- **Access token:** credencial para API de recursos.\n- **Rotation:** reemplazo en cada uso.\n- **Reuse detection:** detección de token antiguo reutilizado.\n- **Token family:** conjunto de tokens relacionados.\n- **Revocation:** invalidación.\n- **Sender-constrained token:** token ligado a cliente/clave.\n- **BFF:** backend que conserva tokens.",
+      "aplicaciones_practicas": "1. Dibuja flujo access/refresh.\n2. Implementa rotación en entorno de prueba.\n3. Detecta reutilización del token anterior.\n4. Revoca familia de tokens.\n5. Coordina refresh concurrente.\n6. Gestiona logout y sesión expirada.\n7. Mantén refresh token fuera de logs/URLs.",
+      "errores_frecuentes": "- Enviar refresh token a API de recursos.\n- Guardarlo en localStorage sin evaluar XSS.\n- No rotar ni revocar tokens persistentes.\n- Permitir reutilización del token anterior.\n- Crear múltiples refresh simultáneos y condiciones de carrera.\n- Mantener sesión en bucle cuando refresh falla.",
+      "evaluacion_aprendizaje": "Entrega flujo de refresh token rotation con detección de reutilización, revocación y coordinación de refresh concurrente. Explica estrategia SPA/BFF y comportamiento al fallar renovación.",
+      "ejemplos": [
+        {
+          "titulo": "Rotar refresh token",
+          "contexto": "El cliente obtiene un access token nuevo y reemplaza el refresh token usado.",
+          "lenguaje": "HTTP / JavaScript / Security",
+          "codigo": "POST /oauth/token\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=refresh_token&refresh_token=<refresh_actual>\n\nRespuesta:\n{\n  \"access_token\": \"<access_nuevo>\",\n  \"refresh_token\": \"<refresh_nuevo>\",\n  \"expires_in\": 600\n}",
+          "salida_esperada": "El servidor emite un access token y un refresh token nuevo; el token anterior queda invalidado según política de rotación.",
+          "explicacion": "Los valores son marcadores. El cliente debe guardar el nuevo refresh token de forma segura y el servidor detectar reutilización del anterior."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Credencial de renovación",
+          "enunciado": "¿Qué tipo de token se utiliza para obtener un access token nuevo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "refresh token",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar rotación segura",
+          "enunciado": "Define endpoint refresh que invalide token anterior, emita uno nuevo y detecte replay. Explica revocación de familia y coordinación de solicitudes concurrentes.",
+          "instrucciones": "Entrega configuración o flujo de seguridad y explica amenazas y controles. La coincidencia de fragmentos no demuestra protección real; prueba desde navegador y cliente externo, revisa logs y valida en servidor.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "grant_type=refresh_token",
+                "refresh_token",
+                "access_token",
+                "rotation",
+                "reuse detection",
+                "revocation"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9700 — OAuth 2.0 Security Best Current Practice",
+          "url": "https://www.rfc-editor.org/rfc/rfc9700",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9700",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 7009 — OAuth 2.0 Token Revocation",
+          "url": "https://www.rfc-editor.org/rfc/rfc7009",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc7009",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La seguridad de APIs exige defensa en profundidad. CORS no es autenticación; API keys no son autorización de usuario; JWT no está cifrado por defecto; cookies requieren CSRF; refresh tokens necesitan rotación/revocación; rate limits deben existir en servidor/gateway.",
+      "leccion": "Rate limiting.",
+      "objetivos": "- Explicar rate limiting y su función frente a abuso/consumo excesivo.\n- Comparar fixed window, sliding window, token bucket y leaky bucket.\n- Diseñar límites por usuario, IP, API key y operación.\n- Devolver 429 y comunicar reintentos sin afectar injustamente a usuarios.",
+      "conocimientos_previos": "Conocer APIs, HTTP status codes, autenticación, redes y rendimiento.",
+      "introduccion": "Una API puede ser degradada por solicitudes excesivas, errores de cliente o abuso deliberado. Rate limiting limita frecuencia o volumen de operaciones para proteger disponibilidad y controlar costos. Debe aplicarse en servidor o gateway, no solo en frontend.",
+      "teoria_tecnica": "Rate limiting restringe el número de solicitudes u operaciones que un consumidor puede realizar en una ventana o presupuesto. Puede limitar por IP, usuario autenticado, API key, organización, endpoint, costo de consulta o combinación. La clave de rate limit debe ser confiable y considerar NAT/proxies para no agrupar injustamente usuarios distintos.\n\nFixed window cuenta solicitudes por intervalos fijos y es simple, pero permite ráfagas en los bordes. Sliding window aproxima o calcula un intervalo móvil y suaviza ese problema. Token bucket acumula tokens hasta un máximo y permite ráfagas controladas; leaky bucket procesa a ritmo constante. La elección depende de latencia, costo, memoria y comportamiento esperado.\n\nCuando se supera el límite, el servidor suele responder 429 Too Many Requests y puede incluir Retry-After. Headers estandarizados de rate limit pueden informar límite/restante/reset según especificación adoptada por la API. No inventes semántica: documenta campos y unidades.\n\nLos límites deben considerar operaciones costosas. Una consulta GraphQL compleja, exportación o búsqueda puede consumir mucho más que GET sencillo; limita por costo/unidades además de requests. Protege recursos de CPU, memoria, ancho de banda, concurrencia y terceros.\n\nEn infraestructura distribuida, los contadores deben coordinarse entre instancias mediante store compartido o gateway. Un contador local por proceso puede permitir que cada instancia supere el límite. Considera atomicidad, expiración de claves y fallos del store.\n\nRate limiting no es autorización ni protección completa contra DDoS. Combínalo con autenticación, cuotas, WAF, límites de payload, timeouts, circuit breakers, monitoreo y controles de red. Evita confiar en X-Forwarded-For de clientes directos; solo usa IP cuando el proxy esté configurado como confiable.\n\nEl cliente debe respetar Retry-After y aplicar backoff/jitter. No intentes evadir límites mediante múltiples claves o IPs. Diseña mensajes claros y cuotas publicadas.",
+      "explicacion_sencilla": "Rate limiting limita cuántas solicitudes puede realizar un consumidor en un periodo. Protege disponibilidad y costos. Cuando se supera el límite, la API suele responder 429 y puede indicar cuándo reintentar.",
+      "conceptos_fundamentales": "- **Rate limit:** límite de solicitudes/consumo.\n- **Fixed window:** ventana fija.\n- **Sliding window:** ventana móvil.\n- **Token bucket:** tokens que permiten ráfagas controladas.\n- **Leaky bucket:** salida a ritmo controlado.\n- **429:** Too Many Requests.\n- **Retry-After:** tiempo sugerido para reintentar.\n- **Quota:** presupuesto de consumo.\n- **Distributed counter:** contador compartido entre instancias.",
+      "aplicaciones_practicas": "1. Define límite por usuario y endpoint.\n2. Compara fixed/sliding window.\n3. Implementa token bucket.\n4. Devuelve 429 y Retry-After.\n5. Coordina contador entre instancias.\n6. Limita costo de query GraphQL.\n7. Mide bloqueos y falsos positivos.",
+      "errores_frecuentes": "- Aplicar límite solo en frontend.\n- Usar IP como única identidad detrás de NAT/proxy.\n- Mantener contador independiente por instancia sin coordinación.\n- Limitar requests sin considerar costo de operación.\n- Confundir rate limit con autorización o DDoS protection.\n- Reintentar inmediatamente ignorando Retry-After.",
+      "evaluacion_aprendizaje": "Entrega política de rate limiting para endpoints públicos y autenticados. Implementa o modela token bucket, respuesta 429, Retry-After y contador distribuido. Explica cómo evitar falsos positivos detrás de NAT.",
+      "ejemplos": [
+        {
+          "titulo": "Responder cuando se supera una cuota",
+          "contexto": "Una API permite 100 solicitudes por minuto por usuario.",
+          "lenguaje": "HTTP / JavaScript / Security",
+          "codigo": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30\nContent-Type: application/problem+json\n\n{\n  \"title\": \"Límite de solicitudes alcanzado\",\n  \"status\": 429,\n  \"detail\": \"Intenta de nuevo después de 30 segundos.\"\n}",
+          "salida_esperada": "El servidor informa que se superó el límite y sugiere esperar antes de reintentar.",
+          "explicacion": "La cuota y el header deben documentarse. No incluyas detalles internos ni reveles claves/contadores sensibles."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Código de exceso",
+          "enunciado": "¿Qué código HTTP representa Too Many Requests?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "429",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar rate limit",
+          "enunciado": "Define límite por usuario/endpoint, devuelve 429 con Retry-After y explica token bucket y contador compartido entre instancias.",
+          "instrucciones": "Entrega configuración o flujo de seguridad y explica amenazas y controles. La coincidencia de fragmentos no demuestra protección real; prueba desde navegador y cliente externo, revisa logs y valida en servidor.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "429 Too Many Requests",
+                "Retry-After",
+                "token bucket",
+                "userId",
+                "shared counter"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OWASP",
+          "titulo": "REST Security Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "API4:2023 Unrestricted Resource Consumption",
+          "url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+          "nota": "Estándar o guía oficial de seguridad para consulta y atribución; configura controles según el modelo de amenaza de la aplicación."
+        }
+      ]
+    }
+  ]
+}
