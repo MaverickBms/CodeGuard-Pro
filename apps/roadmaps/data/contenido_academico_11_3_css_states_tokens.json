@@ -22,7 +22,7 @@
           "titulo": "Estados de un botón y un campo",
           "contexto": "Un formulario necesita foco visible y feedback de validación.",
           "lenguaje": "HTML/CSS",
-          "codigo": "<label for=\"correo\">Correo electrónico</label>\n<input id=\"correo\" type=\"email\" required>\n<button type=\"submit\">Enviar</button>\n<style>\nbutton:hover { background: #1d4ed8; }\nbutton:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }\ninput:invalid:not(:placeholder-shown) { border-color: #b42318; }\ninput:disabled { opacity: .6; }\n</style>",
+          "codigo": "<label for=\"correo\">Correo electrónico</label>\n<input id=\"correo\" type=\"email\" required placeholder=\"nombre@dominio.com\">\n<button type=\"submit\">Enviar</button>\n<style>\nbutton:hover { background: #1d4ed8; }\nbutton:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }\ninput:invalid:not(:placeholder-shown) { border-color: #b42318; }\ninput:disabled { opacity: .6; }\n</style>",
           "salida_esperada": "El botón tiene estado hover y foco visible; el campo puede reflejar invalidez y el control deshabilitado se distingue.",
           "explicacion": "La regla visual no reemplaza un mensaje de error asociado. La condición placeholder-shown solo es adecuada si el diseño utiliza placeholder como pista, nunca como label."
         }
@@ -212,7 +212,7 @@
                 "--espacio-",
                 "--radio-",
                 "var(--",
-                " :root"
+                ":root"
               ],
               "fragmentos_prohibidos": []
             },
@@ -253,7 +253,7 @@
           "titulo": "Layout que cambia según espacio y preferencia",
           "contexto": "Una lista de cursos pasa de una columna a dos y reduce movimiento si se solicita.",
           "lenguaje": "HTML/CSS",
-          "codigo": "<section class=\"courses\"><article>HTML</article><article>CSS</article><article>JavaScript</article></section>\n<style>\n.courses { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n@media (min-width: 48rem) { .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }\n</style>",
+          "codigo": "<section class=\"courses\">\n  <article class=\"course-card\">HTML</article>\n  <article class=\"course-card\">CSS</article>\n  <article class=\"course-card\">JavaScript</article>\n</section>\n<style>\n.courses { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n@media (min-width: 48rem) {\n  .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n}\n@media (prefers-reduced-motion: reduce) {\n  html { scroll-behavior: auto; }\n  .course-card { animation: none; transition: none; }\n}\n</style>",
           "salida_esperada": "La lista empieza en una columna y pasa a dos cuando hay espacio. Con reduced-motion se minimizan movimientos no esenciales.",
           "explicacion": "El breakpoint responde al espacio. En proyectos reales, respeta animaciones esenciales y revisa una estrategia de reducción que no dependa exclusivamente de !important global."
         }
