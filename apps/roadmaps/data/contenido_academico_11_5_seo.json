@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.5",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación de Google Search Central describe el comportamiento de Google Search, no garantiza el comportamiento idéntico de todos los buscadores. Los estándares HTML y Schema.org aportan vocabularios y conceptos; revisa requisitos por tipo de resultado y fecha antes de implementar.",
+      "leccion": "Metadatos.",
+      "objetivos": "- Explicar qué información describen los metadatos HTML.\n- Diferenciar metadatos descriptivos, directivas de robots y canonicalización.\n- Ubicar los metadatos en head y evitar etiquetas sin soporte.\n- Verificar que los metadatos reflejan el contenido real de la página.",
+      "conocimientos_previos": "Conocer HTML, estructura head/body, atributos y URLs.",
+      "introduccion": "Los metadatos describen una página y pueden ayudar a navegadores, redes sociales y motores de búsqueda a interpretarla. No son una fórmula para subir posiciones. Cada metadato debe cumplir una función concreta y representar con precisión el contenido visible.",
+      "teoria_tecnica": "Los metadatos HTML se colocan normalmente en head y aportan información que no aparece como contenido principal. charset declara codificación; viewport configura el área de visualización; description resume el contenido; robots comunica directivas de rastreo/indexación compatibles con el buscador; canonical indica la URL preferida para consolidar versiones duplicadas o similares. Cada uno tiene una función distinta.\n\nNo todas las meta etiquetas son procesadas por todos los clientes. Los motores de búsqueda documentan cuáles reconocen y qué comportamiento asignan. La etiqueta meta keywords no es una señal de clasificación utilizada por Google Search; repetir palabras clave en metadatos no garantiza posicionamiento. Evita incluir metadatos inventados, irrelevantes o copiados en todas las páginas.\n\nCanonical se expresa mediante link rel=canonical, no mediante meta name=canonical. Debe apuntar a una URL absoluta preferida y coherente con el contenido. Es una señal de consolidación, no una orden infalible: los buscadores pueden seleccionar otra URL si las señales no coinciden. Los enlaces internos, redirecciones, sitemap y canonical deben ser consistentes.\n\nLas directivas robots como noindex controlan si una página puede aparecer en resultados de un buscador que respeta esa instrucción. La directiva solo puede leerse si el crawler puede acceder a la página; bloquearla en robots.txt puede impedir que vea el noindex. No confundas noindex con disallow: uno controla indexación, el otro regula rastreo.\n\nLos metadatos deben reflejar la página real y actualizarse cuando cambia el contenido. En páginas dinámicas, evita reutilizar una descripción o canonical global por error. Comprueba el HTML renderizado y las respuestas HTTP, no solo la plantilla fuente. Para SEO técnico, los metadatos son una parte del sistema junto con contenido útil, enlaces rastreables, rendimiento, arquitectura e indexación.",
+      "explicacion_sencilla": "Los metadatos son la ficha informativa de la página. Algunos describen de qué trata; otros indican cómo mostrarla o qué hacer con su URL. No todos los buscadores usan todas las etiquetas y ninguna meta etiqueta garantiza aparecer primero.",
+      "conceptos_fundamentales": "- **Metadata:** información descriptiva sobre el documento.\n- **description:** resumen potencial para snippets.\n- **robots:** directivas de rastreo o indexación compatibles.\n- **canonical:** señal de URL preferida.\n- **charset/viewport:** metadatos de interpretación y visualización, no señales SEO directas.\n- **Meta keywords:** etiqueta que Google no utiliza como señal de clasificación.\n- **HTML renderizado:** documento que recibe e interpreta el navegador/crawler.",
+      "aplicaciones_practicas": "1. Revisa head de una página y enumera cada meta/link.\n2. Elimina etiquetas sin propósito o no soportadas.\n3. Añade description única y fiel al contenido.\n4. Comprueba canonical y coherencia con enlaces internos.\n5. Distingue noindex de bloqueo robots.txt.\n6. Inspecciona HTML renderizado y cabeceras HTTP.\n7. Comprueba que cada plantilla genera metadatos propios.",
+      "errores_frecuentes": "- Creer que meta keywords mejora clasificación.\n- Usar meta name=canonical en lugar de link rel=canonical.\n- Repetir description en todas las páginas.\n- Bloquear en robots.txt una página cuyo noindex necesita leer el crawler.\n- Creer que canonical obliga al buscador.\n- Añadir metadatos que no coinciden con contenido visible.",
+      "evaluacion_aprendizaje": "Entrega head de una página con charset, viewport, description, title y canonical coherentes. Explica la diferencia entre canonical, noindex y robots.txt. La revisión debe comprobar que los metadatos representan contenido real y no contienen directivas contradictorias.",
+      "ejemplos": [
+        {
+          "titulo": "Metadatos coherentes para una guía",
+          "contexto": "Una página pública explica fundamentos de CSS.",
+          "lenguaje": "HTML",
+          "codigo": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Fundamentos de CSS | CodeGuard</title>\n  <meta name=\"description\" content=\"Aprende selectores, cascada y modelo de caja con ejemplos prácticos de CSS.\">\n  <link rel=\"canonical\" href=\"https://example.com/guias/css-fundamentos\">\n</head>",
+          "salida_esperada": "El documento declara codificación, viewport, título, resumen y URL preferida. El canonical es coherente con la URL pública principal.",
+          "explicacion": "description puede usarse como snippet, pero el buscador puede elegir texto del contenido. canonical es una señal, no garantía."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elemento canonical",
+          "enunciado": "¿Qué relación de link se utiliza para indicar una URL canónica?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "canonical",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar metadatos",
+          "enunciado": "Crea head con title, description y link rel=canonical. Explica qué diferencia existe entre canonical y noindex y por qué meta keywords no es una estrategia de posicionamiento.",
+          "instrucciones": "Entrega HTML y explica el propósito de cada elemento. La coincidencia de fragmentos no demuestra indexación, clasificación ni aparición en resultados; requiere inspección y pruebas con herramientas oficiales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<head>",
+                "<title>",
+                "name=\"description\"",
+                "rel=\"canonical\""
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Search Central",
+          "titulo": "SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Meta tags and attributes that Google supports",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/crawling-indexing/special-tags",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Canonical URLs",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.5",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación de Google Search Central describe el comportamiento de Google Search, no garantiza el comportamiento idéntico de todos los buscadores. Los estándares HTML y Schema.org aportan vocabularios y conceptos; revisa requisitos por tipo de resultado y fecha antes de implementar.",
+      "leccion": "Títulos.",
+      "objetivos": "- Diferenciar title del encabezado visible h1.\n- Redactar títulos únicos, descriptivos y coherentes con la página.\n- Evitar keyword stuffing y títulos repetidos.\n- Explicar por qué el título mostrado en buscadores puede ser reescrito.",
+      "conocimientos_previos": "Conocer head, title, encabezados HTML y propósito de una página.",
+      "introduccion": "El título de una página aparece en la pestaña del navegador y puede ser una de las fuentes que un buscador utiliza para crear el enlace del resultado. Un buen título ayuda a reconocer rápidamente qué ofrece la página. No debe ser una lista de palabras clave ni una promesa distinta al contenido.",
+      "teoria_tecnica": "El elemento title define el título del documento. Es distinto de h1, que identifica el encabezado principal visible dentro del contenido. Ambos deben ser coherentes, pero no necesitan repetir exactamente la misma cadena. Los motores de búsqueda pueden utilizar title, encabezados, texto destacado, enlaces externos y otros elementos para generar el title link que muestran en resultados.\n\nUn título útil es específico, conciso y fiel al contenido. Debe diferenciar la página de otras del mismo sitio. Incluir el nombre de la marca puede ser útil, especialmente en la página principal, pero repetir una cadena larga de marca y palabras clave en todas las páginas puede volver los títulos redundantes.\n\nNo existe un límite universal fijo de caracteres que garantice que el título se mostrará completo. Los resultados se adaptan al ancho disponible y pueden truncar o reescribir el título. Evita keyword stuffing, boilerplate repetitivo, títulos vagos como «Inicio» cuando se puede describir mejor el contenido, y promesas que la página no cumple.\n\nEn aplicaciones de una sola página, cada ruta debe actualizar title de forma coherente y no dejar el mismo título en todas las vistas. Cuando cambia la ruta, actualiza metadatos y encabezado principal. Comprueba el título del documento en el HTML renderizado y con herramientas de inspección. No prometas que el buscador mostrará exactamente la cadena escrita.",
+      "explicacion_sencilla": "title es el nombre del documento que aparece en la pestaña y puede ayudar a crear el título del resultado de búsqueda. h1 es el título que la persona ve dentro de la página. Ambos deben describir el mismo tema, pero cumplen funciones diferentes.",
+      "conceptos_fundamentales": "- **title:** título del documento en head.\n- **h1:** encabezado principal visible.\n- **Title link:** título que aparece como enlace en un resultado de búsqueda.\n- **Unicidad:** cada página importante debe distinguirse.\n- **Keyword stuffing:** repetición artificial de palabras clave.\n- **Reescritura:** el buscador puede generar otro título según señales disponibles.",
+      "aplicaciones_practicas": "1. Escribe title para tres páginas diferentes.\n2. Comprueba que cada uno describe contenido específico.\n3. Alinea title con h1 sin repetir frases artificialmente.\n4. Elimina keywords repetidas y boilerplate.\n5. Prueba rutas de SPA y verifica que actualizan title.\n6. Inspecciona HTML renderizado.\n7. Documenta que el buscador puede reescribir el title link.",
+      "errores_frecuentes": "- Confundir title con h1.\n- Repetir el mismo title en todo el sitio.\n- Rellenar títulos con palabras clave.\n- Seguir un límite de caracteres inventado como regla universal.\n- Prometer que Google mostrará exactamente el texto.\n- No actualizar title al cambiar de ruta en SPA.",
+      "evaluacion_aprendizaje": "Entrega tres títulos únicos para tres páginas y sus respectivos h1. Justifica claridad, especificidad y coherencia. Identifica un ejemplo de keyword stuffing y explica por qué el title link puede diferir del title HTML.",
+      "ejemplos": [
+        {
+          "titulo": "Título específico de página",
+          "contexto": "Un sitio educativo ofrece un curso y una guía independiente.",
+          "lenguaje": "HTML",
+          "codigo": "<head>\n  <title>Curso de HTML para principiantes | CodeGuard</title>\n</head>\n<body>\n  <main>\n    <h1>Aprende HTML desde cero</h1>\n    <p>Construye documentos web semánticos con ejercicios.</p>\n  </main>\n</body>",
+          "salida_esperada": "La pestaña muestra el título del documento y el contenido muestra un encabezado coherente. El buscador puede usar otras señales para construir el título de resultado.",
+          "explicacion": "title describe la página y la marca; h1 presenta el contenido. No se garantiza que el buscador use exactamente title."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Título del documento",
+          "enunciado": "¿Qué elemento HTML define el título del documento dentro de head?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "title",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Optimizar títulos sin sobrecarga",
+          "enunciado": "Crea title y h1 para una guía específica. Explica cómo evitarías títulos repetidos y keyword stuffing.",
+          "instrucciones": "Entrega HTML y explica el propósito de cada elemento. La coincidencia de fragmentos no demuestra indexación, clasificación ni aparición en resultados; requiere inspección y pruebas con herramientas oficiales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<title>",
+                "<h1>",
+                "CodeGuard"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Influencing title links in Google Search",
+          "url": "https://developers.google.com/search/docs/appearance/title-link",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/appearance/title-link",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.5",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación de Google Search Central describe el comportamiento de Google Search, no garantiza el comportamiento idéntico de todos los buscadores. Los estándares HTML y Schema.org aportan vocabularios y conceptos; revisa requisitos por tipo de resultado y fecha antes de implementar.",
+      "leccion": "Descripciones.",
+      "objetivos": "- Explicar el propósito de meta description.\n- Redactar descripciones únicas y específicas.\n- Diferenciar description del snippet mostrado por el buscador.\n- Evitar promesas, relleno de keywords y descripciones duplicadas.",
+      "conocimientos_previos": "Conocer metadatos HTML, title y contenido de una página.",
+      "introduccion": "La meta description resume el contenido de una página y puede ayudar a una persona a decidir si un resultado es relevante. No es un anuncio garantizado ni una señal que obligue al buscador a mostrar el texto exacto. Debe describir el contenido con honestidad y aportar contexto.",
+      "teoria_tecnica": "meta name=description proporciona una descripción del documento. Google puede utilizarla como fuente de snippet cuando considera que describe mejor la página, pero normalmente genera snippets a partir del contenido y puede mostrar fragmentos diferentes según la consulta. No existe una longitud fija que garantice la visualización completa; el texto se trunca según el dispositivo y el contexto.\n\nUna buena descripción es específica, legible y única para cada página importante. Resume el valor o propósito y evita repetir palabras clave. No debe prometer información, precios, resultados o funciones que no aparecen en el contenido. Si una página es un artículo, puede resumir la pregunta que responde; si es un producto, puede destacar características visibles y verificables.\n\nEn sitios grandes, las descripciones pueden generarse mediante plantillas usando datos reales del contenido, siempre que cada resultado sea natural y diferenciado. Una plantilla que repite el mismo texto en todas las URLs pierde utilidad. Prioriza páginas principales y rutas que reciben tráfico.\n\nNo confundas meta description con texto alternativo, title o excerpt visible. Description se coloca en head; el resumen visible forma parte del body. Los buscadores pueden ignorar la meta description si el contenido de página responde mejor a la consulta. Por eso la calidad y organización del contenido siguen siendo fundamentales.",
+      "explicacion_sencilla": "La descripción es un resumen de la página que puede aparecer debajo del título en los resultados. El buscador decide si la usa o si extrae otro fragmento del contenido. Escribe una descripción útil para una persona, no una lista de keywords.",
+      "conceptos_fundamentales": "- **meta description:** resumen descriptivo del documento.\n- **Snippet:** fragmento que un buscador muestra en el resultado.\n- **Unicidad:** descripción específica para cada página.\n- **Generación dinámica:** creación a partir de datos reales de cada URL.\n- **Relevancia:** correspondencia con el contenido y consulta.",
+      "aplicaciones_practicas": "1. Escribe descripción para página de curso, guía y artículo.\n2. Comprueba que cada una resume el contenido real.\n3. Elimina palabras clave repetidas.\n4. Compara descripción con resumen visible.\n5. Crea plantilla dinámica con título y dato específico.\n6. Inspecciona head renderizado.\n7. Recuerda que snippet puede ser generado desde el body.",
+      "errores_frecuentes": "- Creer que Google siempre muestra meta description.\n- Usar una descripción idéntica en todas las páginas.\n- Repetir keywords artificialmente.\n- Prometer datos que no están en la página.\n- Confundir description con alt o title.\n- Inventar un límite universal de caracteres.",
+      "evaluacion_aprendizaje": "Entrega tres descripciones únicas para páginas diferentes. Cada una debe representar contenido visible y ayudar a decidir si visitar la página. Explica por qué el snippet final puede diferir de meta description.",
+      "ejemplos": [
+        {
+          "titulo": "Descripciones específicas",
+          "contexto": "Tres páginas educativas necesitan resúmenes diferentes.",
+          "lenguaje": "HTML",
+          "codigo": "<head>\n  <meta name=\"description\" content=\"Aprende selectores, cascada y modelo de caja con ejemplos guiados de CSS.\">\n</head>",
+          "salida_esperada": "La descripción resume los temas de esa guía y puede ser considerada como fuente de snippet.",
+          "explicacion": "El buscador puede utilizar texto del contenido si responde mejor a la consulta. La descripción no controla por completo el snippet."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Etiqueta de descripción",
+          "enunciado": "¿Qué valor se escribe en el atributo name de la meta descripción?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "description",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Redactar descripción útil",
+          "enunciado": "Crea una meta description única para una guía y explica qué contenido real resume y por qué no repites palabras clave.",
+          "instrucciones": "Entrega HTML y explica el propósito de cada elemento. La coincidencia de fragmentos no demuestra indexación, clasificación ni aparición en resultados; requiere inspección y pruebas con herramientas oficiales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "name=\"description\"",
+                "content=",
+                "selectores",
+                "cascada"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Control your snippets in search results",
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/appearance/snippet",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.5",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación de Google Search Central describe el comportamiento de Google Search, no garantiza el comportamiento idéntico de todos los buscadores. Los estándares HTML y Schema.org aportan vocabularios y conceptos; revisa requisitos por tipo de resultado y fecha antes de implementar.",
+      "leccion": "Estructura semántica.",
+      "objetivos": "- Explicar cómo HTML semántico facilita comprensión del contenido.\n- Utilizar encabezados, enlaces, landmarks e imágenes con significado.\n- Distinguir contenido del DOM de contenido generado solo por CSS/canvas.\n- Relacionar semántica con accesibilidad y descubrimiento de páginas.",
+      "conocimientos_previos": "Conocer HTML semántico, headings, enlaces, imágenes y accesibilidad.",
+      "introduccion": "Los motores de búsqueda necesitan interpretar qué contiene una página; las personas necesitan entenderla y navegarla. Una estructura semántica clara ayuda a ambos propósitos, aunque no garantiza posiciones. La prioridad es que el contenido sea útil, accesible y esté representado de forma que herramientas y navegadores puedan procesarlo.",
+      "teoria_tecnica": "La estructura semántica utiliza elementos que expresan el propósito del contenido: main, nav, article, section, headings, lists, tables, links y forms. Los encabezados crean una jerarquía y los enlaces conectan páginas. Los motores de búsqueda pueden procesar HTML, texto, imágenes y otros recursos, pero el contenido textual accesible en el DOM es una base sólida para su comprensión.\n\nLos enlaces rastreables suelen utilizar a con href que apunta a un destino real. Controles construidos como div con eventos click no ofrecen el mismo contrato de navegación y pueden dificultar tanto la accesibilidad como el descubrimiento. El texto del enlace debe describir el destino; evita repetir «clic aquí» cuando el contexto no aclara a dónde conduce.\n\nLas imágenes informativas necesitan alt que comunique su propósito; las decorativas pueden usar alt vacío. El texto alternativo mejora accesibilidad y puede aportar contexto al buscador, pero no debe convertirse en relleno de palabras clave. Los elementos multimedia deben tener transcripciones y subtítulos según el contenido.\n\nEl contenido esencial debe existir como texto o estructura en el DOM. Google documenta limitaciones para contenido que solo existe dentro de canvas o contenido generado con CSS content; usa esos mecanismos para gráficos o decoración, no como único lugar para información importante. Los encabezados visuales deben corresponder a jerarquía HTML, y las regiones semánticas deben representar el contenido real.\n\nLa semántica es una base técnica, no una estrategia SEO completa. El contenido debe ser útil y fiable, la arquitectura debe facilitar navegación, las URLs y enlaces deben ser rastreables y la página debe ser accesible y usable. No uses etiquetas semánticas para manipular resultados ni añadas datos que no se muestran al usuario.",
+      "explicacion_sencilla": "La estructura semántica es como poner etiquetas claras a las partes de una página: título, navegación, contenido, artículo y enlaces. Así las personas y las herramientas pueden comprender mejor qué hay y cómo se relaciona.",
+      "conceptos_fundamentales": "- **HTML semántico:** marcado que expresa propósito del contenido.\n- **DOM:** estructura de nodos disponible al navegador.\n- **Landmark:** región de navegación asistida.\n- **Heading:** encabezado jerárquico.\n- **Enlace rastreable:** enlace real con href.\n- **Alt:** alternativa textual de imagen.\n- **Contenido generado:** contenido visual de CSS/canvas que no debe ser única fuente de información.",
+      "aplicaciones_practicas": "1. Reestructura una página con main, nav, article y encabezados.\n2. Convierte acciones de navegación en enlaces con href real.\n3. Revisa nombres de enlaces fuera de contexto.\n4. Añade alt a imágenes informativas y vacío a decorativas.\n5. Comprueba que texto importante existe en DOM.\n6. Usa enlaces internos para conectar páginas relevantes.\n7. Revisa accesibilidad y rastreabilidad sin prometer ranking.",
+      "errores_frecuentes": "- Creer que etiquetas semánticas garantizan ranking.\n- Usar div clickable en lugar de enlace real.\n- Poner keywords en alt sin describir imagen.\n- Guardar contenido esencial solo en canvas o CSS content.\n- Crear encabezados solo por tamaño visual.\n- Usar etiquetas semánticas para manipular el buscador.",
+      "evaluacion_aprendizaje": "Entrega una página semántica con landmarks, encabezados, enlaces rastreables e imágenes con alternativas. Demuestra que el contenido esencial está en el DOM y explica cómo estas decisiones apoyan accesibilidad y comprensión sin garantizar posiciones.",
+      "ejemplos": [
+        {
+          "titulo": "Artículo con enlaces y estructura semántica",
+          "contexto": "Un tutorial necesita presentar contenido y conectar con recursos relacionados.",
+          "lenguaje": "HTML",
+          "codigo": "<main>\n  <article>\n    <h1>Introducción a Flexbox</h1>\n    <p>Flexbox organiza elementos en una dimensión.</p>\n    <h2>Conceptos básicos</h2>\n    <p>Consulta la <a href=\"/guias/css\">guía de CSS</a> para continuar.</p>\n    <img src=\"/images/flex-container.png\" alt=\"Contenedor Flexbox con tres elementos alineados en una fila\">\n  </article>\n</main>",
+          "salida_esperada": "El contenido tiene jerarquía, enlace con destino y alternativa de imagen. El texto principal forma parte del DOM.",
+          "explicacion": "Los elementos semánticos aportan estructura y los enlaces reales facilitan navegación. No son garantía de indexación ni ranking."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Destino de navegación",
+          "enunciado": "¿Qué atributo de un elemento a define el destino del enlace?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "href",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar estructura SEO y accesibilidad",
+          "enunciado": "Crea artículo con main, article, h1/h2, enlace href y una imagen con alt. Explica por qué el contenido esencial debe existir en el DOM.",
+          "instrucciones": "Entrega HTML y explica el propósito de cada elemento. La coincidencia de fragmentos no demuestra indexación, clasificación ni aparición en resultados; requiere inspección y pruebas con herramientas oficiales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<main>",
+                "<article>",
+                "<h1>",
+                "<h2>",
+                "href=",
+                "alt="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Search Central",
+          "titulo": "SEO Guide for Web Developers",
+          "url": "https://developers.google.com/search/docs/fundamentals/get-started-developers",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/fundamentals/get-started-developers",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "SEO Starter Guide",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.5",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación de Google Search Central describe el comportamiento de Google Search, no garantiza el comportamiento idéntico de todos los buscadores. Los estándares HTML y Schema.org aportan vocabularios y conceptos; revisa requisitos por tipo de resultado y fecha antes de implementar.",
+      "leccion": "Indexación.",
+      "objetivos": "- Diferenciar rastreo, indexación y publicación de resultados.\n- Explicar la función y límites de robots.txt, noindex y sitemap.\n- Reconocer canonicalización y duplicados.\n- Utilizar Search Console y URL Inspection para diagnosticar sin asumir garantías.",
+      "conocimientos_previos": "Conocer URLs, HTTP, metadatos, enlaces y estructura HTML.",
+      "introduccion": "Una página puede existir en un servidor y no aparecer en un buscador. Para entender por qué, hay que distinguir tres procesos: descubrir y rastrear la URL, procesar e indexar su contenido y decidir si mostrarla para una consulta. Cada etapa tiene controles y limitaciones distintas.",
+      "teoria_tecnica": "En Google Search, rastreo significa que un crawler solicita y descarga una URL; indexación significa que analiza el contenido y decide si puede almacenarlo en su índice; publicación de resultados ocurre cuando el sistema selecciona páginas relevantes para una consulta. No todas las URLs rastreadas se indexan y no todas las indexadas se muestran para cada búsqueda.\n\nLos enlaces internos y externos ayudan a descubrir URLs. Un sitemap XML enumera URLs importantes y puede incluir información como fecha de modificación o versiones de idioma. Facilita descubrimiento y rastreo, especialmente en sitios grandes o complejos, pero no garantiza que cada URL se rastree o indexe. Mantén sitemap con URLs canónicas, accesibles y útiles; no incluyas URLs con noindex, redirecciones o errores como si fueran páginas indexables.\n\nrobots.txt regula el rastreo de rutas para crawlers que respetan el protocolo; no es un mecanismo fiable para impedir indexación. Una URL bloqueada puede aparecer en resultados si se descubre mediante enlaces, aunque el crawler no pueda leer su contenido. noindex es una directiva de indexación que debe ser visible para el crawler; si robots.txt impide rastrear la página, el crawler no podrá leer el noindex. Para contenido privado, utiliza autenticación y controles de acceso, no robots.txt.\n\ncanonical ayuda a señalar la versión preferida entre URLs duplicadas o similares, pero el buscador puede elegir otra si las señales no coinciden. Redirecciones permanentes, enlaces internos, sitemap y canonical deben apuntar de forma coherente. Evita cadenas de redirección, canonical a páginas no relacionadas y duplicados generados por parámetros sin estrategia.\n\nGoogle Search Console ofrece informes y URL Inspection para revisar descubrimiento, rastreo, indexación y renderizado. Los estados pueden tardar en actualizarse. Una solicitud de indexación no obliga a incluir la página. Revisa códigos HTTP, noindex, canonical seleccionada, contenido renderizado, enlaces internos y bloqueos de recursos. No prometas fechas de indexación ni resultados.",
+      "explicacion_sencilla": "Rastrear es visitar la página; indexar es analizarla y decidir si se guarda en el índice; mostrarla es elegirla para una búsqueda. robots.txt controla qué se puede rastrear, noindex pide no incluir, y sitemap ayuda a descubrir URLs. Ninguno garantiza aparecer.",
+      "conceptos_fundamentales": "- **Rastreo:** solicitud y descarga de una URL.\n- **Indexación:** análisis y posible inclusión en índice.\n- **Publicación:** selección de resultados para una consulta.\n- **robots.txt:** reglas de rastreo.\n- **noindex:** directiva para excluir una página del índice.\n- **Sitemap XML:** lista de URLs y metadatos de descubrimiento.\n- **Canonical:** señal de URL preferida.\n- **Search Console:** herramienta de diagnóstico de Google Search.",
+      "aplicaciones_practicas": "1. Crea sitemap con URLs canónicas y accesibles.\n2. Revisa robots.txt y diferencia rastreo de indexación.\n3. Añade noindex a una página de prueba que debe excluirse.\n4. Comprueba que el crawler puede leer la directiva.\n5. Inspecciona canonical y redirecciones.\n6. Usa URL Inspection para revisar una URL pública.\n7. Documenta que la solicitud no garantiza indexación.",
+      "errores_frecuentes": "- Usar robots.txt para proteger información privada.\n- Bloquear crawler y esperar que lea noindex.\n- Creer que sitemap garantiza indexación.\n- Incluir en sitemap URLs con redirección o noindex.\n- Confundir rastreo con indexación.\n- Creer que pedir indexación obliga al buscador.",
+      "evaluacion_aprendizaje": "Entrega diagnóstico de tres URLs: una rastreable/indexable, una noindex y una bloqueada por robots.txt. Explica qué puede ver el crawler en cada caso y cómo usarías sitemap y canonical. La revisión debe comprobar que no se confunden las tres etapas.",
+      "ejemplos": [
+        {
+          "titulo": "Sitemap mínimo y directiva noindex",
+          "contexto": "Un sitio tiene una página pública y otra de entorno de prueba que no debe aparecer en resultados.",
+          "lenguaje": "HTML",
+          "codigo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/guias/css</loc></url>\n</urlset>\n\n<!-- En la página de prueba, dentro de head: -->\n<meta name=\"robots\" content=\"noindex\">",
+          "salida_esperada": "El sitemap anuncia la URL pública. La página de prueba comunica noindex si el crawler puede rastrearla y leer la directiva.",
+          "explicacion": "El sitemap ayuda al descubrimiento; no garantiza indexación. robots.txt y noindex resuelven problemas diferentes."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Directiva de exclusión",
+          "enunciado": "¿Qué directiva meta se utiliza para solicitar que una página no se incluya en el índice?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "noindex",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar indexación",
+          "enunciado": "Explica cómo utilizarías sitemap, robots.txt, noindex y canonical para un sitio con páginas públicas, privadas y duplicadas. No uses robots.txt como control de privacidad.",
+          "instrucciones": "Entrega HTML y explica el propósito de cada elemento. La coincidencia de fragmentos no demuestra indexación, clasificación ni aparición en resultados; requiere inspección y pruebas con herramientas oficiales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "sitemap",
+                "robots.txt",
+                "noindex",
+                "canonical",
+                "Search Console"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Search Central",
+          "titulo": "How Search Works",
+          "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Sitemaps overview",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Robots meta tag and X-Robots-Tag",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Robots.txt introduction",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.5",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "La documentación de Google Search Central describe el comportamiento de Google Search, no garantiza el comportamiento idéntico de todos los buscadores. Los estándares HTML y Schema.org aportan vocabularios y conceptos; revisa requisitos por tipo de resultado y fecha antes de implementar.",
+      "leccion": "Datos estructurados (introducción).",
+      "objetivos": "- Explicar qué son los datos estructurados y qué información describen.\n- Reconocer Schema.org y formatos JSON-LD, Microdata y RDFa.\n- Crear un ejemplo básico JSON-LD coherente con contenido visible.\n- Explicar validación, políticas y ausencia de garantía de rich results.",
+      "conocimientos_previos": "Conocer HTML, JSON básico, metadatos y contenido semántico.",
+      "introduccion": "Una página puede describir una receta, un artículo, un curso o una organización con texto y estructura HTML. Los datos estructurados añaden pistas explícitas sobre el significado de esa información. No sustituyen el contenido ni garantizan resultados enriquecidos; deben describir fielmente lo que las personas pueden ver.",
+      "teoria_tecnica": "Los datos estructurados son un formato normalizado para proporcionar información sobre una página y clasificar su contenido. Schema.org ofrece vocabulario compartido de tipos y propiedades. Google Search admite JSON-LD, Microdata y RDFa para determinados usos; recomienda JSON-LD en general cuando el sitio puede implementarlo y mantenerlo correctamente.\n\nJSON-LD se incluye normalmente en un script con type=application/ld+json. El objeto puede utilizar @context para indicar vocabulario y @type para describir la entidad, además de propiedades como name, headline, author y datePublished según el tipo. Los valores deben corresponder a contenido real de la página y no incluir datos inventados, ocultos o engañosos.\n\nLos datos estructurados pueden ayudar a los sistemas a comprender contenido y hacer que una página sea elegible para ciertas funciones de resultados enriquecidos. Elegibilidad no significa garantía: la aparición depende de algoritmos, consulta, ubicación, dispositivo, políticas y calidad. La documentación de Google Search Central define qué tipos y propiedades se utilizan para sus funciones; Schema.org contiene un vocabulario más amplio que no implica soporte de una función específica en Google.\n\nCada tipo de resultado puede tener propiedades requeridas y recomendadas, políticas y reglas de contenido. No marques reseñas falsas, precios no visibles, entidades que no aparecen en la página ni contenido irrelevante. Los datos deben estar en la página que describen y mantenerse actualizados. La validación sintáctica no detecta todos los problemas de calidad o relevancia.\n\nValida con Rich Results Test cuando el tipo de dato corresponda a una función compatible y revisa informes de Search Console después de desplegar. Usa Schema Markup Validator para validar vocabulario general cuando sea útil. Mantén contenido HTML visible y accesible; no dependas solo del JSON-LD para explicar la página a las personas.",
+      "explicacion_sencilla": "Los datos estructurados son etiquetas organizadas que explican a los buscadores qué representa una página: un artículo, un curso o una organización. Pueden habilitar resultados enriquecidos si cumplen las reglas, pero no obligan al buscador a mostrarlos.",
+      "conceptos_fundamentales": "- **Datos estructurados:** datos normalizados que describen entidades y contenido.\n- **Schema.org:** vocabulario compartido de tipos y propiedades.\n- **JSON-LD:** formato de datos estructurados recomendado por Google cuando es viable.\n- **Microdata/RDFa:** formatos alternativos admitidos.\n- **Rich result:** presentación enriquecida elegible en resultados.\n- **Elegibilidad:** posibilidad de aparecer, no garantía.\n- **Relevancia:** correspondencia entre marcado y contenido visible.",
+      "aplicaciones_practicas": "1. Selecciona una página cuyo contenido tenga un tipo claro.\n2. Identifica entidad y propiedades reales.\n3. Añade JSON-LD básico con @context, @type y propiedades aplicables.\n4. Comprueba que los datos también aparecen en el contenido visible.\n5. Valida sintaxis y tipo de resultado con herramientas oficiales.\n6. Revisa políticas y propiedades requeridas para ese tipo concreto.\n7. Documenta que rich result no está garantizado.",
+      "errores_frecuentes": "- Creer que JSON-LD garantiza rich results.\n- Añadir datos que no están visibles en la página.\n- Marcar reseñas o precios falsos.\n- Confundir todo Schema.org con soporte de Google.\n- Usar tipo o propiedades sin revisar requisitos actuales.\n- Confiar solo en validador sintáctico.",
+      "evaluacion_aprendizaje": "Entrega un JSON-LD de Article para una página real de artículo, con nombre, titular, autor y fecha coherentes con el HTML. Valida sintaxis y explica por qué eso no garantiza un resultado enriquecido. La revisión debe comparar el marcado con contenido visible y políticas.",
+      "ejemplos": [
+        {
+          "titulo": "Datos estructurados de un artículo",
+          "contexto": "Una guía publicada tiene título, autor y fecha visibles.",
+          "lenguaje": "HTML",
+          "codigo": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Introducción a CSS Grid\",\n  \"author\": { \"@type\": \"Person\", \"name\": \"Ana Ruiz\" },\n  \"datePublished\": \"2026-12-21\"\n}\n</script>\n<article>\n  <h1>Introducción a CSS Grid</h1>\n  <p>Por Ana Ruiz · 21 de diciembre de 2026</p>\n  <p>Una guía práctica para organizar filas y columnas.</p>\n</article>",
+          "salida_esperada": "El JSON-LD describe el artículo visible. La validez y elegibilidad deben comprobarse con herramientas y documentación específica.",
+          "explicacion": "El marcado debe coincidir con contenido visible. Article es vocabulario estructurado; no garantiza que Google muestre un rich result."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Formato recomendado",
+          "enunciado": "¿Qué formato de datos estructurados recomienda Google en general cuando es posible implementarlo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "json-ld",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear JSON-LD fiel al contenido",
+          "enunciado": "Crea JSON-LD para un artículo con @context, @type, headline, author y datePublished. Asegura que todos los datos aparecen en el HTML y explica por qué rich results no están garantizados.",
+          "instrucciones": "Entrega HTML y explica el propósito de cada elemento. La coincidencia de fragmentos no demuestra indexación, clasificación ni aparición en resultados; requiere inspección y pruebas con herramientas oficiales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "@context",
+                "@type",
+                "Article",
+                "headline",
+                "author",
+                "datePublished"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Search Central",
+          "titulo": "Introduction to structured data markup",
+          "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Google Search Central",
+          "titulo": "General structured data guidelines",
+          "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Schema.org",
+          "titulo": "Getting started with Schema.org",
+          "url": "https://schema.org/docs/gs.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://schema.org/docs/gs.html",
+          "nota": "Documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
