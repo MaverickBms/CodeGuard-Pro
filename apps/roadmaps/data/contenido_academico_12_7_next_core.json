@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js evoluciona con frecuencia. Fija la versión del framework y consulta la documentación oficial de esa versión antes de implementar. Esta lección utiliza App Router; no mezcles ejemplos de Pages Router ni supongas que las reglas de caché son idénticas entre versiones.",
+      "leccion": "App Router.",
+      "objetivos": "- Explicar la arquitectura basada en carpetas del App Router.\n- Identificar convenciones page, layout, loading, error y not-found.\n- Diferenciar App Router de Pages Router.\n- Organizar rutas, layouts y archivos privados con una estructura mantenible.",
+      "conocimientos_previos": "Conocer React, componentes, routing, módulos ES, Node.js y estructura de proyectos.",
+      "introduccion": "Next.js es un framework de React que añade convenciones para routing, renderizado, carga de datos y despliegue. App Router organiza la aplicación a partir de carpetas dentro de app y utiliza archivos especiales para definir páginas, layouts y estados de navegación. Comprender esta estructura permite construir aplicaciones completas sin configurar manualmente cada pieza.",
+      "teoria_tecnica": "App Router utiliza el directorio app para definir rutas a partir de la estructura de carpetas. Un archivo page define la interfaz de una ruta; layout define UI compartida entre segmentos y puede preservar estado durante navegación; loading ofrece UI de carga; error define un límite de error para un segmento; not-found define una vista cuando no existe recurso o ruta según el flujo.\n\nLas carpetas representan segmentos URL. Los archivos especiales tienen nombres y contratos específicos. route.ts define Route Handlers para solicitudes HTTP; no debe confundirse con page.tsx, que renderiza UI. Los segmentos dinámicos se definen con corchetes, por ejemplo `[slug]`; los route groups utilizan paréntesis y no afectan a la URL. Los archivos privados pueden utilizar convenciones de carpeta que no crean segmento público.\n\nRoot layout es obligatorio en App Router y define html/body. Los layouts anidados permiten compartir navegación, sidebar y estructura entre páginas. Un layout no se vuelve a montar en cada navegación entre rutas hijas, por lo que puede preservar estado; utiliza template cuando necesitas una nueva instancia en navegación.\n\nApp Router y Pages Router son sistemas distintos que pueden coexistir durante una migración, pero tienen convenciones y APIs diferentes. No mezcles getServerSideProps/getStaticProps de Pages Router con componentes App Router. El proyecto debe elegir el router para cada ruta y seguir documentación correspondiente.\n\nNext.js ofrece convenciones de carga, error, not-found, metadata y handlers. No todos los archivos dentro de app son rutas públicas: solo convenciones reconocidas generan comportamiento de routing. Organiza componentes reutilizables fuera de los archivos especiales cuando no representan una ruta.\n\nLa estructura no reemplaza arquitectura de dominio. Mantén lógica de negocio, validación y acceso a datos en módulos claros, separando UI y servidor. No pongas secretos en archivos que puedan importarse desde Client Components.",
+      "explicacion_sencilla": "App Router convierte carpetas y archivos especiales en rutas y layouts. page muestra una página, layout comparte estructura, loading muestra carga y error/not-found manejan situaciones específicas.",
+      "conceptos_fundamentales": "- **App Router:** sistema de rutas basado en directorio app.\n- **page:** UI de una ruta.\n- **layout:** estructura compartida y persistente.\n- **loading:** interfaz de carga.\n- **error:** límite de error de segmento.\n- **not-found:** interfaz para recurso no encontrado.\n- **Route Handler:** endpoint HTTP definido en route.\n- **Route group:** carpeta con paréntesis que no cambia URL.",
+      "aplicaciones_practicas": "1. Crea app/layout y app/page.\n2. Añade ruta /cursos con page.\n3. Crea layout compartido.\n4. Añade loading y error segmentados.\n5. Crea segmento dinámico [cursoId].\n6. Diferencia page.tsx y route.ts.\n7. Documenta si el proyecto usa App Router o Pages Router.",
+      "errores_frecuentes": "- Mezclar convenciones de App Router y Pages Router.\n- Olvidar root layout.\n- Creer que toda carpeta crea ruta pública sin page/route.\n- Usar route.ts para renderizar una página.\n- Colocar secretos en módulos importados por cliente.\n- Poner lógica de negocio compleja directamente en page.",
+      "evaluacion_aprendizaje": "Entrega estructura App Router con root layout, inicio, catálogo, detalle dinámico, loading y error. Explica la responsabilidad de cada archivo y demuestra navegación directa a una URL interna.",
+      "ejemplos": [
+        {
+          "titulo": "Estructura inicial de App Router",
+          "contexto": "Una aplicación necesita inicio, catálogo y detalle dinámico.",
+          "lenguaje": "Next.js / React",
+          "codigo": "app/\n  layout.tsx\n  page.tsx\n  cursos/\n    page.tsx\n    [cursoId]/\n      page.tsx\n\n// app/layout.tsx\nexport default function RootLayout({ children }) {\n  return <html lang=\"es\"><body>{children}</body></html>;\n}\n\n// app/cursos/page.tsx\nexport default function CursosPage() {\n  return <h1>Catálogo de cursos</h1>;\n}",
+          "salida_esperada": "La raíz renderiza el layout y la ruta /cursos muestra el catálogo. [cursoId] permite segmentos dinámicos como /cursos/12.",
+          "explicacion": "La estructura de carpetas define segmentos. Los archivos page y layout tienen responsabilidades especiales del App Router."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Archivo de página",
+          "enunciado": "¿Qué archivo especial define la interfaz de una ruta dentro del App Router?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "page",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear árbol de rutas",
+          "enunciado": "Define estructura con root layout, inicio, catálogo y segmento dinámico [cursoId]. Incluye page y loading para una ruta.",
+          "instrucciones": "Entrega estructura de archivos y código Next.js. Explica el límite server/client, navegación y renderizado. La coincidencia de fragmentos no demuestra que el proyecto compile ni que sea seguro; prueba build, navegación directa y recarga de rutas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "app/layout.tsx",
+                "app/page.tsx",
+                "cursos/page.tsx",
+                "[cursoId]",
+                "loading.tsx"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "App Router",
+          "url": "https://nextjs.org/docs/app",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; APIs y defaults deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Project Structure",
+          "url": "https://nextjs.org/docs/app/getting-started/project-structure",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/project-structure",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; APIs y defaults deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Layouts and Pages",
+          "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; APIs y defaults deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js evoluciona con frecuencia. Fija la versión del framework y consulta la documentación oficial de esa versión antes de implementar. Esta lección utiliza App Router; no mezcles ejemplos de Pages Router ni supongas que las reglas de caché son idénticas entre versiones.",
+      "leccion": "Routing.",
+      "objetivos": "- Crear rutas estáticas y dinámicas en App Router.\n- Utilizar Link para navegación y useRouter solo en Client Components.\n- Leer parámetros y query strings según la versión.\n- Diseñar rutas anidadas, route groups y navegación accesible.",
+      "conocimientos_previos": "Conocer App Router, componentes React, URLs y parámetros HTTP.",
+      "introduccion": "Las rutas determinan qué contenido corresponde a cada URL. App Router utiliza carpetas y segmentos para crear rutas estáticas, dinámicas y anidadas. La navegación debe mantener URLs compartibles, permitir recargas directas y utilizar enlaces semánticos.",
+      "teoria_tecnica": "En App Router, las carpetas dentro de app definen segmentos. Una carpeta con nombre fijo crea segmento estático; `[slug]` crea segmento dinámico; `[...slug]` captura varios segmentos y `[[...slug]]` permite que el catch-all sea opcional. Route groups con paréntesis agrupan rutas sin alterar la URL.\n\nLos parámetros de ruta se reciben mediante props de la página/layout según la versión actual de Next.js. En versiones recientes, params puede ser una Promise y debe esperarse; no copies ejemplos antiguos sin revisar la documentación fijada. searchParams permite leer query string, con reglas de tipo y asincronía dependientes de versión.\n\nLink de next/link permite navegar entre rutas internas y ofrece prefetch según contexto y configuración. Utiliza a para enlaces externos. useRouter de next/navigation permite navegación programática desde Client Components, por ejemplo después de una acción. No utilices router para reemplazar enlaces que deberían ser accesibles y funcionar con abrir en nueva pestaña.\n\nLos layouts anidados permiten compartir UI y los segmentos pueden tener loading/error/not-found. Los route groups permiten organizar áreas como `(marketing)` y `(dashboard)` sin añadir esos nombres a la URL. Los segmentos dinámicos no validan automáticamente la existencia o autorización del recurso: comprueba parámetros y permisos en el servidor.\n\nLa navegación cliente no elimina la necesidad de configurar servidor y despliegue para responder a URL directas. Prueba entrar desde una URL copiada, recargar y usar atrás/adelante. Mantén títulos y nombres de enlaces descriptivos.",
+      "explicacion_sencilla": "Cada carpeta representa una parte de la URL. Link navega entre páginas internas, y los segmentos dinámicos permiten rutas como /cursos/12. Los parámetros deben validarse antes de consultar datos.",
+      "conceptos_fundamentales": "- **Static segment:** carpeta con nombre fijo.\n- **Dynamic segment:** carpeta [param].\n- **Catch-all:** [..param] y variante opcional.\n- **Route group:** carpeta (grupo) que no forma parte de URL.\n- **Link:** navegación interna declarativa.\n- **useRouter:** navegación programática en cliente.\n- **params/searchParams:** datos de ruta y query.",
+      "aplicaciones_practicas": "1. Crea ruta estática /cursos.\n2. Crea ruta dinámica /cursos/[cursoId].\n3. Navega con Link.\n4. Lee params según versión de Next.\n5. Lee query string y valida valores.\n6. Añade route group dashboard.\n7. Prueba navegación, recarga y URLs compartidas.",
+      "errores_frecuentes": "- Copiar ejemplos de params de otra versión.\n- Usar useRouter en Server Component.\n- Utilizar router en lugar de Link para navegación normal.\n- Confiar en parámetros sin validar permisos.\n- No probar recarga directa de ruta.\n- Creer que route group añade segmento URL.",
+      "evaluacion_aprendizaje": "Entrega rutas estáticas, dinámicas y agrupadas. Utiliza Link, lee parámetros y valida la existencia del recurso en servidor. Demuestra navegación directa y recarga.",
+      "ejemplos": [
+        {
+          "titulo": "Navegar a detalle de curso",
+          "contexto": "Un catálogo enlaza a páginas dinámicas de cada curso.",
+          "lenguaje": "Next.js / React",
+          "codigo": "import Link from 'next/link';\n\nexport default function CursosPage() {\n  const cursos = [{ id: 'html', titulo: 'HTML' }, { id: 'css', titulo: 'CSS' }];\n  return <ul>{cursos.map(curso => (\n    <li key={curso.id}><Link href={`/cursos/${curso.id}`}>{curso.titulo}</Link></li>\n  ))}</ul>;\n}",
+          "salida_esperada": "Cada enlace navega a una ruta dinámica del curso. La ruta debe resolver y validar el identificador en el servidor.",
+          "explicacion": "Link conserva navegación interna y accesibilidad. El id debe validarse en la página dinámica antes de cargar datos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Navegación interna",
+          "enunciado": "¿Qué componente de Next.js se utiliza normalmente para navegar entre rutas internas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Link",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear rutas dinámicas",
+          "enunciado": "Crea lista con Link a /cursos/[cursoId], página dinámica que reciba params y valide el identificador antes de cargar datos.",
+          "instrucciones": "Entrega estructura de archivos y código Next.js. Explica el límite server/client, navegación y renderizado. La coincidencia de fragmentos no demuestra que el proyecto compile ni que sea seguro; prueba build, navegación directa y recarga de rutas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "next/link",
+                "<Link",
+                "href={`/cursos/",
+                "params",
+                "notFound()"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Linking and Navigating",
+          "url": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; APIs y defaults deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js evoluciona con frecuencia. Fija la versión del framework y consulta la documentación oficial de esa versión antes de implementar. Esta lección utiliza App Router; no mezcles ejemplos de Pages Router ni supongas que las reglas de caché son idénticas entre versiones.",
+      "leccion": "Server Components.",
+      "objetivos": "- Explicar Server Components en App Router.\n- Ejecutar acceso a datos y secretos exclusivamente en servidor.\n- Comprender límites de serialización y composición con Client Components.\n- Evitar importar APIs del navegador o Hooks en Server Components.",
+      "conocimientos_previos": "Conocer React, App Router, módulos ES, HTTP y componentes.",
+      "introduccion": "App Router utiliza Server Components como modelo predeterminado para componentes dentro de app. Se ejecutan en el servidor y permiten consultar datos o utilizar recursos protegidos sin enviar toda esa lógica al navegador. Saber dónde se ejecuta cada componente es fundamental para la seguridad y el rendimiento.",
+      "teoria_tecnica": "En App Router, los componentes son Server Components por defecto, salvo que se marque un límite Client Component con la directiva `use client`. Server Components se ejecutan en el servidor y pueden ser asíncronos para consultar datos. No pueden utilizar Hooks de estado/efectos ni APIs del navegador como window/document.\n\nEl servidor puede acceder a bases de datos, archivos y secretos mediante módulos protegidos. El resultado del render se transmite en un formato de React Server Components y se combina con HTML/Client Components según el flujo de renderizado. El código del Server Component no se envía como JavaScript de cliente, aunque los datos que pasa a componentes cliente sí pueden quedar expuestos; nunca envíes secretos en props.\n\nLas props que cruzan el límite Server-to-Client deben ser serializables según las reglas de React/Next.js. No pases instancias arbitrarias, conexiones de base de datos o funciones server-only a Client Components. Puedes componer Server Components dentro de Client Components mediante children/slots cuando el patrón esté soportado, sin importar directamente un Server Component desde un módulo cliente.\n\nLos módulos que contienen acceso exclusivo al servidor pueden protegerse con `server-only` para impedir importación accidental desde cliente. No confíes únicamente en convenciones de nombres. Mantén consultas y autorización en el servidor; un botón oculto en cliente no protege un recurso.\n\nServer Components reducen JavaScript enviado al navegador, pero no eliminan la necesidad de optimizar consultas y renderizado. Evita waterfalls al iniciar consultas independientes en paralelo y controla errores/loading con convenciones de Next. Las APIs de caché y revalidación dependen de la versión; consulta la documentación fijada.",
+      "explicacion_sencilla": "Server Components se ejecutan en el servidor. Pueden consultar datos protegidos y no envían su código JavaScript al navegador. No pueden utilizar useState, useEffect ni window; para interacción necesitas un Client Component.",
+      "conceptos_fundamentales": "- **Server Component:** componente ejecutado en servidor.\n- **Default:** App Router utiliza Server Components por defecto.\n- **Server-only module:** módulo que no debe llegar a cliente.\n- **Serialization boundary:** límite de datos entre servidor y cliente.\n- **Client Component:** componente marcado con use client.\n- **RSC payload:** representación que permite combinar componentes servidor/cliente.\n- **Data access:** consultas protegidas en servidor.",
+      "aplicaciones_practicas": "1. Crea Server Component async que consulte datos.\n2. Accede a datos desde servidor sin exponer credenciales.\n3. Pasa datos serializables a Client Component.\n4. Protege módulo con server-only.\n5. Evita window/document/useState en Server Component.\n6. Ejecuta consultas independientes en paralelo.\n7. Comprueba qué datos cruzan al navegador.",
+      "errores_frecuentes": "- Creer que todos los componentes App Router son cliente.\n- Usar Hooks o window en Server Component.\n- Pasar secretos como props a cliente.\n- Importar módulo server-only desde Client Component.\n- Creer que ocultar botón protege endpoint.\n- Confundir no enviar código servidor con no exponer datos retornados.",
+      "evaluacion_aprendizaje": "Entrega Server Component que consulte datos protegidos y pase solo campos públicos a Client Component. Explica serialización, server-only y por qué autorización debe comprobarse en servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Consultar cursos en servidor",
+          "contexto": "La página necesita obtener cursos desde un servicio privado sin exponer credenciales.",
+          "lenguaje": "Next.js / React",
+          "codigo": "// app/cursos/page.tsx — Server Component\nimport 'server-only';\nimport { obtenerCursos } from '@/lib/cursos';\nimport FiltroCursos from './FiltroCursos';\n\nexport default async function CursosPage() {\n  const cursos = await obtenerCursos();\n  const datosPublicos = cursos.map(({ id, titulo }) => ({ id, titulo }));\n  return <FiltroCursos cursos={datosPublicos} />;\n}",
+          "salida_esperada": "La consulta se ejecuta en servidor y solo los campos públicos se pasan al componente cliente.",
+          "explicacion": "El Server Component no envía su código al navegador. Las props sí son visibles para cliente, por eso se filtran los datos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Componente predeterminado",
+          "enunciado": "En App Router, ¿qué tipo de componente se utiliza por defecto si no se declara use client?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "server component",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Separar datos servidor/cliente",
+          "enunciado": "Crea Server Component async que consulte datos y pase a Client Component solo campos públicos serializables. Protege la consulta con server-only.",
+          "instrucciones": "Entrega estructura de archivos y código Next.js. Explica el límite server/client, navegación y renderizado. La coincidencia de fragmentos no demuestra que el proyecto compile ni que sea seguro; prueba build, navegación directa y recarga de rutas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "import 'server-only'",
+                "async function",
+                "await obtenerCursos",
+                "datosPublicos",
+                "'use client'"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Server and Client Components",
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; APIs y defaults deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js evoluciona con frecuencia. Fija la versión del framework y consulta la documentación oficial de esa versión antes de implementar. Esta lección utiliza App Router; no mezcles ejemplos de Pages Router ni supongas que las reglas de caché son idénticas entre versiones.",
+      "leccion": "Client Components.",
+      "objetivos": "- Crear límites Client Component con use client.\n- Utilizar Hooks, eventos y APIs del navegador en cliente.\n- Comprender serialización de props e hidratación.\n- Reducir JavaScript cliente y evitar exponer secretos.",
+      "conocimientos_previos": "Conocer React, Hooks, App Router y Server Components.",
+      "introduccion": "La interactividad requiere código que se ejecute en el navegador: estado, eventos, efectos y APIs como geolocation o clipboard. En App Router, Client Components marcan el límite donde ese código se incluye en el bundle de cliente. No es necesario convertir toda la aplicación en cliente para añadir un botón interactivo.",
+      "teoria_tecnica": "Un Client Component se declara con la directiva `'use client'` al inicio del módulo, antes de imports. La directiva establece un límite de módulo: el archivo y sus dependencias transitivas se incluyen en el grafo cliente. No hace falta añadirla a cada componente importado desde ese límite. Los componentes cliente pueden utilizar Hooks, event handlers y APIs del navegador.\n\nClient Components pueden participar en el renderizado inicial del servidor para producir HTML y después hidratarse en el navegador. Hidratación conecta el JavaScript con el HTML generado y requiere que el primer render cliente coincida con el markup del servidor. Diferencias dependientes de hora, random, locale o window pueden producir hydration mismatch; utiliza valores estables y Effects/guards cuando corresponda.\n\nLas props que cruzan el límite desde Server Components deben cumplir las reglas de serialización de React. Funciones arbitrarias no pueden pasarse como props desde servidor a cliente, salvo mecanismos específicos como Server Actions según versión. Los datos enviados al cliente deben considerarse públicos. Nunca importes secretos o módulos server-only en el grafo cliente.\n\nNo marques todo el árbol con use client si solo un control necesita interacción. Mantén el límite lo más bajo posible para reducir JavaScript, mejorar carga y conservar Server Components alrededor. Un Server Component puede renderizar un Client Component como hijo; compón desde servidor y pasa contenido mediante props compatibles.\n\nLas APIs de navegador solo existen en runtime cliente. No accedas a window/document durante render si el componente también se prerenderiza en servidor. Utiliza Effects o eventos para acceder después de hidratación y maneja disponibilidad/permisos.",
+      "explicacion_sencilla": "Client Components permiten interactividad: Hooks, clics y APIs del navegador. Se marcan con use client. Conviene usarlos solo donde hacen falta para no enviar JavaScript innecesario.",
+      "conceptos_fundamentales": "- **use client:** directiva que crea límite de módulo cliente.\n- **Client Component:** componente con interactividad de navegador.\n- **Hydration:** conexión de JavaScript con HTML prerenderizado.\n- **Hydration mismatch:** diferencia entre HTML servidor y primer render cliente.\n- **Client bundle:** código incluido para navegador.\n- **Serializable props:** datos permitidos al cruzar límite.\n- **Browser APIs:** APIs disponibles solo en entorno cliente.",
+      "aplicaciones_practicas": "1. Crea componente con useState y onClick.\n2. Añade use client al principio del archivo.\n3. Renderiza desde Server Component.\n4. Pasa props serializables.\n5. Evita window durante render inicial.\n6. Revisa bundle y límites cliente.\n7. Prueba hidratación y errores de consola.",
+      "errores_frecuentes": "- Marcar todo app con use client.\n- Colocar use client después de imports.\n- Acceder a window durante render servidor.\n- Pasar funciones/secretos como props cliente sin mecanismo válido.\n- Generar markup distinto en servidor y cliente.\n- Creer que Client Component nunca se prerenderiza en servidor.",
+      "evaluacion_aprendizaje": "Entrega Server Component que incluya un control interactivo marcado use client. Pasa props serializables y demuestra que la interacción funciona tras hidratación sin exponer secretos.",
+      "ejemplos": [
+        {
+          "titulo": "Filtro interactivo dentro de página servidor",
+          "contexto": "Una página obtiene cursos en servidor y filtra en cliente.",
+          "lenguaje": "Next.js / React",
+          "codigo": "'use client';\nimport { useState } from 'react';\n\nexport default function FiltroCursos({ cursos }) {\n  const [consulta, setConsulta] = useState('');\n  const visibles = cursos.filter(curso => curso.titulo.toLowerCase().includes(consulta.toLowerCase()));\n  return (\n    <section>\n      <label>Buscar <input value={consulta} onChange={event => setConsulta(event.target.value)} /></label>\n      <ul>{visibles.map(curso => <li key={curso.id}>{curso.titulo}</li>)}</ul>\n    </section>\n  );\n}",
+          "salida_esperada": "El componente mantiene estado de búsqueda y filtra los datos recibidos. El servidor puede obtener cursos y pasar solo los campos públicos.",
+          "explicacion": "use client establece límite cliente. Los datos de cursos cruzan el límite como props serializables y no deben contener secretos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Directiva cliente",
+          "enunciado": "¿Qué directiva debe aparecer al inicio de un módulo para marcar un Client Component?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "use client",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear filtro cliente",
+          "enunciado": "Crea componente con use client, useState, input controlado y filtro de cursos. Explica qué props deben ser serializables y por qué no usarías window durante render.",
+          "instrucciones": "Entrega estructura de archivos y código Next.js. Explica el límite server/client, navegación y renderizado. La coincidencia de fragmentos no demuestra que el proyecto compile ni que sea seguro; prueba build, navegación directa y recarga de rutas.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "'use client'",
+                "useState(",
+                "onChange=",
+                "filter(",
+                "key={curso.id}"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Server and Client Components",
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; APIs y defaults deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    }
+  ]
+}
