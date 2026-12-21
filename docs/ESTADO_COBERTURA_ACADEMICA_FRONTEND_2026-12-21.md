@@ -98,13 +98,45 @@ Archivos adicionales:
 
 Cobertura: JavaScript moderno, DOM, eventos, formularios, asincronía, APIs del navegador, almacenamiento y archivos, TypeScript, React, Hooks, routing, Next.js App Router, Server/Client Components, renderizado, autenticación, metadata, despliegue, npm/pnpm, Vite, ESLint, Prettier, Tailwind y React DevTools.
 
-## 2.2. Inventario combinado de authoring
+## 2.2. Etapa 13 — Arquitectura web, HTTP y APIs
 
-En los 28 archivos de las etapas 11 y 12 hay **149 lecciones, 149 ejemplos guiados, 298 ejercicios y 332 entradas de fuentes**. Las 183 entradas de fuentes de la etapa 11 y las 149 de la etapa 12 son referencias atribuidas, no documentos únicos ni una revisión legal de licencias.
+Se completó el authoring de los siete módulos de la etapa 13:
+
+| Módulo ASCENSO | Lecciones del manifiesto | Lecciones con authoring | Estado |
+|---|---:|---:|---|
+| 13.1 Arquitectura web | 13 | 13 | Completo |
+| 13.2 HTTP en profundidad | 11 | 11 | Completo |
+| 13.3 APIs | 14 | 14 | Completo |
+| 13.4 Consumo de APIs | 10 | 10 | Completo |
+| 13.5 Otros estilos de comunicación | 5 | 5 | Completo |
+| 13.6 Seguridad | 6 | 6 | Completo |
+| 13.7 Documentación | 4 | 4 | Completo |
+| **Total etapa 13** | **63** | **63** | **Completo** |
+
+Archivos:
+
+- contenido_academico_13_1_web_architecture_core.json
+- contenido_academico_13_1_network_http.json
+- contenido_academico_13_1_tls_cookies_sessions.json
+- contenido_academico_13_2_http_messages.json
+- contenido_academico_13_2_http_security_semantics.json
+- contenido_academico_13_3_api_fundamentals.json
+- contenido_academico_13_3_api_contracts.json
+- contenido_academico_13_4_api_clients.json
+- contenido_academico_13_4_api_errors_auth_docs.json
+- contenido_academico_13_5_communication_styles.json
+- contenido_academico_13_6_api_security.json
+- contenido_academico_13_7_api_documentation.json
+
+Cobertura: cliente-servidor, navegador, servidores, DNS/IP/puertos, hosting, HTTP/HTTPS/TLS, certificados, cookies/sesiones, requests/responses, métodos/headers/status, content types, autorización, caché, idempotencia, APIs REST, recursos, JSON/XML, serialización, CRUD, paginación, filtrado, versionado, Fetch/Axios, clientes de API, OAuth/PKCE, JWT, refresh tokens, CORS, rate limiting, GraphQL, WebSockets, gRPC, webhooks, SSE, OpenAPI, Swagger y Postman Collections.
+
+## 2.3. Inventario combinado de authoring
+
+En los 40 archivos de las etapas 11, 12 y 13 hay **212 lecciones, 212 ejemplos guiados, 424 ejercicios y 471 entradas de fuentes**. Las fuentes son referencias atribuidas, no documentos únicos ni una revisión legal de licencias. Desglose: etapa 11 (60 lecciones, 183 referencias), etapa 12 (89 lecciones, 149 referencias) y etapa 13 (63 lecciones, 139 referencias).
 
 ## 3. Calidad y límites de evaluación
 
-- Los títulos de las 149 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
+- Los títulos de las 212 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
 - Se verificaron los campos obligatorios y los mínimos de longitud académica definidos por el proyecto.
 - Cada lección contiene al menos una fuente HTTPS, un ejemplo guiado y dos ejercicios.
 - Las preguntas de respuesta exacta se reservan para conceptos cerrados.
@@ -122,27 +154,26 @@ El workflow `.github/workflows/ci.yml` ejecuta además:
 2. `python manage.py cargar_contenido_academico --ruta <archivo> --dry-run` para cada lote.
 3. La suite Django, las comprobaciones de migraciones, auditorías de dependencias, pruebas Electron y empaquetado Linux.
 
-Las ejecuciones completas de los PR #41, #42, #43, #44, #46, #48, #49, #51, #52, #53, #54, #56, #57, #58, #59 y #60 finalizaron correctamente. El PR #55 es una actualización documental y no tiene una ejecución CI asociada. En los PR #56–#60 finalizaron correctamente los trabajos Django, Electron y PyInstaller/smoke; el paquete Windows x64 se omitió en ramas de trabajo y queda reservado para la validación de integración/release. Cada lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente.
+Las ejecuciones completas de los PR #41, #42, #43, #44, #46, #48, #49, #51, #52, #53, #54, #56, #57, #58, #59, #60, #63, #64, #65, #66, #67 y #68 finalizaron correctamente. El PR #55 y el PR #62 son actualizaciones documentales sin ejecución CI asociada. Al último corte, el PR #69 tenía ejecución pendiente y el PR #70 seguía en ejecución. En los PR #56–#60 y #63–#68 finalizaron correctamente Django, Electron y PyInstaller/smoke; Windows x64 se omitió en ramas de trabajo y queda reservado para integración/release. Cada lote debe pasar su propia ejecución CI; una validación anterior no sustituye la del commit más reciente.
 
 El modo `--dry-run` valida el contrato del importador sin escribir en la base de datos, crear versiones ni publicar contenido.
 
 ## 5. Estado de integración y publicación
 
-Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #60. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
+Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #70. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
 
-El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 149 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
+El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 212 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
 
 ## 6. Qué falta para una especialización Frontend profesional
 
-Completar las etapas 11 y 12 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. El mapeo curricular inicial también contempla fundamentos (etapas 0, 2–5), HTTP/APIs (13), testing/calidad (17), arquitectura (18), operación y entrega (19) y proyecto profesional (32). Continúan pendientes, entre otros:
+Completar las etapas 11, 12 y 13 es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. El mapeo curricular inicial también contempla fundamentos (etapas 0, 2–5), testing/calidad (17), arquitectura (18), operación y entrega (19) y proyecto profesional (32). Continúan pendientes, entre otros:
 
 - Auditar y producir los pasos concretos de las etapas 0 y 2–5 que se incluyan en la ruta; la etapa 0 tiene authoring parcial, no una cobertura completa.
-- Desarrollar el subconjunto pertinente de HTTP, APIs, consumo, seguridad y documentación de la etapa 13.
 - Testing unitario, integración y E2E, pruebas reales de accesibilidad, compatibilidad entre navegadores y rendimiento web (etapa 17).
 - Arquitectura frontend, diseño de componentes a escala, requerimientos, diagramas y patrones pertinentes (etapa 18).
 - CI/CD, despliegue, hosting, observabilidad y operación (etapa 19).
 - Proyecto frontend publicado, documentado, probado y revisado dentro de la etapa 32.
-- Proyectos integradores, rúbricas prácticas y revisión humana de los 149 ejemplos/298 ejercicios; las coincidencias de fragmentos no certifican competencia.
+- Proyectos integradores, rúbricas prácticas y revisión humana de los 212 ejemplos/424 ejercicios; las coincidencias de fragmentos no certifican competencia.
 - Curación de videos por lección: idioma, vigencia, autoría y correspondencia exacta con el objetivo pedagógico.
 
 La ruta solo podrá publicarse cuando sus pasos obligatorios tengan contenido aprobado, evaluación válida, fuentes y licencias revisadas, dependencias coherentes y proyectos verificables. ASCENSO integral permanece intacto; las especializaciones deben reutilizar competencias compartidas sin fingir equivalencias entre tecnologías distintas.
