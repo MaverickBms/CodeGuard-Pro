@@ -83,7 +83,7 @@
       "nivel": "basico",
       "videos": [],
       "bibliografia_complementaria": "Usa MDN como guía didáctica y ECMAScript como referencia normativa. Ejecuta los ejemplos en una consola o entorno controlado y verifica resultados; no confundas comportamiento observado en un navegador con una regla universal del lenguaje.",
-      "leccion": "Tipos de datos.",
+      "leccion": "Tipos.",
       "objetivos": "- Diferenciar tipos primitivos y objetos.\n- Reconocer string, number, bigint, boolean, undefined, null y symbol.\n- Utilizar typeof conociendo sus límites.\n- Evitar conversiones implícitas que producen resultados inesperados.",
       "conocimientos_previos": "Conocer variables, asignación y operaciones básicas.",
       "introduccion": "Una variable puede guardar texto, números, valores lógicos, ausencia de valor y estructuras complejas. El tipo de dato determina qué operaciones tienen sentido y cómo JavaScript interpreta el valor. Conocer los tipos evita comparar o combinar datos de manera incorrecta.",
