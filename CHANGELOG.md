@@ -145,3 +145,9 @@
 - Added a current coverage report for ASCENSO 3.1 modules 11.1 HTML (21/21), 11.2 Accessibility (8/8), and 11.3 CSS (17/17), all as draft authoring rather than published learning content.
 - Recorded the 46 guided examples, 92 exercises, source-reference inventory, human-review gates, and remaining Frontend specialization gaps.
 - Documented the academic-authoring manifest check and Django importer dry-run added to CI; publication and route enablement remain blocked pending review and downstream curriculum.
+
+
+### Updated (ASCENSO stage 11 coverage, 2026-12-21)
+- Expanded the Frontend academic coverage report from 46 to 60 authored lessons across all five stage 11 modules: HTML 21/21, Accessibility 8/8, CSS 17/17, Interface Design 8/8, and SEO 6/6.
+- Recorded 60 guided examples, 120 exercises, and 183 source-reference entries. All remain draft authoring in open pull requests; none is counted as imported, approved, or published student content.
+- Updated the remaining Frontend gaps to focus on JavaScript, TypeScript/React, APIs, testing, architecture, performance, deployment, and later roadmap dependencies.

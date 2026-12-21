@@ -6,18 +6,20 @@
 
 ## 1. Resumen ejecutivo
 
-Se completó el primer authoring estructurado de los tres módulos iniciales de la etapa 11 que sirven como base de Frontend:
+Se completó el authoring estructurado de los cinco módulos de la etapa 11 que sirven como base inicial de Frontend:
 
 | Módulo ASCENSO | Lecciones del manifiesto | Lecciones con authoring | Estado del authoring |
 |---|---:|---:|---|
 | 11.1 HTML | 21 | 21 | Completo |
 | 11.2 Accesibilidad | 8 | 8 | Completo |
 | 11.3 CSS | 17 | 17 | Completo |
-| **Total** | **46** | **46** | **Completo** |
+| 11.4 Diseño de interfaces | 8 | 8 | Completo |
+| 11.5 SEO | 6 | 6 | Completo |
+| **Total** | **60** | **60** | **Completo** |
 
-Las 46 lecciones están distribuidas en lotes JSON versionados. Cada una incluye objetivos, prerrequisitos, introducción, teoría técnica, explicación sencilla, conceptos, aplicaciones, errores frecuentes, evaluación, un ejemplo guiado, dos ejercicios y fuentes HTTPS de referencia.
+Las 60 lecciones están distribuidas en lotes JSON versionados. Cada una incluye objetivos, prerrequisitos, introducción, teoría técnica, explicación sencilla, conceptos, aplicaciones, errores frecuentes, evaluación, un ejemplo guiado, dos ejercicios y fuentes HTTPS de referencia.
 
-El inventario de estos tres módulos contiene **46 ejemplos guiados, 92 ejercicios y 146 entradas de fuentes**. Las entradas de fuentes no representan 146 documentos independientes ni una revisión legal; son referencias atribuidas dentro de las lecciones.
+El inventario de estos tres módulos contiene **60 ejemplos guiados, 120 ejercicios y 183 entradas de fuentes**. Las entradas de fuentes no representan 146 documentos independientes ni una revisión legal; son referencias atribuidas dentro de las lecciones.
 
 ## 2. Archivos de authoring
 
@@ -46,9 +48,21 @@ Cobertura: WCAG 2.2, ARIA, navegación por teclado, etiquetas accesibles, contra
 
 Cobertura: selectores, cascada, especificidad, herencia, modelo de caja, display, position, Flexbox, Grid, pseudoclases, pseudoelementos, variables, media queries, responsive design, animaciones, transiciones y transformaciones.
 
+### Diseño de interfaces — módulo 11.4
+
+- `contenido_academico_11_4_interface_design.json`
+
+Cobertura: jerarquía visual, espaciado, tipografía, layouts, componentes, Design Systems, consistencia visual y Mobile-first.
+
+### SEO — módulo 11.5
+
+- `contenido_academico_11_5_seo.json`
+
+Cobertura: metadatos, títulos, descripciones, estructura semántica, rastreo/indexación y datos estructurados introductorios.
+
 ## 3. Calidad y límites de evaluación
 
-- Los títulos de las 46 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
+- Los títulos de las 60 lecciones se cotejaron con el manifiesto ASCENSO 3.1; no hay títulos duplicados ni faltantes dentro de estos módulos.
 - Se verificaron los campos obligatorios y los mínimos de longitud académica definidos por el proyecto.
 - Cada lección contiene al menos una fuente HTTPS, un ejemplo guiado y dos ejercicios.
 - Las preguntas de respuesta exacta se reservan para conceptos cerrados.
@@ -72,13 +86,13 @@ El modo `--dry-run` valida el contrato del importador sin escribir en la base de
 
 ## 5. Estado de integración y publicación
 
-Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #46. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
+Los lotes están propuestos mediante PR draft dependientes, desde el PR #36 hasta el PR #49. **No se han fusionado en `main` ni se han publicado las lecciones para estudiantes.** Los PR permanecen abiertos mientras se revisan y se ejecutan sus validaciones.
 
-El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estos 46 lotes nuevos, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
+El authoring estructurado no equivale a contenido importado, aprobado o publicado. Para estas 60 lecciones nuevas, el estado sigue siendo authoring en ramas de trabajo. No se debe contabilizar como progreso disponible para estudiantes ni como cobertura publicada.
 
 ## 6. Qué falta para una especialización Frontend profesional
 
-Completar HTML, Accesibilidad y CSS es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. Continúan pendientes, entre otros:
+Completar HTML, Accesibilidad, CSS, Diseño de interfaces y SEO es un hito importante, pero no habilita por sí solo la ruta Frontend Developer. Continúan pendientes, entre otros:
 
 - JavaScript moderno, DOM, eventos, módulos, asincronía y depuración.
 - TypeScript y React con secuencia pedagógica correcta.
@@ -86,6 +100,6 @@ Completar HTML, Accesibilidad y CSS es un hito importante, pero no habilita por 
 - Testing unitario, integración y E2E.
 - Arquitectura de frontend, rendimiento y observabilidad.
 - CI/CD, despliegue, documentación y proyecto final de portafolio.
-- Módulos 11.4 (Diseño de interfaces) y 11.5 (SEO), además de las dependencias seleccionadas de las etapas posteriores del itinerario.
+- JavaScript moderno, DOM, eventos, módulos, asincronía y depuración; además de las dependencias seleccionadas de las etapas posteriores del itinerario.
 
 La ruta solo podrá publicarse cuando sus pasos obligatorios tengan contenido aprobado, evaluación válida, fuentes y licencias revisadas, dependencias coherentes y proyectos verificables. ASCENSO integral permanece intacto; las especializaciones deben reutilizar competencias compartidas sin fingir equivalencias entre tecnologías distintas.
