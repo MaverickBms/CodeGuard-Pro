@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "JUnit.",
+      "objetivos": "- Explicar JUnit como framework de pruebas para Java/JVM.\n- Reconocer anotaciones, assertions, lifecycle y parametrización.\n- Diferenciar su uso en backend Java del testing frontend JavaScript.\n- Identificar cuándo un proyecto frontend necesita pruebas de servicios Java.",
+      "conocimientos_previos": "Conocer testing, Java básico, clases, métodos y build tools como Maven o Gradle.",
+      "introduccion": "JUnit es uno de los frameworks de pruebas más utilizados en el ecosistema Java. Aunque una aplicación frontend JavaScript normalmente utiliza Jest o Vitest, JUnit puede ser relevante cuando el producto integra servicios backend Java o bibliotecas JVM.",
+      "teoria_tecnica": "JUnit 5 se organiza en módulos como JUnit Platform, JUnit Jupiter y JUnit Vintage. Jupiter proporciona modelo de programación y extensiones para escribir pruebas modernas. Se integra con IDEs y herramientas de build como Maven y Gradle.\n\nLas anotaciones comunes incluyen @Test, @BeforeEach, @AfterEach, @BeforeAll y @AfterAll. Assertions permiten comprobar resultados; assertThrows verifica excepciones y tests parametrizados ejecutan escenarios con datos distintos. Extensions permiten ampliar ciclo de vida e integración.\n\nJUnit es un framework Java/JVM; no ejecuta directamente pruebas de componentes React o JavaScript en navegador. En un proyecto full-stack puede probar servicios Java, reglas de negocio y endpoints backend, mientras Jest/Vitest cubren frontend.\n\nUna suite JUnit debe ser determinista, aislada y legible. Evita depender del orden, compartir estado mutable y realizar llamadas a servicios externos no controlados. Utiliza fixtures y test doubles según límites.\n\nJUnit puede integrarse en CI y publicar resultados para Maven Surefire/Gradle. Configura ejecución paralela solo si tests son independientes. No confundas ejecución exitosa de JUnit con validación del frontend.\n\nElige JUnit cuando el código bajo prueba pertenece al ecosistema Java. Si el repositorio es exclusivamente JavaScript/TypeScript, no agregues JUnit solo por popularidad.",
+      "explicacion_sencilla": "JUnit es un framework para probar código Java. Es útil en servicios backend JVM, pero no sustituye Jest o Vitest para componentes JavaScript/React.",
+      "conceptos_fundamentales": "- **JUnit 5:** familia de módulos para pruebas Java.\n- **JUnit Jupiter:** API moderna de pruebas.\n- **@Test:** método de prueba.\n- **@BeforeEach/@AfterEach:** preparación/limpieza.\n- **Assertions:** comprobaciones.\n- **Parameterized test:** ejecución con varios datos.\n- **Maven/Gradle:** herramientas de build.\n- **CI integration:** ejecución automática.",
+      "aplicaciones_practicas": "1. Añade JUnit a proyecto Java de backend.\n2. Escribe método @Test.\n3. Utiliza assertEquals/assertThrows.\n4. Añade setup/teardown.\n5. Crea test parametrizado.\n6. Ejecuta desde Maven/Gradle.\n7. Compara alcance con Vitest frontend.",
+      "errores_frecuentes": "- Intentar usar JUnit para React/JavaScript.\n- Confundir JUnit 4 y JUnit 5.\n- Compartir estado entre tests.\n- No controlar dependencias externas.\n- Añadir herramienta no necesaria al stack.\n- Creer que test backend valida UI.",
+      "evaluacion_aprendizaje": "Entrega un test JUnit 5 para una regla de servicio Java con setup, assertion y caso de excepción. Explica qué parte del producto probarías con JUnit y qué parte con Vitest/Playwright.",
+      "ejemplos": [
+        {
+          "titulo": "Prueba JUnit de regla Java",
+          "contexto": "Un servicio Java calcula si una inscripción está permitida.",
+          "lenguaje": "Testing tools",
+          "codigo": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass InscripcionTest {\n  @Test\n  void permiteInscripcionConCupo() {\n    assertTrue(Inscripcion.puedeInscribirse(2));\n  }\n}",
+          "salida_esperada": "JUnit ejecuta método de prueba y comprueba la condición esperada.",
+          "explicacion": "El ejemplo es Java backend. Para la interfaz frontend se utiliza un framework JavaScript y pruebas de navegador."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Ecosistema Java",
+          "enunciado": "¿Qué framework de pruebas se utiliza habitualmente para proyectos Java/JVM?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "JUnit",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear test JUnit",
+          "enunciado": "Escribe clase de test con @Test y assertion para regla Java. Explica por qué no es herramienta directa para React.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "@Test",
+                "assertTrue(",
+                "assertEquals(",
+                "org.junit.jupiter.api"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "JUnit",
+          "titulo": "JUnit 5 User Guide",
+          "url": "https://junit.org/junit5/docs/current/user-guide/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://junit.org/junit5/docs/current/user-guide/",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "Mockito.",
+      "objetivos": "- Explicar Mockito como framework de test doubles para Java.\n- Crear mocks, stubs y verificaciones de interacciones.\n- Diferenciar Mockito de mocking en Jest/Vitest.\n- Evitar pruebas sobreimplementadas y dependencias simuladas irreales.",
+      "conocimientos_previos": "Conocer Java, JUnit, interfaces, dependencias y test doubles.",
+      "introduccion": "Mockito facilita sustituir colaboradores de una clase Java durante pruebas. Permite simular respuestas y verificar interacciones. En frontend JavaScript existen herramientas equivalentes como Jest/Vitest, por lo que Mockito es relevante sobre todo para servicios backend JVM.",
+      "teoria_tecnica": "Mockito es un framework de mocking para Java que permite crear dobles de prueba, definir respuestas y verificar interacciones. Se utiliza con JUnit y otras herramientas del ecosistema JVM.\n\nMockito permite crear mocks, stubs mediante when/thenReturn, lanzar excepciones y verificar llamadas con verify. También soporta captors y argumentos. El comportamiento debe representar un contrato realista y no acoplar test a cada detalle interno.\n\nUn mock puede ayudar a aislar una dependencia externa, pero demasiadas verificaciones de llamadas pueden hacer que una refactorización sin cambio de comportamiento rompa tests. Prefiere comprobar resultados públicos y verifica interacciones solo cuando son parte del contrato, por ejemplo enviar una notificación requerida.\n\nMockito no es herramienta para JavaScript/React. Jest/Vitest ofrecen vi.fn/jest.fn, module mocks y spies. El concepto de test double es común, pero APIs y lifecycle son diferentes.\n\nEvita mocks de clases concretas complejas cuando una interfaz o dependencia más pequeña permite diseño mejor. Si una prueba necesita mockear demasiados colaboradores, revisa acoplamiento de la clase.\n\nLimpia mocks entre tests y evita estado compartido. No uses mocks para simular la base de datos en todas las pruebas: conserva integración real en un entorno de test.",
+      "explicacion_sencilla": "Mockito crea dependencias simuladas para pruebas Java. Puede devolver datos controlados o verificar llamadas, pero no debe sustituir todas las pruebas de integración.",
+      "conceptos_fundamentales": "- **Mockito:** framework de mocking Java.\n- **mock():** crea doble.\n- **when/thenReturn:** configura respuesta.\n- **verify():** verifica interacción.\n- **ArgumentCaptor:** captura argumentos.\n- **JUnit integration:** integración con tests Java.\n- **Over-mocking:** exceso de simulación.\n- **Test double:** sustituto de dependencia.",
+      "aplicaciones_practicas": "1. Crea mock de repositorio Java.\n2. Define when/thenReturn.\n3. Verifica interacción contractual.\n4. Simula excepción.\n5. Utiliza ArgumentCaptor.\n6. Limpia mocks entre tests.\n7. Compara con vi.fn de Vitest.",
+      "errores_frecuentes": "- Utilizar Mockito para React.\n- Verificar cada llamada interna.\n- Simular comportamiento distinto al real.\n- Mockear repositorio en todas las pruebas.\n- No limpiar estado.\n- No revisar diseño cuando hay demasiados mocks.",
+      "evaluacion_aprendizaje": "Entrega test JUnit + Mockito para servicio Java con repositorio simulado, respuesta y excepción. Explica qué test de integración con persistencia real sigue siendo necesario.",
+      "ejemplos": [
+        {
+          "titulo": "Simular repositorio Java",
+          "contexto": "Un servicio consulta un repositorio y devuelve el curso encontrado.",
+          "lenguaje": "Testing tools",
+          "codigo": "@Test\nvoid devuelveCursoExistente() {\n  CursoRepository repo = mock(CursoRepository.class);\n  when(repo.buscar(\"42\")).thenReturn(Optional.of(new Curso(\"42\")));\n\n  CursoService service = new CursoService(repo);\n  assertTrue(service.obtener(\"42\").isPresent());\n  verify(repo).buscar(\"42\");\n}",
+          "salida_esperada": "Mockito controla respuesta del repositorio y permite comprobar una interacción relevante.",
+          "explicacion": "La prueba no demuestra integración con base de datos; añade prueba específica para persistencia real en entorno aislado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Framework de mocks Java",
+          "enunciado": "¿Qué framework se utiliza para crear mocks y verificar interacciones en Java?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Mockito",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear test con Mockito",
+          "enunciado": "Implementa mock de repositorio, when/thenReturn y verify. Añade caso de excepción y explica límite de la simulación.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "mock(",
+                "when(",
+                "thenReturn(",
+                "verify(",
+                "assertTrue("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Mockito",
+          "titulo": "Mockito Documentation",
+          "url": "https://site.mockito.org/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://site.mockito.org/",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "Jest.",
+      "objetivos": "- Explicar Jest como framework de testing JavaScript.\n- Configurar pruebas, assertions, mocks y cobertura.\n- Probar funciones y componentes frontend.\n- Reconocer diferencias de entorno Node/jsdom y configuración ESM/TypeScript.",
+      "conocimientos_previos": "Conocer JavaScript, npm, módulos, funciones y pruebas unitarias.",
+      "introduccion": "Jest es un framework de testing JavaScript con runner, assertions, mocks y cobertura. Puede utilizarse para probar lógica y componentes frontend. Su configuración depende del stack, especialmente cuando se usan TypeScript, ESM, JSX o entorno DOM.",
+      "teoria_tecnica": "Jest proporciona test runner, assertions, mocks, snapshots, setup/teardown y cobertura. Los tests se definen con describe/it/test y expect. Puede ejecutarse en Node o en un entorno DOM simulado como jsdom, según configuración.\n\nJest permite mocks de funciones y módulos, timers falsos y snapshots. Para componentes React suele combinarse con React Testing Library, que recomienda comprobar comportamiento accesible en lugar de detalles internos.\n\nLa configuración puede requerir transformaciones para TypeScript/JSX, resolución de módulos y soporte ESM. Utiliza presets y documentación adecuados a versión; no copies configuración antigua sin comprobar compatibilidad.\n\nLos tests deben ejecutarse en CI con entorno reproducible. Cobertura puede configurarse para líneas/ramas/funciones, pero no debe convertirse en único indicador de calidad. Añade casos significativos y evita snapshots enormes.\n\nJest es una opción madura con ecosistema amplio. En proyectos Vite, Vitest puede integrarse de forma más natural y reutilizar configuración. Compara necesidades, velocidad, compatibilidad y coste de migración.\n\nNo utilices Jest para E2E de navegador real cuando Playwright/Cypress cubren mejor ese nivel. Puede probar componentes en DOM simulado, pero no valida comportamiento completo de navegador.",
+      "explicacion_sencilla": "Jest ejecuta pruebas JavaScript y ofrece assertions, mocks y cobertura. Puede probar lógica y componentes, pero para flujos completos en navegador se utilizan herramientas E2E.",
+      "conceptos_fundamentales": "- **Test runner:** ejecuta suites.\n- **describe/test/it:** organiza casos.\n- **expect:** assertions.\n- **jest.fn/mock:** dobles.\n- **jsdom:** entorno DOM simulado.\n- **Snapshot:** comparación de representación.\n- **Coverage:** reporte de ejecución.\n- **Transform:** soporte JSX/TypeScript/ESM.",
+      "aplicaciones_practicas": "1. Instala Jest en proyecto JS.\n2. Configura entorno Node o jsdom.\n3. Escribe unit tests.\n4. Mockea dependencia externa.\n5. Integra Testing Library.\n6. Genera reporte de cobertura.\n7. Ejecuta en CI.",
+      "errores_frecuentes": "- Usar configuración obsoleta sin verificar versión.\n- Confundir jsdom con navegador real.\n- Abusar de snapshots.\n- No limpiar mocks y timers.\n- Elegir Jest sin revisar integración Vite.\n- Utilizar Jest como sustituto de E2E.",
+      "evaluacion_aprendizaje": "Entrega configuración Jest para lógica frontend y componente DOM con tests, mocks y cobertura. Explica qué limitaciones tiene jsdom frente a navegador real.",
+      "ejemplos": [
+        {
+          "titulo": "Test unitario con Jest",
+          "contexto": "Se prueba una función que calcula el total de una cesta.",
+          "lenguaje": "Testing tools",
+          "codigo": "describe('calcularTotal', () => {\n  test('suma los precios de productos', () => {\n    expect(calcularTotal([{ precio: 10 }, { precio: 15 }])).toBe(25);\n  });\n});",
+          "salida_esperada": "Jest ejecuta el test y compara resultado con valor esperado.",
+          "explicacion": "Añade impuestos, descuentos y valores límite según reglas del producto."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Framework JavaScript",
+          "enunciado": "¿Qué framework proporciona runner, assertions y mocks para pruebas JavaScript?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Jest",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar Jest",
+          "enunciado": "Escribe test con describe/test/expect y configura entorno DOM para un componente. Explica diferencia entre jsdom y navegador real.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "describe(",
+                "test(",
+                "expect(",
+                "toBe(",
+                "jsdom"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Getting Started",
+          "url": "https://jestjs.io/docs/getting-started",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/getting-started",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "Vitest.",
+      "objetivos": "- Explicar Vitest y su integración con Vite.\n- Configurar unit/integration tests con API familiar a Jest.\n- Utilizar mocks, cobertura y watch mode.\n- Elegir Vitest o Jest según stack y compatibilidad.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, Vite, npm, pruebas y módulos ES.",
+      "introduccion": "Vitest es un framework de testing diseñado para integrarse con Vite. Reutiliza configuración de proyecto y ofrece runner, assertions, mocking, cobertura y watch mode. Es una opción natural para aplicaciones frontend que ya utilizan Vite.",
+      "teoria_tecnica": "Vitest es un framework de pruebas construido para trabajar con Vite y su pipeline de transformación/resolución. Ofrece API familiar a Jest: describe, it/test, expect, vi, setup files y coverage. Puede reutilizar alias, plugins y configuración del proyecto.\n\nVitest ejecuta pruebas en Node por defecto y puede configurarse con entornos como jsdom o happy-dom para DOM simulado. También ofrece capacidades de browser testing según configuración/versión; verifica soporte exacto antes de diseñar pipeline.\n\nvi.fn, vi.spyOn y vi.mock permiten mocks y spies. Controla hoisting, reset/restore y dependencias ESM. Las pruebas deben ser deterministas y no depender de orden.\n\nCobertura puede utilizar providers soportados por versión y configuración. Utiliza métricas para encontrar huecos, no para perseguir porcentaje aislado. Watch mode facilita feedback durante desarrollo y CI ejecuta suite en modo no interactivo.\n\nVitest suele encajar con Vite y TypeScript, pero la elección depende de plugins, entornos, compatibilidad de dependencias, soporte de snapshots y necesidades del equipo. Jest sigue siendo opción válida en otros stacks.\n\nNo confundas Vitest con Playwright: Vitest cubre principalmente unit/integration; Playwright automatiza navegadores y journeys E2E.",
+      "explicacion_sencilla": "Vitest es un framework de pruebas que se integra con Vite. Ofrece tests, assertions, mocks y cobertura. Es especialmente cómodo cuando el proyecto frontend ya utiliza Vite.",
+      "conceptos_fundamentales": "- **Vitest:** framework de testing integrado con Vite.\n- **vitest.config:** configuración de pruebas.\n- **vi.fn/vi.mock:** mocks y funciones simuladas.\n- **Environment:** Node o DOM simulado.\n- **Watch mode:** ejecución al cambiar archivos.\n- **Coverage provider:** instrumentación de cobertura.\n- **Setup file:** preparación global de tests.",
+      "aplicaciones_practicas": "1. Configura Vitest en Vite.\n2. Define environment jsdom.\n3. Escribe tests de funciones.\n4. Añade Testing Library.\n5. Utiliza vi.mock y restore.\n6. Activa coverage.\n7. Ejecuta en watch y CI.",
+      "errores_frecuentes": "- Copiar configuración Jest sin comprobar diferencias.\n- No configurar entorno DOM.\n- No restaurar mocks.\n- Creer que Vitest sustituye Playwright.\n- Elegir provider de coverage sin compatibilidad.\n- Depender de watch mode en CI.",
+      "evaluacion_aprendizaje": "Entrega configuración Vitest para aplicación Vite con entorno DOM, tests, mocks y cobertura. Explica por qué elegirías Vitest frente a Jest y qué E2E usarías aparte.",
+      "ejemplos": [
+        {
+          "titulo": "Configurar Vitest con Vite",
+          "contexto": "Una aplicación React usa Vite y necesita pruebas en entorno DOM simulado.",
+          "lenguaje": "Testing tools",
+          "codigo": "// vite.config.js\nimport { defineConfig } from 'vite';\nimport { defineConfig as defineVitest } from 'vitest/config';\n\nexport default defineVitest({\n  test: {\n    environment: 'jsdom',\n    setupFiles: ['./src/test/setup.js'],\n    coverage: { reporter: ['text', 'html'] }\n  }\n});",
+          "salida_esperada": "Vitest utiliza configuración del proyecto Vite y prepara entorno DOM para tests de componentes.",
+          "explicacion": "La configuración exacta depende de versión y plugins; valida instalación de jsdom y provider de cobertura."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Integración con Vite",
+          "enunciado": "¿Qué framework de pruebas se integra de forma nativa con el ecosistema Vite?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Vitest",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar Vitest",
+          "enunciado": "Define test environment jsdom, setupFiles y coverage. Añade prueba con vi.fn y explica qué cubre frente a Playwright.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "environment: 'jsdom'",
+                "setupFiles:",
+                "coverage:",
+                "vi.fn(",
+                "describe(",
+                "expect("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Vitest",
+          "titulo": "Guide",
+          "url": "https://vitest.dev/guide/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "Playwright.",
+      "objetivos": "- Explicar Playwright como herramienta de automatización de navegador.\n- Escribir pruebas E2E y API con locators y assertions.\n- Utilizar fixtures, trazas y ejecución cross-browser.\n- Gestionar datos y estabilidad en CI.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, navegador, HTTP, E2E y CI.",
+      "introduccion": "Playwright automatiza navegadores para probar aplicaciones web desde la perspectiva de una persona. Ofrece locators, auto-waiting, fixtures, tracing y ejecución en Chromium, Firefox y WebKit. También puede probar APIs y preparar datos para journeys.",
+      "teoria_tecnica": "Playwright Test es un runner para pruebas web con fixtures, assertions, paralelismo y reporter. Automatiza Chromium, Firefox y WebKit, con soporte de dispositivos y contextos aislados. La disponibilidad exacta depende de sistema operativo y versión.\n\nLos locators permiten localizar elementos por rol, label, texto o test id. Prefiere locators accesibles para reflejar cómo una persona encuentra controles. Auto-waiting y web-first assertions esperan condiciones, reduciendo sleeps fijos.\n\nFixtures como page y context proporcionan aislamiento por test. Puedes definir fixtures personalizadas, preparar usuarios o interceptar solicitudes. APIRequestContext permite probar endpoints y preparar estado sin abrir UI.\n\nTrace Viewer registra acciones, snapshots y solicitudes para diagnosticar fallos. Video/screenshots pueden adjuntarse al reporte. Usa artefactos de CI para reproducir flakiness.\n\nPlaywright permite ejecutar tests en paralelo y sharding, pero los datos deben ser independientes por worker. Evita cuentas compartidas y recursos con nombres fijos. Utiliza storageState con cuentas de test y protege archivos que contienen cookies/tokens.\n\nNo conviertas todos los tests en E2E: lógica simple pertenece a unit/integration. Playwright es adecuado para journeys críticos, compatibilidad de navegador y pruebas de API dentro de flujos.",
+      "explicacion_sencilla": "Playwright automatiza navegadores reales para comprobar flujos completos. Utiliza selectores accesibles, espera condiciones automáticamente y ofrece trazas para investigar fallos.",
+      "conceptos_fundamentales": "- **Playwright Test:** runner de E2E.\n- **Locator:** localizador de UI.\n- **Auto-waiting:** espera automática.\n- **Fixture:** recursos aislados.\n- **Browser context:** sesión aislada.\n- **Trace Viewer:** diagnóstico de ejecución.\n- **APIRequestContext:** pruebas/preparación API.\n- **Cross-browser:** Chromium/Firefox/WebKit.",
+      "aplicaciones_practicas": "1. Configura Playwright Test.\n2. Automatiza login y flujo principal.\n3. Usa getByRole/getByLabel.\n4. Prepara estado por fixture/API.\n5. Ejecuta en varios motores.\n6. Activa trace en fallos.\n7. Aísla datos por worker en CI.",
+      "errores_frecuentes": "- Usar selectores CSS frágiles.\n- Insertar sleeps fijos.\n- Compartir sesión entre workers.\n- Guardar storageState con tokens en repositorio.\n- Hacer E2E para toda lógica.\n- Ignorar trazas y artefactos de fallo.",
+      "evaluacion_aprendizaje": "Entrega suite Playwright para login y acción crítica, con locators accesibles, fixtures, aislamiento y trace. Añade API test o setup y demuestra ejecución en CI.",
+      "ejemplos": [
+        {
+          "titulo": "Prueba E2E con locator accesible",
+          "contexto": "La persona completa acceso y abre catálogo.",
+          "lenguaje": "Testing tools",
+          "codigo": "import { test, expect } from '@playwright/test';\n\ntest('abre el catálogo después del login', async ({ page }) => {\n  await page.goto('/login');\n  await page.getByLabel('Correo').fill('qa@example.com');\n  await page.getByLabel('Contraseña').fill('test-password');\n  await page.getByRole('button', { name: 'Entrar' }).click();\n  await expect(page.getByRole('heading', { name: 'Cursos' })).toBeVisible();\n});",
+          "salida_esperada": "El test usa labels y roles, y espera que el encabezado sea visible.",
+          "explicacion": "Las credenciales son de test. Utiliza fixtures y entorno aislado; no guardes cuentas reales en el repositorio."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Motores de navegador",
+          "enunciado": "¿Qué herramienta automatiza Chromium, Firefox y WebKit desde una misma suite?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Playwright",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear E2E Playwright",
+          "enunciado": "Implementa login y comprobación de heading con getByLabel/getByRole. Añade trace y explica aislamiento por browser context.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "@playwright/test",
+                "page.goto(",
+                "getByLabel(",
+                "getByRole(",
+                "toBeVisible()",
+                "trace"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Playwright",
+          "titulo": "Introduction",
+          "url": "https://playwright.dev/docs/intro",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/intro",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "Cypress.",
+      "objetivos": "- Explicar Cypress como herramienta de testing web.\n- Escribir pruebas E2E y component testing.\n- Utilizar interceptación de red y comandos de espera.\n- Reconocer diferencias de arquitectura frente a Playwright.",
+      "conocimientos_previos": "Conocer JavaScript, navegador, E2E, HTTP y CI.",
+      "introduccion": "Cypress es una plataforma de pruebas para aplicaciones web que ofrece runner interactivo, comandos encadenados, assertions y control de red. Puede utilizarse para E2E y component testing. La elección frente a Playwright depende del stack y necesidades de navegador/CI.",
+      "teoria_tecnica": "Cypress proporciona herramientas para escribir pruebas E2E y component tests. El runner ejecuta pruebas en navegador y muestra comandos, snapshots y errores en una interfaz interactiva. Su API utiliza comandos encadenados y un modelo de ejecución propio; no son Promises nativas aunque la sintaxis pueda parecer similar.\n\ncy.visit navega a una URL, cy.get encuentra elementos y assertions se encadenan con should/expect. Cypress reintenta queries/assertions compatibles hasta timeout, pero debes evitar waits fijos cuando una condición puede observarse.\n\ncy.intercept permite observar, modificar o simular solicitudes de red. Es útil para controlar estados de API y verificar requests. Las pruebas con intercept no sustituyen validación del backend real; combina con API/contract tests.\n\nCypress ofrece component testing para frameworks soportados y puede montar componentes con providers. Esto permite probar componentes en navegador real sin recorrer toda la aplicación.\n\nLa arquitectura de Cypress, soporte de navegadores, ejecución paralela y dashboard dependen de versión/plan. Comprueba la matriz actual antes de elegirlo para un proyecto multi-browser.\n\nComo en cualquier E2E, utiliza datos controlados, selectores accesibles, cleanup y cuentas de prueba. No dependas de `cy.wait(5000)`; espera request alias o estado visible.\n\nCypress es útil por experiencia de desarrollo interactiva y ecosistema. Playwright puede ofrecer capacidades distintas de multi-browser/fixtures. Evalúa equipo, compatibilidad, debugging y coste de mantenimiento.",
+      "explicacion_sencilla": "Cypress permite probar aplicaciones web desde el navegador con un runner interactivo. Puede interceptar requests y probar componentes, pero debes controlar datos y evitar esperas fijas.",
+      "conceptos_fundamentales": "- **Cypress runner:** entorno de ejecución/depuración.\n- **cy.visit/get:** navegación y consulta.\n- **should:** assertion encadenada.\n- **cy.intercept:** interceptación de red.\n- **Component Testing:** montaje de componente.\n- **Command queue:** modelo de ejecución de Cypress.\n- **Retryability:** reintento de queries/assertions.\n- **Fixture:** datos externos controlados.",
+      "aplicaciones_practicas": "1. Configura Cypress.\n2. Escribe E2E de login.\n3. Usa selectores por label/role.\n4. Intercepta API con cy.intercept.\n5. Prueba componente aislado.\n6. Ejecuta headless en CI.\n7. Compara soporte con Playwright.",
+      "errores_frecuentes": "- Tratar comandos Cypress como Promises normales.\n- Usar cy.wait fijo.\n- Simular todas las APIs y no probar backend.\n- Utilizar selectores CSS frágiles.\n- No limpiar datos.\n- Asumir soporte idéntico a Playwright en todos los navegadores.",
+      "evaluacion_aprendizaje": "Entrega prueba Cypress para login y catálogo con cy.intercept, assertions y datos controlados. Añade una prueba de componente y explica diferencias frente a Playwright.",
+      "ejemplos": [
+        {
+          "titulo": "Interceptar API de cursos",
+          "contexto": "La prueba controla respuesta de catálogo y verifica su representación.",
+          "lenguaje": "Testing tools",
+          "codigo": "cy.intercept('GET', '/api/cursos', {\n  statusCode: 200,\n  body: [{ id: '42', titulo: 'HTTP' }]\n}).as('cursos');\n\ncy.visit('/cursos');\ncy.wait('@cursos');\ncy.contains('HTTP').should('be.visible');",
+          "salida_esperada": "Cypress intercepta la request y espera el alias antes de comprobar UI.",
+          "explicacion": "El ejemplo valida integración frontend con respuesta simulada; conserva pruebas API contra backend real para contrato y permisos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Interceptación de red",
+          "enunciado": "¿Qué comando Cypress permite interceptar y controlar solicitudes HTTP?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "cy.intercept",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear test Cypress",
+          "enunciado": "Implementa cy.intercept para GET /api/cursos, visita la página y comprueba título visible. Explica por qué no reemplaza API testing real.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "cy.intercept(",
+                "statusCode: 200",
+                "as('cursos')",
+                "cy.visit(",
+                "cy.wait('@cursos')",
+                "should('be.visible')"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cypress",
+          "titulo": "Why Cypress?",
+          "url": "https://docs.cypress.io/app/get-started/why-cypress",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.cypress.io/app/get-started/why-cypress",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "Postman.",
+      "objetivos": "- Explicar Postman como cliente para probar APIs.\n- Crear colecciones, variables y scripts de validación.\n- Ejecutar requests y revisar contratos/respuestas.\n- Integrar colecciones con CI y proteger secretos.",
+      "conocimientos_previos": "Conocer HTTP, APIs, JSON, requests y responses.",
+      "introduccion": "Postman permite construir y ejecutar solicitudes API sin desarrollar primero una interfaz. Es útil para explorar endpoints, documentar ejemplos y automatizar comprobaciones. Su uso debe complementarse con pruebas versionadas en el proyecto y contratos claros.",
+      "teoria_tecnica": "Postman es un cliente API que permite construir requests HTTP, configurar auth, headers, parámetros y body, e inspeccionar responses. Collections agrupan solicitudes; Environments separan base URL y variables por entorno; scripts pueden preparar datos y validar resultados.\n\nLos tests post-response pueden comprobar status, headers y schemas. Pre-request scripts pueden preparar variables o firmas. Mantén pruebas deterministas, datos controlados y cleanup. No ejecutes requests destructivas contra producción por error.\n\nPostman CLI y herramientas de automatización permiten ejecutar colecciones en CI. Inyecta secretos desde el gestor de CI y evita guardar tokens en JSON exportado. Revisa variables, cookies, URLs internas y datos personales antes de compartir.\n\nPostman facilita exploración y colaboración, pero no sustituye tests unitarios, integración de código o E2E de navegador. Las colecciones deben alinearse con OpenAPI y backend para evitar drift.\n\nUtiliza cuentas de prueba, sandbox/staging y cuotas. Respeta rate limits y no compartas credenciales reales. Si una API usa OAuth, sigue el flujo y scopes definidos por proveedor.\n\nLa herramienta puede ser útil para pruebas manuales y smoke/API checks, pero las pruebas críticas deben ejecutarse en CI reproducible.",
+      "explicacion_sencilla": "Postman permite probar APIs enviando solicitudes y revisando respuestas. Las colecciones agrupan requests y los environments cambian configuración. Las pruebas importantes deben poder ejecutarse también en CI.",
+      "conceptos_fundamentales": "- **Collection:** conjunto de requests.\n- **Environment:** variables por entorno.\n- **Pre-request script:** preparación.\n- **Post-response test:** comprobación.\n- **Authorization:** credenciales.\n- **Postman CLI:** ejecución automatizada.\n- **Secret variable:** credencial protegida.\n- **API contract:** reglas del endpoint.",
+      "aplicaciones_practicas": "1. Crea colección de cursos.\n2. Configura local/staging.\n3. Añade GET/POST.\n4. Comprueba status y schema.\n5. Ejecuta collection runner/CLI.\n6. Inyecta secretos desde CI.\n7. Exporta colección sin credenciales.",
+      "errores_frecuentes": "- Guardar tokens en colección compartida.\n- Usar producción para pruebas destructivas.\n- No limpiar datos creados.\n- Mantener colección desactualizada.\n- Confiar solo en pruebas manuales.\n- Ignorar rate limits y permisos.",
+      "evaluacion_aprendizaje": "Entrega colección Postman con requests, environments, auth de prueba y scripts de status/schema. Ejecútala en CI y demuestra que secretos se inyectan fuera de los archivos versionados.",
+      "ejemplos": [
+        {
+          "titulo": "Validar respuesta de catálogo",
+          "contexto": "Una colección verifica que el endpoint de cursos devuelve JSON con status correcto.",
+          "lenguaje": "Testing tools",
+          "codigo": "GET {{baseUrl}}/api/cursos\n\nPost-response test:\npm.test('status 200', () => {\n  pm.response.to.have.status(200);\n});\n\npm.test('content type JSON', () => {\n  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');\n});",
+          "salida_esperada": "Los scripts comprueban status y formato de respuesta para un request guardado.",
+          "explicacion": "Añade validación de schema, permisos y datos; el test no debe contener token real ni depender de producción."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cliente API",
+          "enunciado": "¿Qué herramienta permite agrupar requests y ejecutar scripts de validación API mediante colecciones?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Postman",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear colección de pruebas",
+          "enunciado": "Define GET /api/cursos con environment baseUrl y scripts para status 200 y Content-Type JSON. Explica ejecución CI sin secretos.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "{{baseUrl}}",
+                "pm.test(",
+                "to.have.status(200)",
+                "Content-Type",
+                "Postman CLI"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Postman",
+          "titulo": "API Testing",
+          "url": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona la herramienta según lenguaje, nivel de prueba, integración con CI, navegador y costo de mantenimiento. JUnit/Mockito son principalmente herramientas del ecosistema Java; Jest/Vitest y Playwright/Cypress encajan directamente en proyectos JavaScript/TypeScript. Postman prueba APIs y JMeter genera carga, no sustituye pruebas de navegador.",
+      "leccion": "JMeter.",
+      "objetivos": "- Explicar Apache JMeter como herramienta de pruebas de carga y rendimiento.\n- Construir Test Plan con Thread Groups, Samplers, Assertions y Listeners.\n- Diseñar carga HTTP realista y analizar métricas.\n- Reconocer que JMeter no reproduce renderizado de navegador ni experiencia visual.",
+      "conocimientos_previos": "Conocer HTTP, APIs, load testing, concurrencia, métricas y conceptos de rendimiento.",
+      "introduccion": "Apache JMeter permite simular usuarios y solicitudes para medir comportamiento de servicios bajo carga. Puede probar APIs HTTP y otros protocolos, pero no es un navegador completo: no mide renderizado, interacción ni Core Web Vitals como una prueba de usuario real.",
+      "teoria_tecnica": "Apache JMeter es una herramienta Java de código abierto para pruebas de carga, rendimiento y comportamiento funcional de servicios. Un Test Plan contiene elementos de configuración, Thread Groups, Samplers, Controllers, Assertions, Timers y Listeners.\n\nThread Group define número de hilos/usuarios, ramp-up y loops o duración. HTTP Request Sampler envía solicitudes a servicios; Config Elements reutilizan headers, variables y defaults; Assertions comprueban status/contenido; Timers modelan pausas/think time; Listeners recogen resultados.\n\nDiseña workload realista con mezcla de operaciones, datos y ritmo. No todos los usuarios deben ejecutar la misma secuencia instantáneamente. Evita usar listeners visuales pesados durante cargas grandes; guarda resultados y analiza con herramientas apropiadas.\n\nJMeter puede ejecutarse en modo no GUI y distribuir carga mediante engines, pero la infraestructura generadora también consume recursos. Comprueba CPU/memoria del generador y evita confundir saturación del generador con saturación del servidor.\n\nMide throughput, latencia, percentiles, errores y recursos del servidor. Configura assertions; una respuesta 200 no significa que el contenido sea correcto. No guardes credenciales reales en planes compartidos.\n\nJMeter no ejecuta un navegador real para renderizar CSS/JS ni medir INP/LCP/CLS. Para experiencia frontend utiliza herramientas de navegador y RUM; para API/server load, JMeter o k6.\n\nEjecuta pruebas de carga únicamente en entornos autorizados y define condiciones de parada. No apuntes una prueba de estrés a un proveedor externo sin permiso.",
+      "explicacion_sencilla": "JMeter simula usuarios y solicitudes para medir APIs y servicios bajo carga. No es un navegador real y no mide cómo se renderiza una página.",
+      "conceptos_fundamentales": "- **Test Plan:** definición de prueba.\n- **Thread Group:** usuarios/hilos simulados.\n- **Sampler:** solicitud o acción.\n- **HTTP Request:** sampler HTTP.\n- **Assertion:** validación de respuesta.\n- **Timer:** pausa/think time.\n- **Listener:** recopilación de resultados.\n- **Non-GUI mode:** ejecución sin interfaz gráfica.",
+      "aplicaciones_practicas": "1. Crea Test Plan.\n2. Configura Thread Group.\n3. Añade HTTP Request sampler.\n4. Configura headers y datos.\n5. Añade assertions y timers.\n6. Ejecuta en modo no GUI.\n7. Analiza percentiles, throughput y errores.",
+      "errores_frecuentes": "- Usar JMeter para medir LCP/INP.\n- Ejecutar carga desde GUI con gran volumen.\n- No revisar capacidad del generador.\n- Simular usuarios sin think time ni mezcla realista.\n- Comprobar solo status 200.\n- Probar servicios ajenos sin autorización.",
+      "evaluacion_aprendizaje": "Entrega Test Plan JMeter para API de catálogo con Thread Group, HTTP Sampler, headers, assertions y timers. Ejecuta en entorno de prueba y analiza p95/throughput/errores. Explica qué no mide de frontend.",
+      "ejemplos": [
+        {
+          "titulo": "Configurar carga HTTP con JMeter",
+          "contexto": "El equipo quiere simular usuarios consultando catálogo.",
+          "lenguaje": "Testing tools",
+          "codigo": "Test Plan\n└── Thread Group\n    ├── Number of Threads: 50\n    ├── Ramp-up: 60 seconds\n    ├── Loop/Duration: 5 minutes\n    ├── HTTP Request Defaults\n    ├── HTTP Request: GET /api/cursos\n    ├── Response Assertion: status 200\n    └── Summary Report",
+          "salida_esperada": "JMeter ejecuta requests concurrentes y recoge tiempos, throughput y errores.",
+          "explicacion": "Los valores son ilustrativos. Ajusta carga al perfil real y revisa generador, entorno y datos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Herramienta de carga Java",
+          "enunciado": "¿Qué herramienta permite crear Thread Groups y HTTP Request Samplers para pruebas de carga?",
+          "instrucciones": "Escribe únicamente el nombre de la herramienta o concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "JMeter",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear Test Plan",
+          "enunciado": "Diseña JMeter Test Plan con Thread Group, HTTP Request GET, Assertion y Timer. Explica modo no GUI y límites frente a navegador real.",
+          "instrucciones": "Entrega configuración o prueba reproducible y explica para qué nivel se utiliza. La coincidencia de fragmentos no demuestra que la herramienta esté instalada ni que el test pase; ejecuta la configuración en el proyecto.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Thread Group",
+                "Number of Threads",
+                "Ramp-up",
+                "HTTP Request",
+                "Response Assertion",
+                "Timer"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Apache JMeter",
+          "titulo": "User Manual",
+          "url": "https://jmeter.apache.org/usermanual/index.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jmeter.apache.org/usermanual/index.html",
+          "nota": "Documentación oficial de herramienta para consulta; comprueba compatibilidad, versión y capacidades antes de integrarla."
+        }
+      ]
+    }
+  ]
+}
