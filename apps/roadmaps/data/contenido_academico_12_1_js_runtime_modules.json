@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "Scope.",
+      "objetivos": "- Diferenciar alcance global, de módulo, de función y de bloque.\n- Explicar alcance léxico y resolución de identificadores.\n- Reconocer shadowing y diferencias de var, let y const.\n- Reducir dependencias globales y declarar variables cerca de su uso.",
+      "conocimientos_previos": "Conocer variables, funciones, bloques, objetos y declaraciones let/const/var.",
+      "introduccion": "El alcance determina desde qué partes del programa se puede acceder a un identificador. Entenderlo ayuda a evitar variables globales, colisiones de nombres y errores donde una función no encuentra un valor esperado. JavaScript utiliza alcance léxico: la estructura del código determina dónde se resuelven los nombres.",
+      "teoria_tecnica": "Scope es la región del programa donde un identificador está disponible. JavaScript utiliza alcance léxico: una función puede acceder a variables declaradas en su propio ámbito y en los ámbitos externos que la contienen, pero no a variables locales de funciones internas que no forman parte de su entorno accesible.\n\nEl ámbito global está disponible en el entorno global del script; los módulos ES tienen su propio ámbito de módulo y no colocan automáticamente todas sus declaraciones en el objeto global. Las funciones crean ámbito de función. Los bloques `{}` crean ámbito para let y const, como en if, for y bloques independientes. var no respeta el alcance de bloque: su alcance es de función o global según el contexto.\n\nUna variable interna puede ocultar (shadow) una variable externa con el mismo nombre. La resolución busca el identificador en el ámbito actual y continúa hacia los ámbitos externos. Aunque shadowing es válido, puede confundir si se reutilizan nombres con significados distintos. Usa nombres descriptivos y evita ocultar variables importantes sin necesidad.\n\nLa temporal dead zone de let y const significa que el identificador existe en el entorno léxico, pero no puede utilizarse antes de la línea de inicialización. var puede leerse antes de su asignación y produce undefined. Estas diferencias explican errores que parecen de orden de ejecución.\n\nEl objeto global depende del entorno: en navegadores, window y globalThis permiten acceder a propiedades globales; en Node.js el contexto global es diferente. Las declaraciones let y const de nivel superior en un script clásico no se convierten en propiedades de window, y los módulos tienen ámbito propio. Usa globalThis solo cuando necesites una API global de forma deliberada; no almacenes estado de aplicación global sin diseño.\n\nEl alcance no es lo mismo que duración de vida. Una variable local puede seguir viva si una función interna mantiene una closure que la referencia. El recolector de basura libera memoria cuando los valores dejan de ser alcanzables, no simplemente cuando sale la función que los creó.",
+      "explicacion_sencilla": "El alcance es el lugar desde el que puedes usar una variable. Una variable dentro de una función normalmente no existe para el resto del programa. Las variables de bloque solo viven dentro de ese bloque, mientras que var tiene reglas más antiguas y puede escapar de él.",
+      "conceptos_fundamentales": "- **Scope:** región donde un identificador puede resolverse.\n- **Alcance léxico:** ámbito determinado por la estructura del código.\n- **Global/module/function/block scope:** niveles de alcance.\n- **Shadowing:** identificador interno oculta uno externo.\n- **Temporal Dead Zone:** periodo antes de inicialización de let/const.\n- **globalThis:** referencia al objeto global del entorno.\n- **Closure:** función que conserva acceso a su entorno léxico.",
+      "aplicaciones_practicas": "1. Declara variable global, de función y de bloque.\n2. Compara var y let dentro de un if.\n3. Crea función anidada que lea una variable externa.\n4. Prueba shadowing y cambia nombres para mejorar claridad.\n5. Ejecuta acceso a let antes de inicialización y observa TDZ.\n6. Compara script clásico y módulo ES respecto al ámbito global.\n7. Evita estado global en un pequeño programa.",
+      "errores_frecuentes": "- Creer que let y var tienen el mismo alcance.\n- Usar variable fuera del bloque donde fue declarada.\n- Confundir alcance con duración de vida.\n- Pensar que let/const globales son propiedades de window.\n- Crear variables globales para comunicar módulos.\n- Usar shadowing con nombres ambiguos.",
+      "evaluacion_aprendizaje": "Entrega un ejemplo con ámbito global, de función y de bloque. Predice qué identificadores son accesibles desde cada ubicación y explica shadowing y TDZ. Compara el comportamiento de var y let en un bloque.",
+      "ejemplos": [
+        {
+          "titulo": "Ámbitos anidados",
+          "contexto": "Una función calcula un resumen usando una variable local y una configuración externa.",
+          "lenguaje": "JavaScript",
+          "codigo": "const impuesto = 0.19;\n\nfunction calcularTotal(precio) {\n  const subtotal = precio;\n  if (subtotal > 0) {\n    let total = subtotal * (1 + impuesto);\n    return total;\n  }\n  return 0;\n}\n\nconsole.log(calcularTotal(100));",
+          "salida_esperada": "La función devuelve 119. subtotal y total solo son accesibles dentro de sus ámbitos; impuesto se resuelve desde el ámbito externo.",
+          "explicacion": "El ejemplo muestra alcance léxico y de bloque. total no puede leerse después del if porque fue declarada con let dentro del bloque."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Alcance de bloque",
+          "enunciado": "¿Qué palabra clave crea una variable con alcance de bloque y permite reasignación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "let",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Demostrar scope",
+          "enunciado": "Crea función con const local, bloque if con let y variable externa. Explica qué nombres se pueden leer desde cada ámbito y compara con var.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function ",
+                "const ",
+                "let ",
+                "var ",
+                "return"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Grammar and types (scope)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "Closures.",
+      "objetivos": "- Explicar cómo una función conserva acceso a su entorno léxico.\n- Crear funciones fábrica con estado privado.\n- Aplicar closures en callbacks y módulos pequeños.\n- Reconocer referencias persistentes y riesgos de retención de memoria.",
+      "conocimientos_previos": "Conocer funciones, scope, funciones anidadas y callbacks básicos.",
+      "introduccion": "Una función puede seguir utilizando variables de una función externa incluso después de que esa función externa haya terminado. Este comportamiento se llama closure. Es una base importante para encapsular estado, crear funciones configurables y comprender callbacks y módulos.",
+      "teoria_tecnica": "Una closure se forma cuando una función conserva acceso a su entorno léxico exterior incluso después de que el contexto externo haya terminado de ejecutarse. En JavaScript, las funciones son valores y mantienen referencias al entorno necesario para resolver identificadores externos. No se trata de una copia congelada de los valores; la función puede observar y modificar bindings capturados.\n\nUna fábrica de funciones puede crear varias instancias con estado privado. Cada llamada a la fábrica crea un nuevo entorno; la función interna mantiene acceso a ese entorno. Esto permite encapsular contadores, configuración o cachés sin exponer variables directamente. No es una sustitución universal de clases u objetos, pero es una herramienta útil.\n\nClosures aparecen en callbacks, event handlers, temporizadores, funciones de orden superior y módulos. Cuando un callback captura una variable, puede utilizarla cuando se ejecute después. Comprende qué valor captura y si el binding cambia con el tiempo; en bucles, let crea bindings por iteración en contextos apropiados, mientras var puede compartir un único binding.\n\nEl entorno capturado permanece alcanzable mientras exista una referencia a la función que lo utiliza. Si una función queda almacenada en un listener, timer o estructura global, también pueden mantenerse vivos objetos grandes referenciados por su closure. Eliminar listeners y limpiar recursos cuando un componente se destruye ayuda a evitar retención innecesaria.\n\nUna closure no vuelve mágicamente privada una variable si la función que la expone permite modificarla. Diseña la API para exponer solo operaciones necesarias. Si devuelves un objeto con métodos, evita entregar directamente estructuras internas mutables cuando el encapsulamiento sea importante.",
+      "explicacion_sencilla": "Una closure es una función que recuerda el entorno donde fue creada. Aunque la función exterior termine, la interior puede seguir leyendo o cambiando los datos que quedaron en ese entorno.",
+      "conceptos_fundamentales": "- **Closure:** función más acceso a su entorno léxico.\n- **Entorno léxico:** bindings disponibles donde se creó la función.\n- **Factory function:** función que devuelve otra función o instancia.\n- **Estado privado:** datos accesibles solo mediante operaciones expuestas.\n- **Callback:** función entregada para ejecutarse posteriormente.\n- **Retención:** objetos que siguen vivos porque una closure los referencia.",
+      "aplicaciones_practicas": "1. Crea fábrica de contador que devuelva incrementar y leer.\n2. Crea función configurada con un prefijo.\n3. Utiliza closure dentro de callback.\n4. Compara dos instancias de una misma fábrica.\n5. Prueba cambiar un binding capturado.\n6. Identifica listeners/timers que deben limpiarse.\n7. Evita exponer directamente objetos internos mutables.",
+      "errores_frecuentes": "- Creer que una closure copia el valor una sola vez.\n- Confundir closure con función anónima.\n- Compartir accidentalmente un binding var en un bucle.\n- Mantener listeners y timers sin limpieza.\n- Exponer estado interno y creer que sigue siendo privado.\n- Capturar objetos grandes sin necesidad.",
+      "evaluacion_aprendizaje": "Entrega una fábrica de contador con estado privado y métodos para incrementar y leer. Crea dos instancias y demuestra que sus estados son independientes. Explica qué entorno conserva cada closure y cómo evitarías retener recursos innecesarios.",
+      "ejemplos": [
+        {
+          "titulo": "Contador encapsulado",
+          "contexto": "Una aplicación necesita contadores independientes para distintos módulos.",
+          "lenguaje": "JavaScript",
+          "codigo": "function crearContador(inicial = 0) {\n  let valor = inicial;\n  return {\n    incrementar() { valor += 1; return valor; },\n    leer() { return valor; }\n  };\n}\n\nconst html = crearContador();\nconst css = crearContador(5);\nhtml.incrementar();\ncss.incrementar();\nconsole.log(html.leer(), css.leer());",
+          "salida_esperada": "Se imprimen 1 y 6. Cada instancia conserva su propio binding valor.",
+          "explicacion": "Los métodos devueltos forman closures sobre el entorno creado por cada llamada a crearContador. Las instancias no comparten estado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Función que recuerda entorno",
+          "enunciado": "¿Qué concepto describe que una función conserve acceso a su entorno léxico exterior?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "closure",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear estado privado",
+          "enunciado": "Implementa fábrica de contador con variable privada y métodos incrementar/leer. Crea dos instancias y demuestra independencia.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function crearContador",
+                "let valor",
+                "incrementar()",
+                "leer()",
+                "return {"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Closures",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "Hoisting.",
+      "objetivos": "- Explicar qué se prepara antes de ejecutar un ámbito.\n- Diferenciar comportamiento de function, var, let, const y class.\n- Reconocer temporal dead zone.\n- Evitar explicar hoisting como movimiento literal de código.",
+      "conocimientos_previos": "Conocer declaraciones, funciones, scope y temporal dead zone.",
+      "introduccion": "Algunos identificadores pueden utilizarse antes de la línea donde aparecen y otros producen errores. Este comportamiento se relaciona con hoisting, una forma informal de describir cómo JavaScript crea bindings al preparar un contexto antes de ejecutar sus instrucciones. Entenderlo ayuda a leer código legado y evitar errores de inicialización.",
+      "teoria_tecnica": "Hoisting es un término descriptivo para el comportamiento por el que las declaraciones se registran durante la preparación del contexto antes de ejecutar el código. No significa que el motor mueva literalmente las líneas a la parte superior del archivo. Las reglas dependen del tipo de declaración y del ámbito.\n\nLas declaraciones de función completas quedan disponibles antes de su posición textual dentro del mismo ámbito, por lo que pueden invocarse antes de la línea donde aparecen. Las declaraciones var se registran e inicializan con undefined antes de ejecutar las instrucciones; la asignación de valor ocurre en la posición original. Por eso leer una variable var antes de su asignación devuelve undefined, no el valor que aparecerá después.\n\nlet y const también se registran al entrar al ámbito, pero no pueden leerse antes de su inicialización: están en temporal dead zone. Acceder a ellas antes de la inicialización lanza ReferenceError. Las declaraciones class también tienen comportamiento de TDZ. Las expresiones de función asignadas a var/let/const siguen las reglas de la variable: la función no está disponible hasta que la asignación se ejecuta.\n\nEl comportamiento de hoisting depende del tipo de script, módulo y función. Las declaraciones de función dentro de bloques tienen matices de compatibilidad histórica; evita depender de patrones ambiguos. Escribe declaraciones antes de usarlas aunque el lenguaje permita ciertas llamadas anteriores, porque mejora legibilidad.\n\nNo uses hoisting como técnica de estilo. El objetivo es comprender errores y reglas del lenguaje. Para código moderno, declara variables cerca de su uso, usa const/let y evita var salvo que mantengas código legado.",
+      "explicacion_sencilla": "Hoisting describe cómo JavaScript prepara ciertas declaraciones antes de ejecutar el código. No mueve las líneas literalmente. Las funciones declaradas están disponibles antes; var aparece como undefined; let y const no pueden usarse antes de inicializarse.",
+      "conceptos_fundamentales": "- **Hoisting:** registro previo de declaraciones en un ámbito.\n- **Declaración de función:** función disponible antes de su posición textual.\n- **var:** binding inicializado con undefined antes de la asignación.\n- **let/const:** bindings en TDZ hasta inicialización.\n- **Class declaration:** tiene TDZ antes de inicializarse.\n- **Function expression:** disponibilidad depende de la asignación a su variable.",
+      "aplicaciones_practicas": "1. Invoca declaración de función antes de su línea.\n2. Lee var antes de asignarla y observa undefined.\n3. Accede a let antes de inicializar y observa ReferenceError.\n4. Compara function declaration y function expression.\n5. Prueba class antes de su declaración.\n6. Reescribe código para declarar antes de utilizar.\n7. Explica hoisting sin afirmar que el código se mueve literalmente.",
+      "errores_frecuentes": "- Decir que el motor mueve literalmente todas las declaraciones.\n- Creer que var recibe su valor antes de la asignación.\n- Confundir undefined con ReferenceError de TDZ.\n- Creer que una function expression está disponible antes de asignarla.\n- Depender de declaraciones de función dentro de bloques con semántica ambigua.",
+      "evaluacion_aprendizaje": "Entrega una tabla de resultados para function declaration, var, let, const, function expression y class cuando se accede antes de su posición. Explica qué ocurre en cada caso y por qué hoisting no es un movimiento literal.",
+      "ejemplos": [
+        {
+          "titulo": "Comparar declaraciones",
+          "contexto": "Se comparan lecturas anteriores a la posición textual de cada declaración.",
+          "lenguaje": "JavaScript",
+          "codigo": "console.log(saludar());\nfunction saludar() { return 'Hola'; }\n\nconsole.log(contador);\nvar contador = 3;\n\n// Descomenta para observar ReferenceError por TDZ:\n// console.log(puntos);\n// let puntos = 10;",
+          "salida_esperada": "La declaración de función puede invocarse; contador imprime undefined; acceder a puntos antes de inicializar produce ReferenceError.",
+          "explicacion": "Las declaraciones de función se inicializan durante la preparación; var se inicializa con undefined; let permanece en TDZ hasta su inicialización."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Zona temporal",
+          "enunciado": "¿Cómo se llama el periodo en el que let/const existen en el ámbito pero no pueden utilizarse antes de inicializarse?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "temporal dead zone",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Predecir hoisting",
+          "enunciado": "Crea ejemplo con declaración de función, var y let. Escribe el resultado esperado de cada acceso y explica por qué uno produce ReferenceError.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function ",
+                "var ",
+                "let ",
+                "undefined",
+                "ReferenceError"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Hoisting",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "Prototypes.",
+      "objetivos": "- Explicar la cadena de prototipos y búsqueda de propiedades.\n- Diferenciar propiedades propias y heredadas.\n- Crear objetos con Object.create y consultar prototipos.\n- Relacionar class con el modelo de prototipos y evitar modificar built-ins.",
+      "conocimientos_previos": "Conocer objetos, propiedades, métodos, funciones y this.",
+      "introduccion": "Los objetos JavaScript pueden compartir comportamiento a través de prototipos. Cuando se solicita una propiedad, el motor la busca primero en el objeto y luego continúa por una cadena de prototipos. Este mecanismo permite herencia y reutilización sin copiar todos los métodos a cada instancia.",
+      "teoria_tecnica": "Cada objeto puede tener un prototipo interno que apunta a otro objeto o a null. Cuando se accede a una propiedad que no existe como propia, JavaScript busca en el prototipo y continúa por la cadena hasta encontrarla o llegar a null. Este mecanismo se denomina prototype chain. La propiedad heredada se lee, pero asignar un valor puede crear una propiedad propia que oculta la heredada, dependiendo de descriptores y setters.\n\nObject.getPrototypeOf(obj) devuelve el prototipo de un objeto; Object.create(proto) crea un objeto con el prototipo especificado. Object.hasOwn(obj, key) comprueba si la propiedad es propia. `in` comprueba propiedades propias y heredadas. No uses `obj.hasOwnProperty()` sin considerar que un objeto puede sobrescribir ese nombre; Object.hasOwn es más seguro y claro.\n\nLas funciones constructoras tradicionales pueden definir métodos compartidos en Constructor.prototype. Las instancias heredan esos métodos mediante la cadena. La sintaxis class proporciona una forma más clara de definir constructores, métodos y herencia, pero el modelo subyacente sigue utilizando prototipos. Los métodos de clase se almacenan en el prototipo y no se copian como propiedades propias a cada instancia.\n\nEl prototipo de un objeto no debe confundirse con la propiedad histórica `__proto__`, que es un accessor heredado en muchos entornos y no debe utilizarse como API general. Prefiere Object.getPrototypeOf y Object.setPrototypeOf solo cuando sea realmente necesario; cambiar prototipos dinámicamente puede afectar rendimiento y claridad.\n\nEvita modificar Object.prototype, Array.prototype u otros prototipos nativos globales. Puede romper bibliotecas y crear conflictos. Para reutilización en aplicaciones, utiliza composición, clases o funciones que no alteren objetos globales. La herencia profunda puede hacer el comportamiento difícil de seguir; favorece jerarquías simples.",
+      "explicacion_sencilla": "Un prototipo es otro objeto del que una instancia puede heredar propiedades y métodos. Si el objeto no encuentra una propiedad en sí mismo, la busca en su prototipo y continúa por la cadena.",
+      "conceptos_fundamentales": "- **Prototype:** objeto usado como origen de herencia.\n- **Prototype chain:** cadena de búsqueda de propiedades.\n- **Propiedad propia:** almacenada directamente en el objeto.\n- **Propiedad heredada:** encontrada en un prototipo.\n- **Object.create():** crea objeto con prototipo indicado.\n- **Object.getPrototypeOf():** consulta prototipo.\n- **Constructor.prototype:** objeto compartido por instancias.\n- **class:** sintaxis basada en prototipos.",
+      "aplicaciones_practicas": "1. Crea objeto base con método y objeto derivado mediante Object.create.\n2. Comprueba propiedad propia con Object.hasOwn.\n3. Comprueba búsqueda heredada con in.\n4. Crea constructor con método en prototype.\n5. Compara clase y prototipo.\n6. Inspecciona cadena con Object.getPrototypeOf.\n7. Evita modificar prototipos nativos.",
+      "errores_frecuentes": "- Confundir prototype de constructor con prototipo interno de instancia.\n- Creer que in solo comprueba propiedades propias.\n- Usar hasOwnProperty sin protegerse de sobrescritura.\n- Modificar Object.prototype o Array.prototype.\n- Cambiar prototipos dinámicamente sin necesidad.\n- Creer que class reemplaza el modelo de prototipos.",
+      "evaluacion_aprendizaje": "Entrega objetos que compartan un método mediante prototipo. Demuestra búsqueda heredada y diferencia con propiedades propias. Implementa un ejemplo con class y explica su relación con prototype.",
+      "ejemplos": [
+        {
+          "titulo": "Método compartido por prototipo",
+          "contexto": "Varios cursos necesitan un método común sin duplicarlo en cada instancia.",
+          "lenguaje": "JavaScript",
+          "codigo": "function Curso(titulo) {\n  this.titulo = titulo;\n}\nCurso.prototype.resumen = function () {\n  return `Curso: ${this.titulo}`;\n};\n\nconst html = new Curso('HTML');\nconst css = new Curso('CSS');\nconsole.log(html.resumen());\nconsole.log(Object.hasOwn(html, 'resumen'));",
+          "salida_esperada": "Ambas instancias utilizan el mismo método heredado; Object.hasOwn devuelve false para resumen porque no es propiedad propia de html.",
+          "explicacion": "El método vive en Curso.prototype y se comparte por la cadena. Cada instancia almacena su propio título."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Búsqueda de propiedad",
+          "enunciado": "¿Cómo se llama la cadena de objetos donde JavaScript busca una propiedad heredada?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "prototype chain",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear herencia prototípica",
+          "enunciado": "Crea constructor Curso con método resumen en prototype. Crea dos instancias y demuestra con Object.hasOwn que el método es heredado.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function Curso",
+                "Curso.prototype",
+                "Object.hasOwn",
+                "new Curso"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Inheritance and the prototype chain",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "This.",
+      "objetivos": "- Explicar que this depende del contexto de invocación.\n- Diferenciar llamada como método, función independiente y constructor.\n- Utilizar call, apply y bind.\n- Explicar por qué las arrow functions heredan this léxicamente.",
+      "conocimientos_previos": "Conocer funciones, objetos, métodos, funciones flecha y prototipos.",
+      "introduccion": "La palabra this puede referirse a objetos distintos según cómo se invoque una función. No siempre apunta al objeto donde se escribió la función. Comprender el contexto de llamada evita errores al pasar métodos como callbacks o utilizar funciones dentro de eventos.",
+      "teoria_tecnica": "En funciones tradicionales, el valor de this se determina principalmente por cómo se invoca la función, no por dónde fue definida. En una llamada como `obj.metodo()`, this suele referirse a obj. En una llamada independiente, this es undefined en modo estricto y en módulos ES; en scripts clásicos no estrictos puede convertirse al objeto global. No dependas del comportamiento no estricto.\n\nAl utilizar new, this se vincula al nuevo objeto creado, salvo que la función constructora devuelva explícitamente otro objeto. call y apply invocan una función con this explícito; call recibe argumentos separados y apply recibe una colección tipo array. bind crea una nueva función con this fijado y, opcionalmente, argumentos parciales.\n\nLas arrow functions no tienen su propio this. Capturan el this léxico del contexto donde se crean. Esto es útil en callbacks que necesitan conservar el contexto exterior, pero las hace inadecuadas como métodos que esperan que this sea el objeto que los contiene. Una arrow function definida como propiedad de un objeto no obtiene this dinámico del objeto al invocarse.\n\nAl pasar un método como callback, puede perderse el receptor: `setTimeout(obj.metodo, ...)` invoca la función separada del objeto. Puedes usar bind o una arrow function que llame `obj.metodo()`, según el caso. En eventos DOM, this en un listener tradicional suele ser el elemento actual; event.currentTarget es una alternativa explícita y más clara. En arrow listeners, this no se redefine por el elemento.\n\nLos módulos ES siempre se ejecutan en modo estricto. No utilices this como sustituto de una referencia clara cuando puedes pasar datos explícitamente. En código moderno, las clases, callbacks y funciones flecha tienen reglas concretas; prueba el contexto de llamada en lugar de adivinar.",
+      "explicacion_sencilla": "this no significa siempre «el objeto actual». En una función tradicional depende de cómo la llamas. Si la llamas como método, suele ser el objeto; si la separas, puede perder ese contexto. Las arrow functions toman this del lugar donde fueron creadas.",
+      "conceptos_fundamentales": "- **this:** referencia determinada por contexto de llamada.\n- **Method call:** invocación a través de un objeto.\n- **Strict mode:** modo donde this de llamada independiente es undefined.\n- **new:** crea instancia y vincula this al nuevo objeto.\n- **call/apply:** invocan con this explícito.\n- **bind:** crea función con this fijado.\n- **Arrow function:** captura this léxico.",
+      "aplicaciones_practicas": "1. Crea objeto con método que use this.\n2. Extrae el método a una variable y observa el cambio.\n3. Usa bind para fijar contexto.\n4. Compara call y apply.\n5. Usa arrow function como callback que conserva this exterior.\n6. Compara método tradicional y arrow como propiedad.\n7. En listener DOM, compara this y event.currentTarget.",
+      "errores_frecuentes": "- Creer que this apunta al objeto donde se definió la función.\n- Pasar método como callback y perder receptor.\n- Usar arrow function como método esperando this dinámico.\n- Confundir bind con invocación inmediata.\n- Depender de this global en modo estricto.\n- Olvidar que módulos ES son strict mode.",
+      "evaluacion_aprendizaje": "Entrega un objeto con método tradicional y una función callback. Demuestra cómo cambia this al separar el método y corrige el problema con bind o una llamada explícita. Explica la diferencia de this en arrow functions.",
+      "ejemplos": [
+        {
+          "titulo": "Conservar contexto de un método",
+          "contexto": "Un objeto de perfil expone una función que se pasa a un callback.",
+          "lenguaje": "JavaScript",
+          "codigo": "const perfil = {\n  nombre: 'Sofía',\n  saludar() {\n    return `Hola, ${this.nombre}`;\n  }\n};\n\nconst saludoSeguro = perfil.saludar.bind(perfil);\nconsole.log(saludoSeguro());",
+          "salida_esperada": "Se imprime Hola, Sofía porque bind fija this a perfil.",
+          "explicacion": "Una referencia directa a perfil.saludar perdería el receptor al invocarse como función independiente. bind devuelve una función nueva con contexto fijado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contexto fijado",
+          "enunciado": "¿Qué método crea una nueva función con this fijado a un valor determinado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "bind",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Corregir pérdida de this",
+          "enunciado": "Crea objeto con método que utiliza this.nombre. Pasa el método como callback y corrige la pérdida de contexto con bind o una arrow function.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "this.nombre",
+                "bind(",
+                "=>",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "this",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "ES6+.",
+      "objetivos": "- Reconocer hitos de ECMAScript moderno sin confundir ES2015 con todo JavaScript actual.\n- Utilizar características modernas en problemas apropiados.\n- Distinguir sintaxis del lenguaje y APIs del entorno.\n- Evaluar compatibilidad, transpilation y polyfills.",
+      "conocimientos_previos": "Conocer variables, funciones, objetos, arrays, destructuring, spread/rest y módulos.",
+      "introduccion": "JavaScript evoluciona mediante ediciones de ECMAScript y APIs de los entornos donde se ejecuta. ES2015, también conocido como ES6, introdujo cambios importantes como let/const, arrow functions, clases, módulos y destructuring. Desde entonces el lenguaje ha seguido incorporando capacidades; por eso ES6+ no es una versión única ni un conjunto cerrado.",
+      "teoria_tecnica": "ECMAScript es la especificación del lenguaje JavaScript. ES2015 (ES6) introdujo, entre otras características, let/const, arrow functions, template literals, destructuring, parámetros por defecto, rest/spread, clases, promesas, iteradores, generadores y módulos. Las ediciones posteriores añadieron características como async/await, optional chaining, nullish coalescing, campos de clase y otras capacidades.\n\nNo todas las APIs que se usan en JavaScript forman parte del lenguaje ECMAScript. DOM, fetch, localStorage, timers y APIs de Node.js pertenecen a entornos o estándares relacionados. Una característica sintáctica puede requerir transpilation para navegadores antiguos; una API puede necesitar polyfill o una alternativa. Babel puede transformar sintaxis, pero no crea automáticamente todas las APIs ausentes.\n\nAntes de utilizar una característica, identifica si es sintaxis o API, revisa compatibilidad de navegadores/runtime y define el soporte mínimo del producto. MDN Browser Compatibility Data y documentación del entorno ayudan a tomar decisiones. No añadas polyfills sin necesidad; cada dependencia tiene costo de descarga, mantenimiento y seguridad.\n\nLas características modernas deben utilizarse por claridad y mantenibilidad, no por moda. Por ejemplo, optional chaining ayuda cuando una propiedad puede faltar; nullish coalescing conserva 0 y cadena vacía; destructuring puede simplificar extracción; módulos organizan dependencias. Pero una cadena de expresiones compactas puede ocultar lógica y ser más difícil de depurar que instrucciones explícitas.\n\nEl código debe probarse en el runtime objetivo. En navegadores, usa herramientas de desarrollo y pruebas de compatibilidad; en Node.js, comprueba versión y APIs disponibles. Un proyecto debe documentar su matriz de soporte y configurar build/test de acuerdo con ella.",
+      "explicacion_sencilla": "ES6 fue una edición importante de JavaScript, pero el lenguaje ha seguido evolucionando. Algunas novedades son sintaxis del lenguaje y otras son APIs del navegador o de Node. Antes de usar una función moderna, comprueba si el entorno donde se ejecutará la soporta.",
+      "conceptos_fundamentales": "- **ECMAScript:** especificación del lenguaje.\n- **ES2015/ES6:** edición que introdujo muchas características modernas.\n- **Sintaxis:** construcciones del lenguaje que analiza el motor.\n- **API del entorno:** funcionalidad proporcionada por navegador o runtime.\n- **Transpilation:** transformación de sintaxis a otra versión compatible.\n- **Polyfill:** implementación de API ausente cuando es viable.\n- **Matriz de soporte:** runtimes/navegadores objetivo.",
+      "aplicaciones_practicas": "1. Identifica si una característica pertenece a ECMAScript o al navegador.\n2. Usa optional chaining y nullish coalescing en datos opcionales.\n3. Comprueba soporte de una API en MDN.\n4. Revisa configuración de targets de build.\n5. Diferencia transpiler y polyfill.\n6. Ejecuta pruebas en runtimes objetivo.\n7. Documenta versión mínima de navegador o Node.",
+      "errores_frecuentes": "- Llamar ES6 a todas las novedades actuales.\n- Confundir fetch o DOM con sintaxis ECMAScript.\n- Creer que transpilation añade APIs automáticamente.\n- Añadir polyfills sin revisar soporte real.\n- Usar sintaxis compacta que reduce legibilidad.\n- No definir matriz de soporte.",
+      "evaluacion_aprendizaje": "Entrega una tabla de cinco características modernas y clasifícalas como sintaxis ECMAScript o API del entorno. Indica soporte mínimo, necesidad de transpilation/polyfill y justifica una decisión de implementación.",
+      "ejemplos": [
+        {
+          "titulo": "Sintaxis moderna y API del navegador",
+          "contexto": "Una aplicación obtiene un dato opcional y luego consulta un recurso.",
+          "lenguaje": "JavaScript",
+          "codigo": "const usuario = { perfil: { nombre: 'Elena' } };\nconst nombre = usuario.perfil?.nombre ?? 'Invitado';\n\nasync function cargarCursos() {\n  const respuesta = await fetch('/api/cursos');\n  if (!respuesta.ok) throw new Error('No se pudo cargar');\n  return respuesta.json();\n}\n\nconsole.log(nombre);",
+          "salida_esperada": "Se obtiene Elena. La función cargarCursos usa async/await del lenguaje y fetch, que es una API del entorno web.",
+          "explicacion": "Optional chaining y nullish coalescing son sintaxis ECMAScript; fetch es API web. Compatibilidad debe revisarse por separado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Especificación del lenguaje",
+          "enunciado": "¿Qué especificación define el lenguaje JavaScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ecmascript",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Clasificar características modernas",
+          "enunciado": "Crea una tabla o lista que clasifique optional chaining, async/await y fetch como sintaxis o API del entorno. Explica qué revisarías para compatibilidad.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "?.",
+                "??",
+                "async function",
+                "await",
+                "fetch("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript Guide — Introduction",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para explicaciones didácticas y ECMAScript para el comportamiento normativo. Ejecuta ejemplos en módulos y scripts separados cuando el alcance o this dependa del contexto. Comprueba diferencias entre navegador y runtime de servidor.",
+      "leccion": "Modules.",
+      "objetivos": "- Separar código en módulos ES con export e import.\n- Diferenciar exportaciones nombradas y default.\n- Explicar ámbito de módulo y live bindings.\n- Configurar módulos en navegador y reconocer carga, CORS y dependencias.",
+      "conocimientos_previos": "Conocer funciones, objetos, scope y características modernas de JavaScript.",
+      "introduccion": "Cuando una aplicación crece, mantener todo el código en un único archivo dificulta comprender dependencias y responsabilidades. Los módulos permiten dividir el programa en archivos con una interfaz explícita. Cada módulo declara qué comparte y qué necesita de otros, lo que facilita mantenimiento y pruebas.",
+      "teoria_tecnica": "Los módulos ES utilizan export para exponer bindings e import para consumirlos. Las exportaciones nombradas se importan usando el nombre correspondiente, con posibilidad de alias; una exportación default define un valor predeterminado del módulo. Un archivo puede tener varias exportaciones nombradas y como máximo una exportación default.\n\nLos módulos tienen ámbito propio: las declaraciones no se añaden automáticamente al objeto global. Se ejecutan en strict mode y las importaciones/exportaciones son estáticas en tiempo de análisis, salvo import() dinámico. Las importaciones son live bindings: el consumidor observa el valor actual exportado, pero no puede reasignar directamente el binding importado.\n\nEn navegador, un script se carga como módulo con `<script type=\"module\" src=\"...\">`. Los módulos se difieren por defecto respecto al análisis HTML y usan CORS para solicitudes entre orígenes. Para desarrollo, sirve la página mediante un servidor HTTP; abrir el HTML con file:// suele causar problemas de carga de módulos por restricciones de origen. Los módulos pueden importar otros archivos mediante rutas relativas o absolutas; bare specifiers suelen requerir bundler o import maps en navegador.\n\nimport() permite cargar módulos dinámicamente y devuelve una Promise con el namespace del módulo. Es útil para dividir código y cargar una funcionalidad solo cuando se necesita. Las dependencias circulares pueden ser válidas, pero pueden producir valores no inicializados o acoplamiento difícil de entender; evita ciclos innecesarios.\n\nSepara módulos por responsabilidad, no por cada línea. Mantén interfaces pequeñas y nombres claros. Evita exportar todo el estado interno. En proyectos grandes, bundlers y herramientas de build pueden resolver dependencias, transformar sintaxis y optimizar recursos, pero no cambian el modelo fundamental de módulos.",
+      "explicacion_sencilla": "Un módulo es un archivo que comparte algunas funciones o datos y utiliza los de otros archivos. export publica una parte; import la trae. Así puedes dividir una aplicación en piezas que tienen responsabilidades claras.",
+      "conceptos_fundamentales": "- **Módulo ES:** archivo con import/export y ámbito propio.\n- **export nombrado:** publica bindings por nombre.\n- **export default:** publica un valor predeterminado.\n- **import:** consume bindings de otro módulo.\n- **Live binding:** referencia al valor exportado actualizado.\n- **import():** carga dinámica que devuelve Promise.\n- **type=module:** carga un script como módulo en navegador.\n- **CORS:** política que afecta solicitudes entre orígenes.",
+      "aplicaciones_practicas": "1. Crea módulo math.js que exporte funciones.\n2. Importa exportaciones nombradas y usa alias.\n3. Crea un módulo default y consúmelo.\n4. Carga la aplicación con script type=module.\n5. Sirve archivos mediante HTTP local.\n6. Usa import() para cargar funcionalidad opcional.\n7. Revisa dependencias circulares y reduce acoplamiento.",
+      "errores_frecuentes": "- Olvidar type=module en navegador.\n- Abrir módulos con file:// y culpar al import.\n- Confundir export default y nombrado.\n- Creer que importación permite reasignar el binding.\n- Crear dependencias circulares innecesarias.\n- Exportar todo el estado interno de un módulo.",
+      "evaluacion_aprendizaje": "Entrega una aplicación de dos módulos: uno exporta funciones nombradas y otro las importa y utiliza. Añade una exportación default o una carga dinámica. Demuestra ámbito de módulo y explica por qué el proyecto debe servirse por HTTP en navegador.",
+      "ejemplos": [
+        {
+          "titulo": "Separar lógica de utilidades",
+          "contexto": "Una aplicación separa funciones de cálculo y punto de entrada.",
+          "lenguaje": "JavaScript",
+          "codigo": "// calculos.js\nexport function sumar(a, b) {\n  return a + b;\n}\n\nexport const IVA = 0.19;\n\n// app.js\nimport { sumar, IVA as tasa } from './calculos.js';\nconst subtotal = sumar(100, 50);\nconsole.log(subtotal * (1 + tasa));\n\n<!-- index.html -->\n<script type=\"module\" src=\"./app.js\"></script>",
+          "salida_esperada": "El módulo app importa la función y constante, calcula el total y mantiene los bindings fuera del ámbito global.",
+          "explicacion": "La exportación nombrada permite importar por nombre y alias. type=module habilita módulos ES en navegador y debe servirse mediante HTTP/HTTPS."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Palabra de exportación",
+          "enunciado": "¿Qué palabra clave permite publicar un binding desde un módulo ES?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "export",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear dos módulos",
+          "enunciado": "Crea calculos.js con exportaciones nombradas y app.js que las importe con alias. Incluye script type=module en HTML y explica por qué debes servir el proyecto por HTTP.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el entorno léxico, la referencia this o la relación de módulos según corresponda. La coincidencia de fragmentos no demuestra comportamiento; ejecuta casos y justifica el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "export function",
+                "export const",
+                "import {",
+                "type=\"module\""
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript modules",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "ECMA International",
+          "titulo": "ECMAScript Language Specification",
+          "url": "https://tc39.es/ecma262/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://tc39.es/ecma262/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
