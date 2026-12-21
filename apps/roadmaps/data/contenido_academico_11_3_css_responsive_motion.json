@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y W3C para especificaciones y criterios de reflow. Prueba en dispositivos, zoom, preferencias de movimiento y navegadores reales; las demostraciones no sustituyen pruebas de experiencia.",
+      "leccion": "Responsive Design.",
+      "objetivos": "- Explicar los principios de diseño responsive y mobile-first.\n- Construir layouts fluidos con unidades, Grid/Flexbox y media queries.\n- Adaptar imágenes y contenido a distintos viewports.\n- Evaluar reflow, zoom y ausencia de pérdida de funcionalidad.",
+      "conocimientos_previos": "Conocer CSS, modelo de caja, Flexbox, Grid y media queries.",
+      "introduccion": "Una interfaz web se consulta en pantallas de tamaños, densidades, orientaciones y condiciones muy distintas. Un diseño responsive no consiste en crear una versión para cada teléfono, sino en construir un layout flexible que responda al espacio disponible y mantenga contenido y funciones utilizables.",
+      "teoria_tecnica": "El diseño responsive combina grids fluidos, unidades relativas, imágenes flexibles y media queries cuando el contenido necesita cambiar de composición. El viewport meta en HTML permite que el ancho CSS del documento se relacione correctamente con el ancho del dispositivo; sin él, algunos navegadores móviles pueden usar un viewport de layout virtual que hace que los breakpoints no respondan como se espera.\n\nUna estrategia mobile-first comienza con estilos para espacios estrechos y amplía la composición mediante min-width cuando el contenido lo necesita. No hay breakpoints universales por modelo de teléfono: se eligen al observar cuándo el contenido deja de funcionar. Las unidades %, rem, em, vw/vh, min(), max() y clamp() permiten crear escalas fluidas. Grid con repeat/minmax y Flexbox con wrap distribuyen elementos sin fijar cada coordenada.\n\nLas imágenes deben poder reducirse dentro de su contenedor, por ejemplo `max-width:100%; height:auto`. Para entregar recursos distintos según resolución o tamaño, HTML ofrece srcset y sizes; picture permite elegir fuentes según condiciones. La optimización debe preservar calidad suficiente y texto alternativo. El contenido multimedia y tablas requieren estrategias específicas para no desbordarse.\n\nWCAG 2.2 criterio 1.4.10 Reflow, nivel AA, busca que el contenido pueda presentarse sin pérdida de información o funcionalidad y sin desplazamiento en dos dimensiones para contenido de desplazamiento vertical a una anchura equivalente a 320 CSS px, y para contenido de desplazamiento horizontal a una altura equivalente a 256 CSS px, con excepciones definidas para partes que requieren layout bidimensional. No es una regla de «todo cabe en cualquier ancho»: hay excepciones y casos de contenido bidimensional genuino.\n\nResponsive no es solo ancho. Considera orientación, zoom, tamaño de texto, preferencias de contraste y movimiento, tipo de puntero y capacidad hover. Evita bloquear orientación, fijar alturas que corten contenido o esconder controles en pantallas pequeñas. Comprueba que el orden visual no contradice el orden DOM y que teclado/foco siguen funcionando.",
+      "explicacion_sencilla": "Diseño responsive significa que la página se adapta al espacio disponible sin perder contenido ni funciones. En vez de diseñar para un teléfono concreto, construyes columnas flexibles, imágenes que caben y cambios de composición cuando el contenido lo necesita.",
+      "conceptos_fundamentales": "- **Responsive design:** adaptación a diferentes condiciones de visualización.\n- **Mobile-first:** estilos base para espacio reducido y mejoras progresivas.\n- **Viewport:** área de visualización del documento.\n- **Grid fluido:** tracks que cambian según espacio disponible.\n- **Imagen flexible:** recurso que se adapta al contenedor.\n- **srcset/sizes/picture:** selección de recursos de imagen.\n- **Reflow:** reorganización sin pérdida de información o funcionalidad.",
+      "aplicaciones_practicas": "1. Crea layout base de una columna.\n2. Añade grid fluido cuando el contenido lo requiera.\n3. Usa max-width y height:auto en imágenes.\n4. Configura viewport en HTML.\n5. Prueba anchuras 320, 375, 768, 1024 y mayores, además de zoom.\n6. Revisa tablas, navegación, formularios y foco.\n7. Comprueba orientación y preferencias de movimiento.",
+      "errores_frecuentes": "- Diseñar breakpoints por marcas de dispositivos.\n- Fijar anchos y alturas que recortan contenido.\n- Olvidar viewport meta.\n- Hacer imágenes más anchas que su contenedor.\n- Creer que responsive es solo cambiar de una a dos columnas.\n- Confundir reflow con prohibir todo desplazamiento horizontal, incluso en contenido bidimensional justificado.",
+      "evaluacion_aprendizaje": "Entrega una página responsive con layout fluido, imágenes adaptables y al menos un breakpoint basado en contenido. Demuestra reflow a 320 CSS px, zoom y ausencia de pérdida de funciones. Documenta excepciones justificadas y prueba teclado.",
+      "ejemplos": [
+        {
+          "titulo": "Tarjetas responsive con imagen flexible",
+          "contexto": "Una página de cursos se adapta a móvil y escritorio.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<section class=\"courses\">\n  <article class=\"course\"><img src=\"/images/html.jpg\" alt=\"Código HTML en un editor\"><h2>HTML</h2></article>\n  <article class=\"course\"><img src=\"/images/css.jpg\" alt=\"Diseño de una interfaz web\"><h2>CSS</h2></article>\n</section>\n<style>\n.courses { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n.course img { display: block; max-width: 100%; height: auto; }\n@media (min-width: 48rem) { .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n</style>",
+          "salida_esperada": "En pantallas estrechas las tarjetas se apilan; cuando hay suficiente espacio se distribuyen en dos columnas. Las imágenes no exceden el contenedor.",
+          "explicacion": "El layout combina Grid fluido, breakpoint y dimensiones adaptables. El texto alternativo describe el propósito de cada imagen."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Criterio de reflow",
+          "enunciado": "¿Qué criterio WCAG 2.2 aborda la reorganización del contenido para evitar pérdida de información a anchuras estrechas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "reflow",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir una página responsive",
+          "enunciado": "Crea layout mobile-first con Grid o Flexbox, imágenes max-width:100%, viewport y breakpoint basado en contenido. Explica cómo probarías 320 CSS px y zoom.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra reflow, rendimiento ni accesibilidad; requiere pruebas a distintos anchos, zoom y preferencias del usuario.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "name=\"viewport\"",
+                "display: grid",
+                "@media",
+                "max-width: 100%",
+                "height: auto"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Responsive design",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Understanding Reflow — WCAG 2.2",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y W3C para especificaciones y criterios de reflow. Prueba en dispositivos, zoom, preferencias de movimiento y navegadores reales; las demostraciones no sustituyen pruebas de experiencia.",
+      "leccion": "Animations.",
+      "objetivos": "- Crear animaciones con @keyframes y animation.\n- Diferenciar duración, timing, iteración, dirección y estado.\n- Aplicar movimiento con propósito y controles cuando sea necesario.\n- Respetar prefers-reduced-motion y evitar destellos peligrosos.",
+      "conocimientos_previos": "Conocer CSS, selectores, transformaciones y media queries.",
+      "introduccion": "Las animaciones pueden comunicar progreso, llamar la atención o explicar cambios. Pero el movimiento constante puede distraer, dificultar la lectura o provocar malestar. Una animación profesional debe tener propósito, duración razonable, alternativa y respeto por las preferencias del usuario.",
+      "teoria_tecnica": "CSS animations permiten interpolar valores de propiedades a través de una secuencia definida con @keyframes. La propiedad animation-name selecciona la secuencia; animation-duration define cuánto dura un ciclo; animation-timing-function controla el ritmo; animation-delay retrasa el inicio; animation-iteration-count define repeticiones; animation-direction controla sentido; animation-fill-mode define estilos antes/después; animation-play-state permite pausar o reanudar.\n\n@keyframes puede definir desde/to o porcentajes intermedios. El navegador interpola propiedades animables; algunas propiedades provocan layout o pintura, mientras que transform y opacity suelen ser opciones más eficientes en muchos casos, aunque el rendimiento real depende del navegador, contenido y dispositivo. No añadas will-change indiscriminadamente: puede aumentar consumo de memoria y crear capas innecesarias.\n\nLas animaciones deben apoyar una tarea y no bloquear acceso al contenido. Evita destellos rápidos y patrones que puedan desencadenar reacciones; WCAG incluye criterios específicos para destellos. Si el movimiento es no esencial, respeta `prefers-reduced-motion: reduce` y elimina o reduce la animación. En animaciones largas o automáticas que se reproducen junto a otro contenido, puede ser necesario ofrecer pausa, detención u ocultación según el criterio aplicable.\n\nNo dependas de una animación para comunicar estado sin texto o semántica. Un spinner puede acompañar un mensaje «Cargando», pero no reemplazarlo. Si una animación mueve un elemento interactivo, asegúrate de que el foco y el área de activación siguen siendo coherentes. Prueba en dispositivos de bajo rendimiento y con preferencias reducidas.",
+      "explicacion_sencilla": "Una animación define cómo cambia un elemento a lo largo del tiempo. Puedes hacer que aparezca, se mueva o cambie de tamaño. Debe ayudar a comprender la interfaz, no obligar a esperar ni mover todo continuamente.",
+      "conceptos_fundamentales": "- **@keyframes:** secuencia de estados de animación.\n- **animation-duration:** duración de ciclo.\n- **animation-timing-function:** ritmo de interpolación.\n- **animation-iteration-count:** número de ciclos.\n- **animation-direction:** sentido de reproducción.\n- **animation-fill-mode:** estilos antes/después.\n- **prefers-reduced-motion:** preferencia de movimiento reducido.\n- **will-change:** pista de optimización que debe usarse con moderación.",
+      "aplicaciones_practicas": "1. Crea animación de entrada con @keyframes.\n2. Prueba duration, timing y iteration-count.\n3. Anima transform y opacity cuando sea adecuado.\n4. Añade prefers-reduced-motion para eliminar movimiento no esencial.\n5. Comprueba que el contenido se entiende sin animación.\n6. Evita destellos y movimientos repetitivos innecesarios.\n7. Mide rendimiento en dispositivo de baja potencia.",
+      "errores_frecuentes": "- Animar sin propósito funcional.\n- Usar movimiento para comunicar un estado sin texto.\n- Ignorar prefers-reduced-motion.\n- Animar propiedades costosas sin medir rendimiento.\n- Añadir will-change a todos los elementos.\n- Crear destellos rápidos o movimiento que impide leer.",
+      "evaluacion_aprendizaje": "Entrega una animación con @keyframes, duración y timing explícitos. Añade alternativa para reduced-motion y explica por qué el movimiento es necesario. La revisión debe probar ambos modos y comprobar que la información sigue disponible.",
+      "ejemplos": [
+        {
+          "titulo": "Indicador de carga respetuoso",
+          "contexto": "Una acción de búsqueda necesita indicar actividad sin depender solo del movimiento.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<p role=\"status\">Buscando resultados…</p>\n<span class=\"loader\" aria-hidden=\"true\"></span>\n<style>\n.loader { display: inline-block; width: 1rem; height: 1rem; border: 2px solid #cbd5e1; border-top-color: #2563eb; border-radius: 50%; animation: spin .8s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) { .loader { animation: none; } }\n</style>",
+          "salida_esperada": "El estado se comunica con texto; el spinner es decorativo y se elimina en modo de movimiento reducido.",
+          "explicacion": "El lector de pantalla recibe el estado por texto y role=status. La animación no es la única fuente de información."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Secuencia animada",
+          "enunciado": "¿Qué regla at-rule define los pasos de una animación CSS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "@keyframes",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Animación con alternativa",
+          "enunciado": "Crea animación con @keyframes, duración y timing explícitos. Añade prefers-reduced-motion y un texto que comunique el estado sin depender del movimiento.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra reflow, rendimiento ni accesibilidad; requiere pruebas a distintos anchos, zoom y preferencias del usuario.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "@keyframes",
+                "animation:",
+                "animation-duration",
+                "prefers-reduced-motion",
+                "role=\"status\""
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using CSS animations",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y W3C para especificaciones y criterios de reflow. Prueba en dispositivos, zoom, preferencias de movimiento y navegadores reales; las demostraciones no sustituyen pruebas de experiencia.",
+      "leccion": "Transitions.",
+      "objetivos": "- Explicar cómo una transición interpola cambios entre estados.\n- Configurar property, duration, timing-function y delay.\n- Evitar transition:all cuando no es necesario.\n- Respetar reduced-motion y mantener estados perceptibles.",
+      "conocimientos_previos": "Conocer pseudoclases, propiedades CSS animables y media queries.",
+      "introduccion": "Una transición suaviza el cambio de una propiedad cuando un elemento pasa de un estado a otro, por ejemplo al enfocar un botón o abrir un panel. A diferencia de una animación con secuencia propia, una transición normalmente ocurre porque cambia el valor de una propiedad por una interacción o una regla.",
+      "teoria_tecnica": "CSS transitions permiten interpolar el valor de una propiedad desde un estado inicial a otro cuando el valor cambia. La forma abreviada transition puede incluir property, duration, timing-function y delay. También existen transition-property, transition-duration, transition-timing-function y transition-delay. La transición no define por sí misma el estado final: las reglas normales, pseudoclases o clases determinan los valores entre los que se interpola.\n\nElige propiedades concretas, como background-color, color, opacity o transform. `transition: all` puede animar cambios inesperados cuando se agregan nuevas propiedades y dificultar rendimiento o depuración. Define duración razonable; una respuesta visual breve suele ser suficiente. Las funciones ease, ease-in, ease-out, ease-in-out y cubic-bezier() controlan el ritmo.\n\nNo todas las propiedades se interpolan de la misma manera; algunas son discretas o tienen restricciones de interpolación. Las transiciones no deben retrasar el acceso a controles ni hacer que el foco desaparezca. En componentes que aparecen/desaparecen, considera cómo se comportan display, visibility, opacity y el estado accesible. Una transición de opacidad no oculta automáticamente el elemento del árbol de accesibilidad ni lo retira del flujo.\n\nRespeta prefers-reduced-motion cuando el movimiento no sea esencial. Puedes reducir duración o desactivar transiciones para elementos específicos. No uses transiciones para esconder cambios de estado importantes ni para exigir que la persona espere antes de operar. Comprueba el comportamiento con teclado y en dispositivos táctiles donde hover puede no existir.",
+      "explicacion_sencilla": "Una transición suaviza el cambio entre dos valores. Por ejemplo, un botón cambia de color al enfocarlo y tarda un instante en llegar al nuevo color. La regla define qué propiedad cambia, cuánto tarda y cómo acelera o frena.",
+      "conceptos_fundamentales": "- **transition-property:** propiedad que se interpola.\n- **transition-duration:** tiempo de transición.\n- **transition-timing-function:** ritmo del cambio.\n- **transition-delay:** espera antes de iniciar.\n- **cubic-bezier():** curva de temporización personalizada.\n- **Estado inicial/final:** valores definidos por reglas CSS.\n- **prefers-reduced-motion:** preferencia que puede reducir transiciones.",
+      "aplicaciones_practicas": "1. Crea botón con transición de color en hover y focus-visible.\n2. Cambia duración y timing y compara.\n3. Sustituye transition:all por propiedades concretas.\n4. Prueba reduced-motion.\n5. Comprueba que el foco sigue visible.\n6. Verifica que el cambio de estado no depende de hover.",
+      "errores_frecuentes": "- Usar transition:all sin necesidad.\n- Creer que transition define el estado final.\n- Añadir retrasos que dificultan la interacción.\n- Suponer que opacity:0 retira el elemento del árbol accesible.\n- Ignorar reduced-motion.\n- Usar transiciones para ocultar feedback importante.",
+      "evaluacion_aprendizaje": "Entrega un botón con transiciones específicas de color y transform. Justifica duración y timing, añade una regla reduced-motion y prueba foco/hover. La revisión debe comprobar que la transición no retrasa ni oculta la interacción.",
+      "ejemplos": [
+        {
+          "titulo": "Botón con transición específica",
+          "contexto": "Un botón cambia de color y se eleva levemente al interactuar.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<button class=\"action\" type=\"button\">Guardar</button>\n<style>\n.action { background: #1d4ed8; color: white; transform: translateY(0); transition: background-color .18s ease, transform .18s ease; }\n.action:hover { background: #1e40af; transform: translateY(-2px); }\n.action:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .action { transition: none; } }\n</style>",
+          "salida_esperada": "El botón suaviza cambios de color y posición, conserva foco visible y elimina transición en modo de movimiento reducido.",
+          "explicacion": "Las propiedades se especifican explícitamente para evitar animar cambios no deseados. La función sigue disponible sin transición."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Propiedad de duración",
+          "enunciado": "¿Qué propiedad CSS define cuánto tiempo dura una transición?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "transition-duration",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Transición accesible",
+          "enunciado": "Crea botón con transición de color y transform, foco visible y regla prefers-reduced-motion. Explica por qué no usarías transition:all.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra reflow, rendimiento ni accesibilidad; requiere pruebas a distintos anchos, zoom y preferencias del usuario.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "transition:",
+                "background-color",
+                "transform:",
+                "focus-visible",
+                "prefers-reduced-motion"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using CSS transitions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta MDN para ejemplos y compatibilidad y W3C para especificaciones y criterios de reflow. Prueba en dispositivos, zoom, preferencias de movimiento y navegadores reales; las demostraciones no sustituyen pruebas de experiencia.",
+      "leccion": "Transformations.",
+      "objetivos": "- Utilizar translate, rotate, scale y skew en transform.\n- Explicar transform-origin y orden de funciones.\n- Diferenciar transformación visual de cambio de layout.\n- Aplicar transformaciones sin perjudicar foco, legibilidad o movimiento reducido.",
+      "conocimientos_previos": "Conocer modelo de caja, position, transiciones y animaciones CSS.",
+      "introduccion": "Las transformaciones permiten mover, girar, escalar o inclinar una caja sin cambiar directamente su posición en el flujo normal. Se utilizan en iconos, tarjetas, interfaces animadas y elementos gráficos. Pero pueden solaparse con otros componentes, afectar áreas de interacción y crear contextos de apilamiento.",
+      "teoria_tecnica": "La propiedad transform aplica una transformación geométrica al sistema de coordenadas de un elemento. Las funciones 2D habituales incluyen translate(), rotate(), scale() y skew(); también existen transformaciones 3D como translateZ(), rotateX(), rotateY(), rotateZ() y perspective(). Las funciones se aplican en un orden que afecta al resultado; no es equivalente trasladar y después rotar que rotar y después trasladar.\n\ntransform-origin define el punto alrededor del cual se aplica la transformación. Por defecto suele ser el centro de la caja para transformaciones 2D, pero puede cambiarse con valores de longitud o porcentaje. La transformación modifica la representación visual y el espacio de coordenadas, pero no reorganiza el flujo como si el elemento hubiera cambiado de tamaño o posición en el layout. La caja original sigue influyendo en el espacio que reserva.\n\nUna transformación puede crear un stacking context y un containing block para descendientes posicionados. Por eso un elemento fixed dentro de un ancestro transformado puede comportarse distinto a lo esperado. También puede provocar solapamientos visuales, aunque el flujo siga reservando el espacio original. No utilices scale para resolver texto pequeño o contenido inaccesible.\n\nLas transformaciones son útiles para movimientos y efectos; para layout usa Grid, Flexbox y flujo normal. Evita transformar controles de forma que su foco quede oculto o el área de activación resulte confusa. Las transformaciones no deben ser el único modo de comunicar estado. Respeta prefers-reduced-motion cuando el movimiento no sea esencial y mide rendimiento antes de añadir will-change.",
+      "explicacion_sencilla": "transform mueve, gira, agranda, reduce o inclina la apariencia de una caja. No cambia el lugar que la caja reserva en el layout como lo haría un cambio de dimensiones normal. Por eso puede quedar encima de otra cosa aunque el espacio original siga ocupado.",
+      "conceptos_fundamentales": "- **transform:** aplica transformación geométrica.\n- **translate():** desplaza.\n- **rotate():** gira.\n- **scale():** cambia escala visual.\n- **skew():** inclina.\n- **transform-origin:** punto de referencia de transformación.\n- **Stacking context:** contexto de apilamiento que puede crearse con transform.\n- **Flujo normal:** distribución que no se reorganiza por el cambio visual.",
+      "aplicaciones_practicas": "1. Traslada un icono unos píxeles con translate.\n2. Rota una flecha con rotate.\n3. Escala una tarjeta y comprueba espacio reservado.\n4. Cambia transform-origin y observa el pivote.\n5. Compara orden de funciones.\n6. Prueba foco y solapamiento después de transformar.\n7. Reduce movimiento no esencial según preferencia.",
+      "errores_frecuentes": "- Usar transform para construir layout completo.\n- Creer que scale cambia el espacio reservado.\n- Ignorar stacking context creado por transform.\n- Transformar controles hasta ocultar foco o área activa.\n- Aplicar will-change globalmente.\n- No respetar reduced-motion.",
+      "evaluacion_aprendizaje": "Entrega un componente con translate, rotate y scale y explica transform-origin y espacio reservado. Demuestra que el layout no se reorganiza automáticamente y prueba foco y reduced-motion. La revisión debe evaluar legibilidad y solapamientos.",
+      "ejemplos": [
+        {
+          "titulo": "Icono de flecha que gira",
+          "contexto": "Un botón despliega una sección y rota su icono.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<button class=\"disclosure\" aria-expanded=\"false\" type=\"button\">\n  Mostrar detalles <span class=\"arrow\" aria-hidden=\"true\">⌄</span>\n</button>\n<style>\n.arrow { display: inline-block; transform: rotate(0deg); transform-origin: center; transition: transform .18s ease; }\n.disclosure[aria-expanded=\"true\"] .arrow { transform: rotate(180deg); }\n@media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }\n</style>",
+          "salida_esperada": "El icono gira según el estado expuesto por aria-expanded; el botón conserva su nombre y operación.",
+          "explicacion": "La transformación es decorativa y el estado se comunica mediante aria-expanded. El contenido del panel debe gestionarse por separado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Punto de transformación",
+          "enunciado": "¿Qué propiedad define el punto de referencia desde el que se aplica una transformación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "transform-origin",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Transformar sin alterar semántica",
+          "enunciado": "Crea un icono que rote según aria-expanded usando transform-origin y transform. Añade reduced-motion y explica por qué la transformación no reorganiza el flujo.",
+          "instrucciones": "Entrega HTML/CSS y justifica las decisiones. La coincidencia de fragmentos no demuestra reflow, rendimiento ni accesibilidad; requiere pruebas a distintos anchos, zoom y preferencias del usuario.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "transform-origin:",
+                "transform: rotate",
+                "aria-expanded",
+                "prefers-reduced-motion"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using CSS transforms",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transforms/Using_CSS_transforms",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transforms/Using_CSS_transforms",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Transforms Module Level 1",
+          "url": "https://www.w3.org/TR/css-transforms-1/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-transforms-1/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "CSS Animations Level 1",
+          "url": "https://www.w3.org/TR/css-animations-1/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/css-animations-1/",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
