@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "Unit Testing.",
+      "objetivos": "- Explicar pruebas unitarias y su alcance.\n- Diseñar pruebas de funciones, hooks o componentes aislados.\n- Aplicar partición de equivalencia y valores límite.\n- Evitar acoplamiento excesivo a implementación y mocks innecesarios.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, funciones, componentes React y casos de prueba.",
+      "introduccion": "Una prueba unitaria comprueba una unidad pequeña de comportamiento de forma aislada y rápida. En frontend puede verificar funciones de formato, validadores, reducers, hooks o componentes simples. Las pruebas unitarias ayudan a localizar fallos pronto, pero no demuestran que todo el sistema funcione integrado.",
+      "teoria_tecnica": "Unit testing evalúa una unidad de software con alcance reducido, como función, módulo, hook o componente, con dependencias controladas. Una buena prueba observa comportamiento y resultados públicos, no detalles internos que pueden cambiar sin afectar al usuario.\n\nLas pruebas deben ser deterministas, rápidas y aisladas. Cada caso prepara datos, ejecuta una acción y comprueba resultado. Utiliza partición de equivalencia y valores límite para seleccionar entradas: vacío, mínimo, máximo, tipo inválido, caracteres especiales y estados inesperados.\n\nEn frontend se prueban funciones puras, validadores, reducers, transformaciones de datos y componentes. Testing Library recomienda consultar la interfaz como lo haría una persona: por rol, nombre accesible o texto, en lugar de inspeccionar internals de React. Esto produce pruebas más resistentes a refactors.\n\nMocks sustituyen dependencias externas para controlar comportamiento, pero demasiados mocks pueden hacer que las pruebas solo confirmen la implementación simulada. Mockea límites como reloj, red o servicios externos cuando sea necesario; prefiere lógica real y simple dentro de la unidad.\n\nCada test debe tener una razón y una aserción significativa. Evita pruebas que solo montan componente o comprueban que una variable existe. Un test debe fallar si el comportamiento requerido se rompe.\n\nLa cobertura de líneas indica qué código se ejecutó, no si los casos verifican resultados relevantes. Prioriza ramas críticas, casos límite y riesgos sobre porcentaje arbitrario.",
+      "explicacion_sencilla": "Una prueba unitaria verifica una función o componente pequeño de forma rápida y aislada. Debe comprobar comportamiento observable con datos representativos, no detalles internos que pueden cambiar.",
+      "conceptos_fundamentales": "- **Unit test:** prueba de unidad pequeña.\n- **Isolation:** control de dependencias.\n- **Determinism:** mismo resultado con mismas condiciones.\n- **Assertion:** comprobación de expectativa.\n- **Boundary value:** valor en límite.\n- **Mock:** sustituto controlado de dependencia.\n- **Behavior testing:** comprobar comportamiento observable.\n- **Coverage:** código ejecutado, no calidad garantizada.",
+      "aplicaciones_practicas": "1. Prueba función de formato de fecha.\n2. Prueba validador de email.\n3. Cubre vacío y valores límite.\n4. Prueba reducer de estado.\n5. Renderiza componente con Testing Library.\n6. Usa mock solo en límite externo.\n7. Ejecuta cobertura y revisa ramas no probadas.",
+      "errores_frecuentes": "- Probar detalles internos del componente.\n- Mockear todas las dependencias.\n- Comprobar solo que renderiza.\n- Ignorar casos límite y errores.\n- Hacer tests dependientes de orden.\n- Interpretar cobertura alta como garantía de calidad.",
+      "evaluacion_aprendizaje": "Entrega pruebas unitarias para función de validación y componente de formulario. Incluye casos válidos, inválidos, límites y aserciones accesibles. Explica qué dependencias mockeaste y por qué.",
+      "ejemplos": [
+        {
+          "titulo": "Probar una función de validación",
+          "contexto": "Una función determina si una dirección de correo cumple el formato básico del producto.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "export function validarCorreo(valor) {\n  return typeof valor === 'string' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(valor);\n}\n\nimport { describe, expect, it } from 'vitest';\n\ndescribe('validarCorreo', () => {\n  it('acepta un correo válido', () => {\n    expect(validarCorreo('ana@example.com')).toBe(true);\n  });\n  it('rechaza un valor vacío', () => {\n    expect(validarCorreo('')).toBe(false);\n  });\n});",
+          "salida_esperada": "Los tests verifican resultados para una entrada válida y otra vacía.",
+          "explicacion": "La regla de formato debe coincidir con requisitos del producto; una expresión regular simple no demuestra que el buzón exista."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Aislamiento de unidad",
+          "enunciado": "¿Qué nivel de prueba verifica una función o componente pequeño de forma aislada?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Unit Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear pruebas unitarias",
+          "enunciado": "Escribe pruebas para validador con caso válido, vacío y formato inválido. Añade una prueba de componente usando consulta accesible.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "describe(",
+                "expect(",
+                "it(",
+                "toBe(true)",
+                "toBe(false)",
+                "getByRole"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Getting Started",
+          "url": "https://jestjs.io/docs/getting-started",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/getting-started",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Vitest",
+          "titulo": "Getting Started",
+          "url": "https://vitest.dev/guide/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Testing Library",
+          "titulo": "Guiding Principles",
+          "url": "https://testing-library.com/docs/guiding-principles/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://testing-library.com/docs/guiding-principles/",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Testing Library",
+          "titulo": "React Testing Library",
+          "url": "https://testing-library.com/docs/react-testing-library/intro/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://testing-library.com/docs/react-testing-library/intro/",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "Integration Testing.",
+      "objetivos": "- Explicar pruebas de integración y sus límites.\n- Verificar interacción entre componentes, estado, router y API.\n- Decidir qué dependencias reales o simuladas utilizar.\n- Diseñar pruebas de contrato y manejo de errores entre módulos.",
+      "conocimientos_previos": "Conocer unit testing, React, HTTP, APIs, estado y arquitectura frontend.",
+      "introduccion": "Una unidad puede funcionar sola y fallar al conectarse con otra. Integration Testing comprueba que módulos y servicios colaboran correctamente. En frontend puede validar componentes con contexto, formularios conectados a estado, routing y comunicación con API.",
+      "teoria_tecnica": "Integration Testing verifica interacciones entre componentes o sistemas que colaboran: módulos, servicios, base de datos, API, router, estado global o almacenamiento. El alcance está entre una unidad aislada y el flujo completo de usuario, aunque los límites dependen de la arquitectura.\n\nEn React, una prueba de integración puede renderizar página con providers, router y store reales, y simular o utilizar API controlada. Testing Library permite interactuar con DOM y comprobar comportamiento observable. MSW u otro servidor simulado puede interceptar solicitudes HTTP para probar estados de carga, éxito y error sin depender de un backend inestable.\n\nElige cuidadosamente qué se simula. Mockear API permite controlar casos y acelerar tests, pero no verifica contrato real. Una prueba contra servicio real detecta integración, pero necesita entorno y datos controlados. Combina pruebas de contrato/API con integración de frontend.\n\nPrueba límites entre módulos: serialización, manejo de errores, eventos, estado compartido, permisos, navegación y cancelación. Un fallo de integración puede aparecer aunque cada unidad pase por separado.\n\nAísla datos y limpia estado entre tests. Evita compartir usuarios, registros o almacenamiento mutable. Si un test depende de otro, fallará en ejecución paralela o aislada.\n\nNo llames integración a cualquier prueba que renderiza más de un componente. Define qué contrato entre componentes se verifica y por qué ese límite es relevante.",
+      "explicacion_sencilla": "Una prueba de integración comprueba que varias partes funcionan juntas: por ejemplo, una página React, su estado, router y una API. No basta con probar cada pieza por separado.",
+      "conceptos_fundamentales": "- **Integration test:** prueba de colaboración entre unidades.\n- **Boundary:** límite entre componentes/sistemas.\n- **Provider:** contexto o dependencia compartida.\n- **API mock:** respuesta simulada.\n- **Contract test:** compatibilidad entre consumidor/proveedor.\n- **MSW:** herramienta para interceptar solicitudes.\n- **Test isolation:** datos/estado independientes.",
+      "aplicaciones_practicas": "1. Renderiza página con router y providers.\n2. Intercepta API con MSW.\n3. Prueba loading/success/error.\n4. Verifica actualización de estado.\n5. Comprueba navegación tras submit.\n6. Añade test de contrato API.\n7. Limpia storage y datos entre tests.",
+      "errores_frecuentes": "- Mockear todas las capas y no probar integración real.\n- Depender de backend externo inestable sin control.\n- Compartir estado entre tests.\n- Comprobar detalles internos en vez de resultado.\n- No probar errores de red/serialización.\n- Llamar integración a cualquier render sin definir límite.",
+      "evaluacion_aprendizaje": "Entrega prueba de integración de formulario React con router/contexto y API controlada. Comprueba carga, éxito y error, y explica qué se simuló y qué contrato real sigue pendiente.",
+      "ejemplos": [
+        {
+          "titulo": "Probar formulario integrado con API simulada",
+          "contexto": "La página envía inscripción y muestra confirmación o error del servidor.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "server.use(\n  http.post('/api/inscripciones', async ({ request }) => {\n    const body = await request.json();\n    return HttpResponse.json({ id: 'ins-42', cursoId: body.cursoId }, { status: 201 });\n  })\n);\n\nrender(<FormularioInscripcion />, { wrapper: AppProviders });\nawait user.click(screen.getByRole('button', { name: /inscribirme/i }));\nexpect(await screen.findByText(/inscripción confirmada/i)).toBeVisible();",
+          "salida_esperada": "La prueba verifica colaboración entre formulario, providers, request y actualización de UI.",
+          "explicacion": "El ejemplo es ilustrativo de MSW + Testing Library. La API simulada no sustituye contract tests contra backend real."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Colaboración de módulos",
+          "enunciado": "¿Qué tipo de prueba verifica la interacción entre varios módulos o servicios?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Integration Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear prueba de integración",
+          "enunciado": "Renderiza formulario con providers y router, simula POST 201 y comprueba confirmación. Añade caso 409 o error de red.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "render(",
+                "AppProviders",
+                "http.post(",
+                "201",
+                "findByText",
+                "409"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Testing Library",
+          "titulo": "Guiding Principles",
+          "url": "https://testing-library.com/docs/guiding-principles/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://testing-library.com/docs/guiding-principles/",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Testing Library",
+          "titulo": "React Testing Library",
+          "url": "https://testing-library.com/docs/react-testing-library/intro/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://testing-library.com/docs/react-testing-library/intro/",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "End-to-End Testing.",
+      "objetivos": "- Explicar pruebas E2E y su alcance de usuario.\n- Automatizar journeys críticos en navegador real.\n- Diseñar datos, selectores y entornos estables.\n- Reducir flakiness mediante espera basada en condiciones y aislamiento.",
+      "conocimientos_previos": "Conocer testing funcional, integración, navegador, HTTP y CI.",
+      "introduccion": "End-to-End Testing verifica un flujo completo desde la interfaz hasta los servicios que participan. Simula acciones representativas de una persona y comprueba resultados observables. Es valioso para journeys críticos, pero suele ser más lento y costoso que pruebas unitarias o de integración.",
+      "teoria_tecnica": "Una prueba End-to-End (E2E) verifica un sistema de extremo a extremo en un entorno lo más cercano posible al uso real. En frontend suele abrir navegador, cargar aplicación, interactuar con controles, comunicarse con backend y comprobar resultado persistido o visible.\n\nLos E2E deben centrarse en journeys críticos: iniciar sesión, buscar, inscribirse, pagar, recuperar acceso o completar flujo principal. No es eficiente probar cada variación de lógica a través del navegador; las unidades e integraciones cubren combinaciones más pequeñas.\n\nPlaywright y Cypress automatizan navegadores y ofrecen locators, assertions, fixtures, trazas y ejecución CI. Prefiere selectores accesibles como getByRole/getByLabel y nombres visibles; usa data-testid cuando no exista un selector semántico estable. Evita selectores basados en clases CSS frágiles.\n\nLas pruebas E2E requieren datos reproducibles, cuentas de test, backend/servicios disponibles y limpieza entre ejecuciones. Evita depender de producción o de servicios externos no controlados. Puedes preparar estado mediante API y verificarlo por interfaz para ahorrar tiempo.\n\nFlakiness surge por esperas fijas, datos compartidos, animaciones, red lenta, selectores inestables y dependencias de orden. Utiliza auto-waiting y assertions que esperan condición, no sleep arbitrario. Registra trace/video/screenshot al fallar y analiza causa antes de aumentar retries.\n\nEjecuta navegadores y dispositivos representativos según riesgo. E2E no reemplaza pruebas manuales de experiencia ni garantiza accesibilidad completa; combina automatización con evaluación humana y auditorías específicas.",
+      "explicacion_sencilla": "E2E prueba un recorrido completo como lo haría una persona: abre la aplicación, inicia sesión, completa una acción y verifica el resultado. Debe cubrir journeys importantes, no cada detalle pequeño.",
+      "conceptos_fundamentales": "- **E2E:** prueba de extremo a extremo.\n- **Journey:** recorrido de usuario.\n- **Locator:** forma de encontrar elemento.\n- **Auto-waiting:** espera automática por condiciones.\n- **Fixture:** datos/estado de prueba.\n- **Flakiness:** resultado inestable entre ejecuciones.\n- **Trace:** evidencia detallada de ejecución.\n- **Cross-browser:** ejecución en distintos motores.",
+      "aplicaciones_practicas": "1. Automatiza login de prueba.\n2. Completa inscripción desde UI.\n3. Utiliza getByRole/getByLabel.\n4. Prepara datos por API.\n5. Verifica persistencia de resultado.\n6. Ejecuta en Chromium y Firefox/WebKit según soporte.\n7. Revisa trace al fallar y elimina sleeps fijos.",
+      "errores_frecuentes": "- Hacer E2E para toda lógica de negocio.\n- Utilizar selectores CSS frágiles.\n- Depender de sleeps fijos.\n- Compartir datos entre ejecuciones paralelas.\n- Probar contra producción sin aislamiento.\n- Interpretar retries como solución a flakiness.",
+      "evaluacion_aprendizaje": "Entrega E2E de un journey crítico con preparación de datos, selectores accesibles, verificación de resultado y evidencia de CI. Explica cómo evitas flakiness y qué cobertura corresponde a otros niveles.",
+      "ejemplos": [
+        {
+          "titulo": "Automatizar inscripción con Playwright",
+          "contexto": "Una persona inicia sesión y se inscribe a un curso.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "import { test, expect } from '@playwright/test';\n\ntest('la persona puede inscribirse', async ({ page }) => {\n  await page.goto('/login');\n  await page.getByLabel('Correo').fill('qa@example.com');\n  await page.getByLabel('Contraseña').fill('password-de-prueba');\n  await page.getByRole('button', { name: 'Entrar' }).click();\n  await page.getByRole('link', { name: 'Cursos' }).click();\n  await page.getByRole('button', { name: 'Inscribirme' }).click();\n  await expect(page.getByText('Inscripción confirmada')).toBeVisible();\n});",
+          "salida_esperada": "El test recorre UI y verifica confirmación final mediante una aserción que espera el estado.",
+          "explicacion": "Utiliza usuarios/contraseñas de test, entorno aislado y limpieza de datos. No uses credenciales reales ni selects frágiles."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Recorrido completo",
+          "enunciado": "¿Qué nivel de prueba automatiza un flujo completo de usuario a través del sistema?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "End-to-End Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear test E2E estable",
+          "enunciado": "Escribe flujo login→catálogo→inscripción con Playwright. Usa getByLabel/getByRole y assertion; explica fixtures y cómo evitar waits fijos.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "test(",
+                "page.goto(",
+                "getByLabel(",
+                "getByRole(",
+                "toBeVisible()",
+                "fixture"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Playwright",
+          "titulo": "Writing Tests",
+          "url": "https://playwright.dev/docs/writing-tests",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/writing-tests",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Cypress",
+          "titulo": "Testing Your App",
+          "url": "https://docs.cypress.io/app/end-to-end-testing/testing-your-app",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.cypress.io/app/end-to-end-testing/testing-your-app",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "Regression Testing.",
+      "objetivos": "- Explicar pruebas de regresión y cuándo ejecutarlas.\n- Seleccionar cobertura según impacto del cambio.\n- Diferenciar regresión de smoke y sanity testing.\n- Mantener pruebas de regresión útiles y evitar suites redundantes.",
+      "conocimientos_previos": "Conocer pruebas unitarias, integración, E2E, defectos y CI.",
+      "introduccion": "Una corrección o nueva funcionalidad puede romper comportamientos que antes funcionaban. Regression Testing vuelve a comprobar áreas existentes después de cambios. Una buena estrategia combina automatización y priorización por riesgo para detectar efectos secundarios sin ejecutar siempre una suite innecesariamente lenta.",
+      "teoria_tecnica": "Regression Testing verifica que cambios recientes no hayan introducido defectos en funcionalidades previamente existentes. Se ejecuta después de correcciones, refactors, actualizaciones de dependencias, cambios de configuración o nuevas características que puedan afectar componentes compartidos.\n\nLa suite de regresión puede contener unit, integration, API y E2E. Su selección depende del alcance e impacto del cambio. Una modificación del sistema de autenticación puede requerir revisar login, permisos, sesiones y rutas protegidas; un cambio de estilo puede requerir visual/responsive y accesibilidad.\n\nNo es necesario repetir todos los casos manualmente en cada cambio si existe automatización confiable. CI puede ejecutar pruebas rápidas en cada commit y suites ampliadas en pull requests, nightly o antes de release. Define criterios de bloqueo y evita que tests flaky generen falsos negativos.\n\nLa priorización considera probabilidad de regresión, severidad, frecuencia de uso, dependencias y cambios compartidos. La trazabilidad ayuda a seleccionar casos afectados. Los tests de regresión deben mantenerse cuando se corrige un defecto para evitar reaparición.\n\nSnapshots pueden detectar cambios visuales/estructurales, pero grandes snapshots opacos generan ruido y actualizaciones automáticas pueden aceptar regresiones sin revisión. Utiliza assertions específicas y revisión de cambios relevantes.\n\nRegression testing no garantiza que no existan defectos nuevos; ofrece evidencia sobre comportamiento previamente cubierto. Complementa con exploración y validación de nuevas necesidades.",
+      "explicacion_sencilla": "Regression Testing vuelve a probar funciones que ya existían después de un cambio para comprobar que no se rompieron. La selección debe basarse en el riesgo y el alcance del cambio.",
+      "conceptos_fundamentales": "- **Regression test:** prueba para detectar efectos secundarios.\n- **Change impact:** áreas afectadas por cambio.\n- **Risk-based selection:** selección según riesgo.\n- **CI suite:** conjunto automatizado de pruebas.\n- **Flaky test:** prueba inestable.\n- **Snapshot:** comparación de representación almacenada.\n- **Regression defect:** defecto introducido por cambio.",
+      "aplicaciones_practicas": "1. Corrige bug y añade test que lo reproduce.\n2. Identifica módulos dependientes.\n3. Selecciona pruebas afectadas.\n4. Ejecuta suite rápida en PR.\n5. Ejecuta suite ampliada antes release.\n6. Revisa snapshots con criterio.\n7. Registra defectos reintroducidos.",
+      "errores_frecuentes": "- Ejecutar solo el test nuevo.\n- Ejecutar toda suite manualmente sin priorizar.\n- Aceptar snapshots sin revisar diffs.\n- Ignorar tests flaky.\n- No añadir test al corregir defecto.\n- Creer que regresión garantiza ausencia de defectos.",
+      "evaluacion_aprendizaje": "Entrega plan de regresión para cambio en autenticación o navegación. Identifica áreas de impacto, pruebas unitarias/integración/E2E, orden de ejecución y criterios de bloqueo.",
+      "ejemplos": [
+        {
+          "titulo": "Seleccionar regresión tras cambiar autenticación",
+          "contexto": "Se modifica la expiración de sesión y la renovación de tokens.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "Cambio: lógica de expiración de sesión\n\nRegresión prioritaria:\n- unit: cálculo de expiración\n- integration: refresh token\n- API: 401/403 y logout\n- E2E: login, navegación protegida, sesión expirada\n- seguridad: rotación y revocación",
+          "salida_esperada": "La suite cubre dependencias directas y journeys críticos que pueden verse afectados.",
+          "explicacion": "La selección depende del análisis de impacto. Añade casos nuevos cuando el cambio introduce comportamiento que antes no existía."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Efectos secundarios",
+          "enunciado": "¿Qué tipo de prueba busca detectar que un cambio rompió funcionalidades existentes?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Regression Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar suite de regresión",
+          "enunciado": "Selecciona pruebas para cambio de autenticación: unit, integration, API, E2E y seguridad. Justifica prioridad y criterio de release.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Regression",
+                "unit",
+                "integration",
+                "API",
+                "E2E",
+                "sesión expirada"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Playwright",
+          "titulo": "Writing Tests",
+          "url": "https://playwright.dev/docs/writing-tests",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/writing-tests",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "Smoke Testing.",
+      "objetivos": "- Explicar smoke testing como comprobación superficial de funciones críticas.\n- Diseñar smoke suite para build y despliegue.\n- Diferenciar smoke de regresión completa.\n- Definir criterios de fail-fast para continuar o detener pipeline.",
+      "conocimientos_previos": "Conocer testing funcional, CI/CD, despliegue y criterios de aceptación.",
+      "introduccion": "Después de generar o desplegar una build, el equipo necesita saber rápidamente si la aplicación está operativa. Smoke Testing ejecuta comprobaciones breves sobre funciones esenciales. No busca cubrir todos los escenarios: detecta fallos graves que impiden continuar con pruebas más profundas.",
+      "teoria_tecnica": "Smoke testing es un conjunto reducido de comprobaciones de alto nivel que determina si una build o entorno es suficientemente estable para continuar con pruebas más detalladas. Se ejecuta comúnmente después de build, instalación o despliegue.\n\nUna smoke suite frontend puede comprobar que la aplicación responde, carga la ruta principal, muestra shell de UI, obtiene configuración, puede autenticar una cuenta de prueba y accede a un endpoint esencial. Debe ser rápida, estable y enfocada en fallos bloqueantes.\n\nSmoke tests pueden ser automatizados por HTTP, navegador o health checks. Una comprobación HTTP 200 no garantiza que la interfaz funcione; combina señales adecuadas al sistema. Para un frontend estático puede comprobar HTML/JS/CSS; para app dinámica, API, sesión y flujo crítico.\n\nDefine fail-fast: si una comprobación crítica falla, detén pipeline o marca despliegue como no saludable y evita avanzar a pruebas costosas. Registra build, entorno y evidencia.\n\nSmoke testing no es regresión completa, prueba de carga ni evaluación de usabilidad. No cubre todas las rutas ni condiciones. Su propósito es decidir si la build merece una evaluación más profunda.\n\nEl término puede variar entre organizaciones; documenta alcance y criterios de la smoke suite del proyecto para que todos interpreten igual el resultado.",
+      "explicacion_sencilla": "Smoke Testing ejecuta unas pocas pruebas rápidas para comprobar que la build o despliegue funciona lo suficiente como para continuar. No reemplaza una suite completa.",
+      "conceptos_fundamentales": "- **Smoke test:** comprobación básica de estabilidad.\n- **Build verification:** revisión inicial de artefacto.\n- **Health check:** señal de disponibilidad.\n- **Critical path:** función esencial.\n- **Fail-fast:** detener ante fallo bloqueante.\n- **Deployment gate:** condición para avanzar.\n- **Smoke suite:** conjunto pequeño de pruebas.",
+      "aplicaciones_practicas": "1. Define cinco checks críticos de aplicación.\n2. Ejecuta después de build/deploy.\n3. Comprueba ruta principal y assets.\n4. Verifica API esencial.\n5. Comprueba login de test.\n6. Detén pipeline ante fallo bloqueante.\n7. Guarda resultado por build.",
+      "errores_frecuentes": "- Llamar smoke a una suite extensa de regresión.\n- Comprobar solo HTTP 200 sin validar UI.\n- No definir funciones críticas.\n- Continuar pipeline tras fallo esencial.\n- Incluir pruebas lentas e inestables.\n- No registrar build y entorno.",
+      "evaluacion_aprendizaje": "Entrega smoke suite para aplicación frontend con checks de carga, ruta, API y autenticación de prueba. Define umbral de fallo y cómo bloquea promoción de build.",
+      "ejemplos": [
+        {
+          "titulo": "Smoke test tras despliegue",
+          "contexto": "Una release se publica en staging y debe comprobarse antes de ejecutar regresión completa.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "1. GET /health -> 200\n2. GET / -> HTML esperado\n3. Cargar assets JS/CSS principales\n4. Abrir /login\n5. Autenticar usuario de prueba\n6. Consultar /api/me\n\nSi falla un check crítico: detener pipeline.",
+          "salida_esperada": "La suite comprueba disponibilidad y recorrido mínimo; si pasa, continúa la validación profunda.",
+          "explicacion": "No debe utilizar datos productivos. Los checks deben ser breves y tener criterios de aceptación definidos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación inicial",
+          "enunciado": "¿Qué tipo de prueba rápida verifica que una build es suficientemente estable para continuar?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Smoke Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear smoke suite",
+          "enunciado": "Define checks de health, home, assets, login de test y API /me. Explica fail-fast y qué pruebas quedan para regresión.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "/health",
+                "GET /",
+                "assets",
+                "/login",
+                "/api/me",
+                "fail-fast"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Playwright",
+          "titulo": "Writing Tests",
+          "url": "https://playwright.dev/docs/writing-tests",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/writing-tests",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "Sanity Testing.",
+      "objetivos": "- Explicar sanity testing como comprobación focalizada tras un cambio concreto.\n- Diferenciar sanity, smoke y regresión.\n- Diseñar pruebas estrechas para validar corrección de un cambio.\n- Reconocer que la terminología puede variar entre equipos.",
+      "conocimientos_previos": "Conocer smoke testing, regression testing, cambios y defectos.",
+      "introduccion": "Después de una corrección pequeña, el equipo puede realizar pruebas focalizadas para comprobar que el área afectada funciona y que el cambio tiene sentido. Sanity Testing suele ser más estrecho que una regresión completa. Como el término varía entre organizaciones, debe definirse explícitamente.",
+      "teoria_tecnica": "Sanity testing se utiliza habitualmente para describir una comprobación focalizada de una funcionalidad o área modificada, con el fin de determinar si un cambio o corrección funciona de manera razonable antes de ejecutar pruebas más amplias. No existe una distinción universalmente aplicada entre sanity y smoke en todos los equipos.\n\nUn ejemplo frontend: se corrige validación de correo; sanity comprueba formato válido, inválido y mensaje de error en el formulario afectado. No implica volver a probar toda la aplicación, pero tampoco basta con comprobar que el botón responde.\n\nSmoke testing suele comprobar estabilidad amplia y básica de una build/entorno; sanity testing se centra en un cambio o área específica; regression testing busca efectos secundarios en funcionalidades existentes. Esta distinción es útil como convención de equipo, no como regla normativa absoluta.\n\nDefine alcance antes de ejecutar: cambio, comportamiento, criterios, entorno, datos y pruebas mínimas. Si la sanity falla, detén avance y corrige. Si pasa, continúa con regresión apropiada según riesgo.\n\nSanity no reemplaza revisión de código, tests unitarios o integración. Para una corrección de seguridad, una comprobación manual estrecha no sustituye pruebas de autorización, abuso y regresión.\n\nDocumenta en ticket/PR qué se comprobó y qué queda pendiente. Evita utilizar «sanity passed» como sello ambiguo sin alcance.",
+      "explicacion_sencilla": "Sanity Testing revisa de forma focalizada el área que acaba de cambiar. Por ejemplo, después de corregir un formulario, comprueba los casos directamente afectados. El término puede variar entre equipos, así que define su alcance.",
+      "conceptos_fundamentales": "- **Sanity test:** comprobación focalizada de cambio.\n- **Change scope:** área modificada.\n- **Targeted check:** prueba específica.\n- **Smoke:** estabilidad básica de build.\n- **Regression:** efectos secundarios en áreas existentes.\n- **Exit criteria:** condición para avanzar.\n- **Team convention:** definición acordada del término.",
+      "aplicaciones_practicas": "1. Selecciona cambio de validación de formulario.\n2. Define casos directamente afectados.\n3. Ejecuta pruebas focalizadas.\n4. Registra resultado y build.\n5. Si falla, detén avance.\n6. Si pasa, selecciona regresión por riesgo.\n7. Documenta qué no cubrió sanity.",
+      "errores_frecuentes": "- Tratar sanity y smoke como términos idénticos sin definición.\n- Ejecutar solo un click sin validar comportamiento.\n- Confundir sanity con regresión completa.\n- No definir área afectada.\n- Utilizar resultado como garantía de release.\n- No documentar cobertura pendiente.",
+      "evaluacion_aprendizaje": "Entrega sanity plan para un cambio frontend específico y compáralo con smoke y regresión. Declara alcance, casos, criterios y cobertura pendiente.",
+      "ejemplos": [
+        {
+          "titulo": "Sanity tras corregir un formulario",
+          "contexto": "Se corrige el mensaje de error para correo inválido.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "Cambio: mensaje de validación de email\n\nSanity:\n- email válido -> no muestra error\n- email inválido -> muestra mensaje correcto\n- campo vacío -> mensaje requerido\n- foco/aria-describedby -> error anunciado\n\nLuego: regresión de registro/login según impacto.",
+          "salida_esperada": "La prueba focalizada comprueba el cambio y comportamientos relacionados antes de ampliar cobertura.",
+          "explicacion": "El alcance depende del cambio; la definición de sanity debe documentarse en el equipo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Prueba focalizada",
+          "enunciado": "¿Qué tipo de comprobación se centra en el área afectada por un cambio pequeño?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Sanity Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diferenciar sanity/smoke/regresión",
+          "enunciado": "Diseña sanity para corrección de formulario y explica qué smoke y regresión ejecutarías después.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Sanity",
+                "email válido",
+                "email inválido",
+                "Smoke",
+                "Regression"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Jest",
+          "titulo": "Getting Started",
+          "url": "https://jestjs.io/docs/getting-started",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://jestjs.io/docs/getting-started",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Selecciona nivel de prueba según el riesgo y el límite que quieres verificar. Los ejemplos utilizan herramientas conocidas, pero el principio central es probar comportamiento observable con datos controlados. La combinación exacta de unit/integration/E2E depende de arquitectura.",
+      "leccion": "API Testing.",
+      "objetivos": "- Explicar pruebas de API sin depender de interfaz visual.\n- Verificar contratos, status, headers, datos y autorización.\n- Cubrir casos positivos, negativos, límites y paginación.\n- Integrar pruebas API con preparación de datos y E2E.",
+      "conocimientos_previos": "Conocer HTTP, APIs REST/GraphQL, JSON, autenticación y pruebas automatizadas.",
+      "introduccion": "Una API puede fallar aunque la interfaz no muestre el problema inmediatamente. API Testing comprueba directamente contratos y comportamiento de endpoints. Permite probar validación, permisos, errores y paginación con rapidez y precisión, y también preparar datos para pruebas de interfaz.",
+      "teoria_tecnica": "API testing evalúa interfaces de programación mediante solicitudes directas al servicio. Comprueba contrato, métodos, parámetros, headers, body, status, esquema de respuesta, autorización, errores y comportamiento bajo condiciones específicas. Puede realizarse con Postman, Playwright APIRequestContext, Cypress cy.request, bibliotecas HTTP o herramientas especializadas.\n\nLas pruebas positivas verifican operaciones válidas; las negativas comprueban entradas inválidas, ausencia de credenciales, permisos insuficientes, recursos inexistentes y límites. Incluye boundary values, concurrencia, paginación, filtrado y versionado.\n\nLa validación debe cubrir más que status 200. Comprueba Content-Type, schema, campos requeridos, invariantes de negocio, efectos persistidos y ausencia de exposición de datos no autorizados. Un 200 con body incorrecto sigue siendo fallo.\n\nAutenticación y autorización deben probarse por usuario/rol/propiedad del recurso. Cambia IDs para comprobar BOLA/IDOR. No uses datos reales ni tokens productivos; prepara usuarios de prueba y limpia estado.\n\nAPI tests suelen ser más rápidos que E2E porque no renderizan UI. Pueden preparar estado antes de un journey o verificar persistencia después. Sin embargo, no prueban estilos, accesibilidad visual ni interacción de usuario; se complementan con pruebas de interfaz.\n\nLas pruebas deben ser reproducibles: entorno conocido, datos aislados, timeouts, limpieza y límites de reintento. Evita depender de servicios externos no controlados. Si se valida contrato, compara OpenAPI y respuestas reales.\n\nNo reintentes automáticamente operaciones no idempotentes ni ejecutes pruebas destructivas en producción. Usa sandbox/staging y políticas de datos.",
+      "explicacion_sencilla": "API Testing envía solicitudes directamente a una API y comprueba status, headers, datos, permisos y errores. Es más rápido que probar todo desde la interfaz, pero no verifica cómo se ve o se usa la página.",
+      "conceptos_fundamentales": "- **API test:** prueba directa de endpoint.\n- **Contract test:** conformidad con contrato.\n- **Positive/negative case:** entrada válida/inválida.\n- **Authorization test:** permiso por usuario/recurso.\n- **Schema validation:** estructura de respuesta.\n- **Data setup/cleanup:** preparación y limpieza.\n- **BOLA/IDOR:** acceso indebido a objetos.\n- **APIRequestContext/cy.request:** herramientas de prueba.",
+      "aplicaciones_practicas": "1. Prueba GET/POST/DELETE.\n2. Verifica status y Content-Type.\n3. Valida JSON schema.\n4. Comprueba 401/403 y BOLA.\n5. Prueba paginación y filtros.\n6. Prepara datos para E2E por API.\n7. Limpia registros de prueba.",
+      "errores_frecuentes": "- Comprobar solo status 200.\n- Probar API únicamente desde UI.\n- No comprobar autorización por objeto.\n- Utilizar datos reales o secretos.\n- Reintentar POST sin idempotency key.\n- Creer que API tests validan accesibilidad visual.",
+      "evaluacion_aprendizaje": "Entrega suite API para un recurso frontend con casos positivos, negativos, permisos, schema, paginación y limpieza. Integra preparación de datos con un E2E y explica límites.",
+      "ejemplos": [
+        {
+          "titulo": "Probar endpoint de cursos con Playwright",
+          "contexto": "La suite verifica contrato y autorización sin abrir navegador.",
+          "lenguaje": "JavaScript / Testing",
+          "codigo": "import { test, expect } from '@playwright/test';\n\ntest('API devuelve cursos publicados', async ({ request }) => {\n  const response = await request.get('/api/cursos?estado=publicado');\n  expect(response.status()).toBe(200);\n  expect(response.headers()['content-type']).toContain('application/json');\n  const cursos = await response.json();\n  expect(Array.isArray(cursos.items)).toBe(true);\n});",
+          "salida_esperada": "La prueba comprueba status, Content-Type y forma básica del body sin interacción visual.",
+          "explicacion": "Añade validación de schema, autorización y fixtures. No basta con comprobar que items sea array si el contrato exige campos y permisos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Prueba sin UI",
+          "enunciado": "¿Qué tipo de prueba envía solicitudes directamente a endpoints sin necesitar renderizar interfaz?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "API Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear suite API",
+          "enunciado": "Prueba GET de catálogo, valida status/schema, añade caso 401/403 y paginación. Explica preparación/limpieza de datos.",
+          "instrucciones": "Entrega prueba automatizada o estrategia reproducible y explica alcance, datos y aserciones. La coincidencia de fragmentos no demuestra que la prueba pase ni que cubra el riesgo; ejecútala contra el proyecto y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "request.get(",
+                "status()).toBe(200)",
+                "content-type",
+                "response.json()",
+                "401",
+                "403",
+                "pageToken"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Playwright",
+          "titulo": "Writing Tests",
+          "url": "https://playwright.dev/docs/writing-tests",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/writing-tests",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Playwright",
+          "titulo": "API testing",
+          "url": "https://playwright.dev/docs/api-testing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://playwright.dev/docs/api-testing",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Cypress",
+          "titulo": "Testing Your App",
+          "url": "https://docs.cypress.io/app/end-to-end-testing/testing-your-app",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.cypress.io/app/end-to-end-testing/testing-your-app",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Cypress",
+          "titulo": "API Testing",
+          "url": "https://docs.cypress.io/app/guides/api-testing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.cypress.io/app/guides/api-testing",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        },
+        {
+          "publicador": "Postman",
+          "titulo": "API Testing",
+          "url": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/",
+          "nota": "Documentación oficial de frameworks/herramientas para consulta; APIs y capacidades dependen de la versión instalada."
+        }
+      ]
+    }
+  ]
+}
