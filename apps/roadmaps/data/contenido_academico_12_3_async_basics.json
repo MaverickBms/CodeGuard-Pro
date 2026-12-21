@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para guías y ECMAScript para semántica de Promises y async functions. Los ejemplos de temporizadores no garantizan un instante exacto de ejecución: prueba el orden observable y distingue tareas, microtareas y trabajo de red.",
+      "leccion": "Synchronous programming.",
+      "objetivos": "- Explicar ejecución síncrona y orden secuencial.\n- Reconocer operaciones que bloquean el hilo principal.\n- Diferenciar ejecución secuencial de concurrencia.\n- Identificar cuándo una operación larga afecta la capacidad de respuesta.",
+      "conocimientos_previos": "Conocer JavaScript, funciones, bucles y ejecución en navegador.",
+      "introduccion": "JavaScript ejecuta muchas instrucciones de forma secuencial en un mismo hilo principal del entorno. Si una operación tarda demasiado, la interfaz puede dejar de responder mientras se ejecuta. Comprender la ejecución síncrona es el punto de partida para entender por qué existen callbacks, promesas y async/await.",
+      "teoria_tecnica": "Una operación síncrona se ejecuta dentro del flujo actual y el código que sigue espera a que termine. Una función síncrona devuelve el control cuando su cuerpo ha finalizado o ha lanzado una excepción. El orden de instrucciones es predecible salvo efectos del entorno, llamadas externas o comportamiento definido por el lenguaje.\n\nEn el navegador, el hilo principal procesa JavaScript, eventos de interfaz y trabajo asociado al renderizado. Un bucle muy largo o cálculo costoso puede bloquear la respuesta a clics, teclado y pintura de la página. Esto no significa que JavaScript solo pueda realizar una tarea en todo el sistema: el navegador y el runtime tienen otros hilos y mecanismos, pero el código de una tarea JavaScript normal se ejecuta hasta ceder el control.\n\nLlamar una función síncrona dentro de otra no crea concurrencia. Las llamadas se apilan en el call stack y retornan en orden LIFO. Una recursión profunda o una función que nunca termina puede agotar la pila o bloquear el hilo. Dividir el código en funciones mejora estructura, pero no hace que una operación sea asíncrona.\n\nLas operaciones de red, temporizadores y ciertos accesos al entorno pueden completarse fuera del flujo inmediato y notificar al programa después. El código que inicia una operación no necesariamente espera el resultado. Esa diferencia se estudiará en programación asíncrona.\n\nNo confundas «asíncrono» con «más rápido» o «paralelo». La asincronía permite continuar mientras una operación espera; no garantiza que el trabajo CPU-bound se ejecute en paralelo. Para cálculos intensivos en navegador pueden utilizarse Web Workers u otras estrategias, mientras que operaciones de I/O suelen beneficiarse de APIs asíncronas.",
+      "explicacion_sencilla": "En programación síncrona, una instrucción termina antes de que continúe la siguiente. Si una función tarda mucho, el flujo que la llamó espera. En una página, un cálculo largo puede congelar temporalmente la interfaz.",
+      "conceptos_fundamentales": "- **Síncrono:** el flujo espera a que la operación termine.\n- **Call stack:** pila de llamadas activas.\n- **Hilo principal:** hilo que procesa gran parte de interacción y JavaScript de la página.\n- **Bloqueo:** trabajo que impide procesar otras tareas en el hilo.\n- **Concurrencia:** progreso de varias tareas en intervalos intercalados.\n- **Paralelismo:** ejecución simultánea real en más de un núcleo/hilo.",
+      "aplicaciones_practicas": "1. Escribe función que llama otra función y registra orden.\n2. Observa entrada y salida del call stack con logs.\n3. Ejecuta un bucle largo y observa respuesta de la interfaz.\n4. Compara cálculo CPU-bound con espera de red.\n5. Divide una tarea en funciones y verifica que sigue siendo síncrona.\n6. Identifica tareas que necesitan ceder control.\n7. Explica por qué asincronía no equivale a paralelismo.",
+      "errores_frecuentes": "- Creer que dividir código en funciones lo vuelve asíncrono.\n- Pensar que async siempre ejecuta en otro hilo.\n- Confundir concurrencia y paralelismo.\n- Bloquear el hilo principal con cálculos largos.\n- Suponer que una operación de red devuelve el resultado inmediatamente.",
+      "evaluacion_aprendizaje": "Entrega un programa con llamadas síncronas anidadas y predice el orden de salida. Describe un caso de bloqueo de interfaz y explica qué tipo de operación podría beneficiarse de asincronía o de un worker.",
+      "ejemplos": [
+        {
+          "titulo": "Orden secuencial de funciones",
+          "contexto": "Una aplicación calcula primero el subtotal y luego el impuesto.",
+          "lenguaje": "JavaScript",
+          "codigo": "function calcularSubtotal(precio, cantidad) {\n  console.log('1. Calculando subtotal');\n  return precio * cantidad;\n}\n\nfunction calcularTotal(subtotal) {\n  console.log('2. Aplicando impuesto');\n  return subtotal * 1.19;\n}\n\nconst subtotal = calcularSubtotal(100, 2);\nconst total = calcularTotal(subtotal);\nconsole.log('3. Total:', total);",
+          "salida_esperada": "Los mensajes aparecen en orden 1, 2, 3 y el total es 238.",
+          "explicacion": "Cada llamada termina antes de que la siguiente instrucción continúe. La secuencia es síncrona y no requiere callbacks ni promesas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Pila de llamadas",
+          "enunciado": "¿Cómo se llama la estructura que mantiene las llamadas de funciones activas durante la ejecución?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "call stack",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Predecir orden síncrono",
+          "enunciado": "Crea tres funciones que registren inicio y fin y se llamen una dentro de otra. Escribe el orden esperado y explica el call stack.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el orden de ejecución, resolución y manejo de errores. La coincidencia de fragmentos no demuestra comportamiento asíncrono; ejecuta el ejemplo y describe el resultado observable.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "function ",
+                "console.log",
+                "return",
+                "inicio",
+                "fin"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Asynchronous JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para guías y ECMAScript para semántica de Promises y async functions. Los ejemplos de temporizadores no garantizan un instante exacto de ejecución: prueba el orden observable y distingue tareas, microtareas y trabajo de red.",
+      "leccion": "Asynchronous programming.",
+      "objetivos": "- Explicar por qué se utilizan operaciones asíncronas.\n- Diferenciar inicio de operación y disponibilidad del resultado.\n- Reconocer APIs asíncronas del navegador y runtime.\n- Evitar asumir que temporizadores ejecutan exactamente en el tiempo solicitado.",
+      "conocimientos_previos": "Conocer ejecución síncrona, funciones, callbacks y eventos.",
+      "introduccion": "Una aplicación necesita solicitar datos, esperar archivos o programar acciones sin congelar la interfaz. La programación asíncrona permite iniciar una operación y continuar con otras tareas mientras el resultado se resuelve. El resultado llega después mediante callbacks, promesas o eventos.",
+      "teoria_tecnica": "Una operación asíncrona permite que el programa continúe mientras una tarea espera una respuesta o se completa en el entorno. En navegador, APIs como fetch, timers y ciertos eventos entregan resultados posteriormente. La operación no bloquea necesariamente el hilo principal durante el tiempo de espera, aunque el procesamiento de su resultado sí ejecuta código en el entorno correspondiente.\n\nsetTimeout programa una función para ejecutarse no antes de un retraso mínimo solicitado cuando el event loop pueda procesarla. No garantiza ejecución exacta en ese milisegundo; puede retrasarse por tareas largas, carga del sistema, throttling o políticas del navegador. setInterval intenta programar repeticiones, pero tampoco es un reloj de precisión.\n\nLas operaciones asíncronas suelen seguir un ciclo: iniciar operación, registrar cómo responder, continuar el programa, recibir notificación y procesar resultado o error. El resultado puede llegar en un orden distinto al de inicio. Si se inician varias solicitudes, la más rápida puede completarse antes aunque se haya iniciado después.\n\nAsincronía no significa paralelismo. Muchas callbacks y continuaciones se ejecutan en el mismo hilo principal cuando el entorno les da turno. La espera de red puede ocurrir fuera del call stack, pero la función que procesa la respuesta vuelve a ejecutarse en el hilo de JavaScript. Para cálculos intensivos, utiliza Web Workers u otra arquitectura de paralelismo.\n\nEl código asíncrono debe gestionar errores, cancelación, estados de carga y resultados fuera de orden. No asumas que una solicitud siempre termina correctamente ni que el usuario permanece en la misma pantalla. AbortController permite cancelar operaciones compatibles como fetch. Diseña estados de pending, success y error.",
+      "explicacion_sencilla": "Una operación asíncrona empieza y avisa cuando termina. Mientras espera, el programa puede continuar. Por ejemplo, una solicitud de red no necesita congelar la página; cuando llega la respuesta, el código procesa el resultado.",
+      "conceptos_fundamentales": "- **Asíncrono:** operación cuyo resultado se gestiona posteriormente.\n- **API del entorno:** mecanismo de navegador/runtime para timers, red o eventos.\n- **setTimeout:** programa callback para un momento no anterior al retraso solicitado.\n- **Event loop:** mecanismo que coordina tareas y continuaciones.\n- **Callback:** función que se ejecuta al ocurrir un evento o completarse una operación.\n- **Cancelación:** detener una operación compatible antes de finalizar.\n- **Estado pending/success/error:** estados comunes de una operación.",
+      "aplicaciones_practicas": "1. Programa setTimeout y registra un mensaje inmediato.\n2. Compara orden de inicio y finalización.\n3. Inicia dos timers con retrasos distintos.\n4. Realiza fetch y maneja respuesta/error.\n5. Simula estado de carga en una interfaz.\n6. Cancela fetch con AbortController.\n7. Explica por qué setTimeout no es un reloj exacto.",
+      "errores_frecuentes": "- Creer que setTimeout garantiza ejecución exacta.\n- Suponer que async significa otro hilo.\n- No manejar rechazo o error de red.\n- Asumir que varias solicitudes terminan en orden de inicio.\n- Olvidar estado de carga y cancelación.\n- Usar timers para medir tiempo con precisión.",
+      "evaluacion_aprendizaje": "Entrega ejemplo que inicie dos operaciones asíncronas y registre su orden de inicio y finalización. Explica por qué el orden puede diferir y cómo mostrarías pending, success y error en una interfaz.",
+      "ejemplos": [
+        {
+          "titulo": "Dos temporizadores con distinta duración",
+          "contexto": "Una aplicación programa dos avisos y continúa ejecutando código inmediato.",
+          "lenguaje": "JavaScript",
+          "codigo": "console.log('Inicio');\n\nsetTimeout(() => {\n  console.log('Aviso A');\n}, 100);\n\nsetTimeout(() => {\n  console.log('Aviso B');\n}, 0);\n\nconsole.log('Continuación');",
+          "salida_esperada": "Primero aparecen Inicio y Continuación; después se procesan los callbacks. El orden entre temporizadores depende del scheduling y del retraso mínimo real, aunque el de 0 ms no se ejecuta inmediatamente.",
+          "explicacion": "setTimeout registra una tarea para después. No detiene el flujo síncrono ni garantiza un instante exacto."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "API de temporizador",
+          "enunciado": "¿Qué función del entorno web programa un callback para ejecutarse después de un retraso mínimo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "setTimeout",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Simular operaciones asíncronas",
+          "enunciado": "Programa dos setTimeout con retrasos distintos y un log inmediato. Explica el orden y por qué el retraso no es una garantía exacta.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el orden de ejecución, resolución y manejo de errores. La coincidencia de fragmentos no demuestra comportamiento asíncrono; ejecuta el ejemplo y describe el resultado observable.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "setTimeout(",
+                "console.log('Inicio')",
+                "console.log('Continuación')",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Asynchronous JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Introducing asynchronous JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para guías y ECMAScript para semántica de Promises y async functions. Los ejemplos de temporizadores no garantizan un instante exacto de ejecución: prueba el orden observable y distingue tareas, microtareas y trabajo de red.",
+      "leccion": "Callbacks.",
+      "objetivos": "- Explicar cómo una función se entrega para ejecutarse posteriormente.\n- Utilizar callbacks para responder a eventos y resultados.\n- Reconocer error-first callbacks y manejo de errores.\n- Identificar límites de callbacks anidados y control de flujo.",
+      "conocimientos_previos": "Conocer funciones, funciones como valores, eventos y programación asíncrona básica.",
+      "introduccion": "Un callback es una función que se entrega a otra función para que la invoque cuando ocurra una condición. Los callbacks permiten responder a clics, temporizadores y resultados de operaciones. Son una herramienta fundamental, aunque encadenarlos profundamente puede dificultar el manejo de errores y el orden de ejecución.",
+      "teoria_tecnica": "Un callback es una función pasada como argumento para ejecutarse desde otra función. Puede invocarse inmediatamente o después; el término por sí solo no implica asincronía. addEventListener recibe un callback que se ejecuta cuando ocurre el evento. setTimeout recibe un callback que el entorno programa para más tarde.\n\nEn APIs de Node.js y otras interfaces tradicionales se utiliza el patrón error-first: el primer argumento del callback representa un error o null y los siguientes contienen el resultado. El callback debe comprobar el error antes de utilizar el resultado. No todas las APIs siguen este patrón; consulta el contrato de cada función.\n\nLos callbacks permiten invertir el control: quien llama entrega una función y deja que la API decida cuándo ejecutarla. Esto puede dificultar saber cuándo se ejecutará y cómo se propagan errores. Si una operación depende de otra, callbacks anidados pueden formar una estructura profunda conocida informalmente como callback hell.\n\nUn callback asíncrono puede ejecutarse después de que la función que lo registró haya retornado. Las variables capturadas siguen accesibles mediante closures. Evita asumir que un callback se ejecuta inmediatamente o exactamente una vez, salvo que la API lo garantice. Documenta si puede ejecutarse varias veces, si puede cancelarse y qué argumentos recibe.\n\nPromises y async/await ofrecen formas más estructuradas de componer operaciones asíncronas, pero callbacks siguen siendo útiles para eventos, APIs basadas en listeners y funciones de orden superior. No reemplaces todos los callbacks por promesas sin comprender el contrato de la API.",
+      "explicacion_sencilla": "Un callback es una función que entregas a otra función para que la llame cuando ocurra algo. Puede ejecutarse ahora o después. Un evento de clic y un temporizador utilizan callbacks.",
+      "conceptos_fundamentales": "- **Callback:** función entregada para ser invocada por otra.\n- **Higher-order function:** función que recibe o devuelve funciones.\n- **Error-first callback:** patrón donde el primer argumento representa error.\n- **Inversión de control:** API decide cuándo invoca callback.\n- **Callback hell:** anidamiento excesivo que dificulta lectura.\n- **Closure:** conserva acceso a variables usadas por callback.",
+      "aplicaciones_practicas": "1. Pasa callback a una función que procesa un valor.\n2. Usa callback con setTimeout.\n3. Registra callback con addEventListener.\n4. Implementa patrón error-first en una función simulada.\n5. Maneja error antes de utilizar resultado.\n6. Refactoriza callbacks anidados en funciones pequeñas.\n7. Compara callback con Promise para una operación única.",
+      "errores_frecuentes": "- Creer que todo callback es asíncrono.\n- Asumir que callback se ejecuta exactamente una vez.\n- No comprobar el error en patrón error-first.\n- Anidar demasiadas operaciones.\n- Perder el contexto this al pasar un método.\n- No documentar cuándo se ejecuta el callback.",
+      "evaluacion_aprendizaje": "Entrega función que recibe un callback y lo ejecuta al completar una operación simulada. Incluye un patrón error-first y demuestra manejo de error y resultado. Explica cómo el contrato de la API controla cuándo se ejecuta.",
+      "ejemplos": [
+        {
+          "titulo": "Callback de operación simulada",
+          "contexto": "Una función carga un dato y notifica resultado o error mediante callback.",
+          "lenguaje": "JavaScript",
+          "codigo": "function cargarUsuario(id, callback) {\n  if (!Number.isInteger(id) || id <= 0) {\n    callback(new Error('Identificador inválido'), null);\n    return;\n  }\n  callback(null, { id, nombre: 'Lucía' });\n}\n\ncargarUsuario(7, (error, usuario) => {\n  if (error) {\n    console.error(error.message);\n    return;\n  }\n  console.log(usuario.nombre);\n});",
+          "salida_esperada": "Se imprime Lucía. Si el id no es válido, el callback recibe un Error y el resultado null.",
+          "explicacion": "El patrón error-first entrega primero el error. El consumidor comprueba error antes de utilizar usuario. Este ejemplo es síncrono; callback no significa necesariamente asíncrono."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Función entregada",
+          "enunciado": "¿Cómo se llama la función que se pasa como argumento para que otra función la invoque?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "callback",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar error-first callback",
+          "enunciado": "Crea función que reciba id y callback(error, resultado). Maneja id inválido y un resultado válido sin acceder al resultado si hay error.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el orden de ejecución, resolución y manejo de errores. La coincidencia de fragmentos no demuestra comportamiento asíncrono; ejecuta el ejemplo y describe el resultado observable.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "callback(",
+                "new Error",
+                "if (error)",
+                "return",
+                "callback(null"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Asynchronous JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Introducing asynchronous JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para guías y ECMAScript para semántica de Promises y async functions. Los ejemplos de temporizadores no garantizan un instante exacto de ejecución: prueba el orden observable y distingue tareas, microtareas y trabajo de red.",
+      "leccion": "Promises.",
+      "objetivos": "- Explicar estados pending, fulfilled y rejected.\n- Crear y consumir promesas con then, catch y finally.\n- Encadenar operaciones y propagar valores/errores.\n- Elegir Promise.all, allSettled, race o any según el requisito.",
+      "conocimientos_previos": "Conocer callbacks, funciones, objetos y programación asíncrona.",
+      "introduccion": "Las promesas representan el resultado futuro de una operación asíncrona. Permiten encadenar transformaciones y manejar errores sin anidar callbacks de manera excesiva. Comprender sus estados y reglas de propagación es esencial antes de utilizar async/await.",
+      "teoria_tecnica": "Una Promise representa un resultado que puede estar pendiente (pending), cumplirse (fulfilled) o rechazarse (rejected). Una promesa se establece una sola vez: una vez fulfilled o rejected no vuelve a pending ni cambia a otro estado. El executor de new Promise se ejecuta de forma síncrona al crear la promesa; resolve y reject establecen el resultado, aunque los callbacks de then se ejecutan posteriormente como microtareas.\n\nthen registra handlers para fulfillment y opcionalmente rejection y devuelve una nueva promesa. El valor retornado por el handler se convierte en el resultado de la siguiente promesa; si retorna otra promesa, la cadena espera su resolución. Si lanza una excepción, la promesa resultante se rechaza. catch es una forma de then(undefined, handler). finally ejecuta una acción de limpieza sin recibir el valor de fulfillment ni el motivo de rejection, y normalmente preserva el resultado salvo que falle o devuelva una promesa rechazada.\n\nNo anides promesas si puedes devolverlas para aplanar la cadena. Un error no gestionado puede propagarse hasta el siguiente catch. Un catch que solo registra y no vuelve a lanzar convierte la cadena en fulfilled con el valor que retorne el handler, a menudo undefined. Decide si recuperas del error o lo propagas.\n\nPromise.all espera a que todas las promesas se cumplan y rechaza cuando una falla; Promise.allSettled espera todas y devuelve estados individuales; Promise.race se resuelve o rechaza con la primera promesa que se establece; Promise.any se cumple con la primera que se cumple y rechaza con AggregateError si todas se rechazan. Estas funciones no cancelan automáticamente las operaciones restantes.\n\nPromise.resolve y Promise.reject crean promesas ya establecidas. fetch devuelve una promesa, pero una respuesta HTTP 404/500 normalmente no rechaza la promesa: debes comprobar response.ok. Una promesa rechazada representa error de red, aborto u otro fallo de la operación, no cualquier estado HTTP no exitoso.",
+      "explicacion_sencilla": "Una Promise es una promesa de que un resultado estará disponible después. Puede estar pendiente, cumplirse o rechazarse. then procesa el resultado, catch maneja errores y finally ejecuta limpieza.",
+      "conceptos_fundamentales": "- **pending:** estado inicial.\n- **fulfilled:** promesa cumplida.\n- **rejected:** promesa rechazada.\n- **then:** registra handler y devuelve nueva promesa.\n- **catch:** gestiona rechazo.\n- **finally:** ejecuta limpieza al finalizar.\n- **Promise.all/allSettled/race/any:** combinadores con reglas diferentes.\n- **Encadenamiento:** composición de operaciones y propagación de resultados.",
+      "aplicaciones_practicas": "1. Crea Promise que se resuelva tras un timer.\n2. Consume con then y catch.\n3. Lanza excepción dentro de then y captura con catch.\n4. Usa finally para liberar indicador de carga.\n5. Compara Promise.all y allSettled con una operación fallida.\n6. Comprueba response.ok después de fetch.\n7. Devuelve promesa desde then para evitar anidamiento.",
+      "errores_frecuentes": "- Creer que executor de Promise se ejecuta después.\n- No retornar una promesa dentro de then.\n- Usar catch que oculta errores sin intención.\n- Creer que fetch rechaza por HTTP 404.\n- Confundir all, allSettled, race y any.\n- Suponer que Promise.race cancela las operaciones perdedoras.",
+      "evaluacion_aprendizaje": "Entrega cadena de promesas que obtenga datos, transforme resultado, capture error y ejecute limpieza. Compara Promise.all con allSettled y explica qué ocurre cuando una operación falla.",
+      "ejemplos": [
+        {
+          "titulo": "Encadenar carga y transformación",
+          "contexto": "Una aplicación simula la carga de un curso y transforma su título.",
+          "lenguaje": "JavaScript",
+          "codigo": "function obtenerCurso() {\n  return Promise.resolve({ id: 1, titulo: 'JavaScript' });\n}\n\nobtenerCurso()\n  .then(curso => curso.titulo.toUpperCase())\n  .then(titulo => console.log(titulo))\n  .catch(error => console.error(error))\n  .finally(() => console.log('Proceso finalizado'));",
+          "salida_esperada": "Se imprime JAVASCRIPT y después Proceso finalizado.",
+          "explicacion": "Cada then devuelve una nueva promesa. finally se ejecuta tanto si la cadena se cumple como si se rechaza."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estado de rechazo",
+          "enunciado": "¿Qué estado tiene una Promise cuando termina con un error?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "rejected",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Componer promesas",
+          "enunciado": "Crea función que devuelva Promise, encadena then para transformar valor, catch para error y finally para limpieza.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el orden de ejecución, resolución y manejo de errores. La coincidencia de fragmentos no demuestra comportamiento asíncrono; ejecuta el ejemplo y describe el resultado observable.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "new Promise",
+                "resolve(",
+                "then(",
+                "catch(",
+                "finally("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using promises",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "async function",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Promise",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa MDN para guías y ECMAScript para semántica de Promises y async functions. Los ejemplos de temporizadores no garantizan un instante exacto de ejecución: prueba el orden observable y distingue tareas, microtareas y trabajo de red.",
+      "leccion": "Async/Await.",
+      "objetivos": "- Declarar funciones async y utilizar await.\n- Explicar que async siempre devuelve una Promise.\n- Manejar errores con try/catch/finally.\n- Ejecutar operaciones secuenciales o concurrentes según dependencia.",
+      "conocimientos_previos": "Conocer funciones, callbacks, Promises y manejo de errores.",
+      "introduccion": "async/await ofrece una sintaxis que hace que el código basado en promesas sea más fácil de leer. Permite escribir una secuencia de pasos sin encadenar muchos then, pero no convierte automáticamente cada operación en paralela ni elimina la necesidad de manejar errores.",
+      "teoria_tecnica": "Una función declarada async siempre devuelve una Promise. Si retorna un valor normal, el resultado se envuelve en una promesa fulfilled; si lanza una excepción, la promesa se rechaza. await pausa la ejecución de la función async hasta que la promesa se establece y devuelve su valor o lanza el motivo de rechazo. No bloquea el hilo principal mientras espera; la función se suspende y el entorno puede procesar otras tareas.\n\nawait puede utilizarse dentro de funciones async y en top-level de módulos ES compatibles. Si se espera una operación que no es promesa, await la convierte a una promesa resuelta y continúa con su valor. Las continuaciones después de await se programan mediante el mecanismo de promesas/microtareas.\n\ntry/catch permite capturar rechazos y excepciones en el punto donde se espera una promesa. finally es apropiado para limpiar indicadores o recursos. No envuelvas todo el cuerpo en un catch que oculta el error: decide si muestras un estado de error, recuperas con valor alternativo o vuelves a lanzar.\n\nDos awaits secuenciales ejecutan la segunda operación después de que termina la primera. Si no dependen entre sí, puedes iniciar ambas antes y usar Promise.all para esperar concurrentemente. Esto reduce tiempo total de espera cuando las operaciones pueden avanzar al mismo tiempo, pero no significa que el JavaScript CPU-bound se ejecute en paralelo.\n\nNo olvides comprobar response.ok al utilizar fetch. Un error HTTP no exitoso no suele rechazar la promesa fetch. Usa AbortController para cancelar solicitudes cuando el componente desaparece o el usuario cambia de vista. Maneja loading, error y success de forma explícita.",
+      "explicacion_sencilla": "async marca una función que devuelve una Promise. await permite esperar el resultado dentro de esa función sin bloquear el hilo principal. Si la promesa falla, await lanza el error y puedes capturarlo con try/catch.",
+      "conceptos_fundamentales": "- **async function:** función que devuelve Promise.\n- **await:** espera el establecimiento de una promesa dentro de contexto async.\n- **try/catch:** captura excepciones y rechazos.\n- **finally:** ejecuta limpieza.\n- **Promise.all:** espera varias operaciones concurrentes.\n- **Secuencial:** la siguiente operación espera a la anterior.\n- **Concurrente:** varias operaciones pueden avanzar durante el mismo periodo.",
+      "aplicaciones_practicas": "1. Crea función async que devuelva un valor.\n2. Espera Promise con await.\n3. Captura rechazo con try/catch.\n4. Utiliza finally para apagar loading.\n5. Compara dos awaits secuenciales con Promise.all.\n6. Comprueba response.ok en fetch.\n7. Cancela solicitud con AbortController cuando sea necesario.",
+      "errores_frecuentes": "- Creer que async devuelve el valor directamente y no Promise.\n- Usar await fuera de un contexto permitido.\n- Hacer awaits secuenciales cuando no existe dependencia.\n- Olvidar try/catch y crear rechazo no gestionado.\n- Creer que await bloquea todo el navegador.\n- Suponer que fetch rechaza por código HTTP 4xx/5xx.",
+      "evaluacion_aprendizaje": "Entrega función async que cargue dos recursos independientes, espere con Promise.all, compruebe response.ok y maneje error/finally. Explica por qué las operaciones son concurrentes y no paralelismo de CPU.",
+      "ejemplos": [
+        {
+          "titulo": "Cargar dos recursos en paralelo lógico",
+          "contexto": "Una pantalla necesita cargar perfil y cursos sin que uno dependa del otro.",
+          "lenguaje": "JavaScript",
+          "codigo": "async function cargarPanel() {\n  try {\n    const [perfilResponse, cursosResponse] = await Promise.all([\n      fetch('/api/perfil'),\n      fetch('/api/cursos')\n    ]);\n\n    if (!perfilResponse.ok || !cursosResponse.ok) {\n      throw new Error('No se pudo cargar el panel');\n    }\n\n    const [perfil, cursos] = await Promise.all([\n      perfilResponse.json(),\n      cursosResponse.json()\n    ]);\n    return { perfil, cursos };\n  } catch (error) {\n    console.error(error);\n    throw error;\n  }\n}\n",
+          "salida_esperada": "Las solicitudes se inician juntas y se esperan con Promise.all. Si una respuesta HTTP no es exitosa, se lanza un error y se captura/repropaga.",
+          "explicacion": "async devuelve Promise; await suspende esa función. Promise.all coordina operaciones independientes. fetch requiere comprobar response.ok explícitamente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Retorno de async",
+          "enunciado": "¿Qué tipo de objeto devuelve siempre una función declarada con async?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "promise",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear carga asíncrona robusta",
+          "enunciado": "Crea función async que espere dos fetch con Promise.all, compruebe response.ok y gestione errores con try/catch/finally.",
+          "instrucciones": "Entrega JavaScript ejecutable y explica el orden de ejecución, resolución y manejo de errores. La coincidencia de fragmentos no demuestra comportamiento asíncrono; ejecuta el ejemplo y describe el resultado observable.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "async function",
+                "await Promise.all",
+                "response.ok",
+                "try {",
+                "catch (",
+                "finally"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "async function",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Promise",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "nota": "Especificación o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
