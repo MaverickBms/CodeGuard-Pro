@@ -380,7 +380,7 @@
         {
           "titulo": "Sitemap mínimo y directiva noindex",
           "contexto": "Un sitio tiene una página pública y otra de entorno de prueba que no debe aparecer en resultados.",
-          "lenguaje": "HTML",
+          "lenguaje": "XML + HTML",
           "codigo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/guias/css</loc></url>\n</urlset>\n\n<!-- En la página de prueba, dentro de head: -->\n<meta name=\"robots\" content=\"noindex\">",
           "salida_esperada": "El sitemap anuncia la URL pública. La página de prueba comunica noindex si el crawler puede rastrearla y leer la directiva.",
           "explicacion": "El sitemap ayuda al descubrimiento; no garantiza indexación. robots.txt y noindex resuelven problemas diferentes."
