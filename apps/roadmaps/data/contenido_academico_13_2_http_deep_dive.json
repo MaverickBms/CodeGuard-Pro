@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Requests.",
+      "objetivos": "Descomponer una solicitud HTTP en método, destino, encabezados y cuerpo opcional; diferenciar ruta, query string y fragmento; inspeccionar solicitudes con DevTools y curl.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "Una solicitud HTTP expresa qué recurso necesita un cliente o qué operación desea realizar. El navegador genera solicitudes al cargar documentos, scripts, imágenes y datos de APIs. Leerlas permite depurar integraciones sin confundir la URL con el mensaje completo.",
+      "teoria_tecnica": "En HTTP/1.1 una solicitud contiene línea inicial, encabezados, línea vacía y cuerpo opcional. La línea inicial identifica método, request-target y versión. En una solicitud al servidor de origen, el destino suele ser una ruta como `/api/tasks?state=open`; esquema y host se conocen por el contexto y Host. Los headers aportan metadatos como Accept, Authorization y Content-Type. El cuerpo transporta datos cuando corresponde.\n\nHTTP/2 y HTTP/3 utilizan mecanismos binarios y pseudoencabezados; DevTools presenta una vista lógica de los conceptos semánticos. La query string forma parte del destino y suele transportar filtros. No es lugar para secretos porque puede quedar en historial y logs. El fragmento `#...` normalmente lo procesa el cliente y no se envía al servidor.",
+      "explicacion_sencilla": "Una request es el mensaje que el cliente envía al servidor. Indica qué quiere hacer, a qué recurso se dirige y metadatos para interpretar la petición. Puede llevar un cuerpo, pero no todas lo necesitan.",
+      "conceptos_fundamentales": "- **Request line:** línea inicial HTTP/1.1 con método, destino y versión.\n- **Request-target:** ruta y consulta del recurso.\n- **Query string:** parámetros después de `?`.\n- **Headers:** metadatos de solicitud.\n- **Body:** contenido opcional.\n- **Fragment:** parte `#...` que no se transmite en una solicitud HTTP ordinaria.",
+      "aplicaciones_practicas": "1. Abre Network en DevTools y selecciona una solicitud Fetch/XHR.\n2. Identifica método, URL, query string, headers y payload.\n3. Repite una petición de laboratorio con curl -i.\n4. Explica qué datos no deben incluirse en una URL.",
+      "errores_frecuentes": "- Confundir URL y mensaje HTTP completo.\n- Incluir contraseñas o tokens en query strings.\n- Suponer que todas las solicitudes tienen cuerpo.\n- Asumir que DevTools muestra literalmente los bytes HTTP/2 o HTTP/3.\n- Compartir headers sensibles en tickets.",
+      "evaluacion_aprendizaje": "Documenta una solicitud de navegación y otra de datos. Identifica método, destino, headers y cuerpo. Justifica qué información evitarías colocar en la URL.",
+      "ejemplos": [
+        {
+          "titulo": "Solicitud de búsqueda",
+          "contexto": "El frontend consulta tareas abiertas y solicita JSON.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "GET /api/tasks?state=open HTTP/1.1\nHost: api.example.test\nAccept: application/json\nAuthorization: Bearer <TOKEN_FICTICIO>\n\n# #details no se envía al servidor",
+          "salida_esperada": "El servidor recibe GET, ruta /api/tasks y state=open. Accept expresa preferencia por JSON.",
+          "explicacion": "Los parámetros de URL pueden aparecer en logs; nunca deben transportar secretos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué parte de una URL comienza con ? y transporta parámetros?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "query string",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Inspecciona una solicitud GET. Documenta método, ruta, query string y Accept; explica por qué no pondrías un token en URL.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "GET",
+                "Accept",
+                "query",
+                "token"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Responses.",
+      "objetivos": "Identificar línea de estado, encabezados y cuerpo opcional; interpretar códigos y representaciones; diseñar estados de interfaz según respuesta.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "La respuesta HTTP comunica el resultado de una solicitud y puede incluir metadatos y una representación. Un error también puede traer JSON útil y una respuesta exitosa puede no tener cuerpo.",
+      "teoria_tecnica": "En HTTP/1.1 la respuesta contiene línea de estado, encabezados, línea vacía y cuerpo opcional. La línea incluye versión, código numérico y frase descriptiva; el código es la señal normativa. 200 suele incluir representación; 201 indica creación y puede incluir Location; 204 no incluye contenido; 304 participa en validación de caché. Las respuestas 4xx y 5xx pueden incluir cuerpo de error.\n\nEn Fetch, una respuesta 404 o 500 normalmente resuelve la promesa con un objeto Response; se debe comprobar `response.ok` o `response.status`. También hay que contemplar cuerpos vacíos y formatos inesperados.",
+      "explicacion_sencilla": "La response es lo que devuelve el servidor. Comunica un estado y puede incluir encabezados y datos. El frontend debe revisar el resultado y cómo interpretar el contenido.",
+      "conceptos_fundamentales": "- **Status line:** línea inicial de respuesta HTTP/1.1.\n- **Status code:** número que clasifica el resultado.\n- **Response headers:** metadatos.\n- **Response body:** contenido opcional.\n- **Location:** URI de recurso creado o redirección.\n- **Response.ok:** Fetch indica estados 200–299.",
+      "aplicaciones_practicas": "1. Inspecciona respuestas 200, 201, 204, 304, 404 y 500.\n2. Comprueba headers y cuerpo.\n3. Comprueba response.ok antes de procesar JSON.\n4. Diseña estados para validación, sesión expirada y fallo de servidor.\n5. Maneja 204 sin parsearlo como JSON.",
+      "errores_frecuentes": "- Usar la frase descriptiva en lugar del código.\n- Suponer que Fetch rechaza ante 404 o 500.\n- Ejecutar response.json() sin comprobar cuerpo.\n- Tratar 204 como si tuviera documento.\n- Mostrar stack traces al usuario.",
+      "evaluacion_aprendizaje": "Construye un cliente que procese JSON exitoso, error HTTP y respuesta sin cuerpo. Explica detección y estado visual.",
+      "ejemplos": [
+        {
+          "titulo": "Manejo explícito de Fetch",
+          "contexto": "La interfaz consulta un recurso y distingue error HTTP, respuesta sin cuerpo y JSON.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "const response = await fetch('/api/profile');\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nif (response.status === 204) return null;\nconst profile = await response.json();",
+          "salida_esperada": "404/500 entran en rama de error; 204 retorna null; JSON exitoso se procesa.",
+          "explicacion": "Fetch no rechaza automáticamente por cada estado 4xx/5xx. La aplicación comprueba estado y cuerpo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué código HTTP indica éxito sin contenido de respuesta?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "204",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Implementa un manejador que distinga 2xx con JSON, 204 y error 4xx/5xx.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "response.ok",
+                "204",
+                "response.status",
+                "response.json"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Métodos.",
+      "objetivos": "Explicar GET, HEAD, POST, PUT, PATCH y DELETE; diferenciar métodos seguros e idempotentes; elegir método coherente con el efecto.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "El método HTTP comunica la intención de una solicitud. Determina expectativas sobre efectos, repetición y caché. Elegirlo correctamente facilita que frontend y API se entiendan.",
+      "teoria_tecnica": "GET recupera una representación; HEAD solicita metadatos equivalentes a GET sin cuerpo. POST envía datos para que el recurso los procese. PUT crea o reemplaza la representación objetivo; PATCH aplica modificaciones parciales; DELETE solicita eliminar el recurso.\n\nUn método seguro no solicita cambiar el estado del recurso; pueden existir efectos incidentales como logs. Un método idempotente produce el mismo efecto intencional si se repite. GET, HEAD, OPTIONS, PUT y DELETE son idempotentes según HTTP; POST no lo es por defecto y PATCH depende de su semántica. Una API puede ofrecer deduplicación explícita, pero debe documentarla. No se debe modificar estado mediante GET.",
+      "explicacion_sencilla": "GET consulta, POST envía para procesar, PUT reemplaza, PATCH modifica parcialmente y DELETE solicita eliminar. Algunos métodos se pueden repetir sin cambiar el efecto final.",
+      "conceptos_fundamentales": "- **GET:** recupera representación; seguro e idempotente.\n- **HEAD:** metadatos sin cuerpo.\n- **POST:** procesa datos; no idempotente por defecto.\n- **PUT:** reemplaza representación; idempotente.\n- **PATCH:** modifica parcialmente; depende de semántica.\n- **DELETE:** solicita eliminar; efecto previsto idempotente.\n- **Safe:** no solicita modificar el recurso.\n- **Idempotent:** repetir produce mismo efecto intencional.",
+      "aplicaciones_practicas": "1. Diseña endpoints para listar, crear, reemplazar, editar y eliminar.\n2. Justifica el método.\n3. Repite PUT y compara estado final.\n4. Explica el riesgo de reintentar POST tras perder conexión.\n5. Verifica que GET no modifique datos.",
+      "errores_frecuentes": "- Usar GET para cambiar o borrar.\n- Creer que idempotente significa respuestas idénticas.\n- Suponer que POST es idempotente sin contrato.\n- Usar PUT y PATCH como sinónimos.\n- Reintentar operaciones no idempotentes sin protección.",
+      "evaluacion_aprendizaje": "Diseña métodos HTTP para CRUD de tareas. Justifica cada uno y explica qué operaciones pueden repetirse con seguridad.",
+      "ejemplos": [
+        {
+          "titulo": "Métodos para tareas",
+          "contexto": "Una API administra tareas identificadas por ID.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "GET    /api/tasks\nPOST   /api/tasks\nGET    /api/tasks/42\nPUT    /api/tasks/42\nPATCH  /api/tasks/42\nDELETE /api/tasks/42",
+          "salida_esperada": "GET consulta; POST crea/procesa; PUT reemplaza; PATCH modifica campos; DELETE solicita eliminar.",
+          "explicacion": "El método refleja semántica; la API documenta efectos, permisos y repetición."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué método se utiliza normalmente para recuperar una representación sin cambiar el recurso?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "GET",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Define endpoints con GET, POST, PUT, PATCH y DELETE. Explica cuáles son idempotentes.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP request methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Headers.",
+      "objetivos": "Reconocer encabezados de solicitud y respuesta; diferenciar Accept, Content-Type, Authorization, Cache-Control y ETag; evitar exponer credenciales.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "Los encabezados HTTP transportan metadatos que modifican cómo se interpreta una solicitud o respuesta. Son esenciales al negociar formatos, enviar credenciales, controlar caché y diagnosticar APIs.",
+      "teoria_tecnica": "Un encabezado es un campo con nombre y valor. Ejemplos de solicitud: Accept, Accept-Language, Authorization, If-None-Match. Ejemplos de respuesta: Content-Type, Cache-Control, ETag, Location y WWW-Authenticate.\n\nAccept expresa qué representaciones acepta el cliente; Content-Type describe el contenido del mensaje. Authorization transporta credenciales. Cache-Control comunica directivas de almacenamiento. ETag puede identificar una versión. Vary indica qué encabezados influyen en selección de respuesta cacheada. No se debe confiar en X-Forwarded-For salvo que provenga de proxies confiables. Agregar un header desde frontend no configura seguridad del servidor.",
+      "explicacion_sencilla": "Los headers son metadatos que acompañan una solicitud o respuesta. Indican formato esperado, formato enviado, autenticación o reglas de caché.",
+      "conceptos_fundamentales": "- **Accept:** tipos de respuesta aceptados.\n- **Content-Type:** tipo de medio del cuerpo.\n- **Authorization:** credenciales.\n- **Cache-Control:** directivas de caché.\n- **ETag:** validador.\n- **Vary:** headers que influyen en respuesta cacheada.\n- **Location:** URI de recurso o redirección.\n- **WWW-Authenticate:** desafío de autenticación.",
+      "aplicaciones_practicas": "1. Inspecciona headers de solicitud JSON y respuesta.\n2. Explica Accept frente a Content-Type.\n3. Identifica ETag y Cache-Control.\n4. Investiga Location en 201.\n5. Evita tokens y cookies en capturas.",
+      "errores_frecuentes": "- Confundir Accept y Content-Type.\n- Exponer Authorization en logs.\n- Confiar en headers reenviados de cualquier cliente.\n- Creer que headers del frontend configuran políticas del servidor.\n- Usar headers personalizados sin contrato.",
+      "evaluacion_aprendizaje": "Clasifica headers de una transacción y explica Accept, Content-Type, Authorization y Cache-Control. Señala cuáles son sensibles.",
+      "ejemplos": [
+        {
+          "titulo": "Negociación y metadatos",
+          "contexto": "El cliente solicita JSON y el servidor indica tipo y política de caché.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "GET /api/catalog HTTP/1.1\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\nCache-Control: private, max-age=60\nETag: \"catalog-v4\"",
+          "salida_esperada": "Cliente prefiere JSON; servidor confirma tipo, caché privada y validador.",
+          "explicacion": "La política de caché debe considerar si el catálogo es personalizado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué encabezado indica el tipo de medio del cuerpo enviado?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Content-Type",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Escribe una respuesta HTTP ficticia con Content-Type, Cache-Control y ETag. Explica riesgo de caché compartida.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Content-Type",
+                "Cache-Control",
+                "ETag",
+                "private"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Body.",
+      "objetivos": "Explicar el cuerpo HTTP; reconocer JSON, URL-encoded, multipart y binarios; relacionarlo con Content-Type; validar tamaño y formato en servidor.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "El cuerpo transporta datos de una solicitud o representación de respuesta. En frontend aparece al enviar formularios, subir archivos y recibir JSON. Su estructura debe coincidir con el tipo de medio y contrato de API.",
+      "teoria_tecnica": "El cuerpo es opcional y depende del mensaje y método. POST o PUT pueden incluir datos; una respuesta GET suele incluir representación. Formatos comunes: application/json, application/x-www-form-urlencoded, multipart/form-data, texto y binarios.\n\nContent-Type describe el formato. Content-Length puede indicar tamaño en octetos. Al usar FormData con Fetch, el navegador genera el boundary multipart; establecer manualmente `Content-Type: multipart/form-data` suele romper el mensaje porque omite ese parámetro.\n\nEl backend valida tamaño, tipo real, estructura y contenido. No debe confiar solo en extensión o MIME declarado por cliente. JSON requiere manejar errores de parseo y límites; archivos requieren controles y almacenamiento seguro.",
+      "explicacion_sencilla": "El body es la parte del mensaje que contiene datos. Puede ser JSON, campos de formulario o un archivo. El servidor debe validar el contenido porque el navegador puede enviar datos manipulados.",
+      "conceptos_fundamentales": "- **Request body:** datos enviados por cliente.\n- **Response body:** representación devuelta.\n- **JSON:** formato estructurado.\n- **URL-encoded:** pares clave-valor codificados.\n- **Multipart:** varias partes, común en cargas.\n- **Boundary:** separador multipart.\n- **Validación:** tamaño, estructura, tipo y reglas.",
+      "aplicaciones_practicas": "1. Envía JSON con Fetch.\n2. Compara formulario URL-encoded y JSON.\n3. Sube un archivo con FormData.\n4. Observa el boundary generado.\n5. Diseña validaciones backend para tamaño y tipo real.",
+      "errores_frecuentes": "- Enviar JSON sin Content-Type.\n- Fijar multipart sin boundary.\n- Confiar en MIME del cliente como única validación.\n- Aceptar cuerpos ilimitados.\n- Parsear respuesta vacía como JSON.",
+      "evaluacion_aprendizaje": "Implementa solicitud JSON y multipart. Documenta headers y cuerpos y explica validaciones del backend.",
+      "ejemplos": [
+        {
+          "titulo": "Enviar JSON y archivo",
+          "contexto": "El frontend actualiza perfil con JSON y adjunta imagen mediante FormData.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "await fetch('/api/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ displayName: 'Ada' }) });\nconst form = new FormData();\nform.append('avatar', fileInput.files[0]);\nawait fetch('/api/profile/avatar', { method: 'POST', body: form });",
+          "salida_esperada": "Primera solicitud envía JSON; segunda multipart con boundary generado por navegador.",
+          "explicacion": "Formato y headers deben coincidir. Backend valida estructura, tamaño y contenido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué tipo de medio se usa para enviar campos y archivos en varias partes?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "multipart/form-data",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Construye petición JSON y FormData. Explica por qué no debes fijar manualmente el boundary.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "JSON.stringify",
+                "FormData",
+                "multipart",
+                "boundary"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "Media types (MIME types)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Status codes.",
+      "objetivos": "Interpretar las cinco clases de códigos; diferenciar estados comunes; elegir respuestas de API; diseñar errores sin filtrar información.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "El código de estado resume el resultado HTTP. Una integración interpreta estados para decidir si muestra datos, solicita autenticación, corrige entradas o informa un fallo temporal.",
+      "teoria_tecnica": "Los códigos se agrupan en 1xx informativos, 2xx éxito, 3xx redirección, 4xx error relacionado con solicitud/acceso y 5xx fallo de servidor/intermediario. El número es normativo; la frase es informativa.\n\nEstados frecuentes: 200 OK; 201 Created; 202 Accepted, el trabajo puede seguir pendiente; 204 No Content; 301/308 redirección permanente; 302/307 temporal; 304 Not Modified; 400 Bad Request; 401 Unauthorized, normalmente con WWW-Authenticate; 403 Forbidden; 404 Not Found; 409 Conflict; 422 Unprocessable Content; 429 Too Many Requests, quizá con Retry-After; 500, 502 y 503 errores de servidor/intermediario.\n\n401 se relaciona con falta de autenticación válida; 403 indica rechazo de autorización. Una API puede usar 404 para no revelar existencia de un recurso. El frontend sigue el contrato y no deduce información sensible del texto del error.",
+      "explicacion_sencilla": "El primer dígito orienta: 2xx éxito, 3xx redirección, 4xx problema de solicitud o acceso y 5xx problema al procesar en servidor. Cada código tiene significado más concreto.",
+      "conceptos_fundamentales": "- **1xx:** informativo.\n- **2xx:** solicitud procesada/aceptada según código.\n- **3xx:** redirección o validación de caché.\n- **4xx:** problema de solicitud, autenticación o autorización.\n- **5xx:** fallo servidor/intermediario.\n- **401:** autenticación requerida o inválida.\n- **403:** operación no autorizada.\n- **429:** límite alcanzado; puede incluir Retry-After.\n- **202:** trabajo aceptado, todavía pendiente.",
+      "aplicaciones_practicas": "1. Diseña estados para login, lectura y escritura.\n2. Compara 401 y 403.\n3. Maneja 429 respetando Retry-After.\n4. Distingue 202 de 200 en operación asíncrona.\n5. No muestres detalles internos.",
+      "errores_frecuentes": "- Tratar 401 y 403 como equivalentes.\n- Suponer que 202 significa proceso terminado.\n- Reintentar 429 inmediatamente.\n- Usar 200 para todo sin contrato.\n- Mostrar stack traces o SQL al usuario.",
+      "evaluacion_aprendizaje": "Crea tabla de estados para 201, 202, 204, 401, 403, 404, 409, 429 y 503. Justifica reintentos y datos que no deben mostrarse.",
+      "ejemplos": [
+        {
+          "titulo": "Mapeo de estados API",
+          "contexto": "Una interfaz consume endpoints de lectura, actualización y procesamiento asíncrono.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "201 -> confirmar creación\n202 -> mostrar proceso pendiente\n204 -> confirmar sin parsear cuerpo\n401 -> solicitar autenticación\n403 -> acceso denegado\n409 -> resolver conflicto\n429 -> respetar Retry-After\n503 -> informar indisponibilidad",
+          "salida_esperada": "Cada estado conduce a experiencia distinta según contrato.",
+          "explicacion": "El frontend interpreta código y cuerpo documentado sin inferir permisos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué código indica que el servidor rechaza autorizar una operación?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "403",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Diseña un manejador que distinga 401, 403, 409, 429 y 503 e indica cuándo reintentar.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "401",
+                "403",
+                "409",
+                "429",
+                "503"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP response status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Content-Type.",
+      "objetivos": "Explicar el tipo de medio; diferenciar Content-Type, Accept y Content-Encoding; reconocer formatos comunes; evitar errores MIME.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "Content-Type identifica el tipo de medio de la representación incluida en un mensaje. El frontend lo necesita para interpretar respuestas y el servidor debe configurarlo correctamente.",
+      "teoria_tecnica": "Un media type tiene forma type/subtype, por ejemplo application/json, text/html o image/png; puede incluir charset=utf-8. El servidor comunica el formato con Content-Type. El cliente expresa formatos aceptables mediante Accept. Content-Encoding describe codificación aplicada, como gzip o br; no es tipo de medio.\n\nLa extensión no sustituye al encabezado. El navegador utiliza metadatos para interpretar la representación. X-Content-Type-Options: nosniff reduce inferencias MIME no deseadas.\n\nEn Fetch, response.json() intenta parsear el cuerpo como JSON; no convierte XML, HTML o texto. Antes de parsear conviene revisar estado, Content-Type y existencia de cuerpo. El tipo declarado tampoco demuestra que el contenido sea válido.",
+      "explicacion_sencilla": "Content-Type indica qué clase de datos contiene el cuerpo: JSON, HTML, imagen, texto o formulario. Accept expresa qué formato prefiere recibir el cliente.",
+      "conceptos_fundamentales": "- **Media type:** identificador tipo/subtipo.\n- **Content-Type:** tipo del cuerpo.\n- **Accept:** formatos que el cliente acepta.\n- **Content-Encoding:** codificación aplicada.\n- **Charset:** juego de caracteres, por ejemplo UTF-8.\n- **nosniff:** evita inferencias MIME del navegador.",
+      "aplicaciones_practicas": "1. Inspecciona Content-Type en JSON, HTML e imágenes.\n2. Compara Accept y Content-Type.\n3. Maneja respuesta no JSON.\n4. Prueba cuerpo malformado.\n5. Configura tipos MIME correctos en servidor de laboratorio.",
+      "errores_frecuentes": "- Parsear toda respuesta como JSON.\n- Confundir Content-Encoding y Content-Type.\n- Depender de extensión.\n- Declarar JSON para cuerpo inválido.\n- Permitir tipos MIME ambiguos.",
+      "evaluacion_aprendizaje": "Implementa cliente que acepte JSON y trate tipo inesperado. Presenta tres Content-Type y diferencia Accept y Content-Encoding.",
+      "ejemplos": [
+        {
+          "titulo": "Comprobar formato antes de parsear",
+          "contexto": "La API debería devolver JSON, pero puede responder HTML por error.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "const response = await fetch('/api/catalog');\nconst type = response.headers.get('content-type') || '';\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nif (!type.includes('application/json')) throw new TypeError('Formato inesperado');\nconst data = await response.json();",
+          "salida_esperada": "Solo se intenta parsear JSON cuando el tipo coincide con el contrato.",
+          "explicacion": "Content-Type ayuda a interpretar; también hay que manejar contenido inválido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué encabezado expresa los tipos de representación que el cliente acepta?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Accept",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Comprueba response.ok y Content-Type antes de response.json(). Explica qué harías si llega HTML.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "response.ok",
+                "content-type",
+                "application/json",
+                "response.json"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Media types (MIME types)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Authorization.",
+      "objetivos": "Diferenciar autenticación y autorización; reconocer Authorization; explicar Bearer y Basic sobre TLS; evitar exposición de credenciales.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web. Conviene conocer cookies y sesiones.",
+      "introduccion": "Authorization es el encabezado HTTP utilizado para presentar credenciales según un esquema. Transportar una credencial no significa que el servidor deba aceptarla: debe validarla y aplicar permisos.",
+      "teoria_tecnica": "Autenticación responde quién es el solicitante; autorización decide qué puede hacer. HTTP define desafíos: el servidor puede responder 401 con WWW-Authenticate y el cliente presenta credenciales en Authorization.\n\nBasic codifica usuario y contraseña en Base64, que no es cifrado; solo debe utilizarse sobre TLS. Bearer presenta un token: quien lo posee puede utilizarlo según las reglas del servidor, por lo que es secreto. Tokens no deben incluirse en URLs, commits, logs o capturas. Emisor, audiencia, firma, expiración y alcance dependen del tipo de token y contrato.\n\nEl servidor valida credenciales y permisos en cada operación. CORS no es autorización y ocultar un botón no protege un endpoint. Elegir cookies HttpOnly o tokens requiere analizar XSS, CSRF y capacidades backend.",
+      "explicacion_sencilla": "Authorization es donde el cliente presenta una credencial. El servidor decide si es válida y si tiene permiso. El frontend no puede conceder permisos ni hacer seguro un token por esconderlo.",
+      "conceptos_fundamentales": "- **Autenticación:** verificación de identidad.\n- **Autorización:** decisión de permisos.\n- **Authorization:** encabezado de credenciales.\n- **WWW-Authenticate:** desafío.\n- **Basic:** usuario/contraseña en Base64; requiere TLS.\n- **Bearer:** token de posesión que debe mantenerse secreto.\n- **Scope/claim:** alcance que el servidor valida.",
+      "aplicaciones_practicas": "1. Inspecciona llamada protegida sin copiar token.\n2. Explica flujo 401 y WWW-Authenticate.\n3. Compara Basic y Bearer.\n4. Comprueba rechazo sin credenciales.\n5. Diseña redacción de Authorization en logs.",
+      "errores_frecuentes": "- Confundir autenticación y autorización.\n- Creer que Base64 cifra Basic.\n- Compartir Bearer tokens.\n- Creer que CORS protege endpoint.\n- Aceptar token sin validar firma, emisor, audiencia, vigencia o permisos.",
+      "evaluacion_aprendizaje": "Describe flujo autenticado. Diferencia autenticación/autorización, explica headers y controles backend sin exponer secretos.",
+      "ejemplos": [
+        {
+          "titulo": "Solicitud protegida",
+          "contexto": "Una aplicación presenta token ficticio para consultar un recurso privado.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "GET /api/account HTTP/1.1\nHost: api.example.test\nAuthorization: Bearer <TOKEN_FICTICIO>\nAccept: application/json",
+          "salida_esperada": "Credencial válida y permisos pueden producir éxito; falta o invalidez puede producir 401; permiso insuficiente, 403.",
+          "explicacion": "Authorization transporta credencial. El servidor valida identidad y permisos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué encabezado HTTP transporta credenciales según un esquema?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Authorization",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Documenta flujo Bearer, manejo 401/403, validaciones backend y cómo evitar tokens en logs.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Authorization",
+                "Bearer",
+                "401",
+                "403"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP authentication",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Caching.",
+      "objetivos": "Explicar cachés privadas y compartidas; interpretar max-age, no-cache, no-store y private; reconocer ETag y proteger datos personales.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "La caché HTTP reutiliza respuestas para reducir latencia, tráfico y carga del servidor. Una política incorrecta puede mostrar datos antiguos o exponer información personalizada.",
+      "teoria_tecnica": "Una caché privada pertenece a un usuario, como navegador; una compartida sirve a varios, como proxy o CDN. max-age define frescura. no-cache permite almacenar pero exige revalidar; no-store indica que no se almacene; private evita almacenamiento compartido. public permite almacenamiento compartido cuando las condiciones lo permiten.\n\nEl servidor envía ETag; el cliente puede enviar If-None-Match. Si no cambió, responde 304 Not Modified y se reutiliza la copia. Last-Modified/If-Modified-Since ofrecen otro mecanismo. Vary declara headers que influyen en selección.\n\nRespuestas personalizadas no deben acabar en cachés compartidas. Caché del navegador, CDN, service worker y aplicación son mecanismos distintos. Assets versionados pueden usar max-age largo e immutable; HTML de entrada puede requerir revalidación.",
+      "explicacion_sencilla": "La caché guarda una respuesta para no pedirla siempre. Algunas respuestas se reutilizan; otras deben validarse de nuevo. La regla depende de cambios y privacidad.",
+      "conceptos_fundamentales": "- **Fresh/stale:** respuesta reutilizable o que requiere revalidación.\n- **Private cache:** caché de un usuario.\n- **Shared cache:** caché reutilizada entre usuarios.\n- **max-age:** tiempo de frescura.\n- **no-cache:** permite almacenar, exige validar antes de reutilizar.\n- **no-store:** indica que no se almacene.\n- **private:** evita almacenamiento compartido.\n- **ETag/If-None-Match:** validador y solicitud condicional.\n- **304:** permite reutilizar representación almacenada.",
+      "aplicaciones_practicas": "1. Inspecciona Cache-Control y Age.\n2. Compara max-age, no-cache y no-store.\n3. Simula ETag e If-None-Match.\n4. Explica por qué perfil no debe ir a caché compartida.\n5. Propón estrategia para HTML y assets versionados.",
+      "errores_frecuentes": "- Creer que no-cache significa no almacenar.\n- Usar no-store para todo sin análisis.\n- Compartir datos personales en caché.\n- max-age largo sin versionado.\n- Confundir caché HTTP con localStorage o Cache API.",
+      "evaluacion_aprendizaje": "Diseña política para JS versionado, HTML de entrada y perfil privado. Especifica directivas y validadores.",
+      "ejemplos": [
+        {
+          "titulo": "Política diferenciada",
+          "contexto": "La aplicación sirve bundle con hash, HTML y perfil personalizado.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "# bundle.abc123.js\nCache-Control: public, max-age=31536000, immutable\n\n# index.html\nCache-Control: no-cache\nETag: \"html-v8\"\n\n# /api/profile\nCache-Control: private, no-cache",
+          "salida_esperada": "Bundle se almacena largo tiempo; HTML se revalida; perfil solo en caché privada.",
+          "explicacion": "La política depende de la naturaleza del recurso."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué directiva permite almacenar una respuesta pero exige revalidarla?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "no-cache",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Propón Cache-Control para asset, HTML y perfil privado. Incluye ETag y explica 304.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "max-age",
+                "immutable",
+                "no-cache",
+                "private",
+                "ETag"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP caching",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9111 — HTTP Caching",
+          "url": "https://www.rfc-editor.org/rfc/rfc9111",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9111",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Idempotencia.",
+      "objetivos": "Definir idempotencia; diferenciar efecto final y respuesta; evaluar reintentos; diseñar protección contra duplicados.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web.",
+      "introduccion": "El cliente puede perder conexión después de que el servidor procese una operación y antes de recibir respuesta. La idempotencia permite razonar sobre reintentos sin duplicar efectos, especialmente en pagos, pedidos y creación.",
+      "teoria_tecnica": "Una operación es idempotente cuando una o varias solicitudes idénticas tienen el mismo efecto intencional sobre el estado que una sola. No exige respuestas idénticas: DELETE puede responder 204 y luego 404 aunque el recurso siga eliminado. GET, HEAD, OPTIONS, PUT y DELETE son idempotentes según HTTP; POST no por defecto y PATCH depende de semántica.\n\nNo significa que el servidor ejecute internamente una sola vez; significa que el efecto solicitado no se acumula. Si se pierde respuesta, el cliente no sabe si se ejecutó; reintentar POST puede duplicar.\n\nAlgunas APIs definen claves de idempotencia. El cliente envía clave única por operación lógica y el servidor registra resultado; repetirla recupera el resultado. No es automático ni universal: contrato debe documentar alcance, expiración y validación de payload.",
+      "explicacion_sencilla": "Idempotencia significa que repetir una operación no cambia el resultado final más allá de ejecutarla una vez. Ayuda a reintentar sin crear dos pedidos o cobrar dos veces.",
+      "conceptos_fundamentales": "- **Idempotente:** repetición produce mismo efecto intencional.\n- **Safe:** no solicita modificar recurso.\n- **Retry:** repetición tras fallo o timeout.\n- **Duplicate effect:** efecto no deseado por repetición.\n- **Idempotency key:** mecanismo de API para deduplicar operación.\n- **At-most-once / at-least-once:** modelos de entrega y ejecución.",
+      "aplicaciones_practicas": "1. Compara dos PUT idénticos.\n2. Repite DELETE y observa status distinto.\n3. Simula timeout tras POST.\n4. Comprueba si API documenta clave idempotente.\n5. Rechaza reutilizar clave con payload distinto.",
+      "errores_frecuentes": "- Confundir idempotencia y respuestas idénticas.\n- Reintentar POST sin conocer contrato.\n- Suponer timeout significa no ejecución.\n- Asumir que Idempotency-Key es universal.\n- Reutilizar clave para payload incompatible.",
+      "evaluacion_aprendizaje": "Analiza pedido creado por POST con conexión perdida. Diseña deduplicación con clave documentada, expiración y validación de payload.",
+      "ejemplos": [
+        {
+          "titulo": "Reintento con clave de operación",
+          "contexto": "La API documenta Idempotency-Key y el cliente conserva la clave al reintentar.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "POST /api/orders HTTP/1.1\nAuthorization: Bearer <TOKEN_FICTICIO>\nIdempotency-Key: order-create-7f3a\nContent-Type: application/json\n\n{\"cartId\":\"cart-42\"}",
+          "salida_esperada": "Si backend implementa el contrato, reintento recupera resultado sin duplicar pedido.",
+          "explicacion": "Backend asocia clave a usuario y payload y garantiza tratamiento concurrente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Qué propiedad describe que repetir produce el mismo efecto intencional?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "idempotencia",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Diseña reintento de pedido con clave. Explica almacenamiento, concurrencia, expiración y reutilización incorrecta.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Idempotency-Key",
+                "reintento",
+                "duplicado",
+                "payload"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "HTTP request methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9110 para la semántica HTTP, RFC 9111 para caché y guías MDN para practicar desde el navegador. Los dominios y credenciales de los ejemplos son ficticios.",
+      "leccion": "Statelessness.",
+      "objetivos": "Explicar stateless HTTP; diferenciar estado de protocolo y aplicación; describir cookies, sesiones y tokens; analizar escalado.",
+      "conocimientos_previos": "Conocer URL, navegador y modelo cliente-servidor. Se recomienda completar el módulo 13.1 Arquitectura web. Se recomienda comprender Cookies y Sesiones de 13.1.",
+      "introduccion": "HTTP no conserva estado implícito entre solicitudes: cada mensaje debe poder interpretarse por sí mismo. Las aplicaciones necesitan recordar autenticación, carritos o preferencias; ese estado se implementa mediante mecanismos adicionales.",
+      "teoria_tecnica": "Statelessness significa que HTTP no exige recordar una solicitud anterior para interpretar la siguiente. Cada solicitud incluye contexto necesario: destino, método, headers y credenciales. El servidor puede mantener estado de aplicación en base de datos, sesión, caché o servicio distribuido.\n\nCookies y sesiones relacionan solicitudes mediante identificador. Tokens pueden transportar claims o referencias, pero no convierten HTTP en stateful. Una API puede ser stateless en autenticación y aun conservar datos de negocio.\n\nSi la sesión vive solo en memoria de una instancia, otra puede no reconocerla; se requiere afinidad o almacenamiento compartido. La afinidad no sustituye diseño consistente. Tokens e identificadores deben validarse por autenticidad, vigencia y permisos.",
+      "explicacion_sencilla": "HTTP no recuerda automáticamente la solicitud anterior. Si una aplicación necesita reconocer a una persona, usa cookies, sesiones o tokens. El estado de negocio puede seguir guardado en servidor.",
+      "conceptos_fundamentales": "- **Stateless protocol:** no exige contexto entre solicitudes.\n- **Application state:** datos persistentes o temporales de la aplicación.\n- **Session cookie:** identificador asociado a estado servidor.\n- **Token:** credencial que debe validarse.\n- **Shared session store:** almacenamiento accesible por varias instancias.\n- **Sticky session:** afinidad a instancia; no sustituye estado compartido.\n- **Request context:** datos necesarios para procesar solicitud.",
+      "aplicaciones_practicas": "1. Dibuja solicitudes de un usuario y el contexto enviado.\n2. Compara sesión servidor y token Authorization.\n3. Explica qué pasa si segunda instancia no comparte sesiones.\n4. Distingue datos persistentes y contexto temporal.\n5. Diseña prueba tras reiniciar instancia backend.",
+      "errores_frecuentes": "- Interpretar stateless como prohibición de guardar datos.\n- Creer que cada solicitud pertenece a usuario distinto.\n- Confiar en ID o token sin validar permisos.\n- Guardar sesiones solo en memoria sin considerar reinicios.\n- Confundir cookies con cambio de HTTP.",
+      "evaluacion_aprendizaje": "Diseña API con dos instancias. Explica contexto por solicitud, almacenamiento de sesión y validación compartida. Compara con tokens y riesgos.",
+      "ejemplos": [
+        {
+          "titulo": "Solicitudes independientes con sesión",
+          "contexto": "Un usuario consulta perfil y actualiza preferencias; cookie permite recuperar sesión.",
+          "lenguaje": "HTTP / JavaScript / Shell",
+          "codigo": "GET /api/profile\nCookie: __Host-session=<ID_OPACO>\n\nPATCH /api/preferences\nCookie: __Host-session=<ID_OPACO>\nContent-Type: application/json\n\n{\"theme\":\"dark\"}",
+          "salida_esperada": "Cada solicitud presenta identificador; servidor valida sesión y permisos.",
+          "explicacion": "La sesión es función de aplicación sobre HTTP; autenticación no concede permiso universal."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprueba el concepto",
+          "enunciado": "¿Cómo se denomina la propiedad por la que HTTP no conserva contexto implícito?",
+          "instrucciones": "Responde con el término o código solicitado. No incluyas credenciales ni datos reales.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "statelessness",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplica y documenta",
+          "enunciado": "Dibuja dos solicitudes y explica contexto, almacenamiento de sesión y cómo se comparte entre dos instancias.",
+          "instrucciones": "Entrega una prueba de laboratorio, transcripción o explicación reproducible. La coincidencia textual no demuestra funcionamiento y requiere revisión humana.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "stateless",
+                "Cookie",
+                "sesión",
+                "instancias"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN",
+          "titulo": "Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "MDN",
+          "titulo": "A typical HTTP session",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Session",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9110 — HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9110",
+          "nota": "Referencia normativa o guía técnica; contrastar versión vigente."
+        }
+      ]
+    }
+  ]
+}
