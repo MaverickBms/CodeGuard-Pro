@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js modifica frecuentemente APIs y defaults de renderizado/caché. Fija la versión y consulta sus docs actuales. La autenticación/autorización debe comprobarse en servidor y los datos sensibles nunca deben pasar al bundle cliente.",
+      "leccion": "Server-side rendering.",
+      "objetivos": "- Explicar renderizado en servidor por solicitud y su relación con App Router.\n- Diferenciar renderizado dinámico, prerenderizado e hidratación.\n- Reconocer streaming y Suspense.\n- Elegir estrategia según personalización, frescura y caché.",
+      "conocimientos_previos": "Conocer App Router, Server Components, Client Components, HTTP y React.",
+      "introduccion": "Server-side rendering genera HTML en el servidor para que el navegador reciba contenido sin depender de ejecutar primero toda la aplicación cliente. En Next.js, App Router combina renderizado en servidor, prerenderizado, streaming e hidratación. Elegir el momento correcto de generación afecta rendimiento, frescura y personalización.",
+      "teoria_tecnica": "Server-side rendering (SSR) suele referirse a generar HTML en el servidor durante cada solicitud. En App Router conviene distinguir prerenderizado (durante build o revalidación) de Dynamic Rendering (en tiempo de solicitud). No copies el modelo getServerSideProps de Pages Router en App Router; las estrategias se configuran con componentes servidor, APIs dinámicas y reglas de caché de la versión.\n\nEn la respuesta inicial, Next.js puede enviar HTML generado en servidor y un payload de React Server Components. Client Components se hidratan en el navegador para activar eventos y estado. La hidratación conecta JavaScript con HTML existente; no es lo mismo que renderizar todo en cliente ni que SSR por solicitud.\n\nEl renderizado dinámico es apropiado cuando la respuesta depende de información de la solicitud, como cookies, headers, parámetros o datos personalizados, o cuando la ruta utiliza operaciones que requieren ejecución en tiempo de solicitud según la versión. El prerenderizado es apropiado para contenido que puede calcularse antes y compartirse entre usuarios.\n\nStreaming permite enviar partes de la interfaz a medida que están listas, utilizando Suspense y convenciones como loading. Reduce la espera percibida cuando una sección tarda, pero requiere que la infraestructura y el cliente soporten el flujo. Un boundary debe mostrar fallback útil y manejar errores.\n\nEl SSR no garantiza SEO perfecto ni rendimiento alto por sí solo. Consultas lentas, waterfalls y bundles cliente grandes siguen afectando experiencia. Mide TTFB, LCP, hydration y comportamiento real. Mantén secretos en servidor y evita que datos personalizados terminen en HTML compartido por caché.",
+      "explicacion_sencilla": "SSR genera HTML en el servidor. En App Router debes distinguir contenido que se prepara antes (prerenderizado) de contenido que se genera para cada solicitud (dinámico). Después, los componentes cliente se hidratan para permitir interacción.",
+      "conceptos_fundamentales": "- **SSR dinámico:** HTML generado en tiempo de solicitud.\n- **Prerenderizado:** HTML generado en build o revalidación.\n- **Hydration:** conexión del JavaScript cliente con HTML inicial.\n- **Dynamic Rendering:** renderizado según datos de solicitud.\n- **Streaming:** envío progresivo de partes de UI.\n- **Suspense:** límite para contenido que espera.\n- **TTFB/LCP:** métricas de rendimiento.",
+      "aplicaciones_practicas": "1. Compara una página estática y una personalizada.\n2. Genera contenido dinámico con datos de request.\n3. Añade loading/Suspense a una sección lenta.\n4. Comprueba HTML inicial y payload cliente.\n5. Revisa hydration mismatch.\n6. Mide TTFB y LCP.\n7. Verifica que datos privados no se almacenan en caché compartida.",
+      "errores_frecuentes": "- Confundir SSR con hidratación.\n- Utilizar getServerSideProps en App Router.\n- Creer que toda página App Router se genera por solicitud.\n- Compartir datos personalizados mediante caché pública.\n- Suponer que streaming siempre reduce LCP sin medir.\n- Enviar secretos dentro de props o HTML.",
+      "evaluacion_aprendizaje": "Entrega dos rutas: una prerenderizable y otra personalizada por solicitud. Añade streaming para una sección lenta y explica diferencias entre SSR, prerenderizado e hidratación.",
+      "ejemplos": [
+        {
+          "titulo": "Renderizar contenido personalizado en servidor",
+          "contexto": "Un panel debe mostrar información asociada a la solicitud actual.",
+          "lenguaje": "Next.js / React",
+          "codigo": "// app/panel/page.tsx — Server Component\nimport { cookies } from 'next/headers';\nimport { obtenerPanel } from '@/lib/panel';\n\nexport default async function PanelPage() {\n  const cookieStore = await cookies();\n  const sesion = cookieStore.get('sesion')?.value;\n  const panel = await obtenerPanel(sesion);\n  return <main><h1>Mi panel</h1><p>{panel.resumen}</p></main>;\n}",
+          "salida_esperada": "La página se genera con datos de la sesión de la solicitud y no debe compartirse como caché pública entre usuarios.",
+          "explicacion": "La lectura de cookies hace que el contenido dependa de request. La API exacta y su efecto sobre dynamic rendering/caching deben verificarse para la versión Next.js fijada."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Generación por solicitud",
+          "enunciado": "¿Cómo se llama la estrategia que genera contenido en servidor en tiempo de cada solicitud?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "dynamic rendering",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear ruta personalizada",
+          "enunciado": "Crea Server Component que lea una cookie de sesión y consulte datos personalizados. Explica por qué no debe almacenarse en caché pública compartida.",
+          "instrucciones": "Entrega código y configuración Next.js. Explica en qué momento se genera el contenido, dónde se ejecuta el código y qué datos son públicos/privados. La coincidencia de fragmentos no demuestra build, seguridad o SEO; prueba con la versión fijada y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "cookies()",
+                "await",
+                "obtenerPanel",
+                "Server Component",
+                "sesion"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Static and Dynamic Rendering",
+          "url": "https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Server and Client Components",
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js modifica frecuentemente APIs y defaults de renderizado/caché. Fija la versión y consulta sus docs actuales. La autenticación/autorización debe comprobarse en servidor y los datos sensibles nunca deben pasar al bundle cliente.",
+      "leccion": "Static site generation.",
+      "objetivos": "- Explicar prerenderizado estático y generación durante build.\n- Utilizar parámetros estáticos para rutas dinámicas.\n- Diferenciar SSG, SSR dinámico y revalidación incremental.\n- Evaluar cuándo el contenido puede compartirse y cuándo necesita personalización.",
+      "conocimientos_previos": "Conocer App Router, routing, Server Components y HTTP caching.",
+      "introduccion": "Muchas páginas no necesitan generarse de nuevo para cada visitante. La generación estática prepara HTML antes de que llegue una solicitud y permite distribuirlo mediante CDN. Next.js puede combinar páginas estáticas con partes dinámicas y revalidación según las necesidades del contenido.",
+      "teoria_tecnica": "Static Site Generation (SSG) genera HTML durante el build para rutas conocidas. En App Router, el prerenderizado puede ocurrir durante build o revalidación, según configuración y APIs utilizadas. El resultado puede servirse desde caché/CDN, reduciendo trabajo por solicitud y mejorando latencia.\n\nLas rutas dinámicas pueden prerenderizarse mediante generateStaticParams, que devuelve los valores de segmentos que se generan durante build. Si se permiten parámetros no generados, el comportamiento depende de configuración de ruta y versión. Valida que el conjunto de parámetros sea completo o define cómo responder a rutas desconocidas.\n\nIncremental Static Regeneration (ISR) permite actualizar contenido estático mediante revalidación basada en tiempo o bajo demanda, según las APIs de Next.js. Revalidación no significa que cada visitante genere una página nueva; el sistema puede servir contenido existente mientras actualiza según política. Los detalles de caché y defaults han evolucionado entre versiones, por lo que no deben copiarse configuraciones antiguas sin revisión.\n\nSSG es apropiado para documentación, marketing, artículos y catálogos con datos compartidos y cambios controlados. No es apropiado para información privada por usuario o datos que deben estar frescos en cada solicitud. Una página puede combinar contenido prerenderizado con componentes que cargan información dinámica, pero cuida la separación de datos.\n\nEl static export (`output: 'export'`) produce archivos estáticos sin servidor Next.js en runtime. No soporta todas las funciones que requieren servidor, como renderizado dinámico por request o capacidades específicas de runtime. No confundas SSG dentro de una app con static export completo.",
+      "explicacion_sencilla": "SSG prepara páginas antes de que alguien las visite, normalmente durante el build. Es útil para contenido compartido que cambia poco. Si el contenido depende de la sesión de cada usuario, normalmente necesitas renderizado dinámico.",
+      "conceptos_fundamentales": "- **SSG:** generación estática de HTML.\n- **Prerendering:** preparación de contenido antes de request.\n- **generateStaticParams:** define parámetros dinámicos a prerenderizar.\n- **ISR:** revalidación de contenido estático.\n- **CDN:** distribución de contenido cacheado.\n- **Static export:** archivos estáticos sin servidor Next en runtime.\n- **Dynamic route:** ruta con segmento variable.",
+      "aplicaciones_practicas": "1. Prerenderiza página de documentación.\n2. Genera páginas dinámicas con generateStaticParams.\n3. Configura revalidación según versión.\n4. Compara SSG y renderizado dinámico.\n5. Comprueba qué datos pueden compartirse entre usuarios.\n6. Prueba ruta no generada.\n7. Evalúa límites de static export.",
+      "errores_frecuentes": "- Generar estáticamente datos privados por usuario.\n- Confundir ISR con regenerar en cada request.\n- Copiar defaults de caché de otra versión.\n- Suponer que static export soporta APIs server runtime.\n- No definir comportamiento de parámetros no generados.\n- No invalidar contenido cuando cambia el dato fuente.",
+      "evaluacion_aprendizaje": "Entrega catálogo estático con segmentos dinámicos y política de revalidación. Justifica qué contenido se comparte y qué datos requieren renderizado dinámico. Explica límites de static export.",
+      "ejemplos": [
+        {
+          "titulo": "Prerenderizar páginas de cursos",
+          "contexto": "Los cursos publicados se conocen durante build y pueden generar páginas estáticas.",
+          "lenguaje": "Next.js / React",
+          "codigo": "// app/cursos/[cursoId]/page.tsx\nexport async function generateStaticParams() {\n  const cursos = await obtenerCursosPublicados();\n  return cursos.map(curso => ({ cursoId: String(curso.id) }));\n}\n\nexport default async function CursoPage({ params }) {\n  const { cursoId } = await params;\n  const curso = await obtenerCursoPublicado(cursoId);\n  if (!curso) notFound();\n  return <h1>{curso.titulo}</h1>;\n}",
+          "salida_esperada": "Next.js puede prerenderizar una página por cada curso devuelto por generateStaticParams, según configuración de la ruta.",
+          "explicacion": "Los parámetros se generan a partir de datos publicados. La firma de params debe ajustarse a la versión de Next.js y el acceso debe respetar la política de caché/revalidación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Generación estática de rutas",
+          "enunciado": "¿Qué función de App Router devuelve los parámetros dinámicos que se prerenderizan durante build?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "generateStaticParams",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Generar páginas de catálogo",
+          "enunciado": "Crea generateStaticParams que devuelva ids de cursos y página dinámica que reciba params y muestre el curso. Explica cuándo usarías revalidación.",
+          "instrucciones": "Entrega código y configuración Next.js. Explica en qué momento se genera el contenido, dónde se ejecuta el código y qué datos son públicos/privados. La coincidencia de fragmentos no demuestra build, seguridad o SEO; prueba con la versión fijada y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "generateStaticParams",
+                "params",
+                "notFound()",
+                "obtenerCursosPublicados"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Static and Dynamic Rendering",
+          "url": "https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Caching",
+          "url": "https://nextjs.org/docs/app/guides/caching",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/guides/caching",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Static Exports",
+          "url": "https://nextjs.org/docs/app/guides/static-exports",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/guides/static-exports",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js modifica frecuentemente APIs y defaults de renderizado/caché. Fija la versión y consulta sus docs actuales. La autenticación/autorización debe comprobarse en servidor y los datos sensibles nunca deben pasar al bundle cliente.",
+      "leccion": "Data fetching.",
+      "objetivos": "- Consultar datos desde Server Components y Client Components.\n- Evitar waterfalls y llamadas HTTP innecesarias a Route Handlers propios.\n- Manejar caché, revalidación, streaming y estados de error.\n- Proteger acceso a datos y validar autorización en servidor.",
+      "conocimientos_previos": "Conocer Fetch API, Promises, Server Components, Client Components y routing.",
+      "introduccion": "Una aplicación Next.js necesita consultar bases de datos y servicios externos. App Router permite realizar consultas directamente desde Server Components y enviar al navegador solo la información necesaria. La estrategia de carga debe equilibrar frescura, rendimiento, caché y privacidad.",
+      "teoria_tecnica": "En Server Components puedes utilizar fetch, ORM o acceso directo a base de datos desde el servidor. Consultar directamente la fuente de datos evita un round trip HTTP adicional hacia un Route Handler propio durante renderizado de servidor. Los componentes pueden ser async y esperar resultados.\n\nLas solicitudes fetch idénticas pueden tener memoización según el árbol de render y versión, pero la política de caché persistente no debe asumirse. La documentación actual distingue memoización de solicitudes y almacenamiento en caché; revisa defaults de la versión. Configura explícitamente caché, revalidación o uso de datos dinámicos según el caso.\n\nEvita waterfalls cuando varias consultas son independientes: inicia promesas en paralelo y espera con Promise.all. Si una consulta depende de otra, el flujo será secuencial. Para contenido lento, utiliza Suspense/loading para streaming. Maneja errores con boundaries o estados explícitos y diferencia error de datos no encontrados.\n\nEn Client Components puedes cargar datos mediante APIs cliente o bibliotecas especializadas como SWR/TanStack Query cuando necesites polling, revalidación al recuperar foco, mutaciones, caché de cliente o deduplicación. No dupliques sin diseño la misma caché en servidor y cliente.\n\nLa autorización debe comprobarse en cada acceso sensible en el servidor, no solo ocultando UI. Valida entradas, limita campos devueltos y evita enviar credenciales a cliente. La consulta de datos no es una garantía de autorización por sí sola; la capa de acceso a datos debe aplicar reglas del usuario.",
+      "explicacion_sencilla": "Next.js puede consultar datos desde Server Components sin enviar la lógica de base de datos al navegador. Si varias consultas no dependen entre sí, puedes ejecutarlas en paralelo. Debes definir caché y revalidación según la frescura que requiere el dato.",
+      "conceptos_fundamentales": "- **Server-side data fetching:** consulta desde servidor.\n- **Client-side fetching:** consulta desde navegador.\n- **Memoization:** evita repetir ciertas solicitudes dentro de un render.\n- **Caching:** conserva resultados según política.\n- **Revalidation:** actualiza datos cacheados.\n- **Waterfall:** operaciones dependientes ejecutadas en secuencia.\n- **Streaming/Suspense:** envío progresivo de UI.\n- **Data access layer:** capa que aplica reglas de acceso.",
+      "aplicaciones_practicas": "1. Consulta datos directamente en Server Component.\n2. Evita llamar a Route Handler propio desde el servidor cuando puedes acceder a la fuente.\n3. Ejecuta consultas independientes con Promise.all.\n4. Añade Suspense para una sección lenta.\n5. Configura caché/revalidación según versión.\n6. Usa biblioteca cliente cuando necesites polling/revalidación.\n7. Aplica autorización en la capa de datos.",
+      "errores_frecuentes": "- Asumir defaults de caché de Next.js de versiones antiguas.\n- Confundir memoización con caché persistente.\n- Crear waterfalls innecesarios.\n- Llamar a Route Handler propio desde Server Component sin necesidad.\n- Confiar en autorización de UI cliente.\n- Pasar datos sensibles al Client Component.",
+      "evaluacion_aprendizaje": "Entrega página que cargue dos recursos independientes desde servidor, use Promise.all, defina política de caché/revalidación y muestre una sección lenta con Suspense. Explica cómo se aplican permisos.",
+      "ejemplos": [
+        {
+          "titulo": "Cargar datos en paralelo desde servidor",
+          "contexto": "Una página necesita perfil y catálogo, ambos independientes.",
+          "lenguaje": "Next.js / React",
+          "codigo": "export default async function DashboardPage() {\n  const [perfil, cursos] = await Promise.all([\n    obtenerPerfilAutenticado(),\n    obtenerCursosPublicos()\n  ]);\n  return <main><h1>Hola, {perfil.nombre}</h1><Catalogo cursos={cursos} /></main>;\n}",
+          "salida_esperada": "Las dos consultas se inician antes de esperar el resultado y la página compone el panel con datos autorizados.",
+          "explicacion": "Server Component puede llamar funciones de datos directamente. obtenerPerfilAutenticado debe validar sesión en servidor; el catálogo público puede tener política de caché distinta."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Consultas concurrentes",
+          "enunciado": "¿Qué método de Promise permite esperar varias consultas independientes y falla si alguna se rechaza?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Promise.all",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Evitar waterfall",
+          "enunciado": "Crea Server Component async que consulte perfil y cursos independientes con Promise.all. Explica autorización, caché y por qué no llamarías a un Route Handler propio.",
+          "instrucciones": "Entrega código y configuración Next.js. Explica en qué momento se genera el contenido, dónde se ejecuta el código y qué datos son públicos/privados. La coincidencia de fragmentos no demuestra build, seguridad o SEO; prueba con la versión fijada y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Promise.all(",
+                "obtenerPerfilAutenticado",
+                "obtenerCursosPublicos",
+                "async function",
+                "await"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Fetching Data",
+          "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/fetching-data",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Caching",
+          "url": "https://nextjs.org/docs/app/guides/caching",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/guides/caching",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js modifica frecuentemente APIs y defaults de renderizado/caché. Fija la versión y consulta sus docs actuales. La autenticación/autorización debe comprobarse en servidor y los datos sensibles nunca deben pasar al bundle cliente.",
+      "leccion": "Authentication.",
+      "objetivos": "- Diferenciar autenticación y autorización.\n- Gestionar sesiones seguras desde servidor.\n- Proteger páginas, Route Handlers y mutaciones.\n- Evitar confiar en guardas visuales o datos de sesión cliente.",
+      "conocimientos_previos": "Conocer HTTP, cookies, App Router, Server Components, Route Handlers y seguridad web.",
+      "introduccion": "La autenticación identifica quién realiza una solicitud; la autorización determina qué puede hacer esa persona. En Next.js, estas comprobaciones deben proteger los datos y las mutaciones en el servidor. Ocultar una ruta en la interfaz mejora experiencia, pero no impide que alguien llame directamente a un endpoint.",
+      "teoria_tecnica": "Authentication verifica identidad; authorization comprueba permisos sobre una acción o recurso. Next.js recomienda utilizar bibliotecas de autenticación consolidadas cuando sea posible, porque gestionar contraseñas, sesiones, OAuth, rotación y protección de cookies requiere cuidado.\n\nLas sesiones suelen representarse mediante cookies configuradas desde servidor con HttpOnly, Secure, SameSite y alcance/expiración adecuados. HttpOnly impide lectura desde JavaScript; Secure limita transmisión a HTTPS; SameSite ayuda frente a CSRF. La configuración exacta depende del flujo y no reemplaza todas las defensas CSRF.\n\nLa autorización debe comprobarse cerca de la fuente de datos o en una capa de acceso a datos (DAL). Protege páginas, Route Handlers, Server Actions y cualquier operación que lea o modifique recursos. Una redirección en layout o Proxy puede mejorar navegación, pero no sustituye autorización en cada operación sensible. Un usuario puede llamar endpoints directamente o cambiar parámetros.\n\nNo expongas secretos, tokens de sesión ni claves privadas al Client Component. Variables con prefijo NEXT_PUBLIC_ se incluyen en el bundle cliente y deben considerarse públicas. Las comprobaciones en cliente solo sirven para mostrar u ocultar UI; el servidor debe volver a verificar identidad, propiedad del recurso y permisos.\n\nEvita almacenar contraseñas en texto plano. Usa proveedor o biblioteca que implemente hash de contraseñas moderno y controles adecuados, MFA cuando aplique, recuperación segura y limitación de intentos. No registres tokens ni cookies en logs. Comprueba expiración, revocación y cambio de permisos.\n\nLa autenticación debe probarse en rutas directas, solicitudes no autorizadas, sesiones expiradas, cambios de usuario y acceso a recursos de otro usuario. No asumas que middleware/proxy se ejecuta como única defensa para todos los caminos.",
+      "explicacion_sencilla": "Autenticación responde «¿quién eres?» y autorización «¿puedes hacer esto?». Next.js debe comprobar ambas en servidor, especialmente al consultar o modificar datos. Ocultar un botón no protege una operación.",
+      "conceptos_fundamentales": "- **Authentication:** verificación de identidad.\n- **Authorization:** comprobación de permisos.\n- **Session:** estado de autenticación entre solicitudes.\n- **HttpOnly/Secure/SameSite:** atributos de cookie.\n- **DAL:** capa de acceso a datos que aplica autorización.\n- **Server Action/Route Handler:** superficies que deben protegerse.\n- **NEXT_PUBLIC_:** variables expuestas al cliente.",
+      "aplicaciones_practicas": "1. Implementa sesión mediante biblioteca confiable.\n2. Configura cookie segura desde servidor.\n3. Protege una página y una Route Handler.\n4. Verifica propiedad del recurso en DAL.\n5. Prueba acceso directo sin sesión.\n6. Prueba usuario con permisos insuficientes.\n7. Revisa bundle y logs para evitar secretos.",
+      "errores_frecuentes": "- Confundir autenticación con autorización.\n- Proteger solo la navegación cliente.\n- Confiar en id recibido por URL sin verificar propiedad.\n- Exponer token en NEXT_PUBLIC_ o props.\n- Guardar contraseñas en texto plano.\n- Creer que SameSite reemplaza toda defensa CSRF.",
+      "evaluacion_aprendizaje": "Entrega flujo de sesión y una operación protegida. Demuestra usuario no autenticado, usuario sin permiso y usuario autorizado. Explica qué comprobaciones ocurren en servidor y qué atributos tiene la cookie.",
+      "ejemplos": [
+        {
+          "titulo": "Proteger una operación de perfil",
+          "contexto": "Un usuario solo puede consultar su propio perfil.",
+          "lenguaje": "Next.js / React",
+          "codigo": "// lib/dal.ts — solo servidor\nimport 'server-only';\nimport { obtenerSesion } from './sesion';\nimport { db } from './db';\n\nexport async function obtenerMiPerfil() {\n  const sesion = await obtenerSesion();\n  if (!sesion?.userId) throw new Error('No autenticado');\n  return db.user.findUnique({ where: { id: sesion.userId }, select: { id: true, nombre: true } });\n}",
+          "salida_esperada": "La función verifica sesión y selecciona solo campos públicos. El cliente no decide qué userId consultar.",
+          "explicacion": "La autorización se aplica cerca de la fuente de datos. El módulo es server-only y no expone credenciales ni campos sensibles."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Permiso de operación",
+          "enunciado": "¿Cómo se llama la comprobación que determina si una identidad puede realizar una acción o acceder a un recurso?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "authorization",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Proteger datos en servidor",
+          "enunciado": "Crea función server-only que obtenga sesión, verifique userId y consulte solo campos públicos. Explica por qué una guarda cliente no basta.",
+          "instrucciones": "Entrega código y configuración Next.js. Explica en qué momento se genera el contenido, dónde se ejecuta el código y qué datos son públicos/privados. La coincidencia de fragmentos no demuestra build, seguridad o SEO; prueba con la versión fijada y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "import 'server-only'",
+                "obtenerSesion",
+                "if (!sesion",
+                "userId",
+                "select:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Authentication",
+          "url": "https://nextjs.org/docs/app/guides/authentication",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/guides/authentication",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js modifica frecuentemente APIs y defaults de renderizado/caché. Fija la versión y consulta sus docs actuales. La autenticación/autorización debe comprobarse en servidor y los datos sensibles nunca deben pasar al bundle cliente.",
+      "leccion": "Metadata.",
+      "objetivos": "- Definir metadata estática y dinámica en App Router.\n- Configurar title, description, metadataBase y Open Graph.\n- Generar metadata basada en parámetros/datos.\n- Evitar metadatos duplicados, incorrectos o que revelen información privada.",
+      "conocimientos_previos": "Conocer App Router, routing, Server Components, HTML head y SEO básico.",
+      "introduccion": "Los metadatos describen una página para navegadores, buscadores y plataformas que muestran vistas previas. Next.js ofrece una API para definir title, description, Open Graph y otros campos desde layouts y páginas. Una metadata coherente debe corresponder al contenido real y no sustituye la calidad de la página.",
+      "teoria_tecnica": "App Router permite exportar un objeto metadata desde un layout o page, o una función generateMetadata para producir metadatos dinámicos. No se deben exportar desde Client Components; coloca la definición en un segmento servidor. Los metadatos pueden heredarse y combinarse desde layouts y páginas según reglas de Next.js.\n\ntitle puede ser string u objeto con template/default/absolute para controlar títulos de rutas hijas. description describe el contenido. metadataBase permite resolver URLs relativas de Open Graph y canonical. Open Graph y Twitter metadata controlan tarjetas de vista previa cuando las plataformas las utilizan; la visualización final depende de sus políticas y cachés.\n\ngenerateMetadata puede recibir params y datos de la ruta. Utiliza los mismos servicios de datos que la página y evita solicitudes duplicadas innecesarias; las reglas de memoización/caché dependen de la versión. No incluyas datos privados, tokens ni información personal en metadatos públicos. Para rutas no encontradas, maneja notFound según el flujo.\n\nCanonical ayuda a indicar URL preferida para contenido duplicado, pero debe configurarse correctamente y no garantiza que buscadores la sigan. Los metadatos deben ser únicos, descriptivos y precisos. No repitas keywords ni inventes descripciones no relacionadas.\n\nLa API metadata no sustituye sitemap, robots, enlaces internos, rendimiento ni contenido útil. Comprueba el HTML generado y comparte URL con herramientas de inspección. Algunas plataformas almacenan previews; los cambios pueden tardar en reflejarse.",
+      "explicacion_sencilla": "Metadata describe una página: título, descripción e imagen para compartir. Next.js permite definirla por ruta o generarla con datos. Debe coincidir con el contenido y no incluir información privada.",
+      "conceptos_fundamentales": "- **metadata:** objeto estático de metadatos.\n- **generateMetadata:** función para metadatos dinámicos.\n- **title template:** patrón de títulos para rutas hijas.\n- **metadataBase:** base para URLs relativas.\n- **Open Graph:** metadatos para compartir.\n- **canonical:** URL preferida.\n- **Inheritance/merge:** combinación de metadata entre layouts y páginas.",
+      "aplicaciones_practicas": "1. Define title y description globales.\n2. Configura template de title.\n3. Añade Open Graph image.\n4. Genera metadata por slug.\n5. Define metadataBase y canonical.\n6. Inspecciona HTML generado.\n7. Comprueba que metadatos no filtran datos privados.",
+      "errores_frecuentes": "- Exportar metadata desde Client Component.\n- Repetir el mismo título en todas las rutas.\n- Usar URLs relativas sin metadataBase.\n- Exponer datos personales en description/Open Graph.\n- Creer que canonical obliga al buscador.\n- Suponer que metadata sustituye contenido de calidad.",
+      "evaluacion_aprendizaje": "Entrega metadata global y generateMetadata para una página dinámica de curso. Configura title template, description, Open Graph y canonical. Comprueba el HTML generado y justifica que no revela datos privados.",
+      "ejemplos": [
+        {
+          "titulo": "Metadatos dinámicos de curso",
+          "contexto": "Cada curso necesita título y descripción propios para buscadores y vistas previas.",
+          "lenguaje": "Next.js / React",
+          "codigo": "export async function generateMetadata({ params }) {\n  const { cursoId } = await params;\n  const curso = await obtenerCursoPublico(cursoId);\n  if (!curso) return { title: 'Curso no encontrado' };\n  return {\n    title: curso.titulo,\n    description: curso.descripcionPublica,\n    openGraph: { title: curso.titulo, description: curso.descripcionPublica }\n  };\n}",
+          "salida_esperada": "La página obtiene metadata específica del curso. Si no existe, devuelve un título apropiado sin exponer información privada.",
+          "explicacion": "generateMetadata se ejecuta en contexto servidor y debe utilizar datos públicos. La forma de params debe coincidir con la versión de Next.js."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Metadatos dinámicos",
+          "enunciado": "¿Qué función de App Router permite generar metadata a partir de params y datos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "generateMetadata",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear metadata por ruta",
+          "enunciado": "Implementa generateMetadata que reciba params, consulte un curso público y devuelva title, description y openGraph. Maneja curso inexistente.",
+          "instrucciones": "Entrega código y configuración Next.js. Explica en qué momento se genera el contenido, dónde se ejecuta el código y qué datos son públicos/privados. La coincidencia de fragmentos no demuestra build, seguridad o SEO; prueba con la versión fijada y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "generateMetadata",
+                "params",
+                "title:",
+                "description:",
+                "openGraph:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Metadata and OG images",
+          "url": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.7",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Next.js modifica frecuentemente APIs y defaults de renderizado/caché. Fija la versión y consulta sus docs actuales. La autenticación/autorización debe comprobarse en servidor y los datos sensibles nunca deben pasar al bundle cliente.",
+      "leccion": "Deployment.",
+      "objetivos": "- Preparar una aplicación Next.js para producción.\n- Diferenciar despliegue con servidor runtime y static export.\n- Gestionar variables de entorno y secretos.\n- Verificar build, rutas, logs, caché, imágenes y salud de la aplicación.",
+      "conocimientos_previos": "Conocer Next.js App Router, Node.js, variables de entorno, HTTP y CI/CD básico.",
+      "introduccion": "Una aplicación no está terminada cuando funciona en desarrollo. El despliegue requiere generar un build reproducible, configurar runtime, secretos, dominios, caché y observabilidad. Next.js puede desplegarse con servidor Node, contenedor, plataforma compatible o export estático, pero cada modalidad soporta capacidades diferentes.",
+      "teoria_tecnica": "Un despliegue Next.js con servidor runtime normalmente ejecuta `next build` y luego inicia el servidor con el comando de producción correspondiente, por ejemplo next start o un runtime administrado. Puede empaquetarse en contenedor o desplegarse en plataformas que soporten las características utilizadas. La infraestructura debe soportar streaming, archivos, funciones y caché según el proyecto.\n\nStatic export mediante output:'export' genera HTML/CSS/JS en una carpeta de salida para servir en hosting estático. No dispone de un servidor Next.js en tiempo de solicitud y por eso no soporta funciones que requieren runtime, como ciertas rutas dinámicas, autenticación en servidor, ISR o Route Handlers dinámicos. Revisa la lista de características soportadas antes de elegir.\n\nLas variables de entorno se configuran en el entorno de despliegue. Variables con prefijo NEXT_PUBLIC_ se incorporan al bundle cliente durante build y son públicas; nunca coloques secretos allí. Las variables server-only deben leerse solo en código servidor y protegerse en CI/hosting. Rotar secretos y separar entornos de desarrollo, staging y producción.\n\nAntes de publicar, ejecuta lint, pruebas, typecheck y build. Prueba rutas directas, errores, formularios, autenticación, permisos, imágenes, fuentes, metadata, cache/revalidation y URLs profundas. Configura dominios, HTTPS, headers de seguridad, límites y políticas de CORS según necesidades.\n\nObservabilidad incluye logs estructurados, errores, métricas de rendimiento y alertas. No registres tokens, cookies ni datos sensibles. Configura health checks y rollback. El comportamiento de caché puede depender del proveedor; comprueba cómo se distribuyen assets y cómo se invalidan datos.\n\nLa optimización de imágenes y fuentes puede depender de runtime y proveedor. Algunas funciones integradas requieren servidor; en static export puede ser necesario usar loader o alternativa compatible. Documenta límites y no asumas que una compilación exitosa significa que el despliegue real funciona.",
+      "explicacion_sencilla": "Desplegar es preparar la aplicación para funcionar en producción. Puedes usar servidor Next.js o exportar archivos estáticos, pero la exportación estática no incluye todas las funciones del servidor. Los secretos deben permanecer en el servidor.",
+      "conceptos_fundamentales": "- **next build:** genera build de producción.\n- **Runtime server:** ejecuta funciones de Next.js por solicitud.\n- **Static export:** genera archivos estáticos sin servidor Next.\n- **Environment variables:** configuración por entorno.\n- **NEXT_PUBLIC_:** variables expuestas al cliente.\n- **Observability:** logs, métricas y errores.\n- **Health check:** verifica disponibilidad del servicio.\n- **Rollback:** volver a versión anterior.",
+      "aplicaciones_practicas": "1. Ejecuta lint, typecheck, tests y build.\n2. Despliega con runtime server.\n3. Configura variables server-only.\n4. Comprueba que NEXT_PUBLIC no contiene secretos.\n5. Prueba static export y documenta límites.\n6. Verifica rutas profundas y auth.\n7. Configura logs, health checks y rollback.",
+      "errores_frecuentes": "- Desplegar build de desarrollo.\n- Colocar secretos en NEXT_PUBLIC_.\n- Elegir static export sin revisar funciones requeridas.\n- No probar rutas profundas tras despliegue.\n- Registrar cookies/tokens en logs.\n- Creer que build exitoso garantiza runtime sano.\n- No documentar caché y rollback.",
+      "evaluacion_aprendizaje": "Entrega checklist de despliegue y configuración de producción para Next.js. Incluye build, variables de entorno, pruebas de rutas, seguridad, observabilidad y estrategia de rollback. Justifica si necesitas runtime o static export.",
+      "ejemplos": [
+        {
+          "titulo": "Configuración de variables públicas y privadas",
+          "contexto": "La aplicación utiliza URL pública de API y una clave privada del servidor.",
+          "lenguaje": "Next.js / React",
+          "codigo": "// .env.example\nNEXT_PUBLIC_API_BASE=https://api.example.com\nINTERNAL_SERVICE_TOKEN=replace-in-deployment\n\n// lib/servicio.ts — solo servidor\nimport 'server-only';\nconst token = process.env.INTERNAL_SERVICE_TOKEN;\nif (!token) throw new Error('Falta INTERNAL_SERVICE_TOKEN');\n\nexport async function consultarServicio() {\n  return fetch(`${process.env.NEXT_PUBLIC_API_BASE}/private`, {\n    headers: { Authorization: `Bearer ${token}` }\n  });\n}",
+          "salida_esperada": "La URL pública puede estar en el bundle cliente. El token permanece en módulo server-only y debe configurarse en el entorno de producción.",
+          "explicacion": "NEXT_PUBLIC_ indica exposición al cliente. El token no tiene ese prefijo y se lee solo desde servidor; no se debe registrar ni enviar al navegador."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Variable expuesta al cliente",
+          "enunciado": "¿Qué prefijo de Next.js indica que una variable de entorno se expone al bundle cliente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "NEXT_PUBLIC_",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Preparar despliegue seguro",
+          "enunciado": "Define variables públicas y privadas, protege módulo con server-only y crea checklist de build, rutas, health check y rollback. Explica límites de static export.",
+          "instrucciones": "Entrega código y configuración Next.js. Explica en qué momento se genera el contenido, dónde se ejecuta el código y qué datos son públicos/privados. La coincidencia de fragmentos no demuestra build, seguridad o SEO; prueba con la versión fijada y revisa el resultado.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "NEXT_PUBLIC_",
+                "server-only",
+                "process.env",
+                "next build",
+                "health check",
+                "rollback"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Next.js",
+          "titulo": "Deploying",
+          "url": "https://nextjs.org/docs/app/getting-started/deploying",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/getting-started/deploying",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        },
+        {
+          "publicador": "Next.js",
+          "titulo": "Static Exports",
+          "url": "https://nextjs.org/docs/app/guides/static-exports",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://nextjs.org/docs/app/guides/static-exports",
+          "nota": "Documentación oficial de Next.js para consulta y atribución; defaults y APIs deben contrastarse con la versión fijada por el proyecto."
+        }
+      ]
+    }
+  ]
+}
