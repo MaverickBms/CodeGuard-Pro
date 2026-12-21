@@ -158,3 +158,10 @@
 - Combined stage 11 and stage 12.1–12.3 inventory: 98 authored lessons, 98 guided examples, 196 exercises, and 252 source-reference entries across 19 JSON authoring files.
 - Recorded CI status precisely: full CI passed on PRs #41, #42, #43, #44, #46, #48, #49, #51, and #52; PR #53 authoring validation passed while its full workflow was still running, and PR #54 validation was pending at the documented cut.
 - Remaining ASCENSO stage 12 modules are Web APIs, TypeScript, React, Next.js, and tools/workflow. All new lessons remain draft authoring, not imported, approved, or published student content.
+
+
+### Updated (Frontend curriculum stage 12 completed, 2026-12-21)
+- Completed draft authoring for all eight ASCENSO 3.1 stage 12 modules: JavaScript (19), DOM (9), Asynchrony (10), Web APIs (7), TypeScript (11), React (16), Next.js (10), and Tooling (7), totaling 89/89 lessons.
+- Combined stage 11 and stage 12 inventory: 149 authored lessons, 149 guided examples, 298 exercises, and 332 source-reference entries across 28 JSON authoring files.
+- Full CI completed successfully on PRs #41, #42, #43, #44, #46, #48, #49, #51, #52, #53, #54, #56, #57, #58, #59, and #60. PR #55 is documentation-only; Windows x64 packaging remains skipped on feature branches.
+- Updated remaining Frontend roadmap scope to the mapped ASCENSO foundations, HTTP/APIs, testing/quality, architecture, DevOps/deployment, and professional project stages. All curricular additions remain draft authoring, not imported, approved, or published student content.
