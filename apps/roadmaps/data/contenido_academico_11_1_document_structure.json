@@ -63,7 +63,55 @@
             "permite_completar_leccion": false
           }
         }
-      ]
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — The HTML syntax",
+          "url": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML: Creating the content",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The head element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The body element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ],
+      "videos": []
     },
     {
       "etapa": 11,
@@ -129,7 +177,55 @@
             "permite_completar_leccion": false
           }
         }
-      ]
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — The HTML syntax",
+          "url": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML: Creating the content",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The head element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The body element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ],
+      "videos": []
     },
     {
       "etapa": 11,
@@ -197,7 +293,55 @@
             "permite_completar_leccion": false
           }
         }
-      ]
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — The HTML syntax",
+          "url": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML: Creating the content",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The head element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The body element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ],
+      "videos": []
     },
     {
       "etapa": 11,
@@ -264,7 +408,55 @@
             "permite_completar_leccion": false
           }
         }
-      ]
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — The HTML syntax",
+          "url": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML: Creating the content",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The head element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The body element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ],
+      "videos": []
     },
     {
       "etapa": 11,
@@ -329,7 +521,55 @@
             "permite_completar_leccion": false
           }
         }
-      ]
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — The HTML syntax",
+          "url": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/syntax.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML: Creating the content",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The head element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/head",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The body element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/body",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C Web Accessibility Initiative",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ],
+      "videos": []
     }
   ]
 }
