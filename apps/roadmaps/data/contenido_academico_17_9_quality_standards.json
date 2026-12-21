@@ -815,7 +815,7 @@
       "nivel": "intermedio",
       "videos": [],
       "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
-      "leccion": "Product Quality Model.",
+      "leccion": "Product quality model",
       "objetivos": "- Explicar un modelo de calidad de producto como estructura para definir atributos y medidas.\n- Diferenciar calidad de producto y calidad en uso.\n- Seleccionar características relevantes según contexto y riesgo.\n- Construir requisitos, medidas y evidencias trazables.",
       "conocimientos_previos": "Conocer ISO/IEC 25010, atributos de calidad, indicadores, pruebas y requisitos no funcionales.",
       "introduccion": "Un modelo de calidad organiza propiedades del producto para que el equipo pueda especificar y evaluar qué significa calidad. No es un ranking universal ni un checklist idéntico para todos: ayuda a seleccionar atributos importantes según usuarios, contexto y riesgos.",
