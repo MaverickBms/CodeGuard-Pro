@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Requerimientos funcionales.",
+      "objetivos": "- Definir requisitos funcionales como capacidades o comportamientos que el sistema debe proporcionar.\n- Redactar requisitos con actor, condición, acción y resultado observable.\n- Diferenciar requisito de solución de diseño.\n- Relacionar requisitos con criterios de aceptación y pruebas.",
+      "conocimientos_previos": "Conocer propósito de producto, usuarios, procesos básicos y conceptos de requisito.",
+      "introduccion": "Antes de programar una pantalla o endpoint, el equipo necesita comprender qué debe permitir hacer el sistema. Los requisitos funcionales describen capacidades y comportamientos observables que satisfacen necesidades de usuarios o sistemas externos.",
+      "teoria_tecnica": "Un requisito funcional especifica una capacidad, servicio o comportamiento que el sistema debe proporcionar ante determinadas condiciones. Puede describir interacción, cálculo, validación, consulta, almacenamiento, notificación o integración. Debe derivarse de una necesidad y poder verificarse.\n\nUna buena redacción identifica actor o sistema, condición/contexto, comportamiento y resultado. Evita frases vagas como «el sistema será fácil» o soluciones prematuras como «usar React Query» cuando la necesidad es actualizar datos sin inconsistencias.\n\nLos requisitos pueden organizarse por objetivo, capacidad, flujo, feature o historia. Cada requisito debe tener identificador estable, fuente, prioridad, criterio de aceptación, dependencias y estado. La trazabilidad permite vincular necesidad, diseño, implementación, prueba y cambio.\n\nDistingue requisito funcional de requisito de calidad. «El usuario puede recuperar su contraseña» es funcional; «la solicitud de recuperación responde dentro de X bajo carga Y» es de rendimiento. Ambos pueden relacionarse con la misma funcionalidad.\n\nLos requisitos deben ser necesarios, claros, completos, consistentes, verificables y factibles. Si una frase contiene varios comportamientos independientes, divídela. Si el resultado depende de una regla de negocio, documenta esa regla por separado.\n\nValida requisitos mediante revisión, prototipos, ejemplos, escenarios y pruebas de aceptación. Una especificación puede ser clara y aun así representar mal la necesidad; consulta a stakeholders.\n\nNo confundas requisito funcional con diseño de interfaz. El requisito describe el comportamiento esperado; wireframes y decisiones técnicas explican posibles soluciones.",
+      "explicacion_sencilla": "Un requisito funcional explica qué debe poder hacer el sistema. Por ejemplo: una persona puede buscar cursos, inscribirse y consultar su progreso. Debe describir un resultado que pueda comprobarse.",
+      "conceptos_fundamentales": "- **Functional requirement:** capacidad/comportamiento del sistema.\n- **Actor:** usuario o sistema que interactúa.\n- **Precondition:** condición previa.\n- **Trigger:** evento que inicia el comportamiento.\n- **Observable result:** resultado verificable.\n- **Acceptance criterion:** condición de aceptación.\n- **Traceability:** vínculo con origen, diseño y prueba.\n- **Requirement ID:** identificador estable.",
+      "aplicaciones_practicas": "1. Entrevista a usuarios sobre inscripción.\n2. Identifica actores y objetivos.\n3. Redacta requisito con acción/resultado.\n4. Divide comportamientos independientes.\n5. Define criterios de aceptación.\n6. Vincula con pruebas.\n7. Valida redacción con stakeholder.",
+      "errores_frecuentes": "- Redactar requisitos vagos o subjetivos.\n- Mezclar varios comportamientos en uno.\n- Describir tecnología en vez de necesidad.\n- Omitir condiciones y errores.\n- No identificar fuente ni responsable.\n- Confundir requisito con wireframe o solución.",
+      "evaluacion_aprendizaje": "Entrega diez requisitos funcionales para un portal de cursos. Cada uno debe tener identificador, actor, condición, comportamiento, resultado, prioridad y criterio de aceptación verificable.",
+      "ejemplos": [
+        {
+          "titulo": "Requisito funcional de inscripción",
+          "contexto": "Un estudiante debe poder inscribirse a un curso publicado que tenga cupos.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "REQ-F-014\nActor: estudiante autenticado\nCondición: curso publicado y con cupos\nComportamiento: solicita inscripción\nResultado: sistema registra una única inscripción y muestra confirmación\nExcepción: sin cupo -> informa y no registra\nCriterio: el estudiante aparece inscrito y el cupo se actualiza una sola vez",
+          "salida_esperada": "El requisito define capacidad, condición, resultado y excepción observable.",
+          "explicacion": "La regla de cupo y la unicidad deben tener fuente de negocio y verificarse también en backend."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comportamiento del sistema",
+          "enunciado": "¿Qué tipo de requisito describe una capacidad o comportamiento que el sistema debe proporcionar?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Requerimiento funcional",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Redactar requisitos funcionales",
+          "enunciado": "Escribe requisitos para buscar, guardar e inscribirse a cursos. Incluye actor, condición, resultado, excepción y criterio verificable.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "REQ-F-",
+                "Actor:",
+                "Condición:",
+                "Comportamiento:",
+                "Resultado:",
+                "Criterio:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "IREB",
+          "titulo": "CPRE Glossary",
+          "url": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "No funcionales.",
+      "objetivos": "- Explicar requisitos no funcionales como atributos de calidad y restricciones.\n- Redactar requisitos medibles y contextualizados.\n- Diferenciar requisito de calidad de preferencia subjetiva.\n- Vincular requisitos no funcionales con métricas, pruebas y riesgos.",
+      "conocimientos_previos": "Conocer requisitos funcionales, atributos de calidad y métricas básicas.",
+      "introduccion": "Una aplicación puede ofrecer las funciones correctas y aun así ser lenta, insegura, inaccesible o difícil de mantener. Los requisitos no funcionales describen cualidades y restricciones que condicionan cómo debe funcionar el sistema.",
+      "teoria_tecnica": "El término non-functional requirement suele utilizarse para requisitos de calidad y restricciones que no describen una función aislada. El glosario IREB agrupa quality requirements y constraints bajo esta denominación; el equipo debe especificar con precisión qué clase de requisito está documentando.\n\nLos atributos de calidad incluyen rendimiento, fiabilidad, seguridad, compatibilidad, interacción, mantenibilidad, flexibilidad y safety, entre otros según modelo aplicable. También pueden existir restricciones legales, tecnológicas, operativas o de plataforma.\n\nUn requisito no funcional debe tener contexto y medida. «La página debe ser rápida» no es verificable. «En el entorno X y bajo carga Y, el p95 de búsqueda será menor que Z» define operación, entorno, carga y umbral. Para accesibilidad, especifica criterios WCAG aplicables y método de evaluación; «accesible» sin alcance es insuficiente.\n\nNo todos los atributos son cuantificables con una sola métrica. Usabilidad requiere tareas y participantes; seguridad requiere análisis de amenazas y controles; mantenibilidad requiere combinación de revisión, métricas y experiencia de cambio.\n\nAsocia cada requisito con responsable, fuente, prioridad, método de verificación, umbral y evidencia. Define tradeoffs: aumentar seguridad puede afectar flujo de login; reducir bundle puede alterar carga de recursos.\n\nLos requisitos no funcionales afectan arquitectura y costo desde el inicio. No los dejes para después del desarrollo, porque pueden requerir decisiones estructurales.\n\nNo confundas «no funcional» con «menos importante». En sistemas críticos puede ser más importante cumplir disponibilidad, seguridad o accesibilidad que añadir una función secundaria.",
+      "explicacion_sencilla": "Un requisito no funcional describe cómo debe comportarse el producto en términos de calidad o restricciones: rendimiento, seguridad, accesibilidad, confiabilidad o compatibilidad. Debe poder evaluarse en un contexto definido.",
+      "conceptos_fundamentales": "- **Non-functional requirement:** requisito de calidad o restricción.\n- **Quality attribute:** propiedad de calidad.\n- **Constraint:** límite impuesto al diseño/operación.\n- **Metric/threshold:** medida y umbral.\n- **Context:** entorno, carga y usuario.\n- **Verification method:** método de comprobación.\n- **Tradeoff:** compromiso entre atributos.\n- **Quality model:** estructura de características.",
+      "aplicaciones_practicas": "1. Identifica atributos relevantes para portal.\n2. Define contexto de medición.\n3. Especifica rendimiento con percentiles.\n4. Define accesibilidad con criterios WCAG.\n5. Define seguridad y permisos.\n6. Asocia método y evidencia.\n7. Prioriza por riesgo.",
+      "errores_frecuentes": "- Usar adjetivos vagos sin umbral/contexto.\n- Tratar todos los NFR como métricas numéricas simples.\n- Posponer seguridad y accesibilidad.\n- Confundir restricción con requisito funcional.\n- No definir cómo verificar.\n- Considerar NFR secundarios.",
+      "evaluacion_aprendizaje": "Entrega ocho requisitos no funcionales para una SPA: rendimiento, accesibilidad, seguridad, disponibilidad, compatibilidad, mantenibilidad, privacidad y operación. Incluye contexto, medida/método, umbral cuando aplique y evidencia.",
+      "ejemplos": [
+        {
+          "titulo": "Requisito no funcional de rendimiento",
+          "contexto": "El catálogo debe responder adecuadamente durante el pico habitual de matrículas.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "REQ-Q-003\nAtributo: rendimiento\nOperación: GET /api/cursos\nContexto: 300 usuarios virtuales, staging representativo\nMedida: p95 de respuesta\nUmbral: menor a 400 ms\nErrores: menos de 1%\nVerificación: prueba k6 versionada",
+          "salida_esperada": "El requisito define operación, contexto, métricas y método de verificación.",
+          "explicacion": "El umbral es ilustrativo y debe acordarse según necesidad, capacidad y presupuesto del servicio."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Atributo de calidad",
+          "enunciado": "¿Cómo se denomina un requisito que especifica una cualidad o restricción del sistema en vez de una función concreta?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "No funcional",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Redactar NFR medibles",
+          "enunciado": "Escribe NFR de rendimiento, accesibilidad y seguridad con contexto, medida, criterio y método de verificación.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "REQ-Q-",
+                "Atributo:",
+                "Contexto:",
+                "Medida:",
+                "Umbral:",
+                "Verificación:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "IREB",
+          "titulo": "CPRE Glossary",
+          "url": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Historias de usuario.",
+      "objetivos": "- Explicar historias de usuario como unidades breves de valor desde perspectiva de usuario.\n- Redactar formato rol-capacidad-beneficio.\n- Aplicar criterios INVEST como guía, no como certificación automática.\n- Añadir criterios de aceptación y ejemplos para reducir ambigüedad.",
+      "conocimientos_previos": "Conocer requisitos funcionales, actores, producto y métodos ágiles.",
+      "introduccion": "Las historias de usuario expresan una necesidad desde la perspectiva de quien obtiene valor. No son especificaciones completas por sí solas: sirven como conversación para descubrir reglas, escenarios y criterios de aceptación con el equipo.",
+      "teoria_tecnica": "Una user story suele expresarse como «Como [rol], quiero [capacidad], para [beneficio]». El formato ayuda a mantener foco en usuario y valor, pero no reemplaza análisis, diseño ni criterios de aceptación.\n\nUna historia debe describir un objetivo pequeño y negociable. INVEST es una heurística frecuente: Independent, Negotiable, Valuable, Estimable, Small y Testable. No es un estándar obligatorio ni garantiza calidad; ayuda a detectar historias demasiado grandes, acopladas o imposibles de verificar.\n\nLos criterios de aceptación definen condiciones observables para aceptar la historia. Pueden redactarse como lista o ejemplos Given-When-Then. Deben cubrir camino feliz, excepciones, permisos y reglas de negocio relevantes.\n\nUna historia no debe convertirse en una lista de tareas técnicas sin explicar valor. «Como desarrollador quiero crear tabla» describe solución; «como estudiante quiero guardar cursos para continuar después» expresa necesidad. Las tareas técnicas pueden surgir durante planificación.\n\nLas historias deben discutirse con stakeholders y desarrolladores. Refinamiento aclara alcance, dependencias, dudas y ejemplos. La estimación no debe utilizarse como medida de productividad individual.\n\nNo fuerces todas las necesidades a formato user story. Requisitos regulatorios, restricciones, tareas técnicas o requisitos de sistema pueden necesitar otros artefactos. La historia es una forma de conversación y planificación, no el único documento.\n\nUna historia puede dividirse por flujo, regla o resultado valioso, evitando separar capas técnicas sin entrega usable.",
+      "explicacion_sencilla": "Una historia de usuario explica quién necesita algo, qué quiere hacer y para qué. Después se añaden criterios que permiten comprobar cuándo está terminado.",
+      "conceptos_fundamentales": "- **User story:** necesidad expresada desde rol/valor.\n- **Role:** persona o actor.\n- **Capability:** capacidad deseada.\n- **Benefit:** valor esperado.\n- **INVEST:** heurística para historias.\n- **Acceptance criteria:** condiciones de aceptación.\n- **Refinement:** aclaración progresiva.\n- **Vertical slice:** parte que entrega valor de extremo a extremo.",
+      "aplicaciones_practicas": "1. Identifica rol y necesidad.\n2. Redacta historia rol-capacidad-beneficio.\n3. Evalúa INVEST.\n4. Añade criterios de aceptación.\n5. Cubre excepción y permisos.\n6. Revisa con stakeholder.\n7. Divide historias grandes en entregas valiosas.",
+      "errores_frecuentes": "- Redactar historias como tareas de programación.\n- Omitir beneficio.\n- Usar INVEST como checklist rígido.\n- No añadir criterios de aceptación.\n- Dividir solo por capas técnicas.\n- Forzar user stories para toda restricción.",
+      "evaluacion_aprendizaje": "Entrega seis historias para un portal académico con rol, capacidad, beneficio, criterios de aceptación y revisión INVEST. Incluye una historia dividida en slices verticales.",
+      "ejemplos": [
+        {
+          "titulo": "Historia de usuario para guardar cursos",
+          "contexto": "Un estudiante quiere conservar cursos que le interesan.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "Como estudiante,\nquiero guardar un curso en mi lista,\npara encontrarlo fácilmente cuando vuelva.\n\nCriterios:\n- curso publicado se puede guardar\n- guardar dos veces no duplica\n- lista muestra curso guardado\n- el usuario puede quitarlo",
+          "salida_esperada": "La historia expresa valor y los criterios hacen verificable el comportamiento.",
+          "explicacion": "Los criterios deben aclarar autenticación, persistencia y permisos; el formato no reemplaza reglas de negocio."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Heurística de historias",
+          "enunciado": "¿Qué conjunto de criterios se utiliza como guía para evaluar independencia, negociabilidad, valor, estimabilidad, tamaño y testabilidad de historias?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "INVEST",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Redactar user stories",
+          "enunciado": "Escribe historia rol-capacidad-beneficio para guardar cursos con criterios de aceptación, caso duplicado y eliminación.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Como estudiante",
+                "quiero guardar",
+                "para encontrarlo",
+                "Criterios:",
+                "no duplica",
+                "quitarlo"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Atlassian",
+          "titulo": "User Stories with Examples and a Template",
+          "url": "https://www.atlassian.com/agile/project-management/user-stories",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.atlassian.com/agile/project-management/user-stories",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "Scrum Guides",
+          "titulo": "The Scrum Guide 2020",
+          "url": "https://scrumguides.org/scrum-guide.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://scrumguides.org/scrum-guide.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Casos de uso.",
+      "objetivos": "- Explicar casos de uso como descripción de interacciones entre actores y sistema.\n- Identificar actor, objetivo, precondiciones, flujo principal y alternativos.\n- Diferenciar caso de uso de historia de usuario y caso de prueba.\n- Modelar escenarios con límites claros del sistema.",
+      "conocimientos_previos": "Conocer requisitos funcionales, actores, historias y diagramas UML.",
+      "introduccion": "Un caso de uso describe cómo un actor interactúa con el sistema para lograr un objetivo. Es útil cuando un flujo tiene varios pasos, condiciones y alternativas que necesitan documentarse con precisión.",
+      "teoria_tecnica": "Un use case describe interacciones entre actor(es) y sistema para alcanzar un objetivo observable. Puede representarse textualmente o mediante diagrama UML de casos de uso. El sistema se trata como caja negra: se documenta comportamiento externo, no detalles internos de implementación.\n\nUn caso de uso suele incluir nombre, alcance, nivel, actor primario, stakeholders/intereses, precondiciones, disparador, flujo principal, extensiones/alternativas, postcondiciones y reglas especiales. La plantilla exacta varía según método y complejidad.\n\nEl flujo principal describe el escenario de éxito. Los flujos alternativos y excepciones describen variantes: falta de cupo, sesión expirada, pago rechazado, permisos insuficientes o error de servicio. No escondas errores relevantes en notas vagas.\n\nLos actores pueden ser personas, organizaciones o sistemas externos que interactúan con el sistema. No son necesariamente roles de usuario humano. El límite del sistema debe quedar claro para saber qué está dentro y qué es actor externo.\n\nUn caso de uso no es una historia de usuario ni un caso de prueba. La historia comunica valor en forma breve; el caso de uso describe interacción y escenarios; el caso de prueba ejecuta una condición concreta y compara resultados.\n\nLos diagramas UML pueden mostrar actores, casos de uso y relaciones include/extend/generalization, pero no sustituyen descripción textual cuando la lógica es compleja. Utiliza relaciones con significado correcto.\n\nMantén casos de uso en el nivel adecuado. Un caso no debe describir cada click de UI ni detalles de CSS, salvo que la interacción sea parte del requisito.",
+      "explicacion_sencilla": "Un caso de uso explica quién interactúa con el sistema, qué objetivo busca y qué ocurre en el camino principal y en las alternativas.",
+      "conceptos_fundamentales": "- **Use case:** interacción para lograr objetivo.\n- **Actor:** entidad externa que interactúa.\n- **System boundary:** límite del sistema.\n- **Precondition:** condición previa.\n- **Trigger:** evento iniciador.\n- **Main flow:** escenario principal.\n- **Alternative/exception flow:** variantes y errores.\n- **Postcondition:** estado resultante.\n- **UML use case diagram:** representación de actores y objetivos.",
+      "aplicaciones_practicas": "1. Define alcance del portal.\n2. Identifica actor primario y secundarios.\n3. Escribe precondiciones y trigger.\n4. Describe flujo principal.\n5. Añade alternativas/excepciones.\n6. Define postcondiciones.\n7. Vincula caso con pruebas.",
+      "errores_frecuentes": "- Describir cada click en vez del objetivo.\n- Omitir flujos alternativos.\n- No definir límite del sistema.\n- Confundir actor con componente interno.\n- Tratar caso de uso como test case.\n- Usar include/extend sin significado.",
+      "evaluacion_aprendizaje": "Entrega caso de uso completo para inscripción a curso con actor, alcance, precondiciones, trigger, flujo principal, alternativas, excepciones y postcondiciones. Incluye diagrama UML y trazabilidad.",
+      "ejemplos": [
+        {
+          "titulo": "Caso de uso: inscribirse a curso",
+          "contexto": "Un estudiante solicita una plaza en un curso disponible.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "Nombre: Inscribirse a curso\nActor primario: Estudiante\nPrecondiciones: autenticado; curso publicado\nTrigger: estudiante solicita inscripción\nFlujo principal:\n1. Sistema muestra disponibilidad\n2. Estudiante confirma\n3. Sistema valida cupo\n4. Sistema registra inscripción\n5. Sistema confirma\nAlternativa: sin cupo -> informa y no registra\nPostcondición: inscripción única asociada al estudiante",
+          "salida_esperada": "El caso describe interacción externa, escenario principal y alternativa sin detallar componentes internos.",
+          "explicacion": "Define reglas de concurrencia/cupo por separado y valida que el caso de uso refleja el proceso de negocio."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Camino principal",
+          "enunciado": "¿Cómo se denomina la secuencia normal de interacciones que alcanza el objetivo de un caso de uso?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Main flow",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Documentar caso de uso",
+          "enunciado": "Describe inscripción con actor, precondición, trigger, flujo principal, alternativa sin cupo y postcondición.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Actor primario:",
+                "Precondiciones:",
+                "Trigger:",
+                "Flujo principal:",
+                "Alternativa:",
+                "Postcondición:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "Object Management Group",
+          "titulo": "UML 2.5.1 Specification",
+          "url": "https://www.omg.org/spec/UML/2.5.1",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.omg.org/spec/UML/2.5.1",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Reglas de negocio.",
+      "objetivos": "- Definir reglas de negocio como políticas que gobiernan decisiones y operaciones.\n- Diferenciar regla de negocio de validación de UI o requisito funcional.\n- Documentar condiciones, excepciones, prioridad y fuente de autoridad.\n- Asegurar que reglas críticas se aplican en backend y se prueban.",
+      "conocimientos_previos": "Conocer procesos de negocio, requisitos, casos de uso y arquitectura cliente-servidor.",
+      "introduccion": "Las reglas de negocio expresan políticas que determinan cómo funciona una organización o producto. En una plataforma académica pueden definir cupos, prerequisitos, cancelaciones, acceso a contenidos y recompensas. No deben existir únicamente en el código de la interfaz.",
+      "teoria_tecnica": "Una business rule es una declaración que define, restringe o gobierna aspectos del negocio. Puede establecer hechos, restricciones, cálculos, autorizaciones, condiciones o derivaciones. Debe tener fuente, responsable y alcance.\n\nDiferencia regla de negocio de comportamiento de UI. «Solo se permite inscripción si hay cupo y se cumplen prerrequisitos» es regla; «mostrar botón azul» es decisión visual. La interfaz puede comunicar la regla, pero backend debe hacerla cumplir.\n\nDocumenta regla con identificador, descripción, condiciones, resultado, excepciones, autoridad, fecha de vigencia y casos de prueba. Si reglas entran en conflicto, define prioridad y proceso de resolución. Evita duplicar la misma regla en varios servicios o componentes sin fuente común.\n\nReglas pueden cambiar por políticas, contratos o regulación. Versiona cambios y evalúa efectos en datos existentes. Una regla nueva puede invalidar inscripciones previas o cambiar permisos; define migración y grandfathering cuando aplique.\n\nExpresa reglas con lenguaje claro y, cuando sea útil, tablas de decisión o ejemplos. Los escenarios Given/When/Then permiten convertir reglas en pruebas. Para lógica compleja, utiliza modelos de dominio o motor de reglas según necesidad; no introduzcas un motor por una condición simple.\n\nLas reglas críticas deben probarse en backend, con concurrencia y permisos. Validación cliente es ayuda de UX y puede ser manipulada. No confíes en disabled button o estado local para imponer cupos.\n\nMantén trazabilidad entre regla, requisito, implementación y prueba. Cuando una regla cambia, identifica todos los puntos que dependen de ella.",
+      "explicacion_sencilla": "Una regla de negocio define una política del producto, como quién puede inscribirse, cuándo se permite cancelar o cómo se calcula un precio. Debe aplicarse en el servidor cuando protege datos o decisiones importantes.",
+      "conceptos_fundamentales": "- **Business rule:** política que gobierna decisiones.\n- **Rule source:** autoridad/origen de regla.\n- **Condition/action:** condición y resultado.\n- **Exception:** caso especial.\n- **Decision table:** matriz de combinaciones.\n- **Effective date:** vigencia.\n- **Rule versioning:** historial de cambios.\n- **Server-side enforcement:** aplicación confiable en backend.",
+      "aplicaciones_practicas": "1. Entrevista a responsable de negocio.\n2. Documenta regla de cupos.\n3. Añade excepciones y vigencia.\n4. Diseña tabla de decisión.\n5. Implementa validación backend.\n6. Prueba concurrencia y permisos.\n7. Actualiza trazabilidad al cambiar regla.",
+      "errores_frecuentes": "- Implementar regla solo en frontend.\n- No documentar fuente o responsable.\n- Duplicar reglas con resultados distintos.\n- Omitir excepciones y vigencia.\n- Cambiar regla sin evaluar datos existentes.\n- Confundir regla de negocio con estilo de UI.",
+      "evaluacion_aprendizaje": "Entrega catálogo de reglas de negocio para inscripciones: identificador, fuente, condiciones, resultado, excepciones, vigencia y pruebas. Demuestra que una regla crítica se hace cumplir en backend.",
+      "ejemplos": [
+        {
+          "titulo": "Regla de cupos y prerrequisitos",
+          "contexto": "El sistema debe impedir inscripciones inválidas aunque el cliente modifique la solicitud.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "BR-INS-01\nSi curso.estado != publicado -> rechazar\nSi cupos_disponibles <= 0 -> rechazar\nSi prerrequisitos no aprobados -> rechazar\nSi inscripción existente -> no duplicar\n\nLa API vuelve a evaluar todas las condiciones en una transacción.",
+          "salida_esperada": "La regla centraliza decisiones de negocio y evita confiar en validación de interfaz.",
+          "explicacion": "El servidor debe proteger concurrencia y unicidad en persistencia; la UI solo informa y anticipa validaciones."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Política del negocio",
+          "enunciado": "¿Cómo se denomina una política que define o restringe decisiones y operaciones de un producto?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Business rule",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Documentar regla de negocio",
+          "enunciado": "Escribe reglas de cupos, prerrequisitos y duplicados con fuente, condición, resultado, excepción y prueba backend.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "BR-INS-",
+                "Si curso.estado",
+                "cupos_disponibles",
+                "prerrequisitos",
+                "inscripción existente",
+                "transacción"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "IREB",
+          "titulo": "CPRE Glossary",
+          "url": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Restricciones.",
+      "objetivos": "- Definir restricciones como límites que condicionan la solución.\n- Clasificar restricciones técnicas, legales, operativas, presupuestarias y de tiempo.\n- Diferenciar restricción real de preferencia o supuesto.\n- Evaluar impacto y registrar aceptación de tradeoffs.",
+      "conocimientos_previos": "Conocer requisitos funcionales/no funcionales, stakeholders y alcance.",
+      "introduccion": "Los proyectos no se diseñan en un vacío. Existen límites de presupuesto, tecnología, cumplimiento, infraestructura, tiempo, compatibilidad y recursos. Las restricciones condicionan las opciones disponibles y deben documentarse antes de comprometer arquitectura o alcance.",
+      "teoria_tecnica": "Una constraint es una condición o límite que restringe el espacio de solución. Puede ser técnica (navegadores soportados, stack impuesto), legal/regulatoria (retención, privacidad), operativa (SLA, soporte), económica (presupuesto), temporal (fecha) o de organización (equipo, proveedores).\n\nDistingue restricción obligatoria de preferencia. «Debe desplegarse en infraestructura aprobada» puede ser restricción; «preferimos framework X» puede ser preferencia negociable. Documenta autoridad y consecuencia de incumplir.\n\nCada restricción debe tener identificador, fuente, ámbito, prioridad, fecha, evidencia y responsable. Si la restricción es temporal, indica cuándo expira o se revisa. Las restricciones heredadas pueden estar obsoletas y deben validarse.\n\nAnaliza impacto sobre arquitectura, calidad, costo y riesgo. Por ejemplo, soportar navegadores antiguos puede limitar APIs modernas; un proveedor obligatorio puede imponer límites de cuota; una fecha fija puede reducir alcance, pero no debería eliminar controles críticos de seguridad.\n\nNo conviertas decisiones de diseño en restricciones sin explorar alternativas. «Debe usar microservicios» puede ser una solución prescrita, no una necesidad; pregunta qué problema justifica el límite.\n\nGestiona conflictos entre restricciones: presupuesto vs disponibilidad, privacidad vs analítica, compatibilidad vs rendimiento. Registra tradeoffs y decisión aprobada.\n\nLas restricciones deben revisarse durante el proyecto. Un cambio de ley, proveedor o infraestructura puede modificar el conjunto y requerir revalidar requisitos.",
+      "explicacion_sencilla": "Una restricción es un límite que condiciona cómo puede construirse o entregarse el producto. Puede ser técnica, legal, económica, temporal u operativa.",
+      "conceptos_fundamentales": "- **Constraint:** límite que reduce opciones de solución.\n- **Technical constraint:** límite tecnológico.\n- **Regulatory constraint:** obligación legal/regulatoria.\n- **Operational constraint:** límite de operación/soporte.\n- **Assumption:** supuesto pendiente de validar.\n- **Preference:** opción deseada pero negociable.\n- **Tradeoff:** compromiso entre objetivos.\n- **Constraint owner:** responsable de confirmar límite.",
+      "aplicaciones_practicas": "1. Reúne restricciones del proyecto.\n2. Clasifica por origen.\n3. Distingue obligación y preferencia.\n4. Registra fuente y vigencia.\n5. Analiza impacto y alternativas.\n6. Documenta tradeoffs aprobados.\n7. Revisa restricciones obsoletas.",
+      "errores_frecuentes": "- Tratar preferencias como obligaciones.\n- No registrar fuente ni vigencia.\n- Aceptar decisiones técnicas como restricciones sin cuestionar.\n- Ignorar impacto en seguridad/accesibilidad.\n- No gestionar conflictos.\n- Mantener restricciones obsoletas.",
+      "evaluacion_aprendizaje": "Entrega registro de restricciones para una aplicación frontend con clasificación, fuente, responsable, vigencia, impacto y alternativa. Justifica dos tradeoffs y un supuesto por validar.",
+      "ejemplos": [
+        {
+          "titulo": "Registro de restricciones del proyecto",
+          "contexto": "El portal debe funcionar en entornos y navegadores definidos por la institución.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "CON-01: soportar navegadores vigentes definidos por política institucional\nCON-02: alojar datos en región aprobada\nCON-03: cumplir política de privacidad y retención\nCON-04: presupuesto máximo de infraestructura\nPreferencia: utilizar React si no existe bloqueo\nSupuesto: proveedor de identidad ofrece OIDC",
+          "salida_esperada": "El registro distingue límites obligatorios, preferencia y supuesto que requiere confirmación.",
+          "explicacion": "La restricción debe citar política/fuente y responsable. No inventes obligaciones regulatorias ni fechas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Límite del diseño",
+          "enunciado": "¿Cómo se denomina una condición que restringe las opciones disponibles para una solución?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Constraint",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear registro de restricciones",
+          "enunciado": "Clasifica límites técnicos, legales, operativos y presupuestarios. Añade fuente, responsable, vigencia e impacto.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "CON-01",
+                "técnica",
+                "legal",
+                "operativa",
+                "presupuesto",
+                "responsable",
+                "vigencia"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "IREB",
+          "titulo": "CPRE Glossary",
+          "url": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Stakeholders.",
+      "objetivos": "- Identificar stakeholders internos, externos, directos e indirectos.\n- Analizar necesidades, influencia, impacto y expectativas.\n- Diseñar estrategias de comunicación y validación.\n- Resolver conflictos de requisitos con trazabilidad y decisiones explícitas.",
+      "conocimientos_previos": "Conocer requisitos, objetivos de producto, procesos y roles organizacionales.",
+      "introduccion": "Un producto afecta a más personas que quienes lo programan o utilizan diariamente. Stakeholders incluyen usuarios, clientes, responsables, operadores, soporte, seguridad, legal, proveedores y organizaciones que influyen o reciben impacto. Identificarlos evita requisitos incompletos y decisiones sesgadas.",
+      "teoria_tecnica": "Un stakeholder es una persona, grupo u organización que puede afectar, verse afectada o percibirse afectada por una decisión, actividad o resultado del proyecto. La identificación debe considerar usuarios directos, administradores, soporte, negocio, seguridad, legal, proveedores, reguladores y equipos de operación.\n\nNo todos los stakeholders tienen el mismo interés, influencia, conocimiento o exposición al riesgo. Una matriz poder/interés puede ayudar a planificar comunicación, pero no debe excluir voces con poca influencia y alto impacto, como personas con discapacidad o usuarios vulnerables.\n\nIdentifica objetivos, necesidades, restricciones, expectativas, criterios de éxito y preocupaciones. Utiliza entrevistas, observación, talleres, encuestas, análisis de procesos y revisión de documentos. Registra fuente y fecha porque las necesidades pueden cambiar.\n\nLos stakeholders pueden discrepar. Negocia tradeoffs mediante evidencia, objetivos de producto, riesgos y autoridad de decisión. Documenta decisiones, desacuerdos pendientes y responsables. No asumas que el sponsor representa todas las necesidades de usuario.\n\nDefine una estrategia de comunicación: qué información necesita cada grupo, cuándo, en qué formato y quién responde. Usuarios finales pueden validar tareas; operaciones valida soporte; seguridad revisa amenazas; negocio aprueba reglas.\n\nStakeholder mapping debe actualizarse cuando cambia alcance, proveedor, normativa o grupo de usuarios. Una omisión puede producir requisitos tardíos y retrabajo.\n\nNo confundas stakeholder con actor UML: un actor interactúa con el sistema; un stakeholder puede influir o verse afectado sin interactuar directamente.",
+      "explicacion_sencilla": "Un stakeholder es cualquier persona o grupo que influye en el proyecto o recibe su impacto. Identificarlo permite entender necesidades y validar decisiones con quienes corresponden.",
+      "conceptos_fundamentales": "- **Stakeholder:** parte interesada.\n- **End user:** usuario final.\n- **Sponsor:** patrocinador/autoridad.\n- **Influence/interest:** influencia e interés.\n- **Impact:** efecto de decisiones.\n- **Elicitation:** obtención de necesidades.\n- **Communication plan:** estrategia de comunicación.\n- **Decision owner:** responsable de decidir.",
+      "aplicaciones_practicas": "1. Lista grupos afectados.\n2. Incluye usuarios y áreas de soporte.\n3. Evalúa interés/influencia/impacto.\n4. Entrevista perfiles distintos.\n5. Registra necesidades y conflictos.\n6. Define responsables de decisión.\n7. Actualiza mapa al cambiar alcance.",
+      "errores_frecuentes": "- Considerar solo sponsor y desarrolladores.\n- Ignorar usuarios con poca influencia.\n- Confundir stakeholder con actor UML.\n- Suponer que un representante habla por todos.\n- No registrar conflictos/decisiones.\n- Mantener mapa desactualizado.",
+      "evaluacion_aprendizaje": "Entrega mapa de stakeholders de un portal académico con necesidades, influencia, impacto, estrategia de participación y responsable de decisión. Incluye un grupo vulnerable o indirectamente afectado.",
+      "ejemplos": [
+        {
+          "titulo": "Mapa de stakeholders de portal",
+          "contexto": "Una universidad desarrolla portal para estudiantes, docentes y administración.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "Grupo | Necesidad | Participación\nEstudiantes | buscar/inscribirse | entrevistas y UAT\nDocentes | gestionar cursos | talleres y prototipos\nAdministración | reglas/cupos | validar reglas\nSoporte | diagnóstico | revisar logs y operación\nSeguridad | proteger datos | threat model\nAccesibilidad | uso inclusivo | evaluación con usuarios",
+          "salida_esperada": "El mapa identifica necesidades y participación distinta para cada grupo.",
+          "explicacion": "La matriz no debe reducir participación de usuarios vulnerables a una puntuación de influencia."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Parte interesada",
+          "enunciado": "¿Qué término describe a una persona o grupo que puede afectar o verse afectado por el proyecto?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Stakeholder",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear mapa de stakeholders",
+          "enunciado": "Identifica estudiantes, docentes, administración, soporte y seguridad. Define necesidades, impacto, participación y responsable.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Estudiantes",
+                "Docentes",
+                "Administración",
+                "Soporte",
+                "Seguridad",
+                "necesidad",
+                "participación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "IREB",
+          "titulo": "CPRE Glossary",
+          "url": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    },
+    {
+      "etapa": 18,
+      "modulo": "18.1",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "La ingeniería de requisitos es un proceso iterativo: elicitar, analizar, negociar, especificar, validar y gestionar cambios. No conviertas cada necesidad en una historia sin criterios ni cada restricción en una solución técnica prematura. Mantén trazabilidad entre necesidad, requisito, diseño y prueba.",
+      "leccion": "Alcance del proyecto.",
+      "objetivos": "- Definir alcance como límites de producto y trabajo del proyecto.\n- Documentar objetivos, entregables, inclusiones, exclusiones y supuestos.\n- Diferenciar alcance de producto y alcance del proyecto.\n- Gestionar cambios y evitar expansión no controlada.",
+      "conocimientos_previos": "Conocer objetivos de producto, stakeholders, requisitos, restricciones y planificación.",
+      "introduccion": "Un proyecto necesita límites claros para que el equipo y los stakeholders compartan expectativas. El alcance define qué se entregará, qué queda fuera y qué condiciones deben cumplirse. Sin esa claridad aparecen cambios inesperados, estimaciones poco fiables y desacuerdos sobre aceptación.",
+      "teoria_tecnica": "Project scope describe el trabajo que debe realizarse para entregar un producto, servicio o resultado con características y límites definidos. Product scope describe las funciones/características del producto; project scope describe el trabajo necesario para entregarlo. Los términos deben diferenciarse en documentación.\n\nUna declaración de alcance puede incluir propósito, objetivos, entregables, características incluidas, exclusiones, supuestos, restricciones, criterios de aceptación, dependencias y límites. No reemplaza backlog detallado, pero establece marco para decisiones.\n\nDefine inclusiones y exclusiones explícitas. «Portal académico» es demasiado amplio; «web responsive para consultar catálogo, inscribirse y ver progreso» define capacidades. «No incluye app nativa ni pagos en línea» aclara límites.\n\nEl alcance debe ser coherente con tiempo, presupuesto, capacidad y riesgos. Si hay incertidumbre, utiliza descubrimiento/prototipos y revisa estimaciones. No prometas fechas sin conocer dependencias y aceptación.\n\nGestiona cambios mediante análisis de impacto: qué requisito cambia, quién lo solicita, valor, costo, riesgos, dependencias y efecto en fecha/calidad. En enfoques ágiles, el alcance puede evolucionar mediante backlog; esto no elimina necesidad de objetivos y límites de producto.\n\nScope creep ocurre cuando el alcance se expande sin evaluación ni ajuste de recursos/prioridades. No todo cambio es malo: debe evaluarse y priorizarse de forma transparente.\n\nCierra alcance con criterios de aceptación y trazabilidad. Un entregable no está completo solo porque se implementó; debe cumplir definición de terminado y aceptación acordada.",
+      "explicacion_sencilla": "El alcance establece qué incluye el proyecto, qué queda fuera y qué entregables se esperan. Ayuda a controlar expectativas y evaluar cambios sin aceptar trabajo ilimitado.",
+      "conceptos_fundamentales": "- **Project scope:** trabajo necesario para entregar resultado.\n- **Product scope:** funciones/características del producto.\n- **Deliverable:** resultado verificable.\n- **In scope/out of scope:** incluido/excluido.\n- **Assumption:** supuesto.\n- **Dependency:** dependencia externa/interna.\n- **Scope creep:** expansión no controlada.\n- **Change impact:** efecto de cambio en costo/tiempo/riesgo.",
+      "aplicaciones_practicas": "1. Redacta objetivo de producto.\n2. Define entregables.\n3. Lista inclusiones/exclusiones.\n4. Registra supuestos y restricciones.\n5. Define criterios de aceptación.\n6. Evalúa solicitud de cambio.\n7. Comunica impacto y decisión.",
+      "errores_frecuentes": "- Describir alcance solo con un nombre genérico.\n- No documentar exclusiones.\n- Confundir product scope y project scope.\n- Aceptar cambios sin analizar impacto.\n- Usar scope control para bloquear aprendizaje válido.\n- No vincular entregables con aceptación.",
+      "evaluacion_aprendizaje": "Entrega declaración de alcance para un portal académico con objetivos, entregables, inclusiones, exclusiones, supuestos, restricciones, criterios y proceso de cambio. Analiza una solicitud fuera de alcance.",
+      "ejemplos": [
+        {
+          "titulo": "Definir alcance de portal académico",
+          "contexto": "El equipo construye una primera versión web para estudiantes.",
+          "lenguaje": "Requirements / Product Design",
+          "codigo": "Objetivo: permitir que estudiantes encuentren cursos y gestionen inscripción.\n\nIncluye:\n- catálogo y búsqueda\n- detalle de curso\n- inscripción y cancelación según reglas\n- consulta de progreso\n- interfaz responsive\n\nExcluye:\n- app nativa\n- pagos en línea\n- videoconferencia\n\nEntregables: aplicación web, API, documentación y pruebas",
+          "salida_esperada": "El alcance expresa entregables y límites verificables, evitando asumir que toda función académica está incluida.",
+          "explicacion": "Las exclusiones deben ser aceptadas por stakeholders; cambios posteriores se evalúan por valor, costo y riesgo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Expansión no controlada",
+          "enunciado": "¿Cómo se denomina la expansión del alcance sin evaluar o ajustar recursos y prioridades?",
+          "instrucciones": "Escribe únicamente el concepto solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Scope creep",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Redactar alcance",
+          "enunciado": "Define objetivo, entregables, inclusiones, exclusiones, supuestos, restricciones y criterios para portal académico. Analiza una solicitud de pagos en línea.",
+          "instrucciones": "Entrega requisito, escenario o matriz trazable y explica fuente, criterio, prioridad y validación. La coincidencia de fragmentos no demuestra que el requisito sea correcto; valida con stakeholders y prueba su verificabilidad.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Objetivo:",
+                "Incluye:",
+                "Excluye:",
+                "Entregables:",
+                "Supuestos:",
+                "Scope creep",
+                "impacto"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 29148:2018 — Requirements engineering",
+          "url": "https://www.iso.org/standard/72089.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/72089.html",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        },
+        {
+          "publicador": "IREB",
+          "titulo": "CPRE Glossary",
+          "url": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cpre.ireb.org/en/downloads-and-resources/glossary",
+          "nota": "Estándar o guía para consulta y atribución. La edición ISO/IEC/IEEE 29148:2018 permanece publicada y confirmada; la tercera edición DIS está en desarrollo, por lo que no se presenta como norma publicada."
+        }
+      ]
+    }
+  ]
+}
