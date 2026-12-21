@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Elige herramientas según el flujo del equipo, privacidad, automatización y soporte. Las colecciones de requests pueden contener tokens y variables sensibles; no las publiques ni sincronices secretos en repositorios.",
+      "leccion": "Fetch.",
+      "objetivos": "- Realizar solicitudes HTTP con Fetch API.\n- Comprobar status y headers antes de procesar body.\n- Gestionar JSON, errores, credenciales y cancelación.\n- Evitar solicitudes obsoletas y fugas de recursos.",
+      "conocimientos_previos": "Conocer JavaScript moderno, Promises, async/await, HTTP, JSON y CORS.",
+      "introduccion": "Fetch API es la interfaz nativa del navegador para realizar solicitudes de red. Devuelve una Promise con un objeto Response y permite controlar método, headers, body, credenciales y cancelación. Utilizarla correctamente exige distinguir errores de red de respuestas HTTP con error.",
+      "teoria_tecnica": "fetch(input, init) inicia una solicitud y devuelve una Promise que normalmente se resuelve cuando se reciben status y headers de la respuesta. No rechaza automáticamente por status 4xx o 5xx; el consumidor debe comprobar response.ok o response.status. La Promise puede rechazarse por errores de red, abort o problemas de política como CORS.\n\nResponse proporciona status, headers, ok y métodos para consumir el body: json(), text(), blob(), arrayBuffer() o body como ReadableStream. El body se consume una sola vez; clona Response si necesitas dos consumidores compatibles. Un error al parsear JSON es distinto de un status HTTP de error.\n\nRequestInit permite configurar method, headers, body, mode, credentials, cache, redirect, signal y otros campos. Para enviar JSON utiliza JSON.stringify y Content-Type correcto. Para FormData deja que el navegador establezca multipart boundary. Algunas cabeceras están controladas por el navegador y no pueden establecerse libremente desde JavaScript.\n\nAbortController permite cancelar una solicitud mediante signal. Es útil al desmontar un componente, cambiar de búsqueda o iniciar una petición más reciente. Maneja AbortError por separado para no mostrarlo como fallo inesperado. Una cancelación en cliente no garantiza que el servidor no haya procesado ya la operación.\n\ncredentials controla envío de cookies/credenciales según modo y origen. CORS es aplicado por navegador; no es mecanismo de autorización del servidor. Para cookies cross-origin puede requerirse credentials:'include' y configuración explícita de Access-Control-Allow-Credentials y origen; no se permite wildcard con credenciales.\n\nNo guardes tokens en código fuente ni logs. Configura timeout mediante AbortSignal.timeout cuando esté disponible o un controlador propio; revisa compatibilidad. Para reintentos, considera idempotencia, Retry-After y backoff. No repitas automáticamente POST no idempotente sin deduplicación.",
+      "explicacion_sencilla": "Fetch permite solicitar datos desde JavaScript. Devuelve una Response incluso cuando el servidor responde 404 o 500; por eso debes comprobar response.ok antes de procesar el resultado.",
+      "conceptos_fundamentales": "- **fetch():** API nativa de solicitudes.\n- **Response:** status, headers y body.\n- **response.ok:** indica status exitoso 200–299.\n- **response.json():** consume y parsea JSON.\n- **AbortController:** cancela solicitud mediante signal.\n- **credentials:** política de envío de credenciales.\n- **CORS:** política del navegador para respuestas cross-origin.\n- **ReadableStream:** consumo incremental del body.",
+      "aplicaciones_practicas": "1. Solicita JSON con fetch.\n2. Comprueba response.ok/status.\n3. Maneja JSON inválido.\n4. Envía POST JSON y FormData.\n5. Cancela búsqueda anterior con AbortController.\n6. Configura credentials según origen.\n7. Implementa timeout y retry solo cuando proceda.",
+      "errores_frecuentes": "- Creer que fetch rechaza por 404/500.\n- Consumir body dos veces.\n- Establecer manualmente multipart boundary.\n- Ignorar AbortError.\n- Confundir CORS con autorización.\n- Reintentar POST no idempotente sin protección.",
+      "evaluacion_aprendizaje": "Entrega función fetch para GET y POST JSON con comprobación de status, parseo seguro, cancelación y manejo de error. Demuestra diferencia entre error de red, HTTP 404 y JSON inválido.",
+      "ejemplos": [
+        {
+          "titulo": "Consultar API con cancelación",
+          "contexto": "Una búsqueda cancela la solicitud anterior cuando el usuario escribe un nuevo término.",
+          "lenguaje": "JavaScript / HTTP / Tooling",
+          "codigo": "async function buscarCursos(consulta, signal) {\n  const params = new URLSearchParams({ q: consulta });\n  const response = await fetch(`/api/cursos?${params}`, { signal });\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  return response.json();\n}\n\nconst controller = new AbortController();\nbuscarCursos('react', controller.signal).catch(error => {\n  if (error.name !== 'AbortError') console.error(error);\n});",
+          "salida_esperada": "La función comprueba status antes de parsear y permite cancelar desde un AbortController.",
+          "explicacion": "La cancelación evita trabajo innecesario en cliente, pero no garantiza que una operación ya recibida por servidor no haya ocurrido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Respuesta exitosa",
+          "enunciado": "¿Qué propiedad de Response indica si el status HTTP está entre 200 y 299?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ok",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar Fetch robusto",
+          "enunciado": "Crea función que use fetch, compruebe response.ok, parse JSON y acepte AbortSignal. Maneja AbortError separado de error HTTP.",
+          "instrucciones": "Entrega código, colección o flujo de trabajo reproducible. La coincidencia de fragmentos no demuestra que la API responda correctamente; ejecuta la petición en entorno de prueba y evita compartir credenciales reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "fetch(",
+                "response.ok",
+                "response.json()",
+                "AbortController",
+                "AbortError"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using the Fetch API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; características deben contrastarse con la versión instalada."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "AbortController",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; características deben contrastarse con la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Elige herramientas según el flujo del equipo, privacidad, automatización y soporte. Las colecciones de requests pueden contener tokens y variables sensibles; no las publiques ni sincronices secretos en repositorios.",
+      "leccion": "Axios.",
+      "objetivos": "- Explicar Axios como cliente HTTP de terceros.\n- Configurar baseURL, timeout, headers y parámetros.\n- Utilizar interceptors y cancelación con AbortController.\n- Comparar Axios con Fetch según necesidades del proyecto.",
+      "conocimientos_previos": "Conocer HTTP, Fetch API, Promises, JSON y módulos npm.",
+      "introduccion": "Axios es una biblioteca HTTP utilizada en frontend y Node.js. Ofrece una API basada en Promises, configuración común, interceptors y transformación de datos. No reemplaza HTTP ni elimina la necesidad de gestionar status, seguridad y errores.",
+      "teoria_tecnica": "Axios es una biblioteca cliente HTTP que proporciona métodos como get, post, put, patch y delete. Una instancia puede configurarse con baseURL, timeout, headers, params, responseType y otras opciones. Esto facilita reutilizar configuración entre servicios y mantener un cliente común.\n\nAxios transforma automáticamente ciertos cuerpos JSON y expone response.data, status, headers, config y request. A diferencia de Fetch, por defecto rechaza la Promise para status fuera del rango configurado validateStatus. El error puede contener response, request o información de configuración; no todos los errores tienen response, por ejemplo fallo de red.\n\nInterceptors permiten ejecutar lógica antes de enviar una solicitud o después de recibir respuesta, por ejemplo añadir correlation id, renovar sesión bajo un flujo controlado o normalizar errores. Deben evitar loops, duplicación de interceptors y exposición de tokens. No agregues credenciales globales a hosts no confiables; restringe baseURL y destino.\n\nAxios admite cancelación mediante AbortController signal en versiones modernas. Cancelar en cliente no garantiza que el servidor no haya procesado una operación. La opción CancelToken es legado/deprecada en versiones recientes; sigue la documentación de la versión instalada.\n\nAxios puede simplificar timeouts, transforms e interceptors, pero añade dependencia y tamaño. Fetch es nativo y suficiente para muchos casos; Axios aporta valor cuando la aplicación necesita configuración compartida, interceptors o comportamiento consistente entre entornos. No elijas por costumbre.\n\nProtege datos sensibles. Evita imprimir config/headers completos en logs porque pueden incluir Authorization. No utilices interceptors para ocultar errores de diseño ni reintentar indiscriminadamente operaciones no idempotentes.",
+      "explicacion_sencilla": "Axios es una biblioteca para hacer solicitudes HTTP. Permite configurar un cliente común y usar interceptors. A diferencia de Fetch, suele rechazar automáticamente por status HTTP fuera del rango exitoso.",
+      "conceptos_fundamentales": "- **Axios instance:** cliente con configuración común.\n- **baseURL:** prefijo de destino.\n- **timeout:** límite de espera.\n- **response.data:** cuerpo transformado.\n- **Interceptor:** lógica previa/posterior a solicitudes.\n- **validateStatus:** regla para resolver/rechazar por status.\n- **AbortController:** cancelación de solicitud.",
+      "aplicaciones_practicas": "1. Instala Axios en proyecto.\n2. Crea instancia con baseURL/timeout.\n3. Envía GET y POST.\n4. Añade interceptor para correlation id.\n5. Maneja error con/ sin response.\n6. Cancela solicitud con AbortController.\n7. Compara implementación con Fetch.",
+      "errores_frecuentes": "- Creer que Axios y Fetch manejan status igual.\n- Registrar headers con tokens.\n- Usar interceptor que reintenta sin límite.\n- Añadir token global a cualquier host.\n- Utilizar CancelToken en código nuevo sin revisar versión.\n- Instalar Axios cuando Fetch ya cubre el caso.",
+      "evaluacion_aprendizaje": "Entrega instancia Axios con baseURL, timeout, interceptor y manejo de error HTTP/red. Explica diferencias con Fetch y demuestra cancelación mediante AbortController.",
+      "ejemplos": [
+        {
+          "titulo": "Crear cliente Axios compartido",
+          "contexto": "Varias pantallas consultan la misma API y necesitan configuración común.",
+          "lenguaje": "JavaScript / HTTP / Tooling",
+          "codigo": "import axios from 'axios';\n\nexport const api = axios.create({\n  baseURL: '/api',\n  timeout: 8000,\n  headers: { Accept: 'application/json' }\n});\n\nexport async function obtenerCursos() {\n  const response = await api.get('/cursos');\n  return response.data;\n}",
+          "salida_esperada": "La instancia comparte baseURL, timeout y headers; la función retorna los datos transformados.",
+          "explicacion": "No incluyas tokens secretos globales sin revisar destino y modelo de autenticación. Maneja errores en una capa definida."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Propiedad del body",
+          "enunciado": "¿Qué propiedad de la respuesta Axios contiene normalmente el cuerpo de datos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "data",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar Axios",
+          "enunciado": "Crea instancia con baseURL, timeout, interceptor y función GET. Maneja error con response y error de red sin registrar tokens.",
+          "instrucciones": "Entrega código, colección o flujo de trabajo reproducible. La coincidencia de fragmentos no demuestra que la API responda correctamente; ejecuta la petición en entorno de prueba y evita compartir credenciales reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "axios.create(",
+                "baseURL:",
+                "timeout:",
+                "interceptors.request",
+                "response.data"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Axios",
+          "titulo": "Getting Started",
+          "url": "https://axios-http.com/docs/intro",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://axios-http.com/docs/intro",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; características deben contrastarse con la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Elige herramientas según el flujo del equipo, privacidad, automatización y soporte. Las colecciones de requests pueden contener tokens y variables sensibles; no las publiques ni sincronices secretos en repositorios.",
+      "leccion": "Postman.",
+      "objetivos": "- Crear y ejecutar solicitudes HTTP desde Postman.\n- Organizar requests en collections y environments.\n- Utilizar variables, autenticación y scripts de prueba.\n- Compartir colecciones sin filtrar secretos.",
+      "conocimientos_previos": "Conocer HTTP, APIs, JSON, requests y responses.",
+      "introduccion": "Postman es una herramienta para diseñar, probar y documentar APIs. Permite guardar solicitudes, organizar colecciones, definir entornos y ejecutar pruebas sin construir primero una interfaz frontend. Un uso disciplinado mejora la colaboración y la reproducibilidad.",
+      "teoria_tecnica": "Postman permite construir solicitudes HTTP y otros protocolos, inspeccionar respuestas, guardar ejemplos y organizar requests en Collections. Una colección puede agrupar operaciones de un servicio y compartir autenticación, variables y scripts. La documentación puede generarse desde colecciones y contratos según funciones de la versión.\n\nEnvironments contienen variables para desarrollo, staging y producción. Variables pueden tener distintos alcances y valores locales/shared según configuración. No guardes secretos en colecciones exportadas, repositorios ni variables sincronizadas sin protección. Utiliza secret variables o mecanismos de vault/secret manager disponibles y controla permisos.\n\nAuthorization tab permite configurar Basic, Bearer, OAuth 2.0 y otros esquemas. Revisa cómo Postman hereda autenticación entre colección, carpeta y request; una configuración de nivel superior puede aplicarse a requests hijos. No envíes tokens a hosts distintos por error.\n\nScripts de pre-request preparan variables o firmas; scripts de post-response prueban status, headers y datos. Las pruebas deben ser deterministas y no depender de producción. Puedes ejecutar colecciones mediante runner o CLI compatible, y conectarlas a CI con variables seguras.\n\nPostman puede compartir colecciones y documentación. Antes de exportar, revisa tokens, URLs privadas, datos personales, ejemplos y variables. Utiliza cuentas y entornos de prueba. Evita enviar operaciones destructivas a producción por error.\n\nPostman no reemplaza pruebas de integración automatizadas en el repositorio ni contract testing. Es una herramienta de exploración y colaboración; los tests críticos deben vivir en pipeline reproducible.",
+      "explicacion_sencilla": "Postman permite crear, guardar y probar solicitudes API. Las colecciones agrupan requests y los environments guardan configuraciones por entorno. Revisa secretos antes de compartir.",
+      "conceptos_fundamentales": "- **Collection:** grupo de solicitudes.\n- **Environment:** variables por entorno.\n- **Variables:** valores reutilizables.\n- **Authorization tab:** configuración de credenciales.\n- **Pre-request script:** código antes de request.\n- **Tests/Post-response script:** comprobaciones tras respuesta.\n- **Collection Runner/CLI:** ejecución de grupos de requests.",
+      "aplicaciones_practicas": "1. Crea colección de cursos.\n2. Añade GET/POST/DELETE.\n3. Configura environments dev/staging.\n4. Define variable baseUrl.\n5. Configura auth heredada.\n6. Escribe tests para status y schema.\n7. Exporta colección sin secretos.",
+      "errores_frecuentes": "- Compartir tokens dentro de colección.\n- Usar environment de producción para pruebas destructivas.\n- No entender herencia de auth.\n- Escribir tests dependientes de datos no controlados.\n- Creer que Postman sustituye CI y contract tests.\n- Exportar URLs internas o datos personales.",
+      "evaluacion_aprendizaje": "Entrega colección Postman con al menos tres requests, environments dev/staging, autenticación de prueba y tests de status/JSON. Exporta una versión segura sin secretos y documenta cómo ejecutarla.",
+      "ejemplos": [
+        {
+          "titulo": "Probar catálogo con variables de entorno",
+          "contexto": "La misma colección debe apuntar a desarrollo o staging sin editar cada request.",
+          "lenguaje": "JavaScript / HTTP / Tooling",
+          "codigo": "Environment: local\nbaseUrl = http://localhost:8000\n\nRequest:\nGET {{baseUrl}}/api/cursos\n\nTests (Post-response):\npm.test('Status 200', () => {\n  pm.response.to.have.status(200);\n});",
+          "salida_esperada": "La variable baseUrl cambia según el environment y la prueba verifica status esperado.",
+          "explicacion": "No incluyas token real en exportaciones. Añade comprobaciones de schema y datos con fixtures controlados."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Agrupación de requests",
+          "enunciado": "¿Cómo se llama en Postman el grupo que organiza varias solicitudes relacionadas?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "collection",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear colección segura",
+          "enunciado": "Crea collection con GET/POST, environment baseUrl y test de status 200. Explica cómo retirar tokens antes de compartir.",
+          "instrucciones": "Entrega código, colección o flujo de trabajo reproducible. La coincidencia de fragmentos no demuestra que la API responda correctamente; ejecuta la petición en entorno de prueba y evita compartir credenciales reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Collection",
+                "{{baseUrl}}",
+                "pm.test(",
+                "to.have.status(200)",
+                "Environment"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Postman",
+          "titulo": "Getting started",
+          "url": "https://learning.postman.com/docs/getting-started/overview/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://learning.postman.com/docs/getting-started/overview/",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; características deben contrastarse con la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Elige herramientas según el flujo del equipo, privacidad, automatización y soporte. Las colecciones de requests pueden contener tokens y variables sensibles; no las publiques ni sincronices secretos en repositorios.",
+      "leccion": "Insomnia.",
+      "objetivos": "- Crear solicitudes y colecciones en Insomnia.\n- Organizar entornos y variables.\n- Configurar autenticación y pruebas de API.\n- Gestionar sincronización, exportación y secretos de forma segura.",
+      "conocimientos_previos": "Conocer HTTP, APIs, JSON y herramientas de prueba.",
+      "introduccion": "Insomnia es un cliente para explorar y probar APIs. Permite organizar solicitudes, gestionar entornos y documentar contratos. Puede utilizarse como alternativa a Postman, pero el equipo debe definir una forma común de compartir requests y mantener credenciales fuera de archivos públicos.",
+      "teoria_tecnica": "Insomnia permite crear solicitudes HTTP y otros tipos de interacción según versión, organizar requests en proyectos/colecciones y guardar configuraciones reutilizables. Los entornos contienen variables para URLs, tokens y datos de prueba. Las funciones exactas de sincronización, colaboración y pruebas cambian entre versiones y planes.\n\nUna colección o proyecto puede incluir requests, autenticación, headers, body, scripts y documentación. Utiliza variables de entorno para separar local, staging y producción. Evita incluir secretos en exportaciones, repositorios o archivos compartidos sin cifrado y control de acceso.\n\nLos métodos de autenticación disponibles pueden incluir Basic, Bearer, OAuth 2.0 y otros. Comprueba herencia de configuración y destino antes de enviar credenciales. No uses credenciales productivas para probar endpoints destructivos ni guardes tokens en ejemplos públicos.\n\nInsomnia puede importar/exportar especificaciones OpenAPI y colecciones de otras herramientas según compatibilidad. Mantén el contrato fuente versionado en el repositorio y evita que la colección manual se convierta en una documentación desactualizada.\n\nLas pruebas deben comprobar status, headers y estructura de datos con respuestas controladas. Para CI, utiliza herramientas automatizables y scripts reproducibles; no dependas de una sesión de escritorio de un desarrollador.\n\nAntes de compartir proyecto, revisa variables privadas, cookies, tokens, hosts internos y datos personales. Define política de sincronización y permisos para el equipo.",
+      "explicacion_sencilla": "Insomnia es un cliente para crear y probar solicitudes API. Sus entornos permiten cambiar URLs y variables. Antes de compartir proyectos, revisa que no contengan tokens o datos privados.",
+      "conceptos_fundamentales": "- **Request:** solicitud guardada.\n- **Project/Collection:** agrupación de requests.\n- **Environment:** variables por entorno.\n- **Authentication:** configuración de credenciales.\n- **OpenAPI import:** importación de contrato.\n- **Export/Sync:** intercambio y colaboración.\n- **Secret hygiene:** protección de credenciales.",
+      "aplicaciones_practicas": "1. Crea proyecto de API.\n2. Añade requests GET y POST.\n3. Define environment local/staging.\n4. Configura Bearer de prueba.\n5. Importa OpenAPI.\n6. Prueba status y JSON.\n7. Exporta sin secretos.",
+      "errores_frecuentes": "- Guardar token en exportación.\n- Mezclar entornos de desarrollo y producción.\n- No revisar herencia de auth.\n- Mantener colección manual distinta del contrato OpenAPI.\n- Depender de ejecución de escritorio para CI.\n- Compartir datos reales de usuarios.",
+      "evaluacion_aprendizaje": "Entrega proyecto Insomnia con requests, variables de entorno, autenticación de prueba e importación OpenAPI. Exporta versión sin secretos y explica cómo mantenerla sincronizada con el contrato.",
+      "ejemplos": [
+        {
+          "titulo": "Organizar requests por entorno",
+          "contexto": "Un equipo usa el mismo endpoint de catálogo en local y staging.",
+          "lenguaje": "JavaScript / HTTP / Tooling",
+          "codigo": "Environment local:\nbase_url = http://localhost:8000\n\nEnvironment staging:\nbase_url = https://staging.example.com\n\nRequest:\nGET {{ _.base_url }}/api/cursos",
+          "salida_esperada": "El mismo request utiliza una variable distinta según el entorno seleccionado.",
+          "explicacion": "La sintaxis exacta de variables depende de versión/configuración de Insomnia. Mantén tokens como secretos y no los exportes."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Configuración por entorno",
+          "enunciado": "¿Cómo se llama el conjunto de variables que permite cambiar configuración según local o staging?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "environment",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear proyecto Insomnia",
+          "enunciado": "Crea requests GET/POST, environments local/staging y autenticación de prueba. Importa OpenAPI y prepara exportación sin secretos.",
+          "instrucciones": "Entrega código, colección o flujo de trabajo reproducible. La coincidencia de fragmentos no demuestra que la API responda correctamente; ejecuta la petición en entorno de prueba y evita compartir credenciales reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Environment local",
+                "Environment staging",
+                "base_url",
+                "GET",
+                "POST",
+                "OpenAPI"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Insomnia",
+          "titulo": "Insomnia documentation",
+          "url": "https://docs.insomnia.rest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.insomnia.rest/",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; características deben contrastarse con la versión instalada."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Elige herramientas según el flujo del equipo, privacidad, automatización y soporte. Las colecciones de requests pueden contener tokens y variables sensibles; no las publiques ni sincronices secretos en repositorios.",
+      "leccion": "Thunder Client.",
+      "objetivos": "- Explicar Thunder Client como cliente API integrado en VS Code.\n- Crear colecciones, entornos y solicitudes.\n- Probar autenticación y respuestas desde el editor.\n- Mantener colecciones y secretos de forma segura y reproducible.",
+      "conocimientos_previos": "Conocer VS Code, HTTP, APIs, JSON y extensiones.",
+      "introduccion": "Thunder Client es una extensión de VS Code para probar APIs desde el editor. Permite enviar solicitudes, inspeccionar respuestas y organizar colecciones sin cambiar de aplicación. Como cualquier herramienta, requiere gestionar entornos y secretos con cuidado.",
+      "teoria_tecnica": "Thunder Client es una extensión de VS Code que permite construir y ejecutar solicitudes HTTP desde el entorno de desarrollo. Ofrece interfaz para método, URL, headers, query, body, auth y visualización de respuesta. Las capacidades de colecciones, entornos, pruebas, sincronización y CLI dependen de versión y plan.\n\nLas colecciones agrupan solicitudes y pueden versionarse en el repositorio cuando el equipo decide mantenerlas como artefactos de prueba. Los environments permiten definir base URL y variables por entorno. No incluyas tokens o credenciales reales en archivos versionados; utiliza variables locales o mecanismos seguros compatibles.\n\nLa integración con VS Code facilita probar endpoints mientras se desarrolla frontend/backend. Puede ayudar a reproducir bugs y verificar headers/status, pero no reemplaza pruebas automatizadas del código ni una herramienta de carga. Guarda requests mínimos y datos de prueba no sensibles.\n\nComprueba el destino de cada solicitud antes de ejecutar acciones que crean o eliminan datos. Utiliza entorno local o staging, cuentas de prueba y nombres de colección claros. No mantengas un token de producción activo en una workspace compartida.\n\nLas extensiones pueden acceder a contenido del workspace según permisos y proveedor. Instala desde fuentes confiables, revisa editor/actualizaciones y evita extensiones no mantenidas. La herramienta no debe convertirse en dependencia crítica de runtime de la aplicación.\n\nPara reproducibilidad, documenta versión, archivos de colección, variables necesarias y pasos de ejecución. Si la colección no puede ejecutarse en CI, acompáñala con tests automatizados en el repositorio.",
+      "explicacion_sencilla": "Thunder Client permite probar APIs desde VS Code. Puedes guardar solicitudes y variables para distintos entornos, pero debes mantener tokens fuera del repositorio.",
+      "conceptos_fundamentales": "- **Thunder Client:** extensión de cliente API para VS Code.\n- **Collection:** grupo de requests.\n- **Environment:** configuración variable.\n- **Workspace:** contexto del proyecto.\n- **Request/Response:** intercambio HTTP.\n- **Secret variable:** credencial no versionada.\n- **Reproducibility:** instrucciones y datos de prueba repetibles.",
+      "aplicaciones_practicas": "1. Instala extensión desde Marketplace confiable.\n2. Crea request GET local.\n3. Guarda colección.\n4. Define variables local/staging.\n5. Configura auth de prueba.\n6. Versiona colección sin secretos si el equipo lo decide.\n7. Documenta alternativa automatizada para CI.",
+      "errores_frecuentes": "- Versionar tokens en colección.\n- Ejecutar DELETE contra producción por error.\n- Confundir cliente API con pruebas de integración.\n- Instalar extensiones no confiables.\n- No documentar variables requeridas.\n- Compartir workspace con credenciales activas.",
+      "evaluacion_aprendizaje": "Entrega colección Thunder Client para API local con GET/POST, environment y credenciales de prueba. Revisa exportación y documenta cómo reproducir las solicitudes sin secretos.",
+      "ejemplos": [
+        {
+          "titulo": "Probar endpoint desde VS Code",
+          "contexto": "Un desarrollador consulta el catálogo local mientras implementa una pantalla.",
+          "lenguaje": "JavaScript / HTTP / Tooling",
+          "codigo": "Collection: CodeGuard API\nEnvironment: local\nbaseUrl = http://localhost:8000\n\nRequest:\nGET {{baseUrl}}/api/cursos\nAccept: application/json",
+          "salida_esperada": "Thunder Client envía solicitud desde VS Code y muestra status, headers y body.",
+          "explicacion": "Las variables y la interfaz pueden variar por versión. No se debe incluir token real en archivos de colección compartidos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Editor integrado",
+          "enunciado": "¿En qué editor se integra Thunder Client como extensión?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "VS Code",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear colección local",
+          "enunciado": "Crea colección con GET /api/cursos, environment baseUrl y Accept JSON. Documenta cómo excluir secretos al versionar.",
+          "instrucciones": "Entrega código, colección o flujo de trabajo reproducible. La coincidencia de fragmentos no demuestra que la API responda correctamente; ejecuta la petición en entorno de prueba y evita compartir credenciales reales.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Thunder Client",
+                "VS Code",
+                "baseUrl",
+                "GET",
+                "Accept: application/json"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Thunder Client",
+          "titulo": "Thunder Client documentation",
+          "url": "https://www.thunderclient.com/welcome",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.thunderclient.com/welcome",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; características deben contrastarse con la versión instalada."
+        }
+      ]
+    }
+  ]
+}
