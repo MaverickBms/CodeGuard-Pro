@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza MDN para fundamentos web, Cloudflare Learning como apoyo conceptual y los RFC del IETF como especificación técnica. Distingue siempre la explicación simplificada de los detalles normativos y verifica los comportamientos con herramientas de red.",
+      "leccion": "Cliente-servidor.",
+      "objetivos": "- Explicar el modelo cliente-servidor y el intercambio request/response.\n- Identificar clientes, servidores e intermediarios.\n- Diferenciar responsabilidad de presentación, lógica y datos.\n- Reconocer que una aplicación web moderna puede tener múltiples servicios y capas.",
+      "conocimientos_previos": "Conocer navegación web, URL, HTML, JavaScript y conceptos básicos de red.",
+      "introduccion": "Cuando abres una página, el navegador solicita recursos a otros sistemas y recibe respuestas. Ese intercambio se basa habitualmente en el modelo cliente-servidor. Comprender los roles de cada parte ayuda a diagnosticar errores, diseñar aplicaciones y saber dónde se ejecuta cada operación.",
+      "teoria_tecnica": "En el modelo cliente-servidor, un cliente inicia una solicitud a un servicio y un servidor procesa esa solicitud y devuelve una respuesta. En una aplicación web, el navegador suele actuar como cliente HTTP; el servidor puede entregar HTML, archivos estáticos, datos JSON o ejecutar lógica de negocio. El cliente y el servidor se comunican mediante protocolos acordados.\n\nUna solicitud puede atravesar varios intermediarios: DNS resolver, proxy, CDN, balanceador, firewall, reverse proxy y gateway. El servidor que responde directamente al navegador no siempre es el proceso que ejecuta la lógica de negocio. Una CDN puede servir un archivo cacheado sin contactar al origen.\n\nLa arquitectura separa responsabilidades. El navegador presenta la interfaz y ejecuta lógica cliente; el backend valida reglas, autentica, autoriza y coordina servicios; la base de datos persiste información. Esta separación no es absoluta: hay aplicaciones server-rendered, edge, serverless y arquitecturas distribuidas. Lo importante es identificar qué componente es responsable de cada operación.\n\nHTTP es un protocolo sin estado por diseño: cada solicitud se interpreta de forma independiente, aunque cookies, tokens o sesiones permiten asociar solicitudes a un usuario. No confundas statelessness con ausencia de estado en toda la aplicación. La sesión puede mantenerse en servidor o en mecanismos de autenticación.\n\nUn cliente no debe considerarse confiable. Cualquier dato enviado desde navegador puede modificarse. El servidor debe validar entradas, aplicar autorización y limitar operaciones sensibles. Ocultar un botón o validar solo en JavaScript no protege el recurso.\n\nLa comunicación puede ser request/response, streaming, WebSocket, Server-Sent Events o mensajes asíncronos. El modelo cliente-servidor describe roles, no obliga a utilizar únicamente HTTP síncrono.",
+      "explicacion_sencilla": "El cliente pide un recurso o una acción; el servidor procesa la solicitud y responde. En una web, el navegador suele ser cliente y un conjunto de servicios se encarga de datos, autenticación y lógica.",
+      "conceptos_fundamentales": "- **Cliente:** inicia solicitudes y consume respuestas.\n- **Servidor:** procesa solicitudes y ofrece recursos/servicios.\n- **Request/response:** intercambio de solicitud y respuesta.\n- **Intermediario:** proxy, CDN, gateway o balanceador.\n- **Backend:** lógica y servicios del lado servidor.\n- **Base de datos:** almacenamiento persistente.\n- **Stateless HTTP:** cada solicitud se interpreta sin estado de protocolo implícito.",
+      "aplicaciones_practicas": "1. Abre DevTools Network y carga una página.\n2. Identifica cliente, host y recursos solicitados.\n3. Distingue CDN, reverse proxy y servidor de aplicación en un diagrama.\n4. Localiza dónde se ejecuta HTML, JavaScript y lógica de negocio.\n5. Identifica qué datos deben validarse en servidor.\n6. Compara una página estática con una aplicación que consulta API.\n7. Explica un flujo de login desde navegador hasta backend.",
+      "errores_frecuentes": "- Creer que el navegador se conecta siempre directamente al proceso backend.\n- Confiar en validaciones o controles visuales del cliente.\n- Confundir stateless HTTP con aplicación sin sesiones.\n- Suponer que todos los sistemas web usan solo request/response.\n- Poner secretos en JavaScript cliente.\n- No identificar intermediarios como CDN o proxy.",
+      "evaluacion_aprendizaje": "Entrega diagrama de una aplicación web que muestre navegador, DNS, CDN/proxy, backend y base de datos. Describe una solicitud completa y señala dónde se validan identidad, permisos y datos.",
+      "ejemplos": [
+        {
+          "titulo": "Flujo de solicitud de un catálogo",
+          "contexto": "Una persona abre el catálogo de cursos desde el navegador.",
+          "lenguaje": "HTTP / DNS / JavaScript",
+          "codigo": "Cliente (navegador)\n  -> DNS: resolver cursos.example.com\n  -> CDN/reverse proxy\n  -> Backend: GET /api/cursos\n  -> Base de datos\n  <- Backend: JSON de cursos\n<- Navegador: renderiza catálogo",
+          "salida_esperada": "El navegador recibe datos JSON y los presenta. El backend consulta datos y aplica reglas antes de responder.",
+          "explicacion": "El diagrama separa roles e intermediarios. Una CDN puede responder desde caché y evitar una consulta al origen."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Iniciador de solicitud",
+          "enunciado": "En el modelo cliente-servidor, ¿qué rol inicia normalmente la solicitud?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "cliente",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Dibujar arquitectura web",
+          "enunciado": "Representa navegador, DNS, CDN/proxy, backend y base de datos. Incluye solicitud GET y respuesta JSON y señala dónde se valida autorización.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica cada paso de la comunicación. La coincidencia de fragmentos no demuestra que la red esté configurada correctamente; utiliza herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Cliente",
+                "DNS",
+                "CDN",
+                "Backend",
+                "Base de datos",
+                "GET /api"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/How_the_Web_works",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/How_the_Web_works",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Client-server overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza MDN para fundamentos web, Cloudflare Learning como apoyo conceptual y los RFC del IETF como especificación técnica. Distingue siempre la explicación simplificada de los detalles normativos y verifica los comportamientos con herramientas de red.",
+      "leccion": "Navegador.",
+      "objetivos": "- Identificar componentes principales de un navegador moderno.\n- Explicar el recorrido de una navegación desde URL hasta renderizado.\n- Diferenciar DOM, CSSOM, JavaScript engine y proceso de renderizado.\n- Reconocer límites de seguridad y almacenamiento del navegador.",
+      "conocimientos_previos": "Conocer HTML, CSS, JavaScript, DOM y modelo cliente-servidor.",
+      "introduccion": "El navegador es más que una ventana que muestra páginas. Resuelve nombres, establece conexiones, descarga recursos, interpreta HTML/CSS, ejecuta JavaScript y aplica políticas de seguridad. Comprender su arquitectura ayuda a depurar rendimiento, errores de red y diferencias entre dispositivos.",
+      "teoria_tecnica": "Un navegador moderno integra varios subsistemas: interfaz, procesos de renderizado, motor JavaScript, red, almacenamiento, compositor y mecanismos de seguridad. La arquitectura exacta varía entre navegadores, pero suele aislar sitios o procesos para mejorar estabilidad y seguridad.\n\nAl navegar, el navegador interpreta la URL, consulta DNS cuando necesita una dirección, establece conexión y negocia TLS para HTTPS. Envía una solicitud HTTP y recibe respuesta. El parser procesa HTML y construye DOM; CSS se analiza y produce CSSOM. El navegador calcula estilos, layout, paint y composición para mostrar píxeles. JavaScript puede modificar DOM/CSS y provocar trabajo adicional de renderizado.\n\nEl motor JavaScript ejecuta código y coordina tareas/eventos con el runtime. Las APIs del navegador como fetch, timers, storage, geolocation y clipboard son interfaces del entorno, no parte del lenguaje ECMAScript en sí. El event loop coordina callbacks y continuaciones.\n\nEl navegador aplica políticas de seguridad: same-origin policy, CORS, sandbox de iframes, CSP, permisos y aislamiento de procesos. Estas políticas limitan lectura de datos entre orígenes y acceso a dispositivos. No son una garantía absoluta: vulnerabilidades, extensiones maliciosas o XSS pueden comprometer una sesión.\n\nDevTools ofrece paneles Network, Elements, Console, Application/Storage, Security y Performance. Utilízalos para observar solicitudes, DOM, almacenamiento, certificados y rendimiento. No confundas la vista de DevTools con una especificación del comportamiento interno de todos los navegadores.\n\nEl caché del navegador, Service Workers y CDN pueden modificar de dónde se obtiene un recurso. Al diagnosticar un problema, comprueba caché, modo incógnito, service worker y encabezados HTTP antes de concluir que el servidor entrega una versión incorrecta.",
+      "explicacion_sencilla": "El navegador descarga recursos, construye el DOM y CSSOM, ejecuta JavaScript y dibuja la página. También aplica reglas de seguridad y ofrece herramientas para inspeccionar red, código y rendimiento.",
+      "conceptos_fundamentales": "- **Browser engine:** coordina interpretación y renderizado.\n- **JavaScript engine:** ejecuta ECMAScript.\n- **DOM/CSSOM:** modelos de documento y estilos.\n- **Layout/Paint/Composite:** etapas de presentación.\n- **Browser APIs:** interfaces como fetch y storage.\n- **Same-origin policy:** limita acceso entre orígenes.\n- **DevTools:** herramientas de diagnóstico.",
+      "aplicaciones_practicas": "1. Abre Network y observa una navegación.\n2. Inspecciona DOM y CSSOM desde DevTools.\n3. Identifica scripts y recursos bloqueantes.\n4. Revisa cookies y localStorage en Application.\n5. Inspecciona certificado y conexión HTTPS.\n6. Mide una interacción con Performance.\n7. Comprueba si un Service Worker o caché afecta la carga.",
+      "errores_frecuentes": "- Creer que JavaScript y APIs del navegador son lo mismo.\n- Confundir DOM con CSSOM o píxeles renderizados.\n- Suponer que todos los navegadores tienen idéntica arquitectura interna.\n- Ignorar caché y Service Workers al depurar.\n- Tratar same-origin policy como una autorización del backend.\n- Creer que DevTools revela toda la arquitectura de producción.",
+      "evaluacion_aprendizaje": "Entrega una explicación del recorrido de una navegación desde URL hasta renderizado. Identifica DOM, CSSOM, motor JavaScript, red y políticas de seguridad con capturas o registros de DevTools.",
+      "ejemplos": [
+        {
+          "titulo": "Inspeccionar una carga web",
+          "contexto": "Se necesita identificar qué recursos descarga una página y cómo se renderiza.",
+          "lenguaje": "HTTP / DNS / JavaScript",
+          "codigo": "// En la consola del navegador\nconsole.log(location.href);\nconsole.log(document.readyState);\nconsole.log(performance.getEntriesByType('resource').map(r => ({\n  name: r.name,\n  duration: r.duration,\n  transferSize: r.transferSize\n})));",
+          "salida_esperada": "Se muestran URL, estado del documento y métricas de recursos cargados, si el navegador las expone.",
+          "explicacion": "Performance Resource Timing ayuda a observar carga; no reemplaza una captura de red completa ni muestra todos los detalles internos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Modelo del documento",
+          "enunciado": "¿Qué modelo representa la estructura de nodos del documento HTML?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "DOM",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar una navegación",
+          "enunciado": "Usa DevTools Network y Performance para identificar al menos tres recursos, su tiempo de carga y la etapa de renderizado afectada.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica cada paso de la comunicación. La coincidencia de fragmentos no demuestra que la red esté configurada correctamente; utiliza herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Network",
+                "Performance",
+                "DOM",
+                "CSSOM",
+                "document.readyState"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/How_the_Web_works",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/How_the_Web_works",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Client-server overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza MDN para fundamentos web, Cloudflare Learning como apoyo conceptual y los RFC del IETF como especificación técnica. Distingue siempre la explicación simplificada de los detalles normativos y verifica los comportamientos con herramientas de red.",
+      "leccion": "Servidor.",
+      "objetivos": "- Diferenciar servidor web, servidor de aplicación, reverse proxy y base de datos.\n- Explicar cómo un servidor procesa solicitudes HTTP.\n- Identificar procesos, puertos, concurrencia y escalado.\n- Reconocer responsabilidades de validación, autenticación y logging del backend.",
+      "conocimientos_previos": "Conocer cliente-servidor, HTTP, puertos y programación básica.",
+      "introduccion": "Un servidor web recibe solicitudes y entrega contenido o coordina una aplicación. En proyectos reales puede haber varios componentes: Nginx, un servidor de aplicación, procesos de backend y una base de datos. Comprender sus funciones evita confundir el servidor que acepta conexiones con el código que implementa la lógica.",
+      "teoria_tecnica": "Un servidor es un proceso o conjunto de procesos que escucha solicitudes en una interfaz de red y ofrece servicios. Un servidor web como Nginx o Apache puede servir archivos estáticos, terminar TLS, aplicar reglas y actuar como reverse proxy. Un servidor de aplicación ejecuta lógica de negocio y puede conectarse a bases de datos o servicios externos.\n\nUn flujo común es cliente → reverse proxy → aplicación → base de datos. El proxy recibe conexión pública, puede manejar TLS, límites, compresión y balanceo; la aplicación valida la solicitud, autentica, autoriza y procesa; la base de datos persiste datos. En arquitecturas simples un mismo proceso puede cubrir varias funciones, pero separarlas ayuda a escalar y operar.\n\nEl servidor escucha en una dirección y puerto. Puede utilizar procesos, hilos, event loops o modelos mixtos para atender concurrencia. La cantidad de solicitudes simultáneas depende de CPU, memoria, I/O, límites del sistema y diseño. No asumas que cada solicitud crea un hilo independiente.\n\nUn servidor debe validar datos y permisos en cada operación sensible. Los encabezados como X-Forwarded-For solo deben confiarse si provienen de un proxy conocido y configurado; un cliente puede falsificarlos si la infraestructura no los filtra. Gestiona errores sin revelar stack traces, limita tamaño de cuerpos y aplica rate limiting donde sea necesario.\n\nLa observabilidad incluye logs estructurados, métricas, trazas y alertas. No registres contraseñas, cookies, tokens ni datos personales innecesarios. Configura health checks, reinicio controlado, backups y actualizaciones de seguridad.\n\nUn servidor público requiere TLS, firewall, configuración segura, parches, secretos fuera del repositorio y permisos mínimos. No expongas directamente puertos internos de base de datos o servicios administrativos a Internet.",
+      "explicacion_sencilla": "El servidor recibe solicitudes y responde. Puede existir un proxy que recibe conexiones, una aplicación que ejecuta reglas y una base de datos que almacena información. Cada parte tiene responsabilidades distintas.",
+      "conceptos_fundamentales": "- **Web server:** acepta HTTP y sirve contenido/proxy.\n- **Application server:** ejecuta lógica de aplicación.\n- **Reverse proxy:** intermediario delante de servidores.\n- **Process/thread/event loop:** modelos de ejecución.\n- **Port:** punto lógico de escucha.\n- **Health check:** prueba de disponibilidad.\n- **Observability:** logs, métricas y trazas.",
+      "aplicaciones_practicas": "1. Identifica servidor web y servidor de aplicación en un stack.\n2. Dibuja flujo proxy → app → DB.\n3. Observa proceso y puerto en entorno local.\n4. Configura endpoint health check.\n5. Valida datos y permisos en backend.\n6. Revisa logs sin secretos.\n7. Comprueba que base de datos no esté expuesta públicamente.",
+      "errores_frecuentes": "- Llamar servidor web a toda la arquitectura.\n- Confiar en encabezados de proxy sin validar origen.\n- Exponer puertos internos o administrativos.\n- Registrar tokens y contraseñas.\n- Creer que cada request equivale a un hilo.\n- Validar permisos solo en interfaz cliente.",
+      "evaluacion_aprendizaje": "Entrega un diagrama de despliegue con reverse proxy, servidor de aplicación y base de datos. Explica dónde se termina TLS, dónde se autorizan solicitudes y qué información debe evitarse en logs.",
+      "ejemplos": [
+        {
+          "titulo": "Arquitectura de servidor local",
+          "contexto": "Un proyecto web expone frontend y API mediante un reverse proxy.",
+          "lenguaje": "HTTP / DNS / JavaScript",
+          "codigo": "Navegador\n   |\n HTTPS :443\n   v\nNginx (TLS + reverse proxy)\n   |\n   v\nAPI Node/Django :8000\n   |\n   v\nBase de datos (red privada)",
+          "salida_esperada": "El proxy acepta conexiones públicas y reenvía solicitudes al servidor de aplicación. La base de datos no queda expuesta al navegador.",
+          "explicacion": "El diagrama muestra separación de roles y red privada. La configuración real debe validar encabezados, permisos y reglas de firewall."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Intermediario de entrada",
+          "enunciado": "¿Qué componente suele ubicarse delante de la aplicación para recibir solicitudes y reenviarlas a servidores internos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "reverse proxy",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar despliegue seguro",
+          "enunciado": "Dibuja reverse proxy, aplicación y base de datos. Marca puertos públicos/privados, TLS, health check y dónde se valida autorización.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica cada paso de la comunicación. La coincidencia de fragmentos no demuestra que la red esté configurada correctamente; utiliza herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Nginx",
+                "reverse proxy",
+                "HTTPS",
+                "API",
+                "Base de datos",
+                "health check"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/How_the_Web_works",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/How_the_Web_works",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Client-server overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza MDN para fundamentos web, Cloudflare Learning como apoyo conceptual y los RFC del IETF como especificación técnica. Distingue siempre la explicación simplificada de los detalles normativos y verifica los comportamientos con herramientas de red.",
+      "leccion": "DNS.",
+      "objetivos": "- Explicar resolución DNS recursiva y autoritativa.\n- Reconocer registros A, AAAA, CNAME, MX y TXT.\n- Comprender TTL, caché y propagación de cambios.\n- Utilizar herramientas de consulta sin confundir DNS con hosting.",
+      "conocimientos_previos": "Conocer URLs, dominios, IP y modelo cliente-servidor.",
+      "introduccion": "Las personas utilizan nombres como example.com, pero las conexiones de red necesitan direcciones IP. DNS traduce nombres de dominio a registros que permiten localizar servicios. Entender su resolución ayuda a diagnosticar dominios que no cargan, cambios de hosting y problemas de correo o certificados.",
+      "teoria_tecnica": "Domain Name System (DNS) es un sistema jerárquico y distribuido que almacena información asociada a nombres de dominio. Un stub resolver del dispositivo consulta normalmente a un resolver recursivo, que puede utilizar caché y consultar servidores raíz, TLD y autoritativos hasta obtener una respuesta.\n\nLos servidores raíz dirigen hacia servidores de dominios de nivel superior; los TLD orientan hacia servidores autoritativos del dominio; estos últimos contienen los registros de la zona. Un resolver recursivo realiza consultas en nombre del cliente y devuelve la respuesta, almacenándola durante el TTL cuando corresponde.\n\nRegistros comunes: A asocia nombre con IPv4; AAAA con IPv6; CNAME establece alias hacia otro nombre; MX define servidores de correo; TXT almacena texto utilizado para verificaciones y políticas como SPF/DKIM/DMARC. NS identifica servidores de nombres y SOA contiene información de autoridad de zona. No todos los tipos de registro tienen el mismo propósito.\n\nTTL (time to live) indica cuánto tiempo una respuesta puede mantenerse en caché. Cambiar un registro no actualiza instantáneamente todas las cachés: clientes y resolvers pueden conservar respuestas hasta expirar TTL, y algunos proveedores aplican comportamientos adicionales. La llamada «propagación DNS» suele referirse a la convergencia de cachés y delegaciones, no a una difusión global instantánea.\n\nDNS normalmente utiliza UDP y puede utilizar TCP según tamaño, truncamiento, transferencia o extensiones. DNS over HTTPS (DoH) y DNS over TLS (DoT) cifran el transporte entre cliente y resolver, pero no ocultan necesariamente todo el destino de la conexión a otros observadores. DNSSEC aporta autenticidad e integridad de datos DNS mediante firmas, no confidencialidad.\n\nDNS no es hosting: un registro puede apuntar a una IP o nombre, pero el servicio debe existir y aceptar conexiones. Un dominio puede resolver correctamente y aun así devolver error HTTP, certificado inválido o aplicación caída.",
+      "explicacion_sencilla": "DNS funciona como una agenda de nombres para Internet. Cuando escribes un dominio, un resolver busca los registros correspondientes y devuelve información como una dirección IP. Las respuestas pueden permanecer en caché durante un TTL.",
+      "conceptos_fundamentales": "- **Resolver recursivo:** consulta DNS en nombre del cliente.\n- **Servidor autoritativo:** responde por la zona del dominio.\n- **A/AAAA:** registros IPv4/IPv6.\n- **CNAME:** alias a otro nombre.\n- **MX/TXT/NS/SOA:** registros para correo, texto, delegación y autoridad.\n- **TTL:** duración de caché.\n- **DNSSEC:** autenticidad/integridad, no cifrado.\n- **DoH/DoT:** DNS transportado mediante HTTPS/TLS.",
+      "aplicaciones_practicas": "1. Consulta un dominio con dig o nslookup.\n2. Identifica A y AAAA.\n3. Consulta MX y TXT.\n4. Compara resolver recursivo y autoritativo.\n5. Cambia TTL en una zona de prueba y observa caché.\n6. Distingue resolución DNS de conexión TCP/HTTPS.\n7. Diagnostica dominio que resuelve pero no carga.",
+      "errores_frecuentes": "- Creer que DNS aloja el sitio web.\n- Suponer que cambios DNS se actualizan instantáneamente.\n- Confundir resolver recursivo con servidor autoritativo.\n- Creer que DNSSEC cifra consultas.\n- Confundir A y AAAA.\n- Atribuir todo error de conexión a DNS.",
+      "evaluacion_aprendizaje": "Entrega diagnóstico de un dominio: consulta A, AAAA, CNAME, MX y TXT, identifica TTL y explica el recorrido de resolución. Incluye un caso donde DNS resuelve correctamente pero el servicio HTTP falla.",
+      "ejemplos": [
+        {
+          "titulo": "Consultar registros DNS",
+          "contexto": "Un desarrollador comprueba por qué un subdominio no llega al servidor esperado.",
+          "lenguaje": "HTTP / DNS / JavaScript",
+          "codigo": "# Consultar registros desde terminal\ndig ejemplo.com A\ndig ejemplo.com AAAA\ndig ejemplo.com MX\ndig ejemplo.com TXT\n\n# Consultar resolver específico\ndig @1.1.1.1 ejemplo.com A",
+          "salida_esperada": "Cada consulta devuelve registros del tipo solicitado, si existen y el resolver puede obtenerlos.",
+          "explicacion": "dig permite observar respuesta, TTL, sección de autoridad y servidor consultado. Los resultados dependen del dominio y momento de consulta."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Registro IPv4",
+          "enunciado": "¿Qué tipo de registro DNS asocia un nombre de dominio con una dirección IPv4?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "A",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar DNS",
+          "enunciado": "Utiliza dig o nslookup para consultar A, AAAA y MX. Registra TTL y explica si la respuesta proviene de caché o autoridad.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica cada paso de la comunicación. La coincidencia de fragmentos no demuestra que la red esté configurada correctamente; utiliza herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "dig ",
+                "A",
+                "AAAA",
+                "MX",
+                "TTL"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cloudflare Learning",
+          "titulo": "What is DNS?",
+          "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "Cloudflare Learning",
+          "titulo": "What is an IP address?",
+          "url": "https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 1034 — Domain Names: Concepts and Facilities",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc1034",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 1035 — Domain Names: Implementation and Specification",
+          "url": "https://www.rfc-editor.org/rfc/rfc1035",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc1035",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza MDN para fundamentos web, Cloudflare Learning como apoyo conceptual y los RFC del IETF como especificación técnica. Distingue siempre la explicación simplificada de los detalles normativos y verifica los comportamientos con herramientas de red.",
+      "leccion": "IP.",
+      "objetivos": "- Diferenciar IPv4 e IPv6.\n- Reconocer direcciones públicas, privadas, loopback y link-local.\n- Explicar la función de IP en el enrutamiento de paquetes.\n- Comprender NAT y por qué una dirección IP no identifica de forma fiable a una persona.",
+      "conocimientos_previos": "Conocer DNS, cliente-servidor y conceptos básicos de red.",
+      "introduccion": "DNS resuelve nombres, pero los dispositivos intercambian paquetes utilizando direcciones IP. IP permite identificar interfaces de red y enrutar paquetes entre redes. Conocer sus versiones y rangos evita confundir una dirección local con una pública o asumir que una IP representa a una persona.",
+      "teoria_tecnica": "Internet Protocol (IP) es un protocolo de capa de red que permite direccionar y enrutar paquetes entre redes. IPv4 utiliza direcciones de 32 bits expresadas normalmente en cuatro octetos decimales; IPv6 utiliza 128 bits y se representa en grupos hexadecimales. IPv6 amplía el espacio de direcciones y tiene reglas distintas de configuración y representación.\n\nUna dirección IP se asigna a una interfaz de red, no necesariamente a una persona o dispositivo físico de forma permanente. Un equipo puede tener varias interfaces/direcciones, una dirección puede cambiar y varios dispositivos pueden compartir una IP pública mediante NAT. Direcciones públicas son enrutable globalmente; rangos privados IPv4 se utilizan dentro de redes locales y no se enrutan directamente en Internet.\n\nRangos privados IPv4 definidos por RFC 1918 incluyen 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. Loopback 127.0.0.0/8 se refiere al propio host. Link-local IPv4 usa 169.254.0.0/16; IPv6 tiene ::1 para loopback, fe80::/10 link-local y fc00::/7 unique local. IPv6 no utiliza broadcast como IPv4; emplea multicast y anycast.\n\nNAT traduce direcciones y, habitualmente, puertos entre redes. En redes domésticas muchos dispositivos comparten una IP pública mediante NAT de router. Esto complica la identificación por IP y puede requerir puertos, timestamps y datos del proveedor para correlación legal/técnica.\n\nIP es best-effort: no garantiza entrega, orden ni ausencia de duplicados. Protocolos superiores como TCP o QUIC proporcionan mecanismos adicionales. Firewalls y routers aplican políticas sobre tráfico, pero una IP no es un mecanismo de autenticación. No autorices usuarios solo por dirección IP salvo escenarios controlados y con controles complementarios.",
+      "explicacion_sencilla": "IP permite que los paquetes encuentren una interfaz de red. IPv4 usa 32 bits e IPv6 128. Una IP puede ser privada o pública y puede compartirse o cambiar; no identifica de forma fiable a una persona.",
+      "conceptos_fundamentales": "- **IPv4:** direccionamiento de 32 bits.\n- **IPv6:** direccionamiento de 128 bits.\n- **IP pública:** dirección enrutable globalmente.\n- **IP privada:** dirección usada en redes internas.\n- **Loopback:** dirección del propio host.\n- **Link-local:** comunicación dentro del enlace local.\n- **NAT:** traducción de direcciones/puertos.\n- **CIDR:** notación de prefijo de red.",
+      "aplicaciones_practicas": "1. Identifica IP local y pública de un entorno propio.\n2. Reconoce rangos privados RFC1918.\n3. Compara una dirección IPv4 y una IPv6.\n4. Utiliza ipconfig, ip o ifconfig.\n5. Observa gateway y ruta por defecto.\n6. Explica cómo NAT permite compartir IP pública.\n7. Diseña regla de firewall sin usar IP como autenticación.",
+      "errores_frecuentes": "- Confundir IP privada con pública.\n- Creer que una IP identifica a una persona.\n- Suponer que una dirección IP es permanente.\n- Creer que NAT es un firewall completo.\n- Confundir dirección IP con puerto.\n- Suponer que IP garantiza entrega u orden.",
+      "evaluacion_aprendizaje": "Entrega una tabla con ejemplos de IPv4/IPv6, rangos privados, loopback y link-local. Dibuja un router con NAT y explica por qué la IP pública no identifica por sí sola a cada dispositivo/persona.",
+      "ejemplos": [
+        {
+          "titulo": "Reconocer direcciones de red",
+          "contexto": "Un administrador distingue IP local, loopback y dirección pública.",
+          "lenguaje": "HTTP / DNS / JavaScript",
+          "codigo": "# Linux\nip addr\nip route\n\n# Windows\nipconfig\n\n# Ejemplos de rangos\n10.12.0.5       # IPv4 privada\n192.168.1.20    # IPv4 privada\n127.0.0.1       # loopback\n::1             # IPv6 loopback",
+          "salida_esperada": "Los comandos muestran interfaces y rutas disponibles. Los ejemplos ilustran direcciones privadas y loopback.",
+          "explicacion": "La dirección asignada depende de la red. Una IP privada no es enrutable directamente en Internet y loopback apunta al propio host."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Longitud IPv6",
+          "enunciado": "¿Cuántos bits tiene una dirección IPv6?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "128",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Clasificar direcciones IP",
+          "enunciado": "Clasifica 10.0.0.8, 172.20.1.2, 192.168.1.5, 127.0.0.1 y ::1. Explica NAT y por qué IP no es identidad.",
+          "instrucciones": "Entrega un esquema o práctica reproducible y explica cada paso de la comunicación. La coincidencia de fragmentos no demuestra que la red esté configurada correctamente; utiliza herramientas de diagnóstico y registra resultados reales.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "10.0.0.8",
+                "172.20.1.2",
+                "192.168.1.5",
+                "127.0.0.1",
+                "::1",
+                "NAT"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cloudflare Learning",
+          "titulo": "What is an IP address?",
+          "url": "https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/",
+          "nota": "Documentación técnica o estándar oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
