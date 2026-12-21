@@ -1,0 +1,768 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "WCAG.",
+      "objetivos": "- Explicar los cuatro principios POUR y la estructura de WCAG 2.2.\n- Diferenciar niveles A, AA y AAA y criterios de éxito.\n- Relacionar requisitos con pruebas observables.\n- Evitar afirmar conformidad por ejecutar una herramienta automática aislada.",
+      "conocimientos_previos": "Conocer HTML, CSS, formularios, navegación y estructura semántica.",
+      "introduccion": "La accesibilidad web no es un efecto visual ni una lista de atributos ARIA. Es la capacidad de personas con distintas formas de percibir, comprender y operar una interfaz para acceder a su contenido y funciones. WCAG proporciona criterios verificables que ayudan a diseñar, implementar y evaluar esa experiencia.",
+      "teoria_tecnica": "WCAG (Web Content Accessibility Guidelines) es una recomendación técnica del W3C que define criterios de éxito para hacer el contenido web más accesible. WCAG 2.2 organiza sus principios en POUR: Perceptible, Operable, Comprensible y Robusto. Los criterios se agrupan en pautas y tienen niveles de conformidad A, AA o AAA. Para muchos servicios, la meta contractual o normativa es WCAG 2.2 nivel AA, pero el objetivo concreto depende de jurisdicción, producto y requisitos aplicables.\n\nPerceptible significa que la información y los componentes pueden presentarse de formas que las personas puedan percibir; ejemplos incluyen alternativas textuales, subtítulos y contraste. Operable significa que la interfaz puede utilizarse, por ejemplo, con teclado y sin trampas de foco. Comprensible significa que la información y el comportamiento son legibles y predecibles, y que los errores pueden prevenirse o corregirse. Robusto significa que el contenido se interpreta de forma fiable por navegadores y tecnologías de asistencia.\n\nUn criterio de éxito describe un resultado comprobable. WCAG 2.2 incluye criterios nuevos respecto a 2.1, como foco no oculto y tamaño mínimo de objetivos en contextos definidos. El criterio 4.1.1 Parsing fue retirado de WCAG 2.2; no se debe seguir presentando como requisito vigente de esa versión. Las técnicas WCAG son ejemplos de implementación; no son obligatorias ni exhaustivas. Puede existir otra solución que cumpla el criterio.\n\nConformidad se evalúa para páginas completas y procesos completos, no por una captura o un único componente aislado. Una herramienta automatizada detecta ciertos problemas, pero no puede juzgar por sí sola si el texto alternativo transmite el propósito, si el orden de lectura tiene sentido o si una instrucción es comprensible. La evaluación combina revisión automática, inspección manual, teclado, zoom, pruebas con lectores de pantalla y, cuando sea posible, participación de personas con discapacidad.\n\nNo confundas accesibilidad con cumplimiento legal universal: WCAG es un estándar técnico, mientras que la obligación legal depende de cada país, sector y contrato. Documenta la versión evaluada, el nivel, las páginas y procesos incluidos, las tecnologías de apoyo probadas y las limitaciones conocidas. No declares conformidad total si solo se ha ejecutado Lighthouse o una herramienta similar.",
+      "explicacion_sencilla": "WCAG es una guía técnica para comprobar si una web puede percibirse, manejarse, entenderse y utilizarse con distintas tecnologías. No se aprueba una web por tener muchos atributos o por pasar un escáner: hay que probar lo que una persona realmente puede hacer.",
+      "conceptos_fundamentales": "- **WCAG:** directrices de accesibilidad del W3C.\n- **POUR:** Perceptible, Operable, Comprensible y Robusto.\n- **Criterio de éxito:** requisito verificable.\n- **Nivel A/AA/AAA:** niveles de conformidad acumulativos.\n- **Técnica WCAG:** ejemplo de cómo satisfacer un criterio, no la única solución.\n- **Evaluación:** combinación de herramientas, revisión experta y pruebas con usuarios.",
+      "aplicaciones_practicas": "1. Selecciona una página y registra su objetivo y proceso principal.\n2. Evalúa un criterio de cada principio POUR.\n3. Revisa alternativas textuales, teclado, comprensión de errores y compatibilidad semántica.\n4. Usa una herramienta automática para obtener señales iniciales, no una declaración de conformidad.\n5. Repite pruebas a 200% de zoom y con teclado.\n6. Registra versión, nivel y alcance de evaluación.\n7. Crea una lista priorizada de defectos con evidencia reproducible.",
+      "errores_frecuentes": "- Tratar WCAG como lista de atributos.\n- Confundir niveles A, AA y AAA.\n- Afirmar conformidad por un escáner automático.\n- Aplicar una técnica documentada como si fuera la única forma válida.\n- Evaluar solo la página de inicio y declarar todo el sitio conforme.\n- Ignorar procesos completos, estados de error y contenido dinámico.",
+      "evaluacion_aprendizaje": "Elabora una matriz breve con un criterio observable de cada principio POUR, método de prueba, resultado y evidencia. Explica por qué una puntuación automática no prueba conformidad y distingue el estándar técnico de una obligación legal local.",
+      "ejemplos": [
+        {
+          "titulo": "Auditoría de una página de registro",
+          "contexto": "Un equipo quiere revisar el registro antes de publicar.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<table>\n  <caption>Pruebas iniciales por principio POUR</caption>\n  <thead><tr><th scope=\"col\">Principio</th><th scope=\"col\">Prueba</th><th scope=\"col\">Evidencia</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\">Perceptible</th><td>Campos con labels y mensajes visibles</td><td>Inspección y lector de pantalla</td></tr>\n    <tr><th scope=\"row\">Operable</th><td>Completar registro solo con teclado</td><td>Recorrido Tab, Shift+Tab y Enter</td></tr>\n    <tr><th scope=\"row\">Comprensible</th><td>Errores explican cómo corregir</td><td>Enviar datos inválidos</td></tr>\n    <tr><th scope=\"row\">Robusto</th><td>Controles nativos y estados expuestos</td><td>Árbol de accesibilidad</td></tr>\n  </tbody>\n</table>",
+          "salida_esperada": "La matriz no declara conformidad completa; identifica pruebas y evidencia por principio.",
+          "explicacion": "POUR ayuda a ordenar la evaluación. El resultado debe documentar alcance, versión WCAG y pruebas manuales."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Principios WCAG",
+          "enunciado": "¿Qué sigla agrupa los cuatro principios Perceptible, Operable, Comprensible y Robusto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "pour",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Plan de evaluación WCAG",
+          "enunciado": "Crea una matriz con los cuatro principios, al menos una prueba observable por principio y evidencia que recogerías. Explica por qué un escáner automático no basta.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Perceptible",
+                "Operable",
+                "Comprensible",
+                "Robusto",
+                "evidencia"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C",
+          "titulo": "Web Content Accessibility Guidelines (WCAG) 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "How to Meet WCAG 2.2 — Quick Reference",
+          "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/WCAG22/quickref/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "What's New in WCAG 2.2",
+          "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "ARIA.",
+      "objetivos": "- Explicar para qué sirve WAI-ARIA y cuáles son sus límites.\n- Aplicar primero HTML nativo antes de añadir roles y propiedades.\n- Distinguir roles, estados, propiedades y nombres accesibles.\n- Identificar por qué ARIA no añade comportamiento de teclado por sí sola.",
+      "conocimientos_previos": "Conocer HTML semántico, formularios, controles nativos y DOM básico.",
+      "introduccion": "ARIA permite comunicar roles, nombres, estados y relaciones a tecnologías de asistencia cuando el HTML nativo no expresa suficiente información. Pero añadir atributos no convierte automáticamente un div en un botón funcional. Un componente accesible necesita semántica correcta, interacción real y estados que se mantengan sincronizados.",
+      "teoria_tecnica": "WAI-ARIA (Accessible Rich Internet Applications) define atributos para exponer semántica y estado de componentes a APIs de accesibilidad. Incluye roles, propiedades y estados, nombres accesibles y regiones dinámicas. Su uso es especialmente útil en widgets personalizados y contenido que cambia sin recargar la página.\n\nLa regla práctica inicial es preferir HTML nativo. button, input, select, nav, main y otros elementos ya aportan semántica y comportamiento de teclado. Añadir role=button a un div no crea activación con Enter/Espacio, foco ni comportamiento de botón. El autor tendría que implementar todo ello correctamente; por eso «No ARIA is better than Bad ARIA» es un principio central de APG.\n\nLos roles describen el tipo de objeto o región; aria-expanded comunica si un control asociado está expandido; aria-pressed indica estado de botón conmutador; aria-checked expresa estado de selección en widgets compatibles; aria-live permite anunciar cambios importantes. Los atributos deben reflejar el estado real. Si un panel está cerrado pero aria-expanded dice true, la información es contradictoria.\n\nLos nombres accesibles pueden proceder de texto visible, label, alt, aria-labelledby o aria-label según reglas de cálculo. Prioriza texto visible y relaciones nativas. aria-label puede ser útil en controles sin texto visible, pero no debe reemplazar innecesariamente etiquetas visibles ni contradecirlas. aria-labelledby permite asociar un nombre con texto existente.\n\nARIA no modifica presentación visual, no implementa foco, no valida formularios y no añade teclas. Un widget personalizado debe implementar la interacción indicada por su patrón APG, incluidos foco, teclas, estados y gestión de apertura/cierre. No inventes roles ni valores; consulta la especificación y APG. Verifica el resultado en navegadores y lectores de pantalla relevantes.",
+      "explicacion_sencilla": "ARIA es como una etiqueta adicional para explicar a tecnologías de asistencia qué es un control y en qué estado está. No hace que el control funcione. Si construyes un botón con una caja genérica, todavía tienes que programar foco y teclado; por eso es mejor usar button siempre que sea posible.",
+      "conceptos_fundamentales": "- **WAI-ARIA:** atributos de accesibilidad para semántica, estado y relaciones.\n- **role:** tipo de componente o región.\n- **Estado:** condición actual, por ejemplo expandido o marcado.\n- **Propiedad:** información adicional del componente.\n- **Nombre accesible:** nombre que expone el control a tecnologías de asistencia.\n- **aria-live:** región que anuncia cambios dinámicos.\n- **HTML nativo primero:** preferencia por elementos que ya incluyen semántica y comportamiento.",
+      "aplicaciones_practicas": "1. Construye botón nativo y compáralo con div role=button.\n2. Crea acordeón con button, aria-expanded y aria-controls sincronizados.\n3. Prueba Enter y Espacio y comprueba el foco.\n4. Inspecciona nombre, rol y estado en el árbol de accesibilidad.\n5. Cambia estado con JavaScript y actualiza atributos.\n6. Comprueba que el texto visible coincide con el nombre accesible.\n7. Usa APG para seleccionar patrón antes de crear widgets personalizados.",
+      "errores_frecuentes": "- Añadir role=button a div y creer que ya es botón.\n- Usar ARIA para reemplazar HTML semántico existente.\n- Dejar aria-expanded o aria-checked desincronizados.\n- Añadir aria-label que contradice el texto visible.\n- Crear región aria-live para cada cambio menor.\n- Inventar roles o patrones de teclado.",
+      "evaluacion_aprendizaje": "Entrega un acordeón con button nativo, estado aria-expanded sincronizado, panel asociado y comportamiento de teclado. Explica qué comportamiento aporta HTML y qué información comunica ARIA. La revisión debe probar foco, teclado, nombre, rol y estado.",
+      "ejemplos": [
+        {
+          "titulo": "Acordeón con botón nativo",
+          "contexto": "Una sección de preguntas frecuentes puede abrir y cerrar su respuesta.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<h2>Preguntas frecuentes</h2>\n<h3><button type=\"button\" aria-expanded=\"false\" aria-controls=\"respuesta-1\">¿Cómo cambio mi contraseña?</button></h3>\n<div id=\"respuesta-1\" hidden>\n  <p>Abre tu perfil y selecciona Seguridad.</p>\n</div>\n<script>\nconst button = document.querySelector('[aria-controls=\"respuesta-1\"]');\nconst panel = document.querySelector('#respuesta-1');\nbutton.addEventListener('click', () => {\n  const expanded = button.getAttribute('aria-expanded') === 'true';\n  button.setAttribute('aria-expanded', String(!expanded));\n  panel.hidden = expanded;\n});\n</script>",
+          "salida_esperada": "El botón mantiene estado y visibilidad del panel sincronizados. La interacción nativa permite activarlo con teclado.",
+          "explicacion": "ARIA expone el estado; button aporta semántica y teclado. Un proyecto real debe limpiar listeners cuando el componente se destruya."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "ARIA y comportamiento",
+          "enunciado": "¿ARIA implementa automáticamente el comportamiento de teclado de un widget personalizado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "no",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Revisar acordeón",
+          "enunciado": "Construye acordeón con button nativo, aria-expanded y aria-controls sincronizados con el panel. Explica por qué role=button sobre div no basta.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<button",
+                "aria-expanded=",
+                "aria-controls=",
+                "hidden"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C WAI",
+          "titulo": "WAI-ARIA Overview",
+          "url": "https://www.w3.org/WAI/standards-guidelines/aria/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/standards-guidelines/aria/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "ARIA Authoring Practices Guide",
+          "url": "https://www.w3.org/WAI/ARIA/apg/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/ARIA/apg/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "ARIA APG — Practices",
+          "url": "https://www.w3.org/WAI/ARIA/apg/practices/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/ARIA/apg/practices/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "Navegación por teclado.",
+      "objetivos": "- Probar una interfaz sin ratón.\n- Explicar foco, orden de tabulación y activación.\n- Identificar trampas de teclado y elementos no operables.\n- Aplicar enlaces de salto, foco visible y patrones de teclado apropiados.",
+      "conocimientos_previos": "Conocer enlaces, botones, formularios y estructura semántica.",
+      "introduccion": "Muchas personas navegan con teclado, dispositivos alternativos o tecnologías que trasladan el foco. Una interfaz que solo funciona con clics deja acciones inaccesibles. La navegación por teclado no consiste en añadir tabindex a todo: consiste en usar controles nativos, orden lógico, foco visible y patrones coherentes.",
+      "teoria_tecnica": "WCAG 2.2 criterio 2.1.1 exige que la funcionalidad esté disponible mediante interfaz de teclado, salvo excepciones específicas de la función subyacente. 2.1.2 prohíbe trampas de teclado: el foco debe poder entrar y salir usando teclado. Tab y Shift+Tab suelen mover foco entre componentes; Enter activa enlaces y botones según su comportamiento, Space activa botones y controles compatibles, y flechas se usan dentro de widgets compuestos conforme al patrón implementado.\n\nEl orden de foco debe seguir el orden lógico de lectura e interacción. La fuente DOM debe reflejar una secuencia comprensible; CSS visual no debe crear un orden que contradiga el documento. Evita tabindex positivo porque introduce una secuencia artificial. tabindex=0 incorpora un elemento no nativo al orden de tabulación, pero no le añade semántica ni comportamiento; tabindex=-1 permite foco programático sin añadirlo al recorrido normal.\n\nUsa a con href para navegación y button para acciones. Los elementos nativos ofrecen comportamiento de teclado esperado. Si un widget compuesto como tabs, listbox o menu es necesario, sigue el patrón APG, gestiona foco interno y usa teclas esperadas. No conviertas un menú de navegación común en role=menu sin implementar el modelo de interacción de un menú de aplicación.\n\nEl foco debe ser visible y no quedar oculto por cabeceras, diálogos o banners fijos. WCAG 2.2 2.4.7 Focus Visible es AA; 2.4.11 Focus Not Obscured (Minimum) también es AA. 2.4.13 Focus Appearance es AAA, no AA. Un enlace de salto al contenido principal puede reducir recorridos largos. Al abrir un diálogo, el foco debe gestionarse según el patrón y regresar a un punto lógico al cerrar; no debe quedar atrapado fuera de la intención del componente.",
+      "explicacion_sencilla": "Prueba tu página usando solo Tab, Shift+Tab, Enter, Espacio y las flechas cuando el componente lo requiera. Debes saber dónde estás, poder activar lo que necesitas y salir de cualquier componente. El foco es el cursor del teclado: debe verse y no quedar tapado.",
+      "conceptos_fundamentales": "- **Foco:** elemento que recibe la interacción del teclado.\n- **Tab sequence:** orden de navegación con Tab.\n- **tabindex=0:** incorpora al orden natural.\n- **tabindex=-1:** permite foco programático sin tabulación normal.\n- **Trampa de teclado:** situación donde no se puede salir usando teclado.\n- **Foco visible:** indicador visual del elemento activo.\n- **Widget compuesto:** componente con gestión interna de foco y teclas.",
+      "aplicaciones_practicas": "1. Completa un formulario solo con teclado.\n2. Recorre Tab y Shift+Tab y registra el orden.\n3. Activa enlaces y botones con teclas esperadas.\n4. Comprueba que no hay trampas en modales o widgets.\n5. Añade enlace «Saltar al contenido» y verifica su destino.\n6. Prueba foco con cabecera fija y zoom.\n7. Si hay tabs, sigue el patrón APG y prueba flechas, Home/End cuando aplique.",
+      "errores_frecuentes": "- Usar tabindex positivo para ordenar la página.\n- Hacer elementos clicables con div sin teclado.\n- Eliminar outline sin alternativa visible.\n- Crear una trampa de foco.\n- Confundir foco con selección.\n- Aplicar teclas de menú de escritorio a navegación web común.",
+      "evaluacion_aprendizaje": "Entrega un recorrido de prueba de teclado de una página, con orden esperado, teclas de activación y evidencia de foco visible. Corrige cualquier trampa o control no operable. Si incluyes un widget compuesto, demuestra que sigue un patrón APG y explica sus teclas.",
+      "ejemplos": [
+        {
+          "titulo": "Enlace para saltar al contenido",
+          "contexto": "Una página tiene navegación extensa antes del contenido.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<a class=\"skip-link\" href=\"#contenido\">Saltar al contenido principal</a>\n<header>\n  <nav aria-label=\"Principal\">\n    <a href=\"/\">Inicio</a>\n    <a href=\"/guias\">Guías</a>\n  </nav>\n</header>\n<main id=\"contenido\" tabindex=\"-1\">\n  <h1>Panel</h1>\n  <p>Contenido principal.</p>\n</main>",
+          "salida_esperada": "Al activar el enlace de salto, la navegación lleva al contenido principal; el destino puede recibir foco programático.",
+          "explicacion": "El enlace tiene href real. tabindex=-1 permite enfocar main mediante navegación programática sin añadirlo al tab order normal. CSS debe hacer visible el skip link al recibir foco."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Tecla para retroceder foco",
+          "enunciado": "¿Qué combinación de tecla mueve normalmente el foco al elemento anterior en la secuencia de tabulación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "shift+tab",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditoría solo teclado",
+          "enunciado": "Diseña una página con skip link, navegación, formulario y botón. Explica el orden de foco y cómo comprobarías que no hay trampas.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Saltar al contenido",
+                "href=\"#",
+                "<main",
+                "id=",
+                "<button",
+                "<label"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2 — Keyboard Accessible",
+          "url": "https://www.w3.org/TR/WCAG22/#keyboard-accessible",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/#keyboard-accessible",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "ARIA APG — Developing a Keyboard Interface",
+          "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "WCAG 2.2 Quick Reference",
+          "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/WCAG22/quickref/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "Etiquetas accesibles.",
+      "objetivos": "- Explicar nombre accesible y descripción accesible.\n- Asociar labels visibles con controles.\n- Diferenciar label, placeholder, aria-label y aria-labelledby.\n- Mantener coherencia entre texto visible y nombre accesible.",
+      "conocimientos_previos": "Conocer formularios HTML, id, name y atributos ARIA básicos.",
+      "introduccion": "Una persona que usa lector de pantalla necesita conocer qué hace cada control. Una caja de texto sin nombre puede ser visualmente evidente, pero no comunica su propósito. Las etiquetas accesibles conectan el texto con los controles y permiten comprender formularios, botones, iconos y regiones.",
+      "teoria_tecnica": "El nombre accesible es la cadena que las tecnologías de asistencia utilizan para identificar el propósito de un componente. Puede derivarse de texto visible, label asociado, alt en imágenes, contenido del botón, aria-labelledby o aria-label, según el tipo de elemento y el algoritmo de cálculo de nombre accesible. La descripción accesible añade información complementaria, por ejemplo instrucciones o formato esperado.\n\nPara controles de formulario, la primera opción suele ser label asociado mediante for e id, o label envolvente. El texto debe ser visible y describir el propósito. Placeholder es una pista temporal y no sustituye label. aria-label puede nombrar un control sin texto visible, como un botón de icono, pero debe mantenerse coherente con cualquier texto visible. aria-labelledby asocia el control con texto existente y es útil cuando el nombre está compuesto por varios elementos.\n\naria-describedby conecta instrucciones, ayuda o mensajes de error. No reemplaza el nombre del control. Por ejemplo, un campo puede tener label «Código postal» y descripción «Escribe cinco dígitos». Para controles agrupados, fieldset y legend identifican el grupo; cada control individual necesita su propia etiqueta.\n\nLos botones iconográficos necesitan un nombre que describa la acción, no la forma del icono. «Cerrar diálogo» es más útil que «X». Los enlaces necesitan texto que permita comprender el destino fuera de contexto cuando sea posible. No ocultes texto visible que el usuario necesita, ni uses aria-label para reemplazar etiquetas visibles de forma contradictoria. El nombre accesible debe corresponder a la función real.",
+      "explicacion_sencilla": "La etiqueta es el nombre que explica qué hace un campo o botón. No basta con que el control tenga una caja o un icono. Una persona debe poder saber qué escribir o qué acción realizará sin depender de la forma visual.",
+      "conceptos_fundamentales": "- **Nombre accesible:** identificación del propósito del control.\n- **Descripción accesible:** instrucción complementaria.\n- **label:** etiqueta HTML asociada a un control.\n- **aria-labelledby:** toma el nombre de uno o más elementos existentes.\n- **aria-label:** proporciona nombre textual directamente.\n- **aria-describedby:** asocia ayuda o descripción.\n- **Placeholder:** pista temporal, no etiqueta principal.",
+      "aplicaciones_practicas": "1. Revisa todos los campos de un formulario y comprueba label.\n2. Añade aria-describedby a instrucciones y errores cuando proceda.\n3. Nombra botones de icono por su acción.\n4. Compara nombre visible y nombre calculado en DevTools.\n5. Prueba nombres con lector de pantalla.\n6. Comprueba que no hay nombres vacíos, repetidos o contradictorios.",
+      "errores_frecuentes": "- Usar placeholder como etiqueta única.\n- Asociar label con id incorrecto.\n- Usar aria-label que contradice texto visible.\n- Confundir descripción con nombre.\n- Nombrar un botón por su icono en lugar de su acción.\n- Omitir label individual en grupos de controles.",
+      "evaluacion_aprendizaje": "Entrega un formulario con labels visibles, ayuda asociada y botones con nombres que describan su función. Explica qué atributo define nombre y cuál descripción. La revisión debe inspeccionar nombres calculados y probar con lector de pantalla.",
+      "ejemplos": [
+        {
+          "titulo": "Campo con etiqueta e instrucción",
+          "contexto": "Un registro solicita un correo con formato claro.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<label for=\"correo\">Correo electrónico</label>\n<p id=\"ayuda-correo\">Usaremos esta dirección para enviarte el enlace de acceso.</p>\n<input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\" aria-describedby=\"ayuda-correo\" required>\n<button type=\"button\" aria-label=\"Mostrar ayuda sobre el correo\">?</button>",
+          "salida_esperada": "El control tiene nombre «Correo electrónico» y una descripción adicional. El botón de ayuda tiene un nombre que explica su acción.",
+          "explicacion": "label nombra; aria-describedby amplía; aria-label da nombre al botón iconográfico. Debe comprobarse que el nombre no contradice texto visible."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Atributo de descripción",
+          "enunciado": "¿Qué atributo asocia instrucciones complementarias con un control?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "aria-describedby",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Etiquetar formulario",
+          "enunciado": "Crea dos campos con label visible, ayuda asociada con aria-describedby y botón de icono con nombre accesible coherente.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<label",
+                "for=",
+                "aria-describedby=",
+                "aria-label=",
+                "<input",
+                "<button"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Forms Tutorial — Labels",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Text labels and names",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Text_labels_and_names",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Text_labels_and_names",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Developing for Web Accessibility",
+          "url": "https://www.w3.org/WAI/tips/developing/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tips/developing/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "Contraste.",
+      "objetivos": "- Explicar la diferencia entre contraste de texto y no textual.\n- Aplicar los umbrales WCAG 2.2 AA pertinentes.\n- Calcular o medir relaciones de contraste.\n- Evitar depender solo del color para comunicar estados.",
+      "conocimientos_previos": "Conocer colores CSS, tipografía, componentes y fundamentos WCAG.",
+      "introduccion": "Un texto puede estar presente en pantalla y aun así ser difícil de leer si su color se parece demasiado al fondo. Lo mismo ocurre con bordes, iconos y estados de controles. El contraste ayuda a distinguir contenido y componentes, especialmente en condiciones de baja visión o pantallas con reflejos.",
+      "teoria_tecnica": "WCAG define requisitos distintos para texto y componentes no textuales. Para texto normal, el criterio 1.4.3 AA requiere una relación de contraste mínima de 4.5:1. Para texto grande, el umbral es 3:1; texto grande se define por tamaño y peso según WCAG, no por una impresión subjetiva. El criterio 1.4.6 AAA exige umbrales mayores y no debe confundirse con AA.\n\nEl contraste de componentes y gráficos necesarios para comprender o utilizar la interfaz se trata en 1.4.11 Non-text Contrast, nivel AA, que generalmente exige 3:1 entre colores adyacentes para partes visuales necesarias de controles e indicadores. No todo elemento decorativo necesita el mismo tratamiento. El criterio tiene excepciones específicas, por ejemplo componentes inactivos y logotipos.\n\nLa relación de contraste se calcula a partir de luminancias relativas de los colores. Las herramientas pueden medir pares de colores, pero el desarrollador debe identificar correctamente los colores reales y estados: normal, hover, focus, visited, disabled, error y selección. Transparencias, imágenes, gradientes y fondos complejos requieren medir el resultado efectivo, no solo los valores CSS nominales.\n\nNo uses el color como único medio para transmitir información. Un campo inválido debe tener texto o icono adicional; una gráfica debe diferenciar series con etiquetas, patrones o marcadores. El contraste no resuelve todos los problemas de percepción: también importan tamaño, tipografía, espaciado, foco y contexto. No arregles contraste usando únicamente un filtro automático sin revisar la identidad visual y estados completos.",
+      "explicacion_sencilla": "El contraste es la diferencia entre el color de un elemento y el fondo. Si son demasiado parecidos, cuesta distinguirlos. No basta con que el texto se vea en tu monitor: hay que medirlo y revisar los estados de botones, enlaces, campos e iconos.",
+      "conceptos_fundamentales": "- **Luminancia relativa:** brillo calculado de un color según WCAG.\n- **Relación de contraste:** comparación matemática entre luminancias.\n- **Texto normal:** requiere 4.5:1 en AA.\n- **Texto grande:** requiere 3:1 en AA.\n- **Contraste no textual:** 3:1 para componentes y gráficos necesarios cuando aplica 1.4.11 AA.\n- **Uso del color:** no debe ser el único medio para transmitir información.",
+      "aplicaciones_practicas": "1. Mide texto normal y grande en los estados principales.\n2. Revisa bordes de campos, iconos y foco con 1.4.11.\n3. Comprueba hover, focus, error, disabled y selección.\n4. Prueba fondos con transparencias o imágenes.\n5. Añade texto o iconos además del color para estados.\n6. Repite mediciones después de cambiar variables de diseño.\n7. Registra pares de colores y herramienta utilizada.",
+      "errores_frecuentes": "- Aplicar 3:1 a texto normal como si fuera suficiente para AA.\n- Confundir texto grande con cualquier título.\n- Medir solo estado normal y olvidar focus/error.\n- Creer que todos los bordes decorativos tienen el mismo requisito.\n- Comunicar error solo con rojo.\n- Medir colores CSS sin considerar transparencia o fondo real.",
+      "evaluacion_aprendizaje": "Entrega una matriz de contraste para texto normal, texto grande, controles e indicadores de foco. Incluye ratios medidos y justifica el criterio WCAG aplicable. Demuestra un estado de error que no dependa solo del color.",
+      "ejemplos": [
+        {
+          "titulo": "Estado de error con contraste y texto",
+          "contexto": "Un campo inválido debe ser distinguible sin depender solo del rojo.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<label for=\"usuario\">Nombre de usuario</label>\n<input id=\"usuario\" aria-invalid=\"true\" aria-describedby=\"error-usuario\">\n<p id=\"error-usuario\">Escribe al menos 4 caracteres.</p>\n<style>\ninput[aria-invalid=\"true\"] { border: 2px solid #b42318; }\ninput:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }\n</style>",
+          "salida_esperada": "El error se comunica con texto y estado, además de un borde visual. El foco tiene indicador propio.",
+          "explicacion": "El color refuerza, pero no sustituye el mensaje. Los colores finales deben medirse sobre el fondo real con una herramienta WCAG."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contraste texto normal",
+          "enunciado": "¿Cuál es la relación mínima de contraste WCAG AA para texto normal?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "4.5:1",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar paleta de interfaz",
+          "enunciado": "Selecciona tres pares de colores: texto normal, texto grande y borde de control. Registra ratios, criterio aplicable y cambios necesarios. Añade un estado de error no dependiente solo del color.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "4.5:1",
+                "3:1",
+                "aria-invalid",
+                "<label",
+                "outline"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Understanding Success Criterion 1.4.3 Contrast (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Understanding Success Criterion 1.4.11 Non-text Contrast",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "Lectores de pantalla.",
+      "objetivos": "- Explicar cómo se relacionan DOM, árbol de accesibilidad y lector de pantalla.\n- Utilizar encabezados, landmarks, nombres y estados para orientar navegación.\n- Probar una página con un lector de pantalla y teclado.\n- Evitar describir un lector como si interpretara visualmente toda la interfaz.",
+      "conocimientos_previos": "Conocer HTML semántico, etiquetas, ARIA y navegación por teclado.",
+      "introduccion": "Un lector de pantalla transforma la información expuesta por el navegador en voz o braille. No lee simplemente el código fuente ni interpreta colores como una persona que ve la pantalla. Utiliza nombres, roles, estados, relaciones y orden del árbol de accesibilidad. Una buena estructura HTML hace que la experiencia sea más predecible.",
+      "teoria_tecnica": "El navegador analiza HTML y CSS y construye el DOM y un árbol de accesibilidad. Este último expone objetos, roles, nombres, estados, valores y relaciones que las tecnologías de asistencia consumen mediante APIs del sistema operativo. Un lector de pantalla presenta esa información mediante voz, braille y comandos de navegación. La salida depende de navegador, sistema operativo, lector, configuración y contenido.\n\nLos elementos semánticos nativos permiten identificar encabezados, enlaces, botones, formularios, tablas y landmarks. Los lectores suelen ofrecer navegación por encabezados, regiones, enlaces, controles y formularios. Si se construye toda la interfaz con div y span, se pierde parte de esa información. Si se añade ARIA incorrecta, el lector puede anunciar un rol o estado que no coincide con el comportamiento real.\n\nUn nombre accesible debe explicar la función del control. El estado debe actualizarse cuando cambia, por ejemplo expanded, checked, selected o invalid. Las regiones dinámicas pueden anunciar mensajes importantes mediante aria-live o role=status cuando el patrón lo justifica. No conviertas cada actualización de texto en anuncio urgente: el exceso de anuncios interrumpe y confunde.\n\nLas pruebas manuales deben combinar navegación por teclado con lector de pantalla. Comprueba títulos, landmarks, enlaces, nombres de controles, grupos, mensajes de error, diálogos y actualizaciones. No basta con escuchar una página completa desde el principio: usa comandos de navegación por encabezados y regiones, y prueba los flujos clave. En equipos, documenta lector, versión, navegador y sistema utilizados.\n\nNo existe una única experiencia de lector de pantalla. NVDA y JAWS son habituales en Windows; VoiceOver forma parte de Apple; TalkBack es común en Android. No asumas que una combinación representa a todas las personas. Usa estándares y HTML nativo, prueba combinaciones relevantes para tu audiencia y, cuando sea posible, realiza pruebas con usuarios.",
+      "explicacion_sencilla": "El lector de pantalla recibe la estructura y los nombres que el navegador expone. Si un botón no tiene nombre, no puede adivinar qué hace por su apariencia. Si un control anuncia que está abierto pero visualmente está cerrado, la información está rota.",
+      "conceptos_fundamentales": "- **DOM:** árbol de elementos del documento.\n- **Árbol de accesibilidad:** representación de roles, nombres, estados y relaciones.\n- **Lector de pantalla:** tecnología de asistencia que presenta información por voz o braille.\n- **Landmark:** región que facilita navegación.\n- **Nombre/rol/estado:** información esencial de controles.\n- **aria-live/status:** mecanismo para anunciar actualizaciones relevantes.",
+      "aplicaciones_practicas": "1. Abre una página con NVDA, VoiceOver o TalkBack según disponibilidad.\n2. Navega por encabezados y landmarks.\n3. Recorre formularios y comprueba nombres y estados.\n4. Activa un botón y escucha el cambio de estado.\n5. Envía un formulario inválido y comprueba anuncio de error.\n6. Evalúa mensajes dinámicos para evitar anuncios excesivos.\n7. Registra navegador, lector y sistema utilizados.",
+      "errores_frecuentes": "- Creer que lector de pantalla lee el código fuente directamente.\n- Usar solo un lector y asumir compatibilidad universal.\n- Crear anuncios live para cambios irrelevantes.\n- Omitir nombres o estados de controles.\n- Usar ARIA para corregir una estructura semántica mal planteada.\n- Probar solo lectura lineal y no navegación por encabezados/regiones.",
+      "evaluacion_aprendizaje": "Realiza una prueba con lector de pantalla de una página y registra navegación por encabezados, landmarks, formularios y un estado dinámico. Explica qué información proviene del árbol de accesibilidad y documenta la combinación de tecnologías usada.",
+      "ejemplos": [
+        {
+          "titulo": "Mensaje de guardado anunciado",
+          "contexto": "Una aplicación guarda preferencias sin recargar la página.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<button type=\"button\" id=\"guardar\">Guardar cambios</button>\n<p id=\"estado\" role=\"status\" aria-live=\"polite\"></p>\n<script>\ndocument.querySelector('#guardar').addEventListener('click', () => {\n  document.querySelector('#estado').textContent = 'Preferencias guardadas.';\n});\n</script>",
+          "salida_esperada": "Al activar el botón, el mensaje de estado se actualiza y puede anunciarse sin mover el foco.",
+          "explicacion": "role=status comunica una actualización no urgente. El mensaje debe aparecer solo cuando la acción realmente termina con éxito."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Representación consumida",
+          "enunciado": "¿Qué árbol utiliza la tecnología de asistencia para recibir roles, nombres y estados expuestos por el navegador?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "árbol de accesibilidad",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Probar una actualización dinámica",
+          "enunciado": "Crea un botón que actualice una región status con un mensaje de éxito. Explica cómo probarías el anuncio y por qué no usarías aria-live assertive para todo.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "role=\"status\"",
+                "aria-live=\"polite\"",
+                "<button",
+                "textContent"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C WAI",
+          "titulo": "WAI-ARIA Overview",
+          "url": "https://www.w3.org/WAI/standards-guidelines/aria/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/standards-guidelines/aria/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "ARIA APG — Accessible Names and Descriptions",
+          "url": "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "Formularios accesibles.",
+      "objetivos": "- Diseñar controles con etiquetas, instrucciones y agrupaciones claras.\n- Comunicar campos obligatorios y errores de forma comprensible.\n- Asociar mensajes de error y estados con los controles.\n- Probar un flujo completo de formulario con teclado y lector de pantalla.",
+      "conocimientos_previos": "Conocer form, input, select, textarea, label y validación nativa.",
+      "introduccion": "Los formularios son uno de los puntos donde más se notan las barreras de accesibilidad: etiquetas ausentes, instrucciones ocultas, errores que solo cambian de color o foco que no lleva al campo problemático. Un formulario accesible ayuda a comprender qué dato se necesita, cómo introducirlo y cómo corregir un error.",
+      "teoria_tecnica": "Cada control debe tener un nombre accesible, normalmente mediante label asociado. Los grupos de radio y checkbox deben utilizar fieldset y legend cuando comparten una pregunta o tema. Las instrucciones deben estar disponibles antes de introducir el dato y relacionarse con el control mediante aria-describedby cuando corresponda. No utilices placeholder como única etiqueta.\n\nLos campos obligatorios deben identificarse en texto y programáticamente con required cuando corresponda. No dependas solo de un asterisco o del color. autocomplete puede expresar el propósito de datos personales y ayudar al navegador a completar información. Los tipos de input adecuados, como email o tel, facilitan la interacción, pero no verifican la validez de negocio.\n\nLos errores deben identificar el campo y explicar cómo corregirlo. aria-invalid=true puede comunicar que el valor actual no es válido; aria-describedby puede relacionar el control con el mensaje. No marques como inválido un campo antes de que exista una validación o un error real. Cuando el envío falla, proporciona un resumen de errores, enlaces a campos afectados cuando sea útil y un foco gestionado de manera predecible.\n\nEn formularios dinámicos, los mensajes de estado pueden anunciarse mediante role=status o regiones live cuando el usuario necesita conocer un resultado sin mover el foco. No anuncies cada pulsación ni interrumpas con alertas constantes. Conserva datos no sensibles cuando sea razonable; nunca vuelvas a mostrar contraseñas u otros secretos tras un error.\n\nLa validación del cliente es complementaria. El servidor debe validar de nuevo, verificar permisos y proteger los datos. Los errores del servidor deben expresarse en lenguaje claro y no exponer información interna. Prueba el flujo completo con teclado, lector de pantalla, zoom y móvil, incluyendo estados de carga, éxito y fallo.",
+      "explicacion_sencilla": "Un formulario accesible explica qué debes escribir, marca lo obligatorio, te permite llegar a cada campo y te dice cómo corregir errores. No basta con poner el borde rojo: el mensaje debe decir qué ocurrió y estar relacionado con el campo.",
+      "conceptos_fundamentales": "- **Label:** nombre del control.\n- **fieldset/legend:** grupo y pregunta común.\n- **required:** campo obligatorio.\n- **aria-describedby:** relación con instrucciones o errores.\n- **aria-invalid:** estado de validez del control.\n- **Resumen de errores:** lista de problemas con referencias a campos.\n- **role=status:** anuncio de un resultado no urgente.",
+      "aplicaciones_practicas": "1. Crea formulario con campos personales y grupo de opciones.\n2. Añade labels, instrucciones y autocomplete.\n3. Identifica campos obligatorios en texto y marcado.\n4. Envía valores inválidos y muestra errores asociados.\n5. Añade resumen de errores y enlaces a campos.\n6. Prueba teclado, lector de pantalla, zoom y móvil.\n7. Simula error de servidor y comprueba que el mensaje no expone detalles internos.",
+      "errores_frecuentes": "- Usar placeholder como label.\n- Marcar obligatoriedad solo con color o asterisco.\n- Mostrar errores sin asociarlos al campo.\n- Marcar aria-invalid antes de validar.\n- Mover el foco sin explicación tras el envío.\n- Confiar en validación del navegador como seguridad.",
+      "evaluacion_aprendizaje": "Entrega formulario con labels, instrucciones, required, grupo semántico y errores asociados. Demuestra un envío inválido y uno correcto con teclado y lector de pantalla. La revisión debe verificar claridad de mensajes, foco y sincronización de estados.",
+      "ejemplos": [
+        {
+          "titulo": "Formulario con error asociado",
+          "contexto": "Una persona envía un correo con formato incorrecto.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<form>\n  <label for=\"correo\">Correo electrónico</label>\n  <p id=\"ayuda\">Ejemplo: nombre@dominio.com</p>\n  <input id=\"correo\" name=\"correo\" type=\"email\" required\n         aria-invalid=\"true\" aria-describedby=\"ayuda error\">\n  <p id=\"error\">Escribe una dirección de correo válida.</p>\n  <button type=\"submit\">Continuar</button>\n</form>",
+          "salida_esperada": "El campo tiene nombre e instrucción y el error se asocia mediante aria-describedby. En una implementación real, el mensaje y aria-invalid se muestran solo cuando la validación detecta el error.",
+          "explicacion": "El ejemplo muestra la relación; la lógica debe actualizar el mensaje y el estado según el resultado real. La validación de servidor sigue siendo necesaria."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Relación de ayuda",
+          "enunciado": "¿Qué atributo asocia instrucciones y mensajes complementarios con un control?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "aria-describedby",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar formulario accesible",
+          "enunciado": "Crea formulario con dos labels, required, instrucciones, grupo fieldset/legend y mensaje de error asociado con aria-describedby y aria-invalid. Explica cómo se anuncia el error.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<label",
+                "required",
+                "<fieldset",
+                "<legend",
+                "aria-describedby=",
+                "aria-invalid="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Forms Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/forms/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Form Instructions",
+          "url": "https://www.w3.org/WAI/tutorials/forms/instructions/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/instructions/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Form Notifications",
+          "url": "https://www.w3.org/WAI/tutorials/forms/notifications/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/notifications/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WCAG 2.2 como referencia normativa y W3C WAI/ARIA APG para técnicas y patrones. Las técnicas documentadas son ejemplos, no una lista exclusiva de formas válidas de cumplir los criterios. Revisa las fuentes originales y prueba con usuarios y tecnologías de asistencia.",
+      "leccion": "HTML semántico.",
+      "objetivos": "- Relacionar estructura semántica con navegación asistida.\n- Elegir landmarks y encabezados que representen el contenido real.\n- Identificar cuándo una región necesita nombre accesible.\n- Evitar sustituir semántica nativa con roles redundantes.",
+      "conocimientos_previos": "Conocer main, nav, header, footer, article, section y encabezados HTML.",
+      "introduccion": "El HTML semántico no es solo una forma ordenada de escribir código. Proporciona información que el navegador expone a tecnologías de asistencia y permite navegar por encabezados, regiones y tipos de contenido. Una estructura clara beneficia también a quienes mantienen el proyecto y a herramientas que procesan el documento.",
+      "teoria_tecnica": "Los elementos HTML nativos exponen roles y relaciones en el árbol de accesibilidad. main identifica contenido dominante; nav identifica una región importante de navegación; header y footer aportan contexto introductorio y de cierre; article representa una composición independiente; section agrupa contenido temático; los encabezados describen la jerarquía. El propósito determina el elemento, no la posición CSS.\n\nLos landmarks permiten saltar a regiones significativas. Una página debe tener una región principal clara y las regiones de navegación múltiples deben distinguirse con nombres accesibles cuando sea necesario. No conviertas cada div en region ni añadas role redundante a elementos que ya tienen semántica. Los nombres deben describir la función, por ejemplo «Principal» o «En este artículo», no la posición visual.\n\nLa estructura de encabezados debe ser descriptiva y jerárquica. Los lectores de pantalla ofrecen listas de encabezados y landmarks; una secuencia vaga o desordenada reduce su utilidad. Los enlaces deben describir destino, los botones acción y los controles deben tener nombres accesibles. Las imágenes informativas necesitan alternativa equivalente; las decorativas se excluyen de la lectura.\n\nHTML semántico no garantiza conformidad WCAG por sí solo. También se requiere contraste, teclado, foco, etiquetas, comportamiento, contenido comprensible y compatibilidad. Evalúa la experiencia completa, no la presencia de un conjunto de etiquetas. En componentes dinámicos, conserva la semántica al actualizar DOM y estados.",
+      "explicacion_sencilla": "Las etiquetas semánticas son señales que dicen qué parte de la página es navegación, contenido principal, artículo o pie. Un lector de pantalla puede usar esas señales para saltar a lo importante. Si todo se llama div, la estructura se vuelve menos clara.",
+      "conceptos_fundamentales": "- **Semántica HTML:** significado del contenido y las regiones.\n- **Landmark:** región importante para navegación asistida.\n- **main/nav/header/footer:** regiones con propósito específico.\n- **article/section:** composición independiente y agrupación temática.\n- **Jerarquía de encabezados:** organización del contenido.\n- **Nombre accesible:** identifica una región o control cuando es necesario.",
+      "aplicaciones_practicas": "1. Reestructura una página con header, nav, main y footer.\n2. Añade article y section según independencia y tema.\n3. Revisa la lista de landmarks y encabezados con lector de pantalla.\n4. Nombra regiones nav cuando hay varias.\n5. Comprueba que enlaces describen destinos y botones acciones.\n6. Revisa imágenes informativas y decorativas.\n7. Evalúa otras pautas WCAG además de semántica.",
+      "errores_frecuentes": "- Creer que etiquetas semánticas garantizan accesibilidad completa.\n- Usar section como div universal.\n- Duplicar roles nativos.\n- Crear demasiados landmarks.\n- Encabezados sin jerarquía o nombres descriptivos.\n- Confundir enlaces con botones.",
+      "evaluacion_aprendizaje": "Entrega una página con landmarks, encabezados y regiones semánticas coherentes. Demuestra navegación por landmarks y encabezados y explica qué barreras no resuelve la semántica por sí sola. La revisión debe comprobar árbol de accesibilidad y operación.",
+      "ejemplos": [
+        {
+          "titulo": "Página semántica navegable",
+          "contexto": "Una página institucional necesita navegación y contenido principal.",
+          "lenguaje": "HTML/CSS",
+          "codigo": "<header><a href=\"/\">Fundación Horizonte</a></header>\n<nav aria-label=\"Principal\"><a href=\"/programas\">Programas</a><a href=\"/contacto\">Contacto</a></nav>\n<main>\n  <h1>Programas comunitarios</h1>\n  <section><h2>Educación</h2><p>Talleres gratuitos.</p></section>\n  <article><h2>Convocatoria abierta</h2><p>Inscripciones hasta marzo.</p></article>\n</main>\n<footer><p>Información de contacto</p></footer>",
+          "salida_esperada": "Las regiones y encabezados permiten identificar el contenido principal y navegar por partes.",
+          "explicacion": "El marcado comunica función y jerarquía. Aun requiere contraste, teclado, foco, etiquetas y pruebas completas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Región principal",
+          "enunciado": "¿Qué elemento HTML identifica el contenido dominante de la página?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "main",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar landmarks",
+          "enunciado": "Crea una página con header, nav nombrado, main, dos secciones con encabezados y footer. Explica cómo comprobarías la navegación por landmarks.",
+          "instrucciones": "Entrega el código y explica tus decisiones. La coincidencia de fragmentos no demuestra conformidad ni accesibilidad; requiere revisión humana y pruebas con teclado/tecnologías de asistencia.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<header>",
+                "<nav",
+                "aria-label=",
+                "<main>",
+                "<section>",
+                "<h2>",
+                "<footer>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "ARIA Landmarks",
+          "url": "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Estándar o guía oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
