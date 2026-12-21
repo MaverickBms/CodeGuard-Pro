@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial y el TSConfig Reference de la versión fijada por el proyecto. Las utilidades y el narrowing actúan en el sistema estático; para validar datos externos necesitas comprobaciones en runtime.",
+      "leccion": "Type narrowing.",
+      "objetivos": "- Estrechar tipos con typeof, in, instanceof y comparaciones.\n- Aplicar discriminated unions y control-flow analysis.\n- Crear type predicates para validaciones reutilizables.\n- Garantizar exhaustividad con never.",
+      "conocimientos_previos": "Conocer uniones, interfaces, aliases, condicionales y funciones.",
+      "introduccion": "Cuando una variable puede contener varios tipos, TypeScript solo permite utilizar propiedades que son seguras para todas las opciones. Narrowing permite reducir las posibilidades mediante comprobaciones. Así puedes trabajar con el valor correcto sin recurrir a any ni forzar aserciones.",
+      "teoria_tecnica": "Type narrowing es el proceso por el que TypeScript reduce el conjunto de tipos posibles de una variable según el flujo de control. Las comprobaciones con typeof, igualdad, truthiness, in, instanceof y propiedades discriminantes permiten inferir qué variante está presente en cada rama.\n\nEn una unión `string | number`, typeof permite separar operaciones de texto y numéricas. El operador in comprueba si una propiedad existe en el objeto y puede distinguir interfaces con miembros diferentes. instanceof ayuda con clases/constructores en runtime. Las comparaciones con null/undefined y valores literales también estrechan tipos.\n\nEl control-flow analysis sigue asignaciones, retornos, throw y ramas. Una variable puede tener un tipo más específico después de una comprobación y otro en otra rama. El compilador no entiende cualquier validación personalizada automáticamente; puedes definir un type predicate como `value is Curso` para comunicar el resultado de una función de comprobación.\n\nLos discriminated unions utilizan una propiedad literal compartida para distinguir variantes. Un switch sobre esa propiedad facilita lógica exhaustiva. Al terminar los casos, asignar la variable restante a never permite que TypeScript detecte cuando se agrega una variante no contemplada.\n\nNarrowing estático no equivale a validación profunda. Un type predicate mal implementado puede mentir al compilador. Comprueba realmente los campos, tipos y valores en runtime antes de afirmar que un objeto externo cumple un contrato. No uses `as Curso` para saltarte una validación que necesitas.",
+      "explicacion_sencilla": "Narrowing significa reducir las posibilidades de un tipo después de comprobar un dato. Si una variable puede ser texto o número, typeof permite saber qué operación es válida en cada rama.",
+      "conceptos_fundamentales": "- **Narrowing:** reducción de tipos posibles.\n- **Control-flow analysis:** análisis de ramas y asignaciones.\n- **typeof/in/instanceof:** comprobaciones para estrechar.\n- **Discriminated union:** unión identificada por propiedad literal.\n- **Type predicate:** función que declara `value is Tipo`.\n- **never:** ayuda a comprobar exhaustividad.\n- **Aserción:** indicación al compilador, no validación.",
+      "aplicaciones_practicas": "1. Estrecha string | number con typeof.\n2. Utiliza in para distinguir objetos.\n3. Utiliza instanceof para clases.\n4. Define type predicate para una estructura externa.\n5. Maneja discriminated union con switch.\n6. Añade never para exhaustividad.\n7. Prueba dato externo mal formado y corrige el predicate.",
+      "errores_frecuentes": "- Usar aserciones para evitar comprobaciones.\n- Creer que TypeScript valida datos externos automáticamente.\n- Crear type predicate que no comprueba todos los campos.\n- Olvidar una variante de unión.\n- Confundir instanceof con comprobación estructural universal.\n- Suponer que typeof null devuelve null.",
+      "evaluacion_aprendizaje": "Entrega función que reciba unknown, valide una estructura y utilice un type predicate. Implementa unión discriminada exhaustiva y demuestra qué error aparece al agregar una variante sin manejarla.",
+      "ejemplos": [
+        {
+          "titulo": "Validar respuesta desconocida",
+          "contexto": "Una API puede devolver un objeto de éxito o un mensaje de error.",
+          "lenguaje": "TypeScript",
+          "codigo": "type Resultado =\n  | { status: 'ok'; datos: string[] }\n  | { status: 'error'; mensaje: string };\n\nfunction procesar(resultado: Resultado): string {\n  if (resultado.status === 'ok') {\n    return resultado.datos.join(', ');\n  }\n  return resultado.mensaje;\n}",
+          "salida_esperada": "El discriminante status permite que TypeScript conozca qué propiedades existen en cada rama.",
+          "explicacion": "La comparación literal estrecha la unión. No se necesitan aserciones ni any."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobación de tipo",
+          "enunciado": "¿Qué operador permite comprobar el tipo primitivo en tiempo de ejecución y estrechar una unión?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "typeof",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Validar una unión",
+          "enunciado": "Crea unión discriminada con status ok/error y función que devuelva resultado distinto para cada variante. Incluye una rama exhaustiva con never.",
+          "instrucciones": "Entrega TypeScript y explica cómo el compilador deduce o estrecha el tipo. La coincidencia de fragmentos no demuestra compilación; ejecuta tsc con strict y prueba variantes.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type Resultado",
+                "status: 'ok'",
+                "status: 'error'",
+                "if (resultado.status",
+                "never"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial y el TSConfig Reference de la versión fijada por el proyecto. Las utilidades y el narrowing actúan en el sistema estático; para validar datos externos necesitas comprobaciones en runtime.",
+      "leccion": "Utility types.",
+      "objetivos": "- Aplicar utilidades estándar para transformar tipos.\n- Diferenciar Partial, Required, Readonly, Pick, Omit y Record.\n- Utilizar Exclude, Extract, NonNullable y tipos inferidos de funciones.\n- Evitar confundir transformación estática con validación de datos.",
+      "conocimientos_previos": "Conocer interfaces, aliases, uniones, intersecciones y genéricos.",
+      "introduccion": "TypeScript incluye tipos utilitarios para construir variaciones de contratos existentes sin repetir todas sus propiedades. Permiten crear formularios de actualización, respuestas parciales, vistas de solo lectura y mapas tipados. Deben utilizarse con intención para que el tipo resultante siga representando una regla real del dominio.",
+      "teoria_tecnica": "Utility types son tipos genéricos incluidos en TypeScript que transforman otros tipos. Partial<T> vuelve opcionales las propiedades; Required<T> las vuelve requeridas; Readonly<T> marca propiedades como readonly; Pick<T, K> selecciona propiedades; Omit<T, K> excluye propiedades; Record<K, V> crea un objeto cuyas claves K tienen valores V.\n\nExclude<T, U> elimina de una unión los miembros asignables a U; Extract<T, U> conserva los miembros compatibles; NonNullable<T> elimina null y undefined. Parameters<T> obtiene una tupla con parámetros de una función; ReturnType<T> obtiene el tipo de retorno; Awaited<T> modela el tipo resuelto de promesas y valores awaitables. Existen otras utilidades documentadas en el Handbook.\n\nEstas utilidades se implementan mediante mapped types, conditional types e inferencia de tipos. No cambian objetos en runtime. `Readonly<T>` no congela el objeto; `Partial<T>` no elimina campos de un JSON; `Omit<T, 'password'>` no borra una propiedad real. Solo describen tipos estáticos.\n\nUn caso común es crear tipo de actualización con Partial<Pick<Usuario, 'nombre' | 'avatar'>>. Otro es definir DTO público con Omit<Usuario, 'hashPassword'>. Pero omitir un campo del tipo no garantiza que el dato recibido no lo contenga ni que se haya eliminado del objeto; debes construir la salida explícitamente y validar el servidor.\n\nNo encadenes demasiadas utilidades si el tipo resultante se vuelve difícil de leer. Cuando la transformación expresa una regla importante, crea un alias con nombre semántico. Revisa cómo se comportan propiedades opcionales, readonly y uniones en el tipo resultante.",
+      "explicacion_sencilla": "Los utility types son herramientas ya incluidas en TypeScript para transformar tipos existentes. Por ejemplo, Partial crea una versión donde las propiedades son opcionales; Pick conserva solo algunas; Omit excluye otras.",
+      "conceptos_fundamentales": "- **Partial<T>:** propiedades opcionales.\n- **Required<T>:** propiedades requeridas.\n- **Readonly<T>:** propiedades readonly.\n- **Pick<T, K>/Omit<T, K>:** seleccionar/excluir propiedades.\n- **Record<K, V>:** mapa de claves a valores.\n- **Exclude/Extract:** filtrar miembros de unión.\n- **NonNullable<T>:** elimina null y undefined.\n- **Parameters/ReturnType/Awaited:** extraen tipos de funciones y promesas.",
+      "aplicaciones_practicas": "1. Crea tipo de actualización con Partial.\n2. Selecciona campos públicos con Pick.\n3. Excluye secreto con Omit y construye objeto explícito.\n4. Crea mapa con Record.\n5. Filtra unión con Exclude/Extract.\n6. Obtén parámetros y retorno de función.\n7. Comprueba que utilidades no cambian datos en runtime.",
+      "errores_frecuentes": "- Creer que Omit elimina propiedades del objeto real.\n- Creer que Readonly congela en runtime.\n- Utilizar Partial para permitir estados inválidos sin reglas.\n- Encadenar utilidades sin nombres semánticos.\n- Confundir Exclude con filtro runtime.\n- Olvidar validar datos externos.",
+      "evaluacion_aprendizaje": "Entrega tipos CreateUser, UpdateUser y PublicUser a partir de User con utility types. Construye explícitamente un objeto público y explica por qué Omit no elimina un campo en ejecución.",
+      "ejemplos": [
+        {
+          "titulo": "Crear DTO de actualización",
+          "contexto": "Una aplicación permite actualizar algunos campos de usuario y mostrar una vista pública.",
+          "lenguaje": "TypeScript",
+          "codigo": "interface Usuario {\n  id: number;\n  nombre: string;\n  correo: string;\n  hashPassword: string;\n}\n\ntype ActualizarUsuario = Partial<Pick<Usuario, 'nombre' | 'correo'>>;\ntype UsuarioPublico = Omit<Usuario, 'hashPassword'>;\n\nfunction vistaPublica(usuario: Usuario): UsuarioPublico {\n  return { id: usuario.id, nombre: usuario.nombre, correo: usuario.correo };\n}",
+          "salida_esperada": "ActualizarUsuario permite cambios parciales en nombre/correo. UsuarioPublico no incluye hashPassword en su contrato y la función construye explícitamente el objeto.",
+          "explicacion": "Omit solo transforma el tipo; la función crea el objeto sin el campo sensible. El servidor también debe controlar qué datos expone."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Tipo parcial",
+          "enunciado": "¿Qué utility type convierte todas las propiedades de un tipo en opcionales?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Partial",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear tipos de entrada y salida",
+          "enunciado": "Define Usuario con un campo sensible. Crea Update con Partial y Pick y DTO público con Omit; construye objeto público explícitamente.",
+          "instrucciones": "Entrega TypeScript y explica cómo el compilador deduce o estrecha el tipo. La coincidencia de fragmentos no demuestra compilación; ejecuta tsc con strict y prueba variantes.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Partial<",
+                "Pick<",
+                "Omit<",
+                "hashPassword",
+                "return {"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Utility Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial y el TSConfig Reference de la versión fijada por el proyecto. Las utilidades y el narrowing actúan en el sistema estático; para validar datos externos necesitas comprobaciones en runtime.",
+      "leccion": "Enums.",
+      "objetivos": "- Declarar enums numéricos y de string.\n- Explicar el código runtime que puede generar un enum.\n- Diferenciar enum de unión de literales y objeto as const.\n- Elegir representación interoperable para estados de dominio.",
+      "conocimientos_previos": "Conocer tipos, aliases, uniones y compilación TypeScript.",
+      "introduccion": "Los enums permiten representar un conjunto finito de valores con nombres. Son una característica de TypeScript que puede generar código JavaScript en runtime. Antes de utilizarlos, conviene conocer sus variantes y alternativas, especialmente cuando los datos llegan desde JSON o se comparten con JavaScript.",
+      "teoria_tecnica": "Un enum define un conjunto de constantes nombradas. Los enums numéricos asignan valores numéricos, comenzando normalmente en cero y aumentando; pueden tener inicializadores explícitos. Los enums de string asignan cadenas explícitas y son más legibles en logs y datos serializados. Los enums numéricos generan reverse mappings en runtime; los de string no generan la misma asignación inversa.\n\nLos enums regulares existen en runtime después de compilar TypeScript y generan código JavaScript. Esto los diferencia de interfaces y aliases, que se eliminan. const enum puede inlinear valores en compilación, pero tiene restricciones y puede generar problemas de interoperabilidad según herramientas y publicación de paquetes; revisa configuración y versión antes de usarlo.\n\nUna alternativa frecuente es unión de literales: `type Estado = 'draft' | 'published'`. Otra es un objeto `as const` con valores literales, que existe en runtime y puede utilizarse para derivar tipos. Estas alternativas pueden ser más simples al intercambiar datos JSON o compartir contratos con JavaScript.\n\nElige enum cuando necesitas un objeto de constantes en runtime y la semántica del proyecto lo justifica. Para valores provenientes de APIs, las uniones de strings suelen alinearse directamente con JSON. Ninguna forma valida el dato recibido automáticamente; comprueba que el valor pertenece al conjunto permitido.\n\nNo utilices enums numéricos cuando los valores externos son strings sin un mapeo explícito. No asumas que todos los valores numéricos son válidos solo porque el tipo enum los acepta en ciertas operaciones; valida límites y entradas externas.",
+      "explicacion_sencilla": "Un enum agrupa valores con nombres, como estados o roles. TypeScript también puede representar esos valores con uniones de strings. Un enum normal genera código JavaScript; una unión de tipos desaparece al compilar.",
+      "conceptos_fundamentales": "- **Enum numérico:** valores numéricos con nombres.\n- **Enum string:** valores de cadena explícitos.\n- **Reverse mapping:** mapeo inverso generado por enums numéricos.\n- **const enum:** variante con valores inlineados en compilación.\n- **Union literal:** conjunto de valores exactos.\n- **as const:** conserva valores literales y readonly en inferencia.",
+      "aplicaciones_practicas": "1. Crea enum string para estado.\n2. Compara salida compilada con unión literal.\n3. Crea objeto as const y deriva tipo.\n4. Valida un string externo contra valores permitidos.\n5. Comprueba reverse mapping de enum numérico.\n6. Evalúa interoperabilidad con JSON.\n7. Documenta por qué eliges enum o unión.",
+      "errores_frecuentes": "- Creer que enum y union literal generan el mismo runtime.\n- Usar enums numéricos para JSON string sin conversión.\n- No validar valores externos.\n- Usar const enum sin revisar toolchain.\n- Suponer que interface/type generan objetos JavaScript.\n- Elegir enum por costumbre sin evaluar alternativas.",
+      "evaluacion_aprendizaje": "Entrega tres representaciones de estado: enum string, unión literal y objeto as const. Compara código runtime, legibilidad e interoperabilidad y justifica cuál usarías para una API JSON.",
+      "ejemplos": [
+        {
+          "titulo": "Estados de publicación",
+          "contexto": "Una aplicación representa estados que llegan como strings desde una API.",
+          "lenguaje": "TypeScript",
+          "codigo": "type Estado = 'borrador' | 'revision' | 'publicado';\n\nfunction esEstado(valor: string): valor is Estado {\n  return ['borrador', 'revision', 'publicado'].includes(valor);\n}\n\nconst entrada = 'publicado';\nif (esEstado(entrada)) {\n  const estado: Estado = entrada;\n  console.log(estado);\n}",
+          "salida_esperada": "El tipo permite solo tres valores y el predicate comprueba la cadena antes de tratarla como Estado.",
+          "explicacion": "La unión literal no genera enum runtime. El predicate realiza una comprobación real en ejecución."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Enum de cadenas",
+          "enunciado": "¿Qué clase de enum asigna cadenas explícitas a cada miembro?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "string enum",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Comparar enum y unión",
+          "enunciado": "Define enum string y unión literal para estados. Explica qué genera JavaScript y valida un string externo antes de asignarlo.",
+          "instrucciones": "Entrega TypeScript y explica cómo el compilador deduce o estrecha el tipo. La coincidencia de fragmentos no demuestra compilación; ejecuta tsc con strict y prueba variantes.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "enum Estado",
+                "'borrador'",
+                "type EstadoLiteral",
+                "includes(",
+                "valor is"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Enums",
+          "url": "https://www.typescriptlang.org/docs/handbook/enums.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/enums.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial y el TSConfig Reference de la versión fijada por el proyecto. Las utilidades y el narrowing actúan en el sistema estático; para validar datos externos necesitas comprobaciones en runtime.",
+      "leccion": "Type inference.",
+      "objetivos": "- Explicar cómo TypeScript infiere tipos de variables, retornos y expresiones.\n- Reconocer contextual typing y best common type.\n- Utilizar as const y satisfies para preservar precisión.\n- Saber cuándo una anotación explícita mejora el contrato.",
+      "conocimientos_previos": "Conocer tipos, interfaces, aliases, uniones y genéricos.",
+      "introduccion": "TypeScript puede deducir muchos tipos sin que escribas anotaciones en cada variable. La inferencia reduce ruido y mantiene información precisa. Sin embargo, en límites de API o estructuras públicas conviene declarar contratos explícitos para que el código sea fácil de comprender y mantener.",
+      "teoria_tecnica": "Type inference es el proceso por el que TypeScript deduce tipos a partir de inicializadores, contexto, expresiones y relaciones. Una variable inicializada con string suele inferirse como string; una función puede inferir su tipo de retorno a partir de return. En arrays, el compilador busca un best common type que represente los elementos.\n\nContextual typing ocurre cuando el contexto aporta el tipo esperado, por ejemplo al asignar una función a un callback con firma conocida o al utilizar un objeto en una API tipada. El tipo puede inferirse a partir del destino, sin anotarlo explícitamente en cada parámetro.\n\n`as const` indica que los valores deben inferirse como literales y las propiedades/elementos como readonly. Es útil para catálogos de constantes, pero no congela el objeto en runtime. `satisfies` comprueba que una expresión cumple un contrato sin reemplazar innecesariamente el tipo inferido de la expresión. Esto permite validar estructura y conservar literales específicos.\n\nLa inferencia puede ser demasiado amplia en algunos contextos. Una variable let con string inicial suele poder cambiar a cualquier string; una const puede inferirse como literal si el binding no se reasigna. Cuando necesitas un conjunto finito, declara unión literal o usa as const. Cuando una función pública debe mantener un contrato estable, anota parámetros y retorno.\n\nNo anotes todo por sistema ni confíes ciegamente en inferencia si el contrato no es evidente. Utiliza anotaciones en límites, datos complejos y APIs públicas. Usa satisfies para comprobar estructuras de configuración. Evita `as` como sustituto de una comprobación real.",
+      "explicacion_sencilla": "TypeScript puede deducir el tipo a partir del valor o del contexto. No necesitas escribir string en cada variable si ya está claro. Puedes usar as const o satisfies cuando necesitas conservar valores exactos y comprobar una estructura.",
+      "conceptos_fundamentales": "- **Type inference:** deducción automática de tipos.\n- **Best common type:** tipo común inferido para expresiones/arrays.\n- **Contextual typing:** el contexto aporta el tipo esperado.\n- **as const:** conserva literales y readonly estático.\n- **satisfies:** comprueba compatibilidad sin perder el tipo inferido.\n- **Anotación explícita:** contrato declarado por el programador.",
+      "aplicaciones_practicas": "1. Observa tipo inferido de const y let.\n2. Crea función con retorno inferido.\n3. Usa callback con contextual typing.\n4. Aplica as const a catálogo de rutas.\n5. Utiliza satisfies para configuración.\n6. Compara as con satisfies.\n7. Añade anotación explícita a API pública.",
+      "errores_frecuentes": "- Anotar cada variable aunque sea obvio.\n- Creer que as const congela objeto en runtime.\n- Utilizar aserción as para ocultar incompatibilidad.\n- No anotar contratos públicos complejos.\n- Confundir contextual typing con validación runtime.\n- Perder literales por inferencia demasiado amplia.",
+      "evaluacion_aprendizaje": "Entrega configuración con as const y satisfies, y una función con retorno inferido. Explica qué tipo conserva cada expresión y cuándo escribirías anotación explícita.",
+      "ejemplos": [
+        {
+          "titulo": "Configuración tipada sin perder literales",
+          "contexto": "Una aplicación define rutas y necesita comprobar que cumplen una estructura.",
+          "lenguaje": "TypeScript",
+          "codigo": "type RutaConfig = { path: string; privada: boolean };\n\nconst rutas = {\n  inicio: { path: '/', privada: false },\n  perfil: { path: '/perfil', privada: true }\n} as const satisfies Record<string, RutaConfig>;\n\nconst rutaPerfil = rutas.perfil.path;",
+          "salida_esperada": "La estructura satisface Record<string, RutaConfig> y conserva rutas.perfil.path como literal '/perfil'.",
+          "explicacion": "satisfies comprueba compatibilidad sin reemplazar el tipo inferido. as const preserva literales y readonly estático."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobar sin reemplazar inferencia",
+          "enunciado": "¿Qué operador comprueba que una expresión cumple un tipo sin reemplazar el tipo inferido de la expresión?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "satisfies",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Usar inferencia precisa",
+          "enunciado": "Define configuración de rutas con as const satisfies Record<string, RutaConfig>. Demuestra que conserva una ruta literal.",
+          "instrucciones": "Entrega TypeScript y explica cómo el compilador deduce o estrecha el tipo. La coincidencia de fragmentos no demuestra compilación; ejecuta tsc con strict y prueba variantes.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "as const",
+                "satisfies",
+                "Record<string, RutaConfig>",
+                "path:",
+                "privada:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Type Inference",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "TypeScript",
+          "titulo": "TSConfig Reference — strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/tsconfig/#strict",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "TypeScript",
+          "titulo": "The satisfies operator",
+          "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial y el TSConfig Reference de la versión fijada por el proyecto. Las utilidades y el narrowing actúan en el sistema estático; para validar datos externos necesitas comprobaciones en runtime.",
+      "leccion": "Strict mode.",
+      "objetivos": "- Activar strict en tsconfig.json.\n- Explicar las comprobaciones principales que habilita.\n- Diferenciar strict de opciones adicionales como noUncheckedIndexedAccess.\n- Corregir errores de null, any implícito y propiedades no inicializadas.",
+      "conocimientos_previos": "Conocer tipos, interfaces, narrowing, funciones y configuración TypeScript.",
+      "introduccion": "TypeScript puede aplicar comprobaciones más estrictas para detectar errores comunes antes de ejecutar. Activar strict crea una base de seguridad de tipos para el proyecto. No garantiza ausencia de errores, pero evita aceptar silenciosamente muchos casos ambiguos.",
+      "teoria_tecnica": "La opción `strict` de tsconfig.json activa un conjunto de comprobaciones estrictas del compilador. Entre ellas se encuentran noImplicitAny, strictNullChecks, strictFunctionTypes, strictBindCallApply, strictPropertyInitialization, noImplicitThis, useUnknownInCatchVariables y alwaysStrict, según la versión de TypeScript. La composición exacta debe verificarse en la documentación de la versión fijada.\n\nnoImplicitAny evita que ciertos parámetros o variables terminen con any implícito. strictNullChecks hace que null y undefined sean tipos distintos y obliga a tratarlos. strictPropertyInitialization comprueba que las propiedades de instancia declaradas como no opcionales se inicialicen en constructor o mediante una estrategia reconocida. strictFunctionTypes refuerza compatibilidad de tipos de función.\n\nstrict no incluye todas las opciones útiles. noUncheckedIndexedAccess añade undefined al acceder por índice cuando no puede garantizarse que exista; exactOptionalPropertyTypes distingue más estrictamente propiedad ausente y propiedad presente con undefined; noImplicitReturns exige que las rutas de una función devuelvan valor de forma consistente. Estas opciones pueden habilitarse por separado según el proyecto.\n\nActivar strict en un proyecto legado puede generar muchos errores. Migra por módulos, define tipos en fronteras, sustituye any por unknown cuando sea apropiado y valida datos externos. No silencies errores con `as any` o `!` sin entender el riesgo. El operador non-null assertion `!` solo cambia la opinión del compilador y no comprueba el valor en runtime.\n\nEl modo estricto de TypeScript no equivale a JavaScript strict mode ni a una política de seguridad completa. strict es configuración del chequeo de tipos; JavaScript strict mode cambia ciertas reglas de ejecución. El proyecto debe combinar tipado, validación runtime, pruebas y revisión.",
+      "explicacion_sencilla": "strict activa varias comprobaciones para que TypeScript te avise de errores como valores posiblemente null o parámetros any implícitos. No garantiza que el programa sea perfecto, pero obliga a expresar mejor los contratos.",
+      "conceptos_fundamentales": "- **strict:** activa familia de comprobaciones estrictas.\n- **noImplicitAny:** evita any implícito.\n- **strictNullChecks:** distingue null/undefined.\n- **strictPropertyInitialization:** revisa inicialización de propiedades.\n- **strictFunctionTypes:** comprueba compatibilidad de funciones.\n- **noUncheckedIndexedAccess:** opción adicional, no incluida por strict.\n- **exactOptionalPropertyTypes:** opción adicional.\n- **Non-null assertion (!):** indicación estática, no comprobación runtime.",
+      "aplicaciones_practicas": "1. Activa strict en tsconfig.\n2. Corrige parámetro any implícito.\n3. Maneja null con narrowing.\n4. Inicializa propiedades de clase.\n5. Comprueba acceso por índice y evalúa noUncheckedIndexedAccess.\n6. Evalúa exactOptionalPropertyTypes.\n7. Elimina as any y ! injustificados.",
+      "errores_frecuentes": "- Creer que strict activa todas las opciones de seguridad.\n- Confundir strict de TypeScript con JavaScript strict mode.\n- Silenciar null con ! sin comprobarlo.\n- Usar any para resolver errores de compilación.\n- Suponer que strict valida datos de API en runtime.\n- No fijar versión de TypeScript al interpretar opciones.",
+      "evaluacion_aprendizaje": "Entrega tsconfig con strict:true y una pequeña migración que corrija any implícito, null y propiedades sin inicializar. Explica dos opciones útiles que no forman parte del conjunto strict.",
+      "ejemplos": [
+        {
+          "titulo": "Configuración estricta de TypeScript",
+          "contexto": "Un proyecto nuevo quiere habilitar comprobaciones estrictas desde el inicio.",
+          "lenguaje": "TypeScript",
+          "codigo": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true\n  }\n}",
+          "salida_esperada": "El compilador activa strict y además dos opciones independientes para revisar accesos por índice y propiedades opcionales.",
+          "explicacion": "noUncheckedIndexedAccess y exactOptionalPropertyTypes no forman parte del conjunto strict; se activan explícitamente."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Opción de modo estricto",
+          "enunciado": "¿Qué opción de tsconfig activa el conjunto principal de comprobaciones estrictas de TypeScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "strict",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar TypeScript estricto",
+          "enunciado": "Crea tsconfig con strict:true y habilita noUncheckedIndexedAccess y exactOptionalPropertyTypes por separado. Explica por qué no forman parte de strict.",
+          "instrucciones": "Entrega TypeScript y explica cómo el compilador deduce o estrecha el tipo. La coincidencia de fragmentos no demuestra compilación; ejecuta tsc con strict y prueba variantes.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "\"strict\": true",
+                "\"noUncheckedIndexedAccess\": true",
+                "\"exactOptionalPropertyTypes\": true",
+                "\"compilerOptions\""
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "TSConfig Reference — strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/tsconfig/#strict",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}

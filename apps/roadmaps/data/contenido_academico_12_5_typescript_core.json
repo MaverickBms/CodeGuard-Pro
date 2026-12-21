@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial de TypeScript y prueba los ejemplos con la versión de TypeScript fijada por el proyecto. Los tipos se comprueban durante el desarrollo/compilación y normalmente se eliminan al generar JavaScript; los datos externos necesitan validación en tiempo de ejecución.",
+      "leccion": "Tipos.",
+      "objetivos": "- Explicar el sistema de tipos estático de TypeScript.\n- Declarar tipos primitivos, arrays, tuplas, literales y objetos.\n- Diferenciar any, unknown, void, never y null/undefined.\n- Reconocer que las anotaciones se eliminan y no validan datos en runtime.",
+      "conocimientos_previos": "Conocer JavaScript, variables, objetos, arrays, funciones y módulos.",
+      "introduccion": "TypeScript añade un sistema de tipos estático a JavaScript para detectar muchas inconsistencias antes de ejecutar el programa. No cambia el motor que ejecuta la aplicación: normalmente TypeScript se transforma en JavaScript. Los tipos ayudan a describir contratos, pero no sustituyen la validación de datos que llegan de una API o del usuario.",
+      "teoria_tecnica": "TypeScript permite anotar variables, parámetros, retornos y estructuras. Tipos primitivos comunes incluyen string, number, boolean, bigint y symbol; arrays se expresan como T[] o Array<T>; tuplas describen posiciones con tipos conocidos; los tipos de objeto describen propiedades y métodos. TypeScript utiliza un sistema estructural: la compatibilidad se basa principalmente en la forma del valor, no en el nombre nominal de su tipo.\n\nEl tipo any desactiva gran parte de la comprobación y permite operaciones sin verificación. unknown representa un valor desconocido que debe estrecharse o validarse antes de usarlo. void suele describir funciones que no devuelven un valor útil; never representa valores que no ocurren, por ejemplo una función que siempre lanza o un flujo imposible. null y undefined se gestionan con strictNullChecks, habilitado por strict.\n\nLos tipos literales permiten restringir valores exactos, como `'draft' | 'published'`. Las uniones expresan alternativas y las intersecciones combinan requisitos. `as const` conserva literales y readonly en estructuras cuando se infiere el tipo. Los tipos de TypeScript se eliminan en la salida JavaScript; no existe comprobación automática de que un JSON de red cumpla una interfaz.\n\nLas anotaciones deben expresar contratos donde aportan claridad: límites de API, funciones públicas, datos de dominio y estructuras complejas. TypeScript puede inferir muchos tipos locales. Evita anotar cada variable de forma redundante o utilizar any para silenciar errores. Prefiere unknown en fronteras de datos externos y valida antes de convertir a un tipo más específico.\n\nTypeScript permite tipos de unión, genéricos, interfaces y aliases que se estudian en lecciones posteriores. No confundas tipo estático con clase runtime ni con validación. Una aserción `as Tipo` solo informa al compilador; no transforma ni verifica el objeto en ejecución.",
+      "explicacion_sencilla": "TypeScript permite describir qué tipo de dato espera una variable o función. El compilador puede detectar usos incompatibles antes de ejecutar, pero los tipos desaparecen al generar JavaScript y no revisan automáticamente lo que llega desde una API.",
+      "conceptos_fundamentales": "- **Tipo estático:** descripción comprobada por TypeScript durante desarrollo/compilación.\n- **string/number/boolean:** tipos primitivos comunes.\n- **Array/Tuple:** secuencia homogénea o posiciones tipadas.\n- **any:** desactiva comprobación.\n- **unknown:** valor desconocido que requiere comprobación.\n- **void:** ausencia de valor de retorno útil.\n- **never:** valor que no ocurre.\n- **Aserción:** indicación al compilador, no conversión/validación runtime.",
+      "aplicaciones_practicas": "1. Anota variable string y number.\n2. Declara array de números y tupla.\n3. Crea función con parámetro y retorno tipados.\n4. Compara any y unknown.\n5. Activa strictNullChecks y trata null/undefined.\n6. Usa tipo literal para estados.\n7. Simula JSON externo como unknown y valida antes de usar.",
+      "errores_frecuentes": "- Creer que TypeScript valida JSON en runtime.\n- Usar any para resolver todos los errores.\n- Confundir aserción con conversión real.\n- Ignorar null y undefined con strictNullChecks.\n- Creer que los tipos se ejecutan en navegador.\n- Anotar todo sin aprovechar inferencia.",
+      "evaluacion_aprendizaje": "Entrega un módulo TypeScript con tipos de datos de curso, función tipada y tratamiento de una entrada externa unknown. Demuestra qué errores detecta el compilador y qué validación debe ejecutarse en runtime.",
+      "ejemplos": [
+        {
+          "titulo": "Modelo tipado de curso",
+          "contexto": "Una aplicación necesita representar cursos y calcular su duración total.",
+          "lenguaje": "TypeScript",
+          "codigo": "type EstadoCurso = 'borrador' | 'publicado';\n\ninterface Curso {\n  id: number;\n  titulo: string;\n  minutos: number;\n  estado: EstadoCurso;\n}\n\nfunction duracionEnHoras(curso: Curso): number {\n  return curso.minutos / 60;\n}\n\nconst curso: Curso = {\n  id: 1,\n  titulo: 'TypeScript',\n  minutos: 90,\n  estado: 'publicado'\n};\nconsole.log(duracionEnHoras(curso));",
+          "salida_esperada": "El compilador comprueba las propiedades y tipos de Curso. La función devuelve 1.5 horas.",
+          "explicacion": "TypeScript verifica el contrato durante compilación. El tipo no valida un JSON externo cuando llega al navegador."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Dato sin tipo conocido",
+          "enunciado": "¿Qué tipo seguro representa un valor desconocido que debe comprobarse antes de utilizarse?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "unknown",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Tipar modelo de curso",
+          "enunciado": "Define tipo de estado literal, interfaz Curso y función que reciba Curso y devuelva number. Trata un dato externo como unknown.",
+          "instrucciones": "Entrega TypeScript y explica el contrato de tipos. La coincidencia de fragmentos no demuestra que el código compile ni que los datos externos sean válidos en runtime; ejecuta tsc con configuración estricta y prueba casos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type EstadoCurso",
+                "interface Curso",
+                "id: number",
+                "estado: EstadoCurso",
+                "unknown",
+                "function "
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial de TypeScript y prueba los ejemplos con la versión de TypeScript fijada por el proyecto. Los tipos se comprueban durante el desarrollo/compilación y normalmente se eliminan al generar JavaScript; los datos externos necesitan validación en tiempo de ejecución.",
+      "leccion": "Interfaces.",
+      "objetivos": "- Definir contratos de objetos mediante interfaces.\n- Utilizar propiedades opcionales, readonly y métodos.\n- Extender interfaces y comprender declaration merging.\n- Aplicar tipado estructural a objetos y parámetros.",
+      "conocimientos_previos": "Conocer objetos JavaScript, tipos y funciones.",
+      "introduccion": "Una interfaz describe la forma que debe tener un objeto. Permite establecer qué propiedades y métodos necesita una función o componente sin exigir que el objeto provenga de una clase concreta. Esto facilita definir contratos compartidos entre capas de una aplicación.",
+      "teoria_tecnica": "Una interface describe un tipo de objeto con propiedades y métodos. Puede definir propiedades requeridas, opcionales mediante `?`, readonly y firmas de método. Los parámetros y retornos pueden utilizar interfaces para declarar qué estructura aceptan. TypeScript comprueba compatibilidad estructural: un valor que contiene las propiedades requeridas con tipos compatibles puede satisfacer la interfaz aunque no se haya declarado explícitamente con implements.\n\nLas interfaces pueden extender una o varias interfaces mediante extends, combinando requisitos. Las clases pueden declarar implements para que el compilador compruebe el contrato, pero implements no genera lógica runtime ni obliga a herencia. Una interfaz puede declarar call signatures, construct signatures e index signatures para describir funciones, constructores y objetos con claves dinámicas.\n\nLas propiedades opcionales pueden faltar; al leerlas, el tipo incluye undefined. readonly impide reasignación a través de una referencia tipada como esa interfaz, pero no congela el objeto en runtime ni garantiza inmutabilidad profunda. TypeScript no crea validación de datos en ejecución.\n\nLas interfaces admiten declaration merging: declaraciones con el mismo nombre en el mismo ámbito pueden combinar miembros. Esto se utiliza en extensiones de tipos globales y módulos, pero puede generar conflictos si se reutilizan nombres sin cuidado. Los type aliases no se fusionan de la misma manera.\n\nUtiliza interfaces para contratos de objetos que puedan extenderse o fusionarse y mantén nombres de dominio claros. No crees interfaces redundantes para cada objeto simple. La interfaz debe describir una capacidad o estructura estable y no una copia literal de cada implementación.",
+      "explicacion_sencilla": "Una interface es un contrato que describe qué propiedades debe tener un objeto. Si una función necesita un curso con id y título, la interfaz define esa forma y TypeScript comprueba que el objeto la cumple.",
+      "conceptos_fundamentales": "- **interface:** contrato de estructura de objeto.\n- **Propiedad opcional:** miembro marcado con ?.\n- **readonly:** impide reasignación desde esa referencia tipada.\n- **extends:** hereda miembros de otra interfaz.\n- **implements:** comprueba contrato de una clase.\n- **Index signature:** describe claves dinámicas.\n- **Declaration merging:** combina declaraciones con el mismo nombre.",
+      "aplicaciones_practicas": "1. Define interface Usuario.\n2. Añade propiedad opcional y readonly.\n3. Crea función que reciba esa interfaz.\n4. Extiende interfaz base con campos adicionales.\n5. Implementa una interfaz en una clase.\n6. Prueba un objeto estructural sin implements.\n7. Explica qué no garantiza readonly en runtime.",
+      "errores_frecuentes": "- Creer que interface crea una clase o objeto en runtime.\n- Pensar que readonly congela el objeto.\n- Creer que implements genera métodos automáticamente.\n- Olvidar undefined en propiedades opcionales.\n- Crear interfaces duplicadas sin necesidad.\n- Provocar declaration merging accidental por nombres globales.",
+      "evaluacion_aprendizaje": "Entrega interfaces para usuario y curso, una función que consuma el contrato y una interfaz extendida. Demuestra propiedad opcional y readonly y explica la diferencia entre comprobación estática y validación runtime.",
+      "ejemplos": [
+        {
+          "titulo": "Contrato de usuario",
+          "contexto": "Una función recibe un perfil que puede incluir avatar opcional.",
+          "lenguaje": "TypeScript",
+          "codigo": "interface Usuario {\n  readonly id: number;\n  nombre: string;\n  correo: string;\n  avatarUrl?: string;\n}\n\nfunction etiquetaUsuario(usuario: Usuario): string {\n  return `${usuario.nombre} <${usuario.correo}>`;\n}\n\nconst perfil = { id: 7, nombre: 'Ana', correo: 'ana@example.com' };\nconsole.log(etiquetaUsuario(perfil));",
+          "salida_esperada": "El objeto cumple la interfaz aunque no se haya anotado con `: Usuario` al declararse.",
+          "explicacion": "TypeScript aplica compatibilidad estructural. avatarUrl es opcional y id no puede reasignarse desde una referencia Usuario."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Propiedad opcional",
+          "enunciado": "¿Qué símbolo marca una propiedad opcional en una interface TypeScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "?",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear contrato extendible",
+          "enunciado": "Define interface Base con id readonly y interface Perfil que la extienda con nombre y correo opcional. Crea función que reciba Perfil.",
+          "instrucciones": "Entrega TypeScript y explica el contrato de tipos. La coincidencia de fragmentos no demuestra que el código compile ni que los datos externos sean válidos en runtime; ejecuta tsc con configuración estricta y prueba casos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "interface Base",
+                "readonly id:",
+                "extends Base",
+                "nombre: string",
+                "correo?: string"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Object Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial de TypeScript y prueba los ejemplos con la versión de TypeScript fijada por el proyecto. Los tipos se comprueban durante el desarrollo/compilación y normalmente se eliminan al generar JavaScript; los datos externos necesitan validación en tiempo de ejecución.",
+      "leccion": "Type aliases.",
+      "objetivos": "- Crear aliases para tipos primitivos, objetos, funciones y uniones.\n- Diferenciar type alias e interface.\n- Utilizar tipos literales y composición.\n- Elegir la abstracción según el dominio y la necesidad de extensión.",
+      "conocimientos_previos": "Conocer tipos, interfaces, objetos y funciones.",
+      "introduccion": "Un type alias permite dar un nombre a una expresión de tipo. Puede representar un objeto, una unión, una tupla, una función o combinaciones de tipos. Ayuda a expresar conceptos del dominio y evitar repetir estructuras complejas.",
+      "teoria_tecnica": "`type Nombre = ...` crea un alias para una expresión de tipo. Puede representar tipos primitivos, literales, uniones, intersecciones, tuplas, funciones y objetos. El alias no crea un nuevo tipo nominal: dos aliases estructuralmente equivalentes suelen ser compatibles. Type aliases pueden ser genéricos y utilizar conditional, mapped y template literal types.\n\nInterfaces se enfocan en describir formas de objetos y pueden extenderse y participar en declaration merging. Type aliases pueden describir cualquier tipo, incluidas uniones y tuplas, pero no admiten declaration merging. Para un contrato de objeto extensible, interface suele ser una opción natural; para una unión discriminada o composición de tipos, type es necesario. No existe una regla universal que obligue a usar uno para todos los casos.\n\nLos aliases ayudan a dar significado al dominio: `type UserId = string` mejora legibilidad, pero no impide intercambiar cualquier string con UserId porque sigue siendo alias estructural. Para distinguir nominalmente valores similares se requieren técnicas como branded types, con disciplina y validación.\n\nPuedes combinar aliases con interfaces. Por ejemplo, una interface puede extender otra interface, mientras un alias puede representar `A | B`. Las intersecciones combinan requisitos; si dos miembros de mismo nombre tienen tipos incompatibles, el resultado puede ser imposible de satisfacer. Comprueba la composición.\n\nNo uses aliases como etiquetas vacías para cada tipo inferible. Un buen alias representa un concepto reutilizado, una unión de estados o una estructura compleja cuyo nombre ayuda a leer la API.",
+      "explicacion_sencilla": "Un type alias le pone un nombre a un tipo. Puede representar un objeto, una unión, una tupla o una función. Una interface describe principalmente la forma de objetos; type puede describir más clases de expresiones de tipo.",
+      "conceptos_fundamentales": "- **Type alias:** nombre para una expresión de tipo.\n- **Tipo literal:** conjunto de valores exactos.\n- **Union alias:** alternativa entre tipos.\n- **Tuple alias:** secuencia de posiciones tipadas.\n- **Function type:** firma de función.\n- **Declaration merging:** capacidad de interfaces, no de aliases.\n- **Branded type:** técnica para diferenciar nominalmente valores estructurales.",
+      "aplicaciones_practicas": "1. Crea alias para identificador y estado.\n2. Define tipo de función.\n3. Crea tupla para coordenadas.\n4. Usa alias de objeto y compáralo con interface.\n5. Construye unión de estados.\n6. Decide cuándo conviene interface y cuándo type.\n7. Evita aliases redundantes.",
+      "errores_frecuentes": "- Creer que type crea un tipo nominal distinto por sí solo.\n- Intentar declaration merging con aliases.\n- Usar interface para una unión de tipos.\n- Crear aliases para cada variable sin valor semántico.\n- Componer intersecciones incompatibles.\n- Confundir alias con validación runtime.",
+      "evaluacion_aprendizaje": "Entrega aliases para identificador, estado, tupla y firma de función. Define un objeto con interface y justifica por qué elegirías type o interface en cada caso.",
+      "ejemplos": [
+        {
+          "titulo": "Alias para estados y acciones",
+          "contexto": "Una aplicación modela el estado de publicación de un contenido.",
+          "lenguaje": "TypeScript",
+          "codigo": "type EstadoPublicacion = 'borrador' | 'revision' | 'publicado';\ntype Identificador = number;\ntype Publicar = (id: Identificador) => Promise<boolean>;\n\ntype Resultado = {\n  id: Identificador;\n  estado: EstadoPublicacion;\n};\n\nconst resultado: Resultado = { id: 3, estado: 'revision' };",
+          "salida_esperada": "El tipo Resultado reúne identificador y estado; EstadoPublicacion limita el valor a tres alternativas.",
+          "explicacion": "Los aliases nombran conceptos y permiten reutilizar tipos de unión, función y objeto. No crean validación en runtime."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Declaración de alias",
+          "enunciado": "¿Qué palabra clave se utiliza para declarar un type alias en TypeScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "type",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear aliases de dominio",
+          "enunciado": "Define alias para Estado, Identificador y una función que reciba Identificador y devuelva Promise<boolean>.",
+          "instrucciones": "Entrega TypeScript y explica el contrato de tipos. La coincidencia de fragmentos no demuestra que el código compile ni que los datos externos sean válidos en runtime; ejecuta tsc con configuración estricta y prueba casos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type Estado",
+                "type Identificador",
+                "type ",
+                "Promise<boolean>",
+                "=>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Everyday Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "TypeScript",
+          "titulo": "Object Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial de TypeScript y prueba los ejemplos con la versión de TypeScript fijada por el proyecto. Los tipos se comprueban durante el desarrollo/compilación y normalmente se eliminan al generar JavaScript; los datos externos necesitan validación en tiempo de ejecución.",
+      "leccion": "Union types.",
+      "objetivos": "- Representar valores que pueden pertenecer a más de un tipo.\n- Utilizar discriminated unions para modelar estados.\n- Estrechar uniones antes de acceder a propiedades específicas.\n- Diseñar casos exhaustivos con never.",
+      "conocimientos_previos": "Conocer tipos, interfaces, aliases, condicionales y narrowing básico.",
+      "introduccion": "Una unión describe un valor que puede ser de varios tipos posibles. En lugar de utilizar any para aceptar cualquier cosa, puedes enumerar alternativas y obligar al programa a comprobar cuál recibió antes de utilizar propiedades específicas.",
+      "teoria_tecnica": "Un union type se escribe con `A | B` y representa un valor compatible con uno de los tipos indicados. Solo puedes acceder directamente a miembros compartidos por todas las alternativas. Para acceder a propiedades específicas, debes estrechar el tipo mediante typeof, in, instanceof, comparaciones o una propiedad discriminante.\n\nUna discriminated union utiliza un campo literal común, como kind o status, cuyo valor permite distinguir cada variante. Por ejemplo, una respuesta puede ser `{ status: 'success'; data: T }` o `{ status: 'error'; message: string }`. Un switch sobre status permite manejar cada caso de forma clara.\n\nEl tipo never representa un caso imposible después de agotar todas las alternativas. Una función `assertNever(value: never)` puede provocar error de compilación si se añade una nueva variante y el switch no la contempla. Esto ayuda a mantener exhaustividad cuando evoluciona el dominio.\n\nNo confundas unión con intersección: A | B permite cualquiera de las alternativas; A & B exige cumplir ambas. Una unión no significa que el objeto contenga todas las propiedades de todos los tipos a la vez. TypeScript solo permite acceso seguro a las propiedades comunes hasta que se comprueba la variante.\n\nLas uniones también sirven para modelar valores opcionales como `string | undefined`, aunque para propiedades opcionales puede utilizarse `?`. Evita uniones enormes sin discriminante si después no existe una forma clara de distinguirlas. Diseña los datos para que la variante sea explícita.",
+      "explicacion_sencilla": "Una unión significa que el valor puede ser una opción u otra. Antes de utilizar una propiedad que solo existe en una opción, debes comprobar cuál recibiste. Un campo como status permite identificar la variante.",
+      "conceptos_fundamentales": "- **Union:** alternativa entre tipos con `|`.\n- **Narrowing:** reducción de posibilidades mediante comprobaciones.\n- **Discriminant:** propiedad literal que identifica variante.\n- **Discriminated union:** unión con discriminante común.\n- **never:** tipo que representa caso imposible.\n- **Exhaustiveness:** tratamiento de todas las variantes.",
+      "aplicaciones_practicas": "1. Crea unión string | number.\n2. Estrecha con typeof.\n3. Define unión de estados con status.\n4. Utiliza switch para cada variante.\n5. Implementa assertNever.\n6. Añade nueva variante y observa error exhaustivo.\n7. Evita any para modelar alternativas.",
+      "errores_frecuentes": "- Acceder a propiedad exclusiva sin narrowing.\n- Confundir unión e intersección.\n- Usar any en lugar de unión discriminada.\n- Olvidar una variante en switch.\n- Crear discriminantes no literales o ambiguos.\n- Creer que union valida objeto externo en runtime.",
+      "evaluacion_aprendizaje": "Entrega unión discriminada para estados de carga, éxito y error. Utiliza switch exhaustivo con never y demuestra que agregar una variante sin manejarla genera error de compilación.",
+      "ejemplos": [
+        {
+          "titulo": "Respuesta discriminada de API",
+          "contexto": "Una función puede devolver datos o un error con forma explícita.",
+          "lenguaje": "TypeScript",
+          "codigo": "type Resultado<T> =\n  | { status: 'success'; data: T }\n  | { status: 'error'; message: string };\n\nfunction mostrar(resultado: Resultado<string>) {\n  switch (resultado.status) {\n    case 'success':\n      return resultado.data;\n    case 'error':\n      return resultado.message;\n    default:\n      return assertNever(resultado);\n  }\n}\n\nfunction assertNever(valor: never): never {\n  throw new Error(`Caso inesperado: ${valor}`);\n}",
+          "salida_esperada": "El compilador permite acceder a data solo en success y message solo en error. El default asegura que futuras variantes no queden sin manejar.",
+          "explicacion": "status es el discriminante. El narrowing permite trabajar con las propiedades correctas y never detecta casos no exhaustivos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Operador de unión",
+          "enunciado": "¿Qué operador TypeScript representa una unión entre dos tipos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "|",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Modelar estados exhaustivos",
+          "enunciado": "Define unión discriminada con loading, success y error. Implementa switch que maneje todos los casos y una función assertNever.",
+          "instrucciones": "Entrega TypeScript y explica el contrato de tipos. La coincidencia de fragmentos no demuestra que el código compile ni que los datos externos sean válidos en runtime; ejecuta tsc con configuración estricta y prueba casos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "type Resultado",
+                "status: 'loading'",
+                "status: 'success'",
+                "status: 'error'",
+                "switch (",
+                "never"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial de TypeScript y prueba los ejemplos con la versión de TypeScript fijada por el proyecto. Los tipos se comprueban durante el desarrollo/compilación y normalmente se eliminan al generar JavaScript; los datos externos necesitan validación en tiempo de ejecución.",
+      "leccion": "Intersection types.",
+      "objetivos": "- Combinar tipos con el operador &.\n- Diferenciar intersecciones de uniones.\n- Componer capacidades y contratos de objetos.\n- Reconocer conflictos de propiedades que pueden producir never.",
+      "conocimientos_previos": "Conocer interfaces, aliases, uniones y objetos.",
+      "introduccion": "A veces un objeto debe cumplir varios contratos a la vez: por ejemplo, ser identificable y tener permisos. Intersection types permiten combinar requisitos de distintos tipos. Entender sus límites evita crear tipos imposibles o confundirlos con alternativas.",
+      "teoria_tecnica": "Un intersection type utiliza `A & B` y representa un valor que debe satisfacer simultáneamente A y B. Si A describe id y B describe nombre, la intersección requiere ambas propiedades. Puede combinar aliases, interfaces y tipos de objeto.\n\nLa intersección es distinta de una unión. `A | B` acepta una alternativa; `A & B` exige ambas. Las intersecciones son útiles para composición de capacidades, mixins tipados y extensión de contratos. Una interface puede extender otra interface, pero no puede extender directamente una unión arbitraria; un alias puede combinar expresiones más generales.\n\nSi dos tipos contienen una propiedad con el mismo nombre y tipos compatibles, la propiedad resultante debe cumplir ambos requisitos. Si son incompatibles, el tipo puede volverse imposible de satisfacer y la propiedad puede reducirse a never. No utilices intersecciones para intentar sobrescribir un tipo: si necesitas cambiar una propiedad, utiliza Omit y luego define la nueva, o crea un tipo de dominio adecuado.\n\nLas intersecciones no fusionan objetos en runtime ni copian propiedades. Son una regla estática de compatibilidad. Si combinas dos objetos mediante spread, eso es una operación JavaScript diferente. La estructura real debe existir y validarse cuando procede de datos externos.\n\nPrefiere composición simple. Intersecciones de muchos tipos complejos pueden dificultar mensajes de error y lectura. Define nombres de capacidades y mantén propiedades coherentes para que el contrato combinado sea realizable.",
+      "explicacion_sencilla": "Una intersección exige cumplir dos tipos al mismo tiempo. Si un tipo pide id y otro pide nombre, la intersección pide ambos. No combina objetos en ejecución: solo describe lo que el valor debe cumplir.",
+      "conceptos_fundamentales": "- **Intersection:** combinación de requisitos con &.\n- **Composición:** construcción de un contrato a partir de varios.\n- **Conflicto de propiedades:** miembros incompatibles en una intersección.\n- **never:** tipo imposible que puede surgir por conflicto.\n- **Omit:** utilidad para retirar propiedades antes de redefinirlas.",
+      "aplicaciones_practicas": "1. Define Identificable y Nombrable.\n2. Combínalos con &.\n3. Crea objeto que cumpla ambos.\n4. Compara con unión.\n5. Introduce propiedad conflictiva y observa el error.\n6. Usa Omit para redefinir una propiedad.\n7. Evita intersecciones excesivamente complejas.",
+      "errores_frecuentes": "- Confundir A & B con A | B.\n- Creer que intersection combina objetos en runtime.\n- Intentar sobrescribir una propiedad con tipo incompatible.\n- Crear tipos imposibles por conflicto de miembros.\n- Componer demasiados tipos sin nombres semánticos.",
+      "evaluacion_aprendizaje": "Entrega dos interfaces de capacidades y un alias de intersección que las combine. Demuestra un objeto válido y explica qué ocurre cuando una propiedad tiene tipos incompatibles.",
+      "ejemplos": [
+        {
+          "titulo": "Combinar capacidades de una entidad",
+          "contexto": "Una entidad de catálogo necesita identificador y datos descriptivos.",
+          "lenguaje": "TypeScript",
+          "codigo": "interface Identificable { id: number; }\ninterface Nombrable { nombre: string; }\n\ntype Curso = Identificable & Nombrable & {\n  minutos: number;\n};\n\nconst curso: Curso = {\n  id: 5,\n  nombre: 'TypeScript',\n  minutos: 90\n};",
+          "salida_esperada": "El objeto cumple simultáneamente Identificable, Nombrable y el requisito adicional minutos.",
+          "explicacion": "& exige todos los miembros. No crea ni mezcla objetos; describe la estructura estática requerida."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Operador de intersección",
+          "enunciado": "¿Qué operador TypeScript combina dos tipos para exigir ambos contratos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "&",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Componer contratos",
+          "enunciado": "Define dos interfaces y un tipo que las combine con &. Crea objeto que satisfaga ambos contratos.",
+          "instrucciones": "Entrega TypeScript y explica el contrato de tipos. La coincidencia de fragmentos no demuestra que el código compile ni que los datos externos sean válidos en runtime; ejecuta tsc con configuración estricta y prueba casos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "interface Identificable",
+                "interface Nombrable",
+                "type Curso =",
+                "&",
+                "id:",
+                "nombre:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Object Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "TypeScript",
+          "titulo": "Type Compatibility",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.5",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta el Handbook oficial de TypeScript y prueba los ejemplos con la versión de TypeScript fijada por el proyecto. Los tipos se comprueban durante el desarrollo/compilación y normalmente se eliminan al generar JavaScript; los datos externos necesitan validación en tiempo de ejecución.",
+      "leccion": "Generics.",
+      "objetivos": "- Crear funciones y tipos genéricos con parámetros de tipo.\n- Preservar relaciones entre entradas y salidas.\n- Aplicar constraints con extends.\n- Aprovechar inferencia y evitar any innecesario.",
+      "conocimientos_previos": "Conocer funciones, arrays, interfaces, aliases y uniones.",
+      "introduccion": "Una función que trabaja con distintos tipos puede escribirse de manera reutilizable sin perder información de tipo. Los genéricos permiten parametrizar tipos y conservar la relación entre lo que entra y lo que sale, en lugar de recurrir a any.",
+      "teoria_tecnica": "Un genérico introduce un parámetro de tipo, normalmente con una letra como T, que representa un tipo elegido al utilizar la función o estructura. Una función `identity<T>(value: T): T` conserva el tipo de entrada en su salida. El compilador puede inferir T a partir de los argumentos, por lo que no siempre hace falta escribirlo explícitamente.\n\nLos genéricos pueden aplicarse a funciones, interfaces, aliases y clases. Pueden tener varios parámetros de tipo, valores por defecto y constraints. `T extends { id: number }` exige que T tenga al menos esa estructura; dentro de la función se pueden utilizar las propiedades garantizadas por el constraint.\n\nNo uses any cuando un genérico puede preservar la información. Una función que recibe any y devuelve any pierde relación entre entrada y salida. Un genérico bien diseñado expresa qué partes dependen del mismo tipo. Si el tipo no necesita relacionarse con otro valor, quizá no necesitas hacerlo genérico.\n\nLos genéricos pueden inferirse desde argumentos y contexto. Si el tipo no se puede inferir con suficiente precisión, puedes proporcionar argumentos de tipo explícitos. Los constraints no validan datos en runtime; solo limitan tipos aceptables durante compilación.\n\nEvita diseñar APIs con demasiados parámetros genéricos o constraints complejos que los consumidores no puedan comprender. Un genérico debe mejorar reutilización y precisión, no convertir una función simple en un rompecabezas.",
+      "explicacion_sencilla": "Un genérico permite que una función trabaje con distintos tipos conservando cuál recibió. Así puede devolver el mismo tipo que entró sin utilizar any.",
+      "conceptos_fundamentales": "- **Type parameter:** variable que representa un tipo.\n- **Generic function:** función parametrizada por tipo.\n- **Inference:** TypeScript deduce el tipo genérico.\n- **Constraint:** límite mediante extends.\n- **Default type parameter:** valor por defecto del parámetro de tipo.\n- **Relación entrada/salida:** propiedad que los genéricos preservan.",
+      "aplicaciones_practicas": "1. Crea identity<T>.\n2. Crea función que devuelva primer elemento de T[].\n3. Añade constraint extends.\n4. Define interfaz genérica ApiResponse<T>.\n5. Comprueba inferencia sin argumento explícito.\n6. Añade tipo explícito cuando sea necesario.\n7. Compara con versión any y observa pérdida de seguridad.",
+      "errores_frecuentes": "- Usar any en vez de genérico.\n- Añadir parámetros genéricos que no aportan relación.\n- Creer que extends realiza validación runtime.\n- No entender qué tipo se infiere.\n- Crear constraints excesivamente complejos.\n- Forzar tipo con as para evitar diseñar contrato.",
+      "evaluacion_aprendizaje": "Entrega función genérica que conserve tipo de entrada y otra que trabaje con una estructura con id. Define un tipo ApiResponse<T> y demuestra inferencia y constraint.",
+      "ejemplos": [
+        {
+          "titulo": "Respuesta genérica de API",
+          "contexto": "Varias rutas devuelven datos distintos, pero comparten estructura de respuesta.",
+          "lenguaje": "TypeScript",
+          "codigo": "interface ApiResponse<T> {\n  data: T;\n  status: number;\n}\n\nfunction envolver<T>(data: T): ApiResponse<T> {\n  return { data, status: 200 };\n}\n\nconst curso = envolver({ id: 1, titulo: 'HTML' });\nconsole.log(curso.data.titulo);",
+          "salida_esperada": "TypeScript infiere el tipo del objeto curso y permite acceder a titulo sin declarar el genérico manualmente.",
+          "explicacion": "T conserva el tipo concreto de data. El genérico expresa la relación y no valida la respuesta real del servidor."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Límite genérico",
+          "enunciado": "¿Qué palabra clave introduce un constraint o límite para un parámetro genérico?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "extends",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear API genérica",
+          "enunciado": "Define ApiResponse<T> y función envolver<T> que retorne data y status. Añade constraint para un tipo con id.",
+          "instrucciones": "Entrega TypeScript y explica el contrato de tipos. La coincidencia de fragmentos no demuestra que el código compile ni que los datos externos sean válidos en runtime; ejecuta tsc con configuración estricta y prueba casos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "interface ApiResponse<T>",
+                "function envolver<T>",
+                "data: T",
+                "status: number",
+                "extends { id:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "TypeScript",
+          "titulo": "Generics",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+          "nota": "Documentación oficial de TypeScript para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
