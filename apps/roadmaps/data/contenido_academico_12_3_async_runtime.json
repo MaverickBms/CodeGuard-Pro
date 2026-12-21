@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WHATWG HTML para el modelo de event loop del navegador y MDN para guías y APIs. Los términos task y microtask tienen semántica específica; macrotask es un término informal. Comprueba los ejemplos en el runtime objetivo y no asumas que navegador y Node.js comparten todos los detalles de scheduling.",
+      "leccion": "Event Loop.",
+      "objetivos": "- Explicar cómo el event loop coordina call stack, tareas y microtareas.\n- Diferenciar ejecución de JavaScript y trabajo del host.\n- Predecir orden básico entre código síncrono, promesas y timers.\n- Reconocer bloqueo y starvation del hilo principal.",
+      "conocimientos_previos": "Conocer ejecución síncrona, callbacks, Promises y async/await.",
+      "introduccion": "El event loop permite que JavaScript responda a eventos y procese operaciones asíncronas sin bloquearse durante cada espera. No es un segundo hilo que ejecuta todo en paralelo; coordina cuándo se ejecuta el siguiente trabajo disponible. Comprenderlo ayuda a explicar por qué un callback no se ejecuta inmediatamente.",
+      "teoria_tecnica": "En el navegador, el event loop coordina tareas del entorno, ejecución de JavaScript, microtareas y oportunidades de renderizado. Una tarea (task) puede provenir de un evento de usuario, un timer u otras fuentes del host. Cuando el motor ejecuta una tarea, el código JavaScript entra en el call stack y se procesa hasta terminar o ceder control.\n\nAl finalizar una tarea y quedar el stack vacío, el navegador realiza un checkpoint de microtareas y procesa la cola correspondiente hasta vaciarla, incluyendo microtareas añadidas por otras microtareas. Después el navegador puede tener una oportunidad de actualizar el renderizado antes de seleccionar otra tarea, aunque los detalles de renderizado dependen del ciclo del navegador y la carga.\n\nLas promesas programan reacciones then/catch/finally como microtareas. queueMicrotask() también añade una microtarea. setTimeout y eventos del usuario se procesan como tareas de sus respectivas fuentes. El término macrotask se utiliza informalmente para distinguir tareas normales de microtareas; el estándar HTML utiliza task.\n\nEl event loop no garantiza un orden global simple entre todas las fuentes de tareas. Las tareas pueden tener colas y reglas distintas; un timer no se ejecuta exactamente cuando se cumple el retraso. Los ejemplos de consola muestran un patrón básico, no una garantía universal sobre todos los eventos del navegador.\n\nUna tarea larga bloquea el hilo principal y retrasa interacción y renderizado. Una cadena infinita de microtareas también puede impedir que se procesen nuevas tareas y oportunidades de renderizado. Divide trabajo pesado, cede control o utiliza Web Workers cuando corresponda. No uses microtareas para posponer indefinidamente actualizaciones visuales.",
+      "explicacion_sencilla": "El event loop organiza cuándo se ejecuta el siguiente trabajo. Primero termina el código síncrono de la tarea actual; después se procesan microtareas como las continuaciones de promesas y el navegador puede actualizar la pantalla antes de otra tarea.",
+      "conceptos_fundamentales": "- **Call stack:** pila de funciones ejecutándose.\n- **Task:** unidad de trabajo programada por el host.\n- **Microtask:** continuación de alta prioridad relativa, como reacción de Promise.\n- **Event loop:** coordinación de tareas, microtareas y renderizado.\n- **Checkpoint de microtareas:** procesamiento de la cola hasta vaciarla.\n- **Starvation:** una cola o tarea impide avanzar a otro trabajo.\n- **Macrotask:** término informal para distinguir tareas normales de microtareas.",
+      "aplicaciones_practicas": "1. Registra logs síncronos y de setTimeout.\n2. Añade Promise.then y compara orden.\n3. Añade queueMicrotask y observa el checkpoint.\n4. Crea microtarea que programe otra microtarea.\n5. Observa el efecto de un bucle largo.\n6. Compara comportamiento de navegador y Node.js si trabajas en ambos.\n7. Evita inferir un orden universal entre fuentes de tareas.",
+      "errores_frecuentes": "- Creer que event loop es un hilo paralelo que ejecuta JavaScript.\n- Pensar que setTimeout(0) se ejecuta inmediatamente.\n- Confundir task con microtask.\n- Suponer que el renderizado ocurre después de cada log.\n- Crear microtareas infinitas que bloquean tareas nuevas.\n- Generalizar detalles del navegador a Node.js.",
+      "evaluacion_aprendizaje": "Entrega un ejemplo con código síncrono, Promise.then, queueMicrotask y setTimeout. Predice el orden de logs, ejecútalo y explica qué partes son microtareas y cuáles tareas. Documenta por qué el ejemplo no establece un orden universal de todas las fuentes.",
+      "ejemplos": [
+        {
+          "titulo": "Orden básico de tareas y microtareas",
+          "contexto": "Una página registra mensajes en distintos mecanismos del runtime.",
+          "lenguaje": "JavaScript",
+          "codigo": "console.log('A: síncrono');\n\nsetTimeout(() => console.log('D: tarea timer'), 0);\n\nPromise.resolve().then(() => console.log('C: microtarea Promise'));\nqueueMicrotask(() => console.log('B: microtarea queueMicrotask'));\n\nconsole.log('A2: síncrono final');",
+          "salida_esperada": "Primero aparecen los logs síncronos; después las microtareas programadas en orden; luego puede ejecutarse la tarea del timer cuando el event loop la seleccione.",
+          "explicacion": "Las reacciones de Promise y queueMicrotask se procesan en el checkpoint de microtareas antes de la siguiente tarea timer. No se promete un instante exacto del timer."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cola de promesas",
+          "enunciado": "¿En qué tipo de cola se programan normalmente las reacciones de then/catch/finally?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "microtask",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar el event loop",
+          "enunciado": "Crea logs síncronos, Promise.then, queueMicrotask y setTimeout. Predice y comprueba el orden y clasifica cada callback como microtarea o tarea.",
+          "instrucciones": "Entrega JavaScript ejecutable y justifica el orden observable. La coincidencia de fragmentos no demuestra scheduling; prueba el programa en el runtime indicado y describe límites de la demostración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Promise.resolve",
+                "then(",
+                "queueMicrotask(",
+                "setTimeout(",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript execution model",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "In depth: Microtasks and the JavaScript runtime environment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using microtasks in JavaScript with queueMicrotask()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Standard — Event loops",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WHATWG HTML para el modelo de event loop del navegador y MDN para guías y APIs. Los términos task y microtask tienen semántica específica; macrotask es un término informal. Comprueba los ejemplos en el runtime objetivo y no asumas que navegador y Node.js comparten todos los detalles de scheduling.",
+      "leccion": "Microtasks.",
+      "objetivos": "- Identificar APIs que programan microtareas.\n- Explicar cuándo se vacía la cola de microtareas.\n- Comparar Promise reactions y queueMicrotask.\n- Reconocer starvation causada por microtareas que se generan continuamente.",
+      "conocimientos_previos": "Conocer Promises, callbacks y event loop.",
+      "introduccion": "Las microtareas permiten ejecutar continuaciones después de que termina el código síncrono actual y antes de que el event loop avance a otra tarea. Las promesas utilizan este mecanismo para ejecutar sus handlers. Entenderlo ayuda a predecir el orden de ejecución y evitar bloquear la interfaz con trabajo encadenado.",
+      "teoria_tecnica": "Una microtarea es una unidad de trabajo que se procesa durante un checkpoint de microtareas. En el navegador, las reacciones de promesas y queueMicrotask() programan microtareas. MutationObserver también utiliza el mecanismo de microtareas para notificar cambios observados en el DOM.\n\nEl checkpoint ocurre cuando el JavaScript de la tarea actual termina y el stack queda vacío, antes de que el event loop continúe con otra tarea. La cola se procesa hasta quedar vacía; si una microtarea añade otra microtarea, esta también puede ejecutarse en el mismo checkpoint. Esto explica por qué una cadena de microtareas puede retrasar eventos de usuario y renderizado.\n\nPromise.then y queueMicrotask se ejecutan en el mismo mecanismo general, pero tienen diferencias de API y manejo de errores. Si una función pasada a then lanza una excepción, la promesa resultante se rechaza. Si una función pasada a queueMicrotask lanza una excepción, se informa como excepción del entorno; no se convierte automáticamente en rechazo de una Promise.\n\nLas microtareas no deben utilizarse para trabajo pesado o bucles de reprogramación. Aunque se ejecutan después del stack actual, una cola que nunca se vacía puede impedir que el navegador procese nuevas tareas. Para ceder al event loop y permitir renderizado/interacción, puede ser necesario programar otra tarea o dividir el trabajo.\n\nNo confundas microtarea con «ejecución instantánea». Se ejecuta después del código síncrono actual, no en medio de una función que sigue en el stack. La semántica exacta de otras APIs puede variar por entorno, por lo que consulta la documentación del runtime.",
+      "explicacion_sencilla": "Una microtarea se ejecuta después de terminar el código síncrono actual y antes de que el event loop pase a otra tarea. Las promesas usan microtareas para ejecutar sus continuaciones.",
+      "conceptos_fundamentales": "- **Microtask queue:** cola de microtareas.\n- **Checkpoint:** momento en que se vacía la cola.\n- **Promise reaction:** callback de then/catch/finally.\n- **queueMicrotask():** programa microtarea directamente.\n- **MutationObserver:** notificación de cambios DOM mediante microtareas.\n- **Starvation:** microtareas continuas retrasan otras tareas.",
+      "aplicaciones_practicas": "1. Compara Promise.then y queueMicrotask.\n2. Añade microtarea dentro de otra microtarea.\n3. Observa que ambas se ejecutan en el checkpoint.\n4. Lanza excepción en then y en queueMicrotask y compara manejo.\n5. Crea bucle de microtareas controlado y observa retraso.\n6. Divide trabajo para permitir que el navegador procese otras tareas.",
+      "errores_frecuentes": "- Creer que microtareas se ejecutan antes de terminar el stack actual.\n- Suponer que queueMicrotask convierte errores en rechazos Promise.\n- Usar microtareas para trabajo pesado continuo.\n- Creer que cada microtarea produce un renderizado.\n- Confundir microtask con timer de cero milisegundos.",
+      "evaluacion_aprendizaje": "Entrega ejemplo con Promise.then y queueMicrotask, incluyendo una microtarea que programe otra. Explica el orden y demuestra qué ocurre con una excepción en cada mecanismo.",
+      "ejemplos": [
+        {
+          "titulo": "Encadenar microtareas",
+          "contexto": "Una función programa dos microtareas y una de ellas programa una tercera.",
+          "lenguaje": "JavaScript",
+          "codigo": "console.log('Inicio');\n\nqueueMicrotask(() => {\n  console.log('Microtarea 1');\n  queueMicrotask(() => console.log('Microtarea 3'));\n});\n\nPromise.resolve().then(() => console.log('Microtarea 2'));\nconsole.log('Fin síncrono');",
+          "salida_esperada": "Se imprimen Inicio y Fin síncrono; después Microtarea 1, Microtarea 2 y Microtarea 3, siguiendo el orden de encolado.",
+          "explicacion": "La microtarea añadida desde otra microtarea se procesa antes de que el checkpoint termine y el event loop avance a otra tarea."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "API de microtareas",
+          "enunciado": "¿Qué función del navegador permite encolar directamente una microtarea?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "queueMicrotask",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Predecir microtareas anidadas",
+          "enunciado": "Crea queueMicrotask que programe otra microtarea y una Promise.then. Predice el orden y explica el checkpoint.",
+          "instrucciones": "Entrega JavaScript ejecutable y justifica el orden observable. La coincidencia de fragmentos no demuestra scheduling; prueba el programa en el runtime indicado y describe límites de la demostración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "queueMicrotask(",
+                "Promise.resolve",
+                "then(",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "In depth: Microtasks and the JavaScript runtime environment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using microtasks in JavaScript with queueMicrotask()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WHATWG HTML para el modelo de event loop del navegador y MDN para guías y APIs. Los términos task y microtask tienen semántica específica; macrotask es un término informal. Comprueba los ejemplos en el runtime objetivo y no asumas que navegador y Node.js comparten todos los detalles de scheduling.",
+      "leccion": "Macrotasks.",
+      "objetivos": "- Explicar tareas del event loop y el uso informal del término macrotask.\n- Reconocer timers y eventos como fuentes de tareas.\n- Diferenciar retraso mínimo de tiempo exacto de ejecución.\n- Dividir trabajo para ceder control al navegador.",
+      "conocimientos_previos": "Conocer event loop, microtasks y temporizadores.",
+      "introduccion": "Después de procesar el código actual y la cola de microtareas, el event loop selecciona otra tarea disponible. En muchos materiales se utiliza «macrotarea» para distinguirla de una microtarea, aunque el estándar HTML habla de tareas. Comprender este ciclo ayuda a programar timers y trabajo gradual.",
+      "teoria_tecnica": "En el modelo HTML, una task es una unidad de trabajo programada por una fuente de tareas. Eventos de usuario, timers y otras operaciones del host pueden encolar tareas. El término macrotask es común en explicaciones para diferenciar estas tareas de microtasks, pero no es el nombre normativo principal del estándar HTML.\n\nsetTimeout programa un callback para que pueda ejecutarse después de un retraso mínimo. El callback no se ejecuta mientras el hilo principal esté ocupado y puede retrasarse por otras tareas, políticas de throttling o carga del sistema. setInterval programa repetición, pero no garantiza periodicidad exacta; si el callback tarda mucho, los intervalos pueden no coincidir con la expectativa de un reloj.\n\nDespués de una tarea, el navegador realiza un checkpoint de microtareas. Cuando la cola se vacía, puede tener oportunidad de renderizar y luego seleccionar otra tarea. No hay garantía de que cada tarea provoque un frame visual ni de que todas las fuentes de tareas se ordenen en una única cola global.\n\nPara dividir trabajo, puedes procesar una porción y programar la siguiente con setTimeout, MessageChannel, scheduler APIs compatibles u otros mecanismos. setTimeout(0) cede a una tarea futura, pero no es una garantía de renderizado inmediato. requestAnimationFrame está orientado a sincronizar actualizaciones visuales con el ciclo de renderizado, no a reemplazar timers generales.\n\nNo uses setInterval como cronómetro de precisión ni encadenes timers sin controlar cancelación. clearTimeout y clearInterval permiten cancelar timers pendientes. Si el componente se destruye, cancela callbacks y listeners para evitar acciones tardías sobre estado inexistente.",
+      "explicacion_sencilla": "Una tarea es un bloque de trabajo que el event loop ejecuta cuando le toca. Los timers y eventos pueden generar tareas. El término macrotarea suele usarse para distinguirlas de microtareas, pero no es el nombre formal principal del estándar HTML.",
+      "conceptos_fundamentales": "- **Task:** unidad de trabajo encolada por el host.\n- **Macrotask:** término informal para una tarea no microtask.\n- **setTimeout:** programa tarea tras retraso mínimo.\n- **setInterval:** programa callbacks repetidos.\n- **clearTimeout/clearInterval:** cancelan timers.\n- **requestAnimationFrame:** sincroniza callback con oportunidad de renderizado.\n- **Throttling:** limitación de frecuencia en determinados contextos.",
+      "aplicaciones_practicas": "1. Compara setTimeout(0) con Promise.then.\n2. Cancela timer con clearTimeout.\n3. Crea trabajo dividido en pequeños bloques.\n4. Compara setInterval y setTimeout recursivo.\n5. Usa requestAnimationFrame para una actualización visual.\n6. Comprueba comportamiento con pestaña en segundo plano.\n7. Limpia timers al destruir componente.",
+      "errores_frecuentes": "- Creer que macrotask es término normativo idéntico en todos los runtimes.\n- Suponer que setTimeout(0) ejecuta inmediatamente.\n- Usar setInterval como reloj exacto.\n- Olvidar cancelar timers.\n- Usar requestAnimationFrame para tareas no visuales.\n- Esperar renderizado después de cada tarea.",
+      "evaluacion_aprendizaje": "Entrega un proceso que divide una lista grande en bloques con timers y permite cancelación. Explica por qué ceder control mejora respuesta y por qué los timers no son relojes de precisión.",
+      "ejemplos": [
+        {
+          "titulo": "Procesar elementos por bloques",
+          "contexto": "Una interfaz procesa una lista larga sin mantener un único bucle prolongado.",
+          "lenguaje": "JavaScript",
+          "codigo": "function procesarEnBloques(items, procesar, tamano = 50) {\n  let indice = 0;\n  let timer;\n  function siguienteBloque() {\n    const fin = Math.min(indice + tamano, items.length);\n    while (indice < fin) procesar(items[indice++]);\n    if (indice < items.length) timer = setTimeout(siguienteBloque, 0);\n  }\n  siguienteBloque();\n  return () => clearTimeout(timer);\n}",
+          "salida_esperada": "La lista se procesa en bloques y se programa otro bloque si quedan elementos. La función devuelve cancelación para el timer pendiente.",
+          "explicacion": "El trabajo se divide en tareas futuras para ceder control. En producción conviene definir también estado de cancelación y comprobar si ya se completó."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cancelar timer",
+          "enunciado": "¿Qué función cancela un callback programado con setTimeout?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "clearTimeout",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Dividir trabajo en tareas",
+          "enunciado": "Crea función que procese una lista por bloques con setTimeout y devuelva una función para cancelar el timer pendiente.",
+          "instrucciones": "Entrega JavaScript ejecutable y justifica el orden observable. La coincidencia de fragmentos no demuestra scheduling; prueba el programa en el runtime indicado y describe límites de la demostración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "setTimeout(",
+                "clearTimeout(",
+                "while (",
+                "Math.min("
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using microtasks in JavaScript with queueMicrotask()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Standard — Event loops",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WHATWG HTML para el modelo de event loop del navegador y MDN para guías y APIs. Los términos task y microtask tienen semántica específica; macrotask es un término informal. Comprueba los ejemplos en el runtime objetivo y no asumas que navegador y Node.js comparten todos los detalles de scheduling.",
+      "leccion": "Error handling.",
+      "objetivos": "- Manejar excepciones síncronas con try/catch/finally.\n- Gestionar rechazos de Promises y funciones async.\n- Diferenciar errores HTTP de errores de red.\n- Crear y propagar errores sin ocultar información útil.",
+      "conocimientos_previos": "Conocer funciones, Promises, async/await y eventos.",
+      "introduccion": "Las operaciones asíncronas pueden fallar por red, permisos, datos inesperados o errores de programación. Un manejo de errores claro permite informar a la persona, recuperar cuando es posible y conservar suficiente contexto para depurar sin exponer detalles internos.",
+      "teoria_tecnica": "try/catch captura excepciones lanzadas durante la ejecución síncrona del bloque try y también errores de una promesa si se espera con await dentro del bloque. finally se ejecuta al salir, tanto en éxito como en error, y se utiliza para limpieza. Si una promesa se inicia sin await y se rechaza después, un try/catch externo no captura automáticamente ese rechazo.\n\nUna Promise rechazada se gestiona con catch o con await dentro de try/catch. Los handlers then pueden lanzar errores que se convierten en rechazos de la promesa siguiente. Si catch registra el error y no lanza de nuevo, la cadena puede continuar como fulfilled con el valor devuelto por catch. Decide si recuperas o propagas.\n\nfetch rechaza ante errores de red, abortos y algunos fallos de operación, pero un estado HTTP 404 o 500 normalmente produce una Response fulfilled. Comprueba response.ok o status y lanza un error de aplicación cuando la respuesta no cumple el contrato. Después procesa JSON y maneja errores de parseo por separado cuando sea útil.\n\nError es un objeto con name y message; puede incluir cause para conservar la causa original. Crea errores específicos para contexto de dominio, pero no expongas stack traces o información interna al usuario final. Registra contexto útil sin secretos ni datos personales. En el servidor, evita filtrar rutas internas, tokens o consultas.\n\nLas operaciones asíncronas necesitan estado de loading, success y error. Muestra un mensaje comprensible y permite reintentar cuando tenga sentido. No utilices un catch vacío ni ignores rechazos. unhandledrejection puede ayudar a observar rechazos no gestionados en el navegador, pero no sustituye el manejo local y deliberado.",
+      "explicacion_sencilla": "try/catch permite capturar errores. Con async/await puedes esperar una promesa dentro de try y manejar su rechazo. Con fetch debes comprobar response.ok porque un HTTP 404 no suele ser un rechazo de la promesa.",
+      "conceptos_fundamentales": "- **try/catch/finally:** estructura para gestionar excepciones y limpieza.\n- **Rejection:** promesa rechazada.\n- **Error:** objeto con nombre y mensaje.\n- **cause:** causa original de un error encadenado.\n- **response.ok:** indica respuesta HTTP exitosa.\n- **unhandledrejection:** evento de rechazo no gestionado.\n- **Recuperar/propagar:** manejar un fallo o volver a lanzarlo.",
+      "aplicaciones_practicas": "1. Captura excepción síncrona con try/catch.\n2. Espera Promise rechazada dentro de try/catch.\n3. Comprueba response.ok en fetch.\n4. Distingue error HTTP y error de red.\n5. Usa finally para apagar indicador loading.\n6. Crea Error con cause.\n7. Muestra mensaje seguro y registra contexto sin secretos.",
+      "errores_frecuentes": "- Creer que try/catch captura cualquier promesa no esperada.\n- Usar catch vacío.\n- Olvidar comprobar response.ok.\n- Convertir todos los errores en un mensaje genérico sin contexto.\n- Exponer stack trace o secretos al usuario.\n- No limpiar estado de loading en finally.",
+      "evaluacion_aprendizaje": "Entrega función async que consulte una API, compruebe response.ok, procese JSON y maneje error de red, HTTP y parseo. Utiliza finally para limpiar estado y explica qué información mostrarías al usuario.",
+      "ejemplos": [
+        {
+          "titulo": "Manejar respuesta HTTP y limpieza",
+          "contexto": "Una vista carga perfil y necesita mostrar error si el servidor responde con estado no exitoso.",
+          "lenguaje": "JavaScript",
+          "codigo": "async function cargarPerfil() {\n  mostrarCargando(true);\n  try {\n    const response = await fetch('/api/perfil');\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}`);\n    }\n    return await response.json();\n  } catch (error) {\n    console.error('No se pudo cargar el perfil', error);\n    mostrarMensaje('No fue posible cargar tus datos. Intenta de nuevo.');\n    throw error;\n  } finally {\n    mostrarCargando(false);\n  }\n}",
+          "salida_esperada": "La vista activa loading, comprueba HTTP, procesa JSON y muestra un mensaje seguro si falla. finally siempre apaga loading.",
+          "explicacion": "fetch puede resolverse con Response aunque el status sea 404/500. El código comprueba ok y lanza un error para gestionarlo. El error se propaga tras mostrar feedback."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Error de promesa",
+          "enunciado": "¿Qué método de Promise permite registrar un handler para gestionar rechazos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "catch",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear manejo de errores completo",
+          "enunciado": "Crea función async con fetch, comprueba response.ok, procesa JSON, maneja errores con catch/try y limpia loading en finally.",
+          "instrucciones": "Entrega JavaScript ejecutable y justifica el orden observable. La coincidencia de fragmentos no demuestra scheduling; prueba el programa en el runtime indicado y describe límites de la demostración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "async function",
+                "fetch(",
+                "response.ok",
+                "throw new Error",
+                "catch (",
+                "finally"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Error handling",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Promise rejection events",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.3",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Usa WHATWG HTML para el modelo de event loop del navegador y MDN para guías y APIs. Los términos task y microtask tienen semántica específica; macrotask es un término informal. Comprueba los ejemplos en el runtime objetivo y no asumas que navegador y Node.js comparten todos los detalles de scheduling.",
+      "leccion": "Race conditions.",
+      "objetivos": "- Explicar cómo operaciones concurrentes pueden completar en distinto orden.\n- Reconocer actualizaciones obsoletas y envíos duplicados.\n- Aplicar cancelación, identificadores de solicitud e idempotencia.\n- Diseñar pruebas reproducibles para condiciones de carrera.",
+      "conocimientos_previos": "Conocer Promises, async/await, fetch, event loop y estado de interfaz.",
+      "introduccion": "Una condición de carrera aparece cuando el resultado depende del orden o momento en que se completan operaciones concurrentes. En una interfaz puede ocurrir que una búsqueda antigua termine después de la nueva y sobrescriba resultados recientes. Prevenir estos errores requiere controlar identidad, cancelación y estado.",
+      "teoria_tecnica": "Una race condition ocurre cuando el comportamiento correcto depende de la secuencia temporal de operaciones que pueden intercalarse. En aplicaciones web, dos solicitudes pueden iniciarse en un orden y completarse en otro. Si cada respuesta actualiza el mismo estado sin verificar a qué solicitud pertenece, una respuesta antigua puede reemplazar datos nuevos.\n\nUna estrategia es asignar un identificador incremental a cada solicitud. Antes de actualizar la interfaz, comprueba que la respuesta corresponde al identificador más reciente. Otra estrategia es cancelar solicitudes anteriores con AbortController cuando dejan de ser relevantes. La cancelación reduce trabajo, pero no siempre garantiza que una operación externa se revierta; el servidor puede haber procesado la solicitud.\n\nLos envíos duplicados pueden ocurrir si una persona pulsa varias veces o si se reintenta una operación después de perder conexión. Deshabilitar el botón durante pending mejora la interfaz, pero no es suficiente para garantizar idempotencia: la solicitud puede repetirse desde otros clientes o por reintentos automáticos. En operaciones críticas, el servidor debe utilizar claves de idempotencia o controles transaccionales para evitar aplicar el mismo efecto dos veces.\n\nPromise.all conserva el orden de resultados según el orden de entrada, aunque las promesas se resuelvan en otro orden. Promise.race devuelve la primera promesa que se establece, pero no cancela las demás. No confundas orden de resolución con orden de los valores devueltos.\n\nPara probar carreras, simula latencias distintas, cambios rápidos de búsqueda, navegación durante una carga y doble envío. Registra identificadores de operación y estado. Diseña una política explícita: última solicitud gana, primera solicitud gana, cancelar anterior, combinar resultados o bloquear nuevas acciones. La solución depende del dominio.\n\nNo todas las carreras pueden resolverse solo en frontend. Actualizaciones concurrentes de datos compartidos necesitan coordinación del servidor, control de versiones, transacciones o resolución de conflictos. El cliente debe tratar el resultado como potencialmente obsoleto y manejar conflictos de forma comprensible.",
+      "explicacion_sencilla": "Una condición de carrera ocurre cuando dos operaciones avanzan al mismo tiempo y la que termina última no es necesariamente la más reciente. Por ejemplo, una búsqueda antigua puede responder tarde y reemplazar los resultados nuevos.",
+      "conceptos_fundamentales": "- **Race condition:** resultado depende del orden temporal de operaciones.\n- **Respuesta obsoleta:** resultado de solicitud anterior.\n- **AbortController:** cancela operación compatible.\n- **Request ID:** identifica una operación y permite descartar respuestas antiguas.\n- **Idempotencia:** repetir una operación no duplica su efecto.\n- **Promise.race:** devuelve la primera promesa establecida, sin cancelar las demás.\n- **Control de concurrencia:** coordinación de operaciones compartidas.",
+      "aplicaciones_practicas": "1. Simula dos búsquedas con latencias distintas.\n2. Demuestra cómo una respuesta antigua puede sobrescribir la nueva.\n3. Implementa requestId para aceptar solo respuesta vigente.\n4. Cancela solicitud anterior con AbortController.\n5. Deshabilita botón mientras un envío está pendiente.\n6. Diseña clave de idempotencia para operación crítica.\n7. Prueba doble clic, reintento y navegación durante carga.",
+      "errores_frecuentes": "- Asumir que solicitudes terminan en orden de inicio.\n- Creer que Promise.race cancela operaciones perdedoras.\n- Usar solo disabled en frontend para garantizar idempotencia.\n- Actualizar estado sin comprobar identidad de solicitud.\n- Pensar que abortar fetch revierte una operación ya procesada por servidor.\n- Resolver conflictos de datos compartidos únicamente en cliente.",
+      "evaluacion_aprendizaje": "Entrega una búsqueda que inicie varias solicitudes y solo aplique la respuesta más reciente. Implementa cancelación o requestId y prueba latencias invertidas. Explica por qué el servidor necesita idempotencia para operaciones críticas.",
+      "ejemplos": [
+        {
+          "titulo": "Evitar resultados de búsqueda obsoletos",
+          "contexto": "La persona escribe rápidamente y cada consulta puede tardar un tiempo distinto.",
+          "lenguaje": "JavaScript",
+          "codigo": "let ultimaSolicitud = 0;\n\nasync function buscar(termino) {\n  const id = ++ultimaSolicitud;\n  const response = await fetch(`/api/buscar?q=${encodeURIComponent(termino)}`);\n  if (!response.ok) throw new Error('Error de búsqueda');\n  const resultados = await response.json();\n  if (id !== ultimaSolicitud) return;\n  mostrarResultados(resultados);\n}",
+          "salida_esperada": "Solo la respuesta de la solicitud más reciente actualiza la interfaz; respuestas antiguas se descartan.",
+          "explicacion": "El identificador evita aplicar resultados obsoletos. Una implementación real puede además cancelar la solicitud anterior y manejar errores/abortos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Resultado más reciente",
+          "enunciado": "¿Qué identificador puede utilizarse para descartar respuestas de solicitudes anteriores?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "request id",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Resolver carrera de búsqueda",
+          "enunciado": "Implementa contador requestId para que solo la respuesta de la última solicitud actualice la interfaz. Simula latencias invertidas y explica por qué Promise.race no cancela.",
+          "instrucciones": "Entrega JavaScript ejecutable y justifica el orden observable. La coincidencia de fragmentos no demuestra scheduling; prueba el programa en el runtime indicado y describe límites de la demostración.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "ultimaSolicitud",
+                "const id =",
+                "id !== ultimaSolicitud",
+                "mostrarResultados",
+                "Promise.race"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "JavaScript execution model",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "In depth: Microtasks and the JavaScript runtime environment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Using microtasks in JavaScript with queueMicrotask()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Standard — Event loops",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Error handling",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Promise rejection events",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "AbortController",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
