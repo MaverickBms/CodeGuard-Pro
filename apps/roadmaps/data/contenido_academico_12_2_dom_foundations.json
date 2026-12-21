@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "MDN Web Docs documenta las APIs y compatibilidad; WHATWG DOM define el comportamiento normativo. Ejecuta ejemplos en un navegador y comprueba el DOM y el árbol de accesibilidad, no solo el resultado visual.",
+      "leccion": "Document Object Model.",
+      "objetivos": "- Explicar qué representa el DOM y cómo se relaciona con HTML.\n- Diferenciar documento, nodo, elemento y atributo.\n- Reconocer la relación entre DOM, CSSOM y renderizado.\n- Distinguir APIs DOM de características propias del lenguaje JavaScript.",
+      "conocimientos_previos": "Conocer HTML, JavaScript básico, variables, objetos y funciones.",
+      "introduccion": "El navegador convierte el HTML recibido en una estructura de objetos que JavaScript puede consultar y modificar. Esa estructura se llama Document Object Model. Entenderla permite manipular contenido, escuchar eventos y construir interfaces dinámicas sin confundir el documento con el código fuente original.",
+      "teoria_tecnica": "El DOM es una interfaz de programación independiente del lenguaje que representa documentos como un árbol de nodos. En una página HTML, el objeto document representa el documento y sus elementos se exponen como objetos con propiedades y métodos. Element, Node, Text, Document y DocumentFragment son interfaces relacionadas dentro del modelo.\n\nEl HTML fuente se analiza y produce un árbol DOM. El DOM puede cambiar durante la ejecución; por eso el árbol actual no tiene que coincidir exactamente con el archivo HTML inicial. JavaScript puede crear, modificar, mover y eliminar nodos. CSS se analiza en un CSSOM separado y ambos modelos participan en el proceso de renderizado; no confundas DOM con píxeles dibujados en pantalla.\n\nUn nodo es una unidad del árbol; un elemento es un tipo de nodo que representa una etiqueta HTML. El texto dentro de un párrafo es un nodo de texto. Los atributos describen elementos y algunas propiedades DOM reflejan o normalizan esos atributos. No todo lo que aparece en DevTools como propiedad es un atributo HTML.\n\nwindow representa el contexto global del navegador y ofrece APIs del entorno; document representa el documento cargado. DOM es una API de plataforma web, no una característica exclusiva de JavaScript: otros lenguajes pueden acceder a modelos DOM en distintos entornos. JavaScript es el lenguaje que suele utilizarse para interactuar con el DOM en el navegador.\n\nEl DOM tiene implicaciones de rendimiento y seguridad. Cambiar repetidamente muchos nodos puede causar trabajo de layout y renderizado; agrupa operaciones cuando sea necesario y mide antes de optimizar. No insertes datos no confiables como HTML sin sanitización. Utiliza APIs de texto y nodos para crear contenido seguro.",
+      "explicacion_sencilla": "El DOM es el árbol que el navegador construye para representar una página. JavaScript puede buscar nodos, cambiar texto, agregar elementos y reaccionar a acciones. No es la imagen de la página, sino la estructura con la que el navegador trabaja.",
+      "conceptos_fundamentales": "- **DOM:** modelo de objetos que representa el documento.\n- **Node:** nodo del árbol.\n- **Element:** nodo que representa un elemento HTML.\n- **Document:** objeto que representa el documento.\n- **Text node:** nodo que contiene texto.\n- **window:** contexto global del navegador.\n- **CSSOM:** modelo de objetos de hojas de estilo.\n- **API web:** interfaz proporcionada por el navegador.",
+      "aplicaciones_practicas": "1. Abre DevTools e inspecciona el árbol DOM.\n2. Compara HTML fuente y DOM actual.\n3. Consulta document.title y document.body.\n4. Identifica nodos de elemento y de texto.\n5. Modifica un texto desde consola.\n6. Añade un elemento y observa cómo cambia el árbol.\n7. Distingue document y window.",
+      "errores_frecuentes": "- Confundir DOM con HTML fuente.\n- Creer que DOM es la imagen visual de la página.\n- Confundir window y document.\n- Tratar atributos y propiedades DOM como idénticos en todos los casos.\n- Suponer que DOM es parte exclusiva del lenguaje JavaScript.\n- Insertar contenido no confiable como HTML sin sanitización.",
+      "evaluacion_aprendizaje": "Entrega una página simple y una interacción JavaScript que cambie un nodo. Identifica qué objetos representan document, elemento y texto. Explica la diferencia entre HTML fuente y DOM después de la modificación.",
+      "ejemplos": [
+        {
+          "titulo": "Actualizar el contenido de una página",
+          "contexto": "Una interfaz debe cambiar el mensaje de bienvenida tras una acción.",
+          "lenguaje": "JavaScript",
+          "codigo": "<h1 id=\"saludo\">Bienvenido</h1>\n<button id=\"cambiar\" type=\"button\">Cambiar mensaje</button>\n<script>\nconst titulo = document.querySelector('#saludo');\nconst boton = document.querySelector('#cambiar');\nboton.addEventListener('click', () => {\n  titulo.textContent = 'Tu panel está listo';\n});\n</script>",
+          "salida_esperada": "Al activar el botón, el nodo de texto del encabezado cambia sin recargar el documento.",
+          "explicacion": "document permite consultar el árbol DOM; querySelector obtiene un elemento y textContent actualiza texto sin interpretar HTML."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Modelo del documento",
+          "enunciado": "¿Cómo se llama el modelo de objetos que representa el documento HTML como un árbol de nodos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "dom",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Inspeccionar y cambiar DOM",
+          "enunciado": "Crea encabezado y botón. Selecciona ambos desde document y cambia el texto del encabezado al activar el botón.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el comportamiento del DOM. La coincidencia de fragmentos no demuestra seguridad, funcionamiento ni accesibilidad; prueba en navegador y revisa los estados resultantes.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "document.querySelector",
+                "addEventListener",
+                "textContent",
+                "<h1",
+                "<button"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Introduction to the DOM",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "MDN Web Docs documenta las APIs y compatibilidad; WHATWG DOM define el comportamiento normativo. Ejecuta ejemplos en un navegador y comprueba el DOM y el árbol de accesibilidad, no solo el resultado visual.",
+      "leccion": "Selección de elementos.",
+      "objetivos": "- Seleccionar elementos por id, clase y selectores CSS.\n- Diferenciar querySelector y querySelectorAll.\n- Reconocer colecciones estáticas y vivas.\n- Manejar resultados nulos y selectores dinámicos de forma segura.",
+      "conocimientos_previos": "Conocer DOM, HTML, atributos id/class y selectores CSS.",
+      "introduccion": "Antes de modificar una página, JavaScript necesita encontrar los elementos que va a utilizar. El DOM ofrece métodos de selección basados en identificadores, clases y selectores CSS. Elegir el método correcto y comprobar que el elemento existe evita errores comunes.",
+      "teoria_tecnica": "document.getElementById() busca un elemento por su id y devuelve el elemento o null. querySelector() acepta un selector CSS y devuelve el primer elemento coincidente o null. querySelectorAll() devuelve un NodeList estático con todos los elementos coincidentes en el momento de la consulta.\n\ngetElementsByClassName() y getElementsByTagName() devuelven HTMLCollection viva en los casos habituales: reflejan cambios posteriores en el documento. No todas las colecciones DOM se comportan igual; consulta la API específica antes de asumir que se actualizan. NodeList de querySelectorAll es estático: si el DOM cambia, la colección existente no incorpora automáticamente nuevos elementos.\n\nLos selectores CSS permiten seleccionar por clase, atributo, descendencia, pseudoclases compatibles y otros patrones. querySelector y querySelectorAll lanzan SyntaxError si la cadena no es un selector válido. Si insertas un id o valor dinámico en un selector, puede ser necesario escapar con CSS.escape() para evitar errores de sintaxis.\n\nComprueba el resultado antes de utilizarlo. querySelector puede devolver null si el elemento no existe, si el script se ejecuta antes de que el DOM esté listo o si el selector no coincide. Puedes cargar el script con defer, usar type=module o esperar DOMContentLoaded según el caso. No supongas que el selector siempre encuentra un elemento.\n\nNo uses selectores demasiado amplios o frágiles que dependan de varios niveles de estructura. Añade clases o atributos estables cuando el código necesite identificar componentes. Para buscar dentro de un componente, consulta desde el propio elemento en lugar de recorrer todo document.",
+      "explicacion_sencilla": "Seleccionar es encontrar un elemento del DOM. querySelector devuelve el primero que coincide; querySelectorAll devuelve una lista estática de todos. Si no existe, querySelector devuelve null y debes comprobarlo antes de usarlo.",
+      "conceptos_fundamentales": "- **getElementById:** busca por identificador.\n- **querySelector:** devuelve primera coincidencia CSS o null.\n- **querySelectorAll:** devuelve NodeList estático.\n- **HTMLCollection:** colección viva en APIs que la devuelven.\n- **Selector CSS:** patrón para localizar elementos.\n- **CSS.escape():** escapa identificadores dinámicos para selectores.\n- **DOMContentLoaded:** evento cuando el HTML fue analizado.",
+      "aplicaciones_practicas": "1. Selecciona un elemento por id.\n2. Selecciona todos los botones de una clase.\n3. Compara querySelector y querySelectorAll.\n4. Añade un elemento después de crear NodeList y observa que no cambia.\n5. Comprueba null antes de acceder a propiedades.\n6. Prueba un selector dinámico con CSS.escape.\n7. Carga script con defer y comprueba disponibilidad del DOM.",
+      "errores_frecuentes": "- Usar querySelectorAll como si devolviera un elemento único.\n- No comprobar null.\n- Creer que NodeList de querySelectorAll es vivo.\n- Crear selector inválido con datos dinámicos.\n- Ejecutar script antes de que exista el elemento.\n- Acoplar selección a una estructura HTML demasiado profunda.",
+      "evaluacion_aprendizaje": "Entrega una función que seleccione un botón por clase y varios campos por atributo. Comprueba null y recorre NodeList. Añade un elemento después de la selección y explica por qué la colección estática no se actualiza.",
+      "ejemplos": [
+        {
+          "titulo": "Seleccionar botones de una lista",
+          "contexto": "Una página contiene varias acciones de curso.",
+          "lenguaje": "JavaScript",
+          "codigo": "<ul class=\"cursos\">\n  <li><button class=\"abrir\" data-id=\"1\">Abrir HTML</button></li>\n  <li><button class=\"abrir\" data-id=\"2\">Abrir CSS</button></li>\n</ul>\n<script>\nconst primero = document.querySelector('.abrir');\nconst todos = document.querySelectorAll('.abrir');\nconsole.log(primero?.dataset.id);\nconsole.log(todos.length);\n</script>",
+          "salida_esperada": "Se obtiene el primer botón y una NodeList con dos botones. El encadenamiento opcional evita error si no hay coincidencia.",
+          "explicacion": "querySelector devuelve un elemento o null; querySelectorAll devuelve una colección estática con las coincidencias del momento."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Selección múltiple",
+          "enunciado": "¿Qué método devuelve un NodeList estático con todas las coincidencias de un selector CSS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "querySelectorAll",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Seleccionar con seguridad",
+          "enunciado": "Selecciona un botón por clase y todos los inputs requeridos. Comprueba que el botón existe antes de añadir un listener y recorre la NodeList.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el comportamiento del DOM. La coincidencia de fragmentos no demuestra seguridad, funcionamiento ni accesibilidad; prueba en navegador y revisa los estados resultantes.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "querySelector(",
+                "querySelectorAll(",
+                "if (",
+                "addEventListener",
+                "for (const"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Document.querySelector()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Document.querySelectorAll()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "MDN Web Docs documenta las APIs y compatibilidad; WHATWG DOM define el comportamiento normativo. Ejecuta ejemplos en un navegador y comprueba el DOM y el árbol de accesibilidad, no solo el resultado visual.",
+      "leccion": "Manipulación del DOM.",
+      "objetivos": "- Crear, insertar, modificar y eliminar nodos.\n- Diferenciar textContent e innerHTML.\n- Utilizar classList y atributos DOM.\n- Evitar XSS al insertar contenido no confiable.",
+      "conocimientos_previos": "Conocer DOM, selección de elementos, strings, objetos y funciones.",
+      "introduccion": "Una interfaz dinámica puede necesitar agregar una tarjeta, cambiar un estado o eliminar una notificación sin recargar la página. El DOM permite realizar estas operaciones. La forma de insertar contenido importa: interpretar texto como HTML puede introducir vulnerabilidades cuando los datos provienen de usuarios o servicios externos.",
+      "teoria_tecnica": "document.createElement() crea un elemento que todavía no forma parte del documento. append(), prepend(), before() y after() permiten insertarlo en una posición; remove() elimina un nodo. appendChild() devuelve el nodo insertado y acepta un nodo, mientras append() admite varios nodos y strings. DocumentFragment permite construir una estructura fuera del árbol activo y luego insertarla.\n\ntextContent establece o lee el texto de un nodo y trata el contenido como texto, no como marcado. innerHTML analiza una cadena como HTML y reemplaza el contenido; puede ser útil con plantillas confiables, pero insertar datos no confiables crea riesgo de cross-site scripting (XSS). No uses innerHTML con entradas de usuario o respuestas de API sin una estrategia de sanitización probada. Para texto no confiable, utiliza textContent y crea nodos explícitamente.\n\nclassList ofrece add, remove, toggle y contains para manipular clases sin sobrescribir toda la cadena className. setAttribute/getAttribute permiten trabajar con atributos; algunas propiedades DOM reflejan atributos pero pueden diferir en tipo o valor. dataset permite acceder a atributos data-* en forma de propiedades.\n\nLa manipulación DOM puede activar trabajo de estilo, layout y renderizado. Evita alternar lecturas de layout y escrituras repetidamente en grandes listas sin medir. Construye nodos en DocumentFragment cuando ayude a claridad o rendimiento, pero no asumas que siempre es más rápido en todos los navegadores.\n\nAl crear controles, conserva semántica, nombres y estados. Si agregas un botón, utiliza button; si cambias una región dinámica, considera cómo se anunciará el cambio; si eliminas un elemento con foco, gestiona el foco hacia un destino lógico. No manipules el DOM para reemplazar componentes accesibles por cajas genéricas.",
+      "explicacion_sencilla": "Manipular el DOM es agregar, cambiar o quitar piezas de la página. textContent inserta texto de forma segura; innerHTML interpreta HTML y puede ser peligroso si contiene datos no confiables.",
+      "conceptos_fundamentales": "- **createElement:** crea un elemento.\n- **append/prepend:** insertan nodos o texto.\n- **remove:** elimina un nodo.\n- **textContent:** lee/escribe texto sin interpretar HTML.\n- **innerHTML:** analiza y reemplaza marcado HTML.\n- **classList:** administra clases.\n- **dataset:** expone atributos data-*.\n- **DocumentFragment:** contenedor temporal de nodos.",
+      "aplicaciones_practicas": "1. Crea tarjeta con createElement.\n2. Añade texto mediante textContent.\n3. Inserta la tarjeta con append.\n4. Cambia estado con classList.toggle.\n5. Elimina una notificación con remove.\n6. Compara textContent e innerHTML.\n7. Prueba entrada con etiquetas HTML y confirma que se muestra como texto.",
+      "errores_frecuentes": "- Insertar datos no confiables con innerHTML.\n- Confundir atributo y propiedad DOM.\n- Sobrescribir className y eliminar clases necesarias.\n- Crear controles interactivos con div en lugar de elementos nativos.\n- Eliminar el elemento enfocado sin gestionar foco.\n- Optimizar con DocumentFragment sin medir ni necesidad.",
+      "evaluacion_aprendizaje": "Entrega función que cree tarjeta a partir de datos, use textContent, añada clases y permita eliminarla. Demuestra que una cadena con etiquetas se muestra como texto y explica el riesgo de innerHTML.",
+      "ejemplos": [
+        {
+          "titulo": "Crear tarjeta de curso segura",
+          "contexto": "La aplicación recibe el título de un curso desde una fuente externa.",
+          "lenguaje": "JavaScript",
+          "codigo": "const tituloCurso = '<img src=x onerror=alert(1)>';\nconst tarjeta = document.createElement('article');\nconst titulo = document.createElement('h2');\ntitulo.textContent = tituloCurso;\ntarjeta.classList.add('tarjeta-curso');\ntarjeta.append(titulo);\ndocument.querySelector('#catalogo')?.append(tarjeta);",
+          "salida_esperada": "La cadena se muestra como texto dentro del encabezado; no se interpreta como una imagen ni se ejecuta un evento.",
+          "explicacion": "textContent evita interpretar markup. La selección del catálogo comprueba null mediante optional chaining."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Inserción segura de texto",
+          "enunciado": "¿Qué propiedad inserta texto sin interpretarlo como HTML?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "textContent",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear y eliminar una tarjeta",
+          "enunciado": "Crea article y h2 con createElement, asigna título usando textContent, añade una clase y agrega botón para eliminar la tarjeta.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el comportamiento del DOM. La coincidencia de fragmentos no demuestra seguridad, funcionamiento ni accesibilidad; prueba en navegador y revisa los estados resultantes.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "createElement(",
+                "textContent",
+                "classList.add",
+                "append(",
+                "remove()"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Document.createElement()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Node.textContent",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "MDN Web Docs documenta las APIs y compatibilidad; WHATWG DOM define el comportamiento normativo. Ejecuta ejemplos en un navegador y comprueba el DOM y el árbol de accesibilidad, no solo el resultado visual.",
+      "leccion": "Eventos.",
+      "objetivos": "- Explicar el modelo de eventos del navegador.\n- Utilizar el objeto Event y sus propiedades principales.\n- Diferenciar target y currentTarget.\n- Aplicar preventDefault y stopPropagation solo cuando la interacción lo requiera.",
+      "conocimientos_previos": "Conocer DOM, funciones, callbacks y selectores.",
+      "introduccion": "Una página responde a acciones como clics, teclas, envíos de formularios, cambios de campos y carga de recursos. Los eventos permiten que el navegador notifique esas acciones al código. Entender el objeto Event y su propagación ayuda a construir interacciones predecibles.",
+      "teoria_tecnica": "Un evento es un objeto que representa una ocurrencia en el entorno, como click, input, submit, keydown o change. Los eventos se despachan sobre un EventTarget y pueden ser escuchados por funciones registradas. El objeto Event incluye propiedades como type, target, currentTarget, bubbles, cancelable y defaultPrevented, según el tipo de evento.\n\ntarget identifica el objeto donde se originó el evento; currentTarget identifica el objeto cuyo listener se está ejecutando. En eventos que burbujean, target puede ser un descendiente mientras currentTarget es el contenedor que escucha. Esta distinción es importante para delegación de eventos.\n\npreventDefault() cancela la acción predeterminada del navegador cuando el evento es cancelable, por ejemplo el envío normal de un formulario o navegación de un enlace. No detiene la propagación. stopPropagation() detiene la propagación a otros nodos, pero no evita necesariamente otros listeners del mismo elemento. stopImmediatePropagation() impide también que se ejecuten listeners posteriores del mismo target. Utiliza estas APIs con moderación porque pueden interferir con otros componentes.\n\nEl comportamiento predeterminado depende del evento y del elemento. No todos los eventos son cancelables y llamar preventDefault no siempre tiene efecto. Comprueba event.cancelable cuando la lógica dependa de ello. Los listeners pasivos no pueden cancelar el evento; esto se utiliza especialmente para ciertos eventos de scroll/touch por rendimiento.\n\nNo uses eventos de ratón como única forma de interacción. Controles nativos ofrecen eventos y teclado adecuados. Para acciones personalizadas, implementa un patrón accesible y evita simular clics sobre elementos que no son controles. El estado visual debe mantenerse sincronizado con el comportamiento real.",
+      "explicacion_sencilla": "Un evento es un aviso de que ocurrió algo: un clic, una tecla o el envío de un formulario. El navegador entrega un objeto con información sobre lo ocurrido y tu listener decide qué hacer.",
+      "conceptos_fundamentales": "- **Event:** objeto que representa una ocurrencia.\n- **EventTarget:** objeto que puede recibir listeners.\n- **target:** origen del evento.\n- **currentTarget:** elemento cuyo listener se ejecuta.\n- **preventDefault:** cancela acción predeterminada si es cancelable.\n- **stopPropagation:** detiene propagación a otros nodos.\n- **defaultPrevented:** indica si se canceló acción predeterminada.",
+      "aplicaciones_practicas": "1. Escucha click en un botón.\n2. Escucha input en un campo.\n3. Registra type, target y currentTarget.\n4. Cancela envío predeterminado de formulario y valida datos.\n5. Compara preventDefault y stopPropagation.\n6. Comprueba event.cancelable.\n7. Prueba la interacción con teclado.",
+      "errores_frecuentes": "- Confundir target y currentTarget.\n- Creer que preventDefault detiene propagación.\n- Usar stopPropagation para resolver cualquier conflicto.\n- Suponer que todos los eventos son cancelables.\n- Usar listeners de ratón sin soporte de teclado.\n- Modificar el estado visual sin reflejar comportamiento.",
+      "evaluacion_aprendizaje": "Entrega una interacción que escuche click y submit. Explica target/currentTarget y demuestra la diferencia entre cancelar la acción predeterminada y detener propagación. La revisión debe comprobar comportamiento real en navegador.",
+      "ejemplos": [
+        {
+          "titulo": "Validar antes del envío",
+          "contexto": "Un formulario debe impedir el envío normal si falta un campo requerido.",
+          "lenguaje": "JavaScript",
+          "codigo": "<form id=\"registro\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" name=\"nombre\" required>\n  <button type=\"submit\">Enviar</button>\n</form>\n<script>\ndocument.querySelector('#registro')?.addEventListener('submit', event => {\n  event.preventDefault();\n  console.log(event.type, event.target, event.currentTarget);\n});\n</script>",
+          "salida_esperada": "El listener recibe submit, cancela la navegación/envío predeterminado y registra el origen y el elemento que escucha.",
+          "explicacion": "preventDefault cancela la acción por defecto; target y currentTarget pueden coincidir aquí, pero no siempre en eventos delegados."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cancelar acción predeterminada",
+          "enunciado": "¿Qué método del objeto Event cancela una acción predeterminada cuando el evento es cancelable?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "preventDefault",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Comparar target y currentTarget",
+          "enunciado": "Crea contenedor con botón interno y listener en el contenedor. Registra target y currentTarget al hacer clic y explica por qué pueden ser distintos.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el comportamiento del DOM. La coincidencia de fragmentos no demuestra seguridad, funcionamiento ni accesibilidad; prueba en navegador y revisa los estados resultantes.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "addEventListener",
+                "event.target",
+                "event.currentTarget",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Event",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Event",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "MDN Web Docs documenta las APIs y compatibilidad; WHATWG DOM define el comportamiento normativo. Ejecuta ejemplos en un navegador y comprueba el DOM y el árbol de accesibilidad, no solo el resultado visual.",
+      "leccion": "Event listeners.",
+      "objetivos": "- Registrar y retirar listeners con addEventListener/removeEventListener.\n- Configurar once, capture, passive y signal.\n- Evitar listeners duplicados y referencias anónimas imposibles de retirar.\n- Limpiar listeners cuando un componente deja de existir.",
+      "conocimientos_previos": "Conocer DOM, eventos, funciones, callbacks y objetos.",
+      "introduccion": "Un event listener conecta un evento con una función que responde a él. En aplicaciones pequeñas puede parecer suficiente registrar un clic, pero en componentes que se montan y desmontan hay que gestionar el ciclo de vida de los listeners para evitar duplicaciones, retención de memoria y acciones repetidas.",
+      "teoria_tecnica": "addEventListener(type, listener, options) registra una función para escuchar un evento. options puede ser un booleano de capture o un objeto con capture, once, passive y signal. once elimina el listener después de su primera invocación. passive indica que el listener no llamará preventDefault y permite optimizaciones en ciertos eventos. signal conecta el ciclo de vida del listener con un AbortSignal.\n\nremoveEventListener requiere el mismo tipo, la misma referencia de función y el mismo valor de capture con el que se registró. Crear una nueva arrow function al retirar no funciona porque es una referencia distinta. Mantén la función en una variable o utiliza AbortController para cancelar varios listeners relacionados.\n\nUn componente puede registrar listeners al inicializarse y retirarlos al destruirse. Si se registra un listener global en window o document y nunca se elimina, puede mantener referencias a objetos del componente. AbortController permite crear un signal y llamar abort() al desmontar el componente. También es útil para cancelar operaciones fetch asociadas al ciclo de vida.\n\nEl valor de this dentro de un listener tradicional se refiere normalmente al elemento que recibe el listener, igual que event.currentTarget. En arrow functions, this se conserva léxicamente. Para claridad, event.currentTarget suele ser una referencia explícita más segura que depender de this.\n\nNo registres listeners dentro de una función que se ejecuta repetidamente sin controlar duplicados. Si un botón se inicializa cada vez que se actualiza una vista, puede acumular múltiples handlers. Define un ciclo de vida claro y comprueba que un evento provoca una sola acción. Para eventos de scroll/touch, usa passive solo cuando realmente no necesites cancelar la acción predeterminada.",
+      "explicacion_sencilla": "Un listener es una función que queda esperando un evento. Debes poder quitarlo cuando ya no se necesita. Para retirarlo, necesitas la misma función que registraste; AbortController permite cancelar varios listeners asociados a una misma señal.",
+      "conceptos_fundamentales": "- **addEventListener:** registra listener.\n- **removeEventListener:** retira listener con misma referencia y capture.\n- **once:** elimina listener tras primera ejecución.\n- **capture:** escucha en fase de captura.\n- **passive:** declara que no se cancelará acción predeterminada.\n- **signal:** vincula listener a AbortSignal.\n- **AbortController:** permite cancelar operaciones asociadas.",
+      "aplicaciones_practicas": "1. Registra listener con función nombrada.\n2. Retíralo con removeEventListener.\n3. Prueba once para acción de una sola vez.\n4. Usa AbortController para cancelar varios listeners.\n5. Destruye un componente y limpia sus listeners.\n6. Comprueba que un clic no ejecuta handlers duplicados.\n7. Usa passive solo cuando no se llame preventDefault.",
+      "errores_frecuentes": "- Intentar retirar listener con una nueva función anónima.\n- Registrar listeners duplicados en cada renderizado.\n- No limpiar listeners globales al destruir componente.\n- Usar passive y llamar preventDefault.\n- Depender de this en arrow listener.\n- Confundir capture con bubbling.",
+      "evaluacion_aprendizaje": "Entrega componente que registre dos listeners con AbortController y los cancele al destruirse. Demuestra que después de abort no se ejecutan y explica la diferencia entre once, passive y capture.",
+      "ejemplos": [
+        {
+          "titulo": "Limpiar listeners de un componente",
+          "contexto": "Un panel registra un botón y una tecla global mientras está activo.",
+          "lenguaje": "JavaScript",
+          "codigo": "const controller = new AbortController();\nconst { signal } = controller;\n\nconst boton = document.querySelector('#guardar');\nboton?.addEventListener('click', guardar, { signal });\nwindow.addEventListener('keydown', manejarTecla, { signal });\n\nfunction destruirPanel() {\n  controller.abort();\n}\n\nfunction guardar() { console.log('Guardado'); }\nfunction manejarTecla(event) { if (event.key === 'Escape') destruirPanel(); }",
+          "salida_esperada": "Al destruir el panel, abort cancela ambos listeners asociados a signal.",
+          "explicacion": "AbortController agrupa listeners y permite limpiar referencias. La función guardar/manejarTecla se declara y pasa como referencia estable."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Retirar listeners agrupados",
+          "enunciado": "¿Qué objeto permite cancelar varios listeners que usan la misma propiedad signal?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "AbortController",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Gestionar ciclo de vida",
+          "enunciado": "Registra listener de botón y de teclado con AbortController. Implementa función destruir que llame abort y explica cómo comprobar que no quedan listeners activos.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el comportamiento del DOM. La coincidencia de fragmentos no demuestra seguridad, funcionamiento ni accesibilidad; prueba en navegador y revisa los estados resultantes.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "new AbortController",
+                "signal",
+                "addEventListener",
+                "abort()"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "EventTarget.addEventListener()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "DOM Standard",
+          "url": "https://dom.spec.whatwg.org/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://dom.spec.whatwg.org/",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}

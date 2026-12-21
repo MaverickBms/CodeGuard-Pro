@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para reglas de formularios y eventos, MDN para APIs y W3C WAI para técnicas de accesibilidad. La validación del cliente mejora la experiencia, pero el servidor debe validar siempre los datos y permisos.",
+      "leccion": "Event bubbling.",
+      "objetivos": "- Explicar fases de captura, target y bubbling.\n- Diferenciar eventos que burbujean y eventos que no.\n- Utilizar target/currentTarget y stopPropagation con criterio.\n- Predecir el orden de ejecución de listeners en nodos relacionados.",
+      "conocimientos_previos": "Conocer DOM, eventos, addEventListener y objeto Event.",
+      "introduccion": "Un clic en un botón dentro de una tarjeta puede activar listeners del botón, de la tarjeta y de contenedores superiores. Este comportamiento se relaciona con la propagación de eventos. Entender sus fases permite construir componentes compuestos y evitar que una acción se ejecute dos veces.",
+      "teoria_tecnica": "Muchos eventos DOM siguen un ciclo de propagación con tres fases: captura, target y bubbling. Durante captura, el evento viaja desde el documento hacia el elemento objetivo; en target se procesa en el objetivo; durante bubbling vuelve desde el objetivo hacia sus ancestros. La opción capture de addEventListener permite escuchar durante la fase de captura; por defecto, los listeners se registran en fase de bubbling.\n\nNo todos los eventos burbujean. Event.bubbles indica si el evento se propaga hacia ancestros en la fase bubbling. Algunos eventos como focus y blur no burbujean, mientras focusin y focusout sí lo hacen en los entornos estándar. Comprueba la documentación del tipo de evento y no supongas que todos siguen el mismo patrón.\n\nevent.target suele ser el nodo donde se originó el evento; event.currentTarget es el nodo cuyo listener se está ejecutando. En un listener del contenedor, target puede ser un botón interno y currentTarget el contenedor. Esta diferencia permite identificar qué elemento inició la interacción.\n\nstopPropagation detiene el recorrido hacia otros nodos, pero no cancela la acción predeterminada ni necesariamente los demás listeners del mismo nodo. stopImmediatePropagation detiene además listeners posteriores del mismo target. Utiliza estas funciones solo cuando exista una razón clara; detener propagación indiscriminadamente puede romper componentes de terceros o delegación.\n\nLos eventos pueden ser cancelables y algunos se generan programáticamente. preventDefault cancela la acción predeterminada si el evento es cancelable; no detiene bubbling. dispatchEvent permite despachar eventos sintéticos, pero no reproduce todos los comportamientos de una interacción real del usuario ni supera restricciones de seguridad del navegador.",
+      "explicacion_sencilla": "Bubbling significa que un evento puede subir desde el elemento donde ocurrió hacia sus padres. Si haces clic en un botón dentro de una tarjeta, el botón recibe el evento y después la tarjeta puede recibirlo también.",
+      "conceptos_fundamentales": "- **Capturing:** fase desde ancestros hacia el objetivo.\n- **Target:** fase donde se encuentra el origen del evento.\n- **Bubbling:** fase desde objetivo hacia ancestros.\n- **bubbles:** indica si el evento burbujea.\n- **target:** elemento que originó el evento.\n- **currentTarget:** elemento que ejecuta el listener.\n- **stopPropagation:** detiene propagación a otros nodos.\n- **stopImmediatePropagation:** detiene listeners posteriores del mismo nodo.",
+      "aplicaciones_practicas": "1. Añade listeners a botón, tarjeta y document.\n2. Registra target y currentTarget.\n3. Compara listener normal y capture:true.\n4. Observa un evento que burbujea y otro que no.\n5. Prueba stopPropagation y observa qué listeners dejan de ejecutarse.\n6. Comprueba que preventDefault no detiene bubbling.\n7. Evita detener propagación si no es necesario.",
+      "errores_frecuentes": "- Creer que todos los eventos burbujean.\n- Confundir captura con bubbling.\n- Confundir target y currentTarget.\n- Creer que preventDefault detiene propagación.\n- Usar stopPropagation como solución universal.\n- Suponer que dispatchEvent equivale a interacción real.",
+      "evaluacion_aprendizaje": "Entrega un ejemplo con botón dentro de tarjeta y listeners en ambos. Documenta el orden de captura, target y bubbling, y demuestra la diferencia entre preventDefault y stopPropagation. La revisión debe comprobar los resultados en navegador.",
+      "ejemplos": [
+        {
+          "titulo": "Observar propagación de clic",
+          "contexto": "Una tarjeta contiene un botón y ambos tienen listeners.",
+          "lenguaje": "HTML/JavaScript",
+          "codigo": "<article id=\"tarjeta\">\n  <button id=\"accion\" type=\"button\">Abrir</button>\n</article>\n<script>\nconst tarjeta = document.querySelector('#tarjeta');\nconst accion = document.querySelector('#accion');\n\ntarjeta.addEventListener('click', event => {\n  console.log('tarjeta', event.target.id, event.currentTarget.id);\n});\naction.addEventListener('click', event => {\n  console.log('botón', event.target.id, event.currentTarget.id);\n});\n</script>",
+          "salida_esperada": "Al hacer clic en el botón, primero se ejecuta su listener y después el listener de tarjeta durante bubbling. Ambos reciben target como accion; currentTarget cambia.",
+          "explicacion": "El ejemplo ilustra bubbling y currentTarget. El listener del botón debe registrarse con la referencia correcta del elemento seleccionado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Fase ascendente",
+          "enunciado": "¿Cómo se llama la fase en la que el evento viaja desde el objetivo hacia sus ancestros?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "bubbling",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Demostrar fases del evento",
+          "enunciado": "Crea contenedor y botón con listeners en captura y bubbling. Registra target/currentTarget y explica el orden de ejecución.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el flujo de eventos o validación. La coincidencia de fragmentos no demuestra accesibilidad ni seguridad; prueba teclado, estados inválidos y casos de borde.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "addEventListener('click'",
+                "true",
+                "event.target",
+                "event.currentTarget",
+                "console.log"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Event bubbling",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "EventTarget.addEventListener()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para reglas de formularios y eventos, MDN para APIs y W3C WAI para técnicas de accesibilidad. La validación del cliente mejora la experiencia, pero el servidor debe validar siempre los datos y permisos.",
+      "leccion": "Event delegation.",
+      "objetivos": "- Explicar cómo delegar eventos desde un ancestro común.\n- Identificar el control real con target, closest y contains.\n- Gestionar elementos creados dinámicamente.\n- Evitar ejecutar acciones cuando el clic ocurre fuera de un elemento delegado.",
+      "conocimientos_previos": "Conocer bubbling, selectores DOM, eventos y manipulación del DOM.",
+      "introduccion": "En una lista con decenas de botones, registrar un listener por cada uno puede ser innecesario. La delegación utiliza bubbling: un ancestro escucha eventos de sus descendientes y determina qué elemento inició la acción. Esto funciona también con elementos agregados después.",
+      "teoria_tecnica": "Event delegation consiste en registrar un listener en un ancestro común y utilizar el evento propagado para identificar el descendiente que inició la interacción. En lugar de adjuntar un listener a cada botón, el contenedor escucha click y comprueba si event.target o uno de sus ancestros coincide con el selector esperado.\n\nElement.closest(selector) devuelve el elemento más cercano que coincide con el selector, empezando por el propio elemento; devuelve null si no existe coincidencia. Esto permite que el clic en un icono o span dentro de un botón se resuelva al botón correspondiente. Después comprueba que el elemento pertenece al contenedor mediante container.contains(button), para evitar seleccionar un elemento fuera de la región.\n\nLa delegación es útil en listas dinámicas, tablas, menús y catálogos donde los elementos se agregan o eliminan con frecuencia. El listener del contenedor permanece y responde a elementos nuevos sin registrarlos individualmente. El patrón depende de que el evento burbujee; para eventos que no burbujean, puede ser necesario otro evento, captura o una estrategia diferente.\n\nNo delegues todo en document sin necesidad. Escucha en el ancestro más cercano que contiene los elementos. Esto reduce interferencias y facilita mantenimiento. Comprueba target null o nodos que no sean Element antes de llamar closest, porque el target puede ser otro tipo de nodo en determinados escenarios; usa `event.target instanceof Element` en navegador cuando corresponda.\n\nLa delegación no reemplaza controles semánticos. Utiliza button para acciones y a para navegación. Identifica acciones mediante data-* o atributos estables, no por texto visible que puede cambiar por traducción. Valida el destino y no ejecutes acciones para clicks que provengan de controles internos no relacionados.",
+      "explicacion_sencilla": "En lugar de poner un listener en cada botón, puedes poner uno en el contenedor. Cuando un clic sube, el contenedor identifica qué botón lo originó y ejecuta la acción correspondiente.",
+      "conceptos_fundamentales": "- **Delegación:** escucha eventos en ancestro común.\n- **Bubbling:** permite que el evento llegue al contenedor.\n- **closest():** busca ancestro coincidente más cercano.\n- **contains():** comprueba pertenencia al contenedor.\n- **data-\\*:** identifica acciones o entidades sin depender del texto.\n- **Elemento dinámico:** nodo agregado después de registrar listener.",
+      "aplicaciones_practicas": "1. Crea lista con botones de acción.\n2. Registra un solo listener en el contenedor.\n3. Usa closest para encontrar el botón aunque el clic sea en un icono interno.\n4. Comprueba container.contains.\n5. Agrega un nuevo botón y confirma que funciona sin listener propio.\n6. Usa data-id para identificar elemento.\n7. Prueba clic fuera de un botón y verifica que no se ejecuta acción.",
+      "errores_frecuentes": "- Registrar delegación en document cuando un contenedor basta.\n- Llamar closest sin comprobar que target es Element.\n- No verificar que el botón pertenece al contenedor.\n- Depender del texto visible para identificar acciones.\n- Usar delegación con evento que no burbujea sin adaptar estrategia.\n- Reemplazar button por div clickable.",
+      "evaluacion_aprendizaje": "Entrega lista dinámica con un único listener en el contenedor. Usa closest y contains para identificar el botón y data-id para recuperar la entidad. Agrega un botón después del listener y demuestra que funciona.",
+      "ejemplos": [
+        {
+          "titulo": "Delegar acciones en catálogo dinámico",
+          "contexto": "Una lista de cursos permite abrir cada curso y recibe nuevas tarjetas.",
+          "lenguaje": "HTML/JavaScript",
+          "codigo": "<ul id=\"catalogo\">\n  <li><button type=\"button\" data-id=\"12\">Abrir HTML</button></li>\n  <li><button type=\"button\" data-id=\"18\">Abrir CSS</button></li>\n</ul>\n<script>\nconst catalogo = document.querySelector('#catalogo');\ncatalogo?.addEventListener('click', event => {\n  if (!(event.target instanceof Element)) return;\n  const boton = event.target.closest('button[data-id]');\n  if (!boton || !catalogo.contains(boton)) return;\n  console.log('Abrir curso', boton.dataset.id);\n});\n</script>",
+          "salida_esperada": "Al hacer clic en texto o contenido interno del botón, closest encuentra el botón y registra su data-id. Los botones agregados posteriormente también funcionan.",
+          "explicacion": "El contenedor mantiene un solo listener. closest localiza el control y contains garantiza que pertenece a la lista."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Buscar ancestro coincidente",
+          "enunciado": "¿Qué método DOM devuelve el ancestro más cercano que coincide con un selector CSS?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "closest",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Implementar delegación segura",
+          "enunciado": "Crea lista con botones data-id y un listener en el contenedor. Usa closest y contains; agrega un botón dinámico después y demuestra que funciona.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el flujo de eventos o validación. La coincidencia de fragmentos no demuestra accesibilidad ni seguridad; prueba teclado, estados inválidos y casos de borde.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "addEventListener",
+                "closest(",
+                "contains(",
+                "dataset.id",
+                "data-id"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Event bubbling",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "EventTarget.addEventListener()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para reglas de formularios y eventos, MDN para APIs y W3C WAI para técnicas de accesibilidad. La validación del cliente mejora la experiencia, pero el servidor debe validar siempre los datos y permisos.",
+      "leccion": "Formularios.",
+      "objetivos": "- Leer y procesar envíos de formularios mediante submit.\n- Utilizar FormData para recopilar controles con name.\n- Diferenciar requestSubmit() de submit().\n- Gestionar valores, archivos y controles deshabilitados.",
+      "conocimientos_previos": "Conocer HTML forms, inputs, select, textarea, DOM y eventos.",
+      "introduccion": "Los formularios conectan datos introducidos por una persona con una acción de la aplicación. JavaScript puede escuchar el envío, leer los controles, validar reglas de interfaz y preparar datos para un servicio. Pero debe respetar el comportamiento nativo del navegador y no reemplazar la validación del servidor.",
+      "teoria_tecnica": "HTMLFormElement representa un formulario y expone controles asociados mediante elements. El evento submit se dispara cuando el formulario se envía mediante un botón submit, Enter en un control compatible o requestSubmit(). La validación de restricciones del navegador ocurre antes del evento submit; si un control inválido impide el envío, el evento no se dispara salvo que se utilice novalidate o se omita validación por una vía específica.\n\nFormData permite construir un conjunto de pares nombre/valor a partir de un formulario. Solo se incluyen controles exitosos: controles con name, no deshabilitados, y según reglas de envío. Un control sin name no aparece en FormData. Los archivos se representan como File. FormData puede utilizarse con fetch para enviar multipart/form-data; no establezcas manualmente el Content-Type cuando el navegador debe añadir el boundary.\n\nrequestSubmit() se comporta como activar un botón de envío: ejecuta validación de restricciones y dispara submit si el formulario es válido. submit() envía directamente sin pasar por la validación de restricciones y no dispara el evento submit. Prefiere requestSubmit cuando necesitas iniciar un envío desde código respetando el flujo normal.\n\nEn el listener submit, usa event.preventDefault() si vas a gestionar el envío mediante JavaScript. Después valida, crea FormData y realiza la operación asíncrona. Deshabilita temporalmente el botón si es necesario para evitar envíos duplicados, pero comunica estado y vuelve a habilitarlo al finalizar. Conserva valores cuando sea razonable y evita registrar datos sensibles en consola.\n\nNo confundas el valor visual de un control con el dato enviado. Checkbox no marcado no se incluye; radio envía el valor seleccionado; select múltiple puede aportar varios valores; disabled se excluye. El servidor debe validar tipos, permisos, límites y reglas de negocio de nuevo.",
+      "explicacion_sencilla": "Un formulario agrupa controles que envían datos. FormData reúne los valores de controles con name. requestSubmit respeta la validación y el evento normal; submit() los salta.",
+      "conceptos_fundamentales": "- **HTMLFormElement:** interfaz DOM del formulario.\n- **submit event:** evento de envío.\n- **FormData:** colección de pares nombre/valor.\n- **name:** clave usada para enviar un control.\n- **Control exitoso:** control incluido en el envío según reglas HTML.\n- **requestSubmit():** inicia envío respetando validación.\n- **submit():** envía directamente sin validación ni evento submit.",
+      "aplicaciones_practicas": "1. Escucha submit y cancela navegación por defecto.\n2. Construye FormData desde el formulario.\n3. Comprueba que controles sin name no aparecen.\n4. Añade un campo File y lee su objeto.\n5. Compara requestSubmit y submit.\n6. Gestiona botón loading y evita doble envío.\n7. Simula respuesta de servidor y muestra resultado.",
+      "errores_frecuentes": "- Olvidar name y esperar que FormData incluya el control.\n- Usar submit() esperando validación nativa.\n- Establecer manualmente multipart Content-Type con FormData.\n- Incluir controles disabled en la expectativa de envío.\n- Confiar en el cliente como única validación.\n- Registrar datos sensibles en consola.",
+      "evaluacion_aprendizaje": "Entrega formulario con campos name, listener submit y procesamiento FormData. Demuestra diferencia entre requestSubmit y submit y explica qué controles se incluyen. Incluye validación de cliente y señala qué debe volver a comprobar el servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Procesar envío con FormData",
+          "contexto": "Un formulario de perfil recoge nombre y correo.",
+          "lenguaje": "HTML/JavaScript",
+          "codigo": "<form id=\"perfil\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" name=\"nombre\" required>\n  <label for=\"correo\">Correo</label>\n  <input id=\"correo\" name=\"correo\" type=\"email\" required>\n  <button type=\"submit\">Guardar</button>\n</form>\n<script>\ndocument.querySelector('#perfil')?.addEventListener('submit', event => {\n  event.preventDefault();\n  const datos = new FormData(event.currentTarget);\n  console.log(datos.get('nombre'), datos.get('correo'));\n});\n</script>",
+          "salida_esperada": "Cuando el formulario es válido, el listener cancela el envío convencional y lee los valores mediante FormData.",
+          "explicacion": "event.currentTarget es el formulario. FormData utiliza name como clave y el navegador ya ha ejecutado la validación de restricciones antes de submit."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Clave de envío",
+          "enunciado": "¿Qué atributo del control define el nombre utilizado al construir FormData?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "name",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Procesar datos del formulario",
+          "enunciado": "Crea formulario con nombre y correo, escucha submit, usa preventDefault y construye FormData. Explica qué ocurre con un control disabled o sin name.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el flujo de eventos o validación. La coincidencia de fragmentos no demuestra accesibilidad ni seguridad; prueba teclado, estados inválidos y casos de borde.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "addEventListener('submit'",
+                "preventDefault()",
+                "new FormData(",
+                "get('nombre')",
+                "get('correo')"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTMLFormElement",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "FormData",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/FormData",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/FormData",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.2",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para reglas de formularios y eventos, MDN para APIs y W3C WAI para técnicas de accesibilidad. La validación del cliente mejora la experiencia, pero el servidor debe validar siempre los datos y permisos.",
+      "leccion": "Validaciones.",
+      "objetivos": "- Aplicar validación nativa con required, type, min, max, minlength y pattern.\n- Utilizar Constraint Validation API y setCustomValidity.\n- Mostrar errores asociados y comprensibles.\n- Explicar por qué la validación del servidor sigue siendo obligatoria.",
+      "conocimientos_previos": "Conocer formularios, inputs, eventos, labels y FormData.",
+      "introduccion": "Validar significa comprobar que los datos cumplen reglas antes de procesarlos. El navegador ofrece restricciones nativas y una API para comprobar estados y mostrar mensajes. Estas herramientas mejoran la experiencia, pero no protegen el servidor: los datos pueden enviarse sin utilizar la interfaz o modificarse desde fuera del navegador.",
+      "teoria_tecnica": "HTML ofrece atributos de restricción como required, type, min, max, step, minlength, maxlength y pattern. El navegador puede impedir el envío de un formulario si un control no cumple las reglas y mostrar mensajes nativos. Los tipos de input, como email y url, validan formatos básicos; no comprueban que una dirección exista ni que un dato cumpla reglas de negocio.\n\nConstraint Validation API expone propiedades como validity, valid, validationMessage y métodos como checkValidity(), reportValidity() y setCustomValidity(). setCustomValidity('mensaje') establece un error personalizado; pasar cadena vacía elimina ese error. No dejes un mensaje personalizado antiguo cuando el valor ya sea válido.\n\nEl evento invalid se dispara en controles que no cumplen restricciones y no burbujea de la forma habitual; puede escucharse en captura desde el formulario. El evento submit no se dispara si la validación nativa impide el envío. Si necesitas validar manualmente, puedes utilizar novalidate y ejecutar checkValidity/reportValidity, pero debes conservar mensajes accesibles y comportamiento claro.\n\nLos errores deben identificar el campo, explicar qué está mal y cómo corregirlo. Asocia mensajes con aria-describedby y comunica estado con aria-invalid cuando corresponda. No dependas solo del color o de un icono. Un resumen de errores puede ayudar en formularios largos y debe enlazar a los controles afectados. Gestiona el foco de forma predecible tras un envío inválido.\n\nLa validación del cliente es una ayuda de usabilidad, no una frontera de seguridad. El servidor debe validar de nuevo todos los datos, aplicar autorización, límites y reglas de negocio, y nunca confiar en que el cliente haya ejecutado JavaScript. Escapa y valida los datos antes de almacenarlos o presentarlos; valida también operaciones que no provienen de formularios.",
+      "explicacion_sencilla": "El navegador puede comprobar si un campo está vacío o si un correo tiene un formato básico. JavaScript también puede mostrar mensajes propios. Pero alguien puede enviar datos sin utilizar tu formulario, así que el servidor debe volver a validar.",
+      "conceptos_fundamentales": "- **Constraint validation:** validación de restricciones HTML.\n- **required/type/min/max/pattern:** atributos de restricción.\n- **validity:** estado de validez del control.\n- **checkValidity():** comprueba validez.\n- **reportValidity():** comprueba y puede mostrar mensajes.\n- **setCustomValidity():** establece mensaje de error propio.\n- **aria-invalid/aria-describedby:** comunica error e instrucciones.\n- **Validación servidor:** comprobación obligatoria fuera del cliente.",
+      "aplicaciones_practicas": "1. Añade required, type=email y minlength.\n2. Prueba valores válidos e inválidos.\n3. Consulta validity y validationMessage.\n4. Establece error personalizado con setCustomValidity.\n5. Limpia mensaje cuando el valor se corrige.\n6. Asocia error con aria-describedby y aria-invalid.\n7. Simula envío directo al servidor y valida de nuevo.",
+      "errores_frecuentes": "- Creer que validación de cliente protege el servidor.\n- Utilizar pattern sin explicar formato esperado.\n- Mantener setCustomValidity después de corregir el dato.\n- Mostrar error solo con borde rojo.\n- No asociar mensaje al control.\n- Suponer que submit siempre se dispara aunque haya campos inválidos.",
+      "evaluacion_aprendizaje": "Entrega formulario con restricciones nativas y un mensaje personalizado. Demuestra valores inválidos y válidos, limpia el error al corregir y asocia el mensaje al campo. Explica qué validaciones deben repetirse en el servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Validación personalizada de nombre",
+          "contexto": "Un registro requiere un nombre de al menos tres caracteres.",
+          "lenguaje": "HTML/JavaScript",
+          "codigo": "<label for=\"nombre\">Nombre</label>\n<input id=\"nombre\" name=\"nombre\" required minlength=\"3\" aria-describedby=\"ayuda error\">\n<p id=\"ayuda\">Escribe al menos tres caracteres.</p>\n<p id=\"error\"></p>\n<script>\nconst campo = document.querySelector('#nombre');\nconst error = document.querySelector('#error');\ncampo?.addEventListener('input', () => {\n  if (campo.validity.tooShort) {\n    campo.setCustomValidity('El nombre necesita al menos tres caracteres.');\n  } else {\n    campo.setCustomValidity('');\n  }\n  campo.setAttribute('aria-invalid', String(!campo.validity.valid));\n  error.textContent = campo.validationMessage;\n});\n</script>",
+          "salida_esperada": "El control muestra mensaje cuando el valor no cumple minlength y limpia el error cuando pasa a ser válido.",
+          "explicacion": "setCustomValidity('') elimina error personalizado. aria-invalid refleja el estado y el mensaje se relaciona con el control. El servidor debe repetir validación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Limpiar error personalizado",
+          "enunciado": "¿Qué método permite establecer un mensaje de validación personalizado en un control?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "setCustomValidity",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear validación accesible",
+          "enunciado": "Crea input con required y minlength, utiliza validity y setCustomValidity, asocia mensaje con aria-describedby y actualiza aria-invalid.",
+          "instrucciones": "Entrega HTML/JavaScript y explica el flujo de eventos o validación. La coincidencia de fragmentos no demuestra accesibilidad ni seguridad; prueba teclado, estados inválidos y casos de borde.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "required",
+                "minlength=",
+                "validity.",
+                "setCustomValidity(",
+                "aria-describedby=",
+                "aria-invalid="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Client-side form validation",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Constraint Validation API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Standard — Forms",
+          "url": "https://html.spec.whatwg.org/multipage/forms.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/forms.html",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Forms Tutorial — Notifications",
+          "url": "https://www.w3.org/WAI/tutorials/forms/notifications/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/forms/notifications/",
+          "nota": "Estándar o documentación oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
