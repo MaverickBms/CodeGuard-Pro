@@ -1,0 +1,658 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "basico",
+      "conocimientos_previos": "Conocer la estructura de un documento HTML, los elementos de contenido y los encabezados.",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo de los elementos y MDN/W3C WAI para ejemplos y técnicas de estructura accesible. Las fuentes son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Sections.",
+      "objetivos": "- Explicar cuándo section representa una agrupación temática.\n- Diferenciar section de div y main.\n- Proporcionar un encabezado que identifique el tema de la sección.\n- Organizar secciones sin crear regiones innecesarias.",
+      "introduccion": "Una página puede tener varios temas relacionados: servicios, precios, preguntas frecuentes o requisitos. Agrupar cada tema con una sección semántica ayuda a expresar la estructura del contenido. Pero usar section en cada caja visual no mejora el documento: primero hay que identificar si existe un tema real que merezca una sección.",
+      "teoria_tecnica": "section representa una sección genérica de un documento o aplicación, normalmente con un tema común y un encabezado que la identifica. Es apropiada para agrupar contenido temáticamente relacionado cuando esa agrupación forma parte de la estructura del documento. El encabezado puede ser h1–h6 según la jerarquía global.\n\nNo uses section como contenedor universal para aplicar CSS. Si el objetivo es agrupar nodos por presentación o conveniencia de script y no hay un tema semántico, div es más apropiado. Si el contenido es independiente y podría distribuirse por separado, article puede ser mejor. Si es el contenido dominante del documento, main identifica esa región. Los elementos expresan propósitos distintos, aunque CSS pueda hacer que se vean iguales.\n\nUna sección puede contener subsecciones y encabezados. Mantén una jerarquía coherente y evita secciones vacías o encabezados que no describen el contenido. No añadas role=region de forma indiscriminada: el HTML nativo ya aporta semántica y las regiones adicionales deben facilitar la navegación, no saturarla.\n\nLas secciones pueden anidarse cuando exista una relación temática real. No es necesario crear un section por cada encabezado: los encabezados organizan contenido y no siempre requieren un contenedor section. La decisión debe mejorar la comprensión de la estructura y el árbol de accesibilidad.",
+      "explicacion_sencilla": "section es como un capítulo o apartado de un documento: reúne información que trata del mismo tema y tiene un título que la identifica. Si solo necesitas una caja para alinear elementos, usa un contenedor genérico. No llames capítulo a cada caja solo porque tenga un borde.",
+      "conceptos_fundamentales": "- **section:** agrupación temática de contenido.\n- **div:** contenedor genérico sin semántica propia.\n- **main:** región del contenido dominante.\n- **article:** composición independiente.\n- **Encabezado:** identifica el tema de la sección.\n- **Árbol de accesibilidad:** expone la estructura semántica a tecnologías de asistencia.",
+      "aplicaciones_practicas": "1. Diseña una página de servicios con secciones de diseño, desarrollo y soporte.\n2. Escribe un encabezado que describa cada tema.\n3. Sustituye section por div cuando la agrupación sea solo visual.\n4. Compara section y article en una lista de publicaciones.\n5. Inspecciona landmarks y encabezados con herramientas de accesibilidad.\n6. Elimina secciones redundantes y verifica que la estructura sigue clara.",
+      "errores_frecuentes": "- Usar section como div universal.\n- Crear secciones sin tema ni encabezado identificable.\n- Usar section en lugar de main para el contenido dominante.\n- Confundir section con article.\n- Añadir roles redundantes o regiones innecesarias.",
+      "evaluacion_aprendizaje": "Entrega la estructura de una página de servicios con tres secciones temáticas. Justifica por qué cada grupo es section y cuándo usarías div, article o main. La revisión debe comprobar la relación entre encabezados y contenido y la utilidad de la estructura.",
+      "ejemplos": [
+        {
+          "titulo": "Secciones temáticas de servicios",
+          "contexto": "Una página explica tres servicios diferentes.",
+          "lenguaje": "HTML",
+          "codigo": "<main>\n  <h1>Servicios</h1>\n  <section>\n    <h2>Diseño de interfaces</h2>\n    <p>Investigación y diseño visual.</p>\n  </section>\n  <section>\n    <h2>Desarrollo web</h2>\n    <p>Implementación de sitios accesibles.</p>\n  </section>\n  <section>\n    <h2>Soporte</h2>\n    <p>Mantenimiento y mejoras.</p>\n  </section>\n</main>",
+          "salida_esperada": "El contenido principal contiene tres agrupaciones temáticas identificadas por encabezados.",
+          "explicacion": "Cada section agrupa un tema. Si los bloques solo necesitaran estilos sin significado temático, div sería más adecuado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Contenedor genérico",
+          "enunciado": "¿Qué elemento usarías para agrupar contenido cuando no existe un significado semántico específico?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "div",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Estructurar una página temática",
+          "enunciado": "Crea main con tres section, cada una con encabezado y contenido. Explica por qué no usarías section para cada contenedor de estilo.",
+          "instrucciones": "Entrega el HTML y justifica la elección semántica. La comprobación de fragmentos no acredita por sí sola semántica ni accesibilidad; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<main>",
+                "<section>",
+                "<h1>",
+                "<h2>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML sectioning elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The article element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The header element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The footer element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The nav element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "basico",
+      "conocimientos_previos": "Conocer la estructura de un documento HTML, los elementos de contenido y los encabezados.",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo de los elementos y MDN/W3C WAI para ejemplos y técnicas de estructura accesible. Las fuentes son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Articles.",
+      "objetivos": "- Explicar la independencia semántica de article.\n- Identificar casos apropiados para noticias, publicaciones y comentarios.\n- Diferenciar article de section y div.\n- Anidar encabezados y metadatos dentro de una composición independiente.",
+      "introduccion": "En una página de noticias o comunidad aparecen piezas que tienen sentido por sí mismas: una noticia, una publicación, una reseña o un comentario. article expresa que el contenido constituye una composición independiente, no solo un bloque visual dentro de otra sección.",
+      "teoria_tecnica": "article representa una composición completa o autónoma dentro de un documento, página, aplicación o sitio, que en principio podría distribuirse o reutilizarse de forma independiente. Ejemplos habituales son una noticia, entrada de blog, publicación de foro, reseña o comentario. La independencia es semántica: el contenido debe poder comprenderse sin depender de la caja visual donde aparece.\n\nUn article puede contener su propio header, footer y encabezados. El encabezado interno describe ese artículo y no sustituye necesariamente al encabezado global de la página. Los metadatos como autor y fecha pueden aparecer en el contenido del artículo; time con datetime representa fechas y horas de forma legible para máquinas.\n\narticle y section no son intercambiables. article se utiliza para una composición independiente; section agrupa contenido temáticamente relacionado. Un article puede contener varias section si la composición tiene capítulos o partes. Una section puede contener varios article, por ejemplo una sección de noticias recientes. div queda para agrupaciones sin semántica.\n\nNo conviertas cada tarjeta en article automáticamente. Si una tarjeta solo presenta un resumen dependiente de otra página y no tiene identidad editorial propia, quizá un elemento genérico sea suficiente. Tampoco uses article solo porque el diseño visual muestre una tarjeta. La semántica depende del propósito y del contenido.",
+      "explicacion_sencilla": "article es una pieza que puede salir del periódico y seguir siendo una noticia completa. Puede ser una publicación, reseña o comentario. section reúne un tema; article representa una pieza independiente dentro de ese tema.",
+      "conceptos_fundamentales": "- **article:** composición independiente y reutilizable.\n- **section:** agrupación temática.\n- **header interno:** encabezado asociado a la composición.\n- **footer interno:** cierre o metadatos de la composición.\n- **time/datetime:** fecha legible y valor normalizado para máquinas.\n- **Independencia semántica:** capacidad de comprender el contenido fuera de su contenedor visual.",
+      "aplicaciones_practicas": "1. Construye una página con sección de noticias y tres artículos independientes.\n2. Añade título, autor y fecha a cada artículo.\n3. Usa time con datetime para representar la fecha.\n4. Comprueba si cada pieza conserva sentido al extraer su HTML.\n5. Compara una tarjeta promocional dependiente con una noticia autónoma.\n6. Inspecciona encabezados y regiones con lector de pantalla.",
+      "errores_frecuentes": "- Usar article para cualquier tarjeta o caja.\n- Confundir independencia editorial con apariencia visual.\n- Omitir encabezado que identifique el contenido.\n- Tratar header interno como cabecera global.\n- Usar section y article como sinónimos.",
+      "evaluacion_aprendizaje": "Entrega una sección de noticias con dos artículos independientes, cada uno con título, autor y fecha. Justifica por qué son article y cómo los distinguirías de una tarjeta visual dependiente. La revisión debe evaluar independencia del contenido y jerarquía de encabezados.",
+      "ejemplos": [
+        {
+          "titulo": "Sección con noticias independientes",
+          "contexto": "Un portal muestra noticias que pueden compartirse individualmente.",
+          "lenguaje": "HTML",
+          "codigo": "<main>\n  <h1>Actualidad</h1>\n  <section aria-labelledby=\"noticias-titulo\">\n    <h2 id=\"noticias-titulo\">Noticias recientes</h2>\n    <article>\n      <h3>Abre una biblioteca comunitaria</h3>\n      <p>Por Ana Ruiz · <time datetime=\"2026-12-20\">20 de diciembre de 2026</time></p>\n      <p>El nuevo espacio ofrecerá talleres gratuitos.</p>\n    </article>\n  </section>\n</main>",
+          "salida_esperada": "La sección agrupa noticias; el article contiene una noticia con identidad propia.",
+          "explicacion": "La noticia tiene título y contenido autónomo. section agrupa el tema de actualidad."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Composición independiente",
+          "enunciado": "¿Qué elemento representa una composición que puede entenderse o distribuirse de forma independiente?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "article",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear una noticia autónoma",
+          "enunciado": "Construye section de noticias con dos article; cada uno debe incluir título, autor, fecha time y resumen.",
+          "instrucciones": "Entrega el HTML y justifica la elección semántica. La comprobación de fragmentos no acredita por sí sola semántica ni accesibilidad; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<section",
+                "<article>",
+                "<h2>",
+                "<h3>",
+                "<time",
+                "datetime="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML sectioning elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The article element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The header element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The footer element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The nav element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "basico",
+      "conocimientos_previos": "Conocer la estructura de un documento HTML, los elementos de contenido y los encabezados.",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo de los elementos y MDN/W3C WAI para ejemplos y técnicas de estructura accesible. Las fuentes son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Header.",
+      "objetivos": "- Identificar la función de header en una página o sección.\n- Diferenciar cabecera global de encabezado de article o section.\n- Elegir contenido introductorio apropiado.\n- Evitar usar header como sinónimo de barra visual superior.",
+      "introduccion": "La palabra header suele asociarse con la franja superior de un sitio, pero en HTML su significado es más flexible: representa contenido introductorio o ayudas de navegación de una página o sección. Un artículo también puede tener su propio encabezado, independiente de la cabecera global.",
+      "teoria_tecnica": "header representa contenido introductorio para su ancestro de seccionamiento más cercano o para el documento. Puede contener encabezados, logotipos, autoría, fechas, navegación o enlaces relacionados con el contenido que introduce. No tiene un rol landmark de cabecera global en todos los contextos: cuando está dentro de article, section, main o ciertos contenedores de seccionamiento, su función se asocia a ese contexto.\n\nUn documento puede tener una cabecera global y varios header internos para artículos o secciones. No se debe asumir que cada header es el encabezado del sitio. El elemento no debe confundirse con head, que contiene metadatos no visibles del documento. Tampoco debe usarse por su posición visual: CSS decide si se ubica arriba, lateral o en otra zona.\n\nheader no puede contener otro header o footer descendiente cuando las reglas de contenido lo prohíben. No debe utilizarse como contenedor universal para cualquier bloque introductorio. La estructura debe seguir siendo lógica y evitar duplicar navegación o nombres de regiones sin necesidad.",
+      "explicacion_sencilla": "header es la introducción de una página o de una pieza de contenido. El sitio puede tener uno para su marca y navegación; cada noticia puede tener otro para su título, autor y fecha. No significa necesariamente «la franja que está arriba».",
+      "conceptos_fundamentales": "- **header:** contenido introductorio o ayudas de navegación.\n- **Cabecera global:** encabezado asociado al documento.\n- **Header contextual:** encabezado de un article o section.\n- **head:** metadatos del documento, distinto de header.\n- **Ancestro de seccionamiento:** contexto semántico al que pertenece el encabezado.",
+      "aplicaciones_practicas": "1. Construye cabecera global con logotipo y navegación.\n2. Añade header dentro de article con título, autor y fecha.\n3. Mueve visualmente un header con CSS y comprueba que su significado no cambia.\n4. Diferencia head y header al inspeccionar el documento.\n5. Comprueba que no hay encabezados anidados inválidos ni navegación duplicada.",
+      "errores_frecuentes": "- Confundir head y header.\n- Usar header por estar en la parte superior visual.\n- Pensar que todos los header son cabeceras globales.\n- Usarlo como contenedor genérico.\n- Duplicar landmarks de navegación sin propósito.",
+      "evaluacion_aprendizaje": "Entrega una página con header global y header contextual dentro de un article. Explica qué contenido introduce cada uno y diferencia ambos de head. La revisión debe comprobar el contexto semántico y el orden de lectura.",
+      "ejemplos": [
+        {
+          "titulo": "Cabecera global y de artículo",
+          "contexto": "Un sitio editorial y una noticia tienen encabezados propios.",
+          "lenguaje": "HTML",
+          "codigo": "<body>\n  <header>\n    <a href=\"/\">Revista Horizonte</a>\n    <nav aria-label=\"Principal\"><a href=\"/temas\">Temas</a></nav>\n  </header>\n  <main>\n    <article>\n      <header>\n        <h1>La ciudad recupera un parque</h1>\n        <p>Por Laura Pérez</p>\n      </header>\n      <p>Las obras finalizaron esta semana.</p>\n    </article>\n  </main>\n</body>",
+          "salida_esperada": "El primer header introduce el sitio; el segundo introduce el artículo.",
+          "explicacion": "El contexto del elemento determina a qué contenido pertenece. CSS puede cambiar la posición visual sin alterar su semántica."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Metadatos del documento",
+          "enunciado": "¿Qué elemento contiene los metadatos del documento: head o header?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "head",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Dos contextos de encabezado",
+          "enunciado": "Crea header global con marca y navegación y otro dentro de article con h1 y autor. Explica la diferencia entre ambos.",
+          "instrucciones": "Entrega el HTML y justifica la elección semántica. La comprobación de fragmentos no acredita por sí sola semántica ni accesibilidad; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<header>",
+                "<nav",
+                "<article>",
+                "<h1>",
+                "<main>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML sectioning elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The article element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The header element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The footer element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The nav element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "basico",
+      "conocimientos_previos": "Conocer la estructura de un documento HTML, los elementos de contenido y los encabezados.",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo de los elementos y MDN/W3C WAI para ejemplos y técnicas de estructura accesible. Las fuentes son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Footer.",
+      "objetivos": "- Explicar qué información representa footer.\n- Diferenciar pie global y pie de una composición.\n- Elegir metadatos y enlaces de cierre apropiados.\n- Evitar utilizar footer como contenedor genérico o por posición visual.",
+      "introduccion": "El cierre de una página puede incluir contacto, derechos, enlaces relacionados o datos de autoría. Una noticia también puede tener un cierre propio con etiquetas, comentarios o información del autor. footer representa ese contenido de cierre en el contexto correspondiente.",
+      "teoria_tecnica": "footer representa el pie de página o de la sección a la que pertenece. Puede contener información sobre el autor, enlaces relacionados, datos de copyright, referencias o información de contacto. Si se encuentra dentro de article, el pie corresponde a ese artículo; si pertenece al documento, representa el pie global.\n\nEl elemento no tiene por qué aparecer al final visual de la pantalla, aunque suele colocarse al final del contenido al que pertenece. Su significado depende del árbol del documento, no del CSS. Un footer puede contener enlaces, listas y otros elementos de contenido, pero no debe usarse como contenedor genérico de cualquier bloque inferior.\n\nUn footer global puede exponer un landmark contentinfo cuando cumple las condiciones del documento; los footer dentro de secciones o artículos tienen un contexto diferente y no deben asumirse como landmarks globales. Si hay varios pies, su contenido debe poder identificarse por el encabezado y contexto que los contiene.\n\nNo confundas footer con el elemento address: address representa información de contacto de la persona u organización relacionada con el contenido más cercano, no cualquier dirección postal ni todo el bloque de contacto.",
+      "explicacion_sencilla": "footer es la parte de cierre de una página o de una pieza. La web puede tener un pie general con contacto y derechos; cada noticia puede tener otro con autor o enlaces relacionados. La posición visual no decide su significado.",
+      "conceptos_fundamentales": "- **footer:** contenido de cierre de una página o sección.\n- **Pie global:** cierre asociado al documento.\n- **Pie contextual:** cierre de un article o section.\n- **contentinfo:** landmark asociado al pie global cuando aplica.\n- **address:** información de contacto del autor u organización relacionada.",
+      "aplicaciones_practicas": "1. Crea footer global con contacto y derechos.\n2. Añade footer interno a un article con autoría y enlaces relacionados.\n3. Comprueba el árbol de accesibilidad y diferencia el landmark global.\n4. Revisa si address se utiliza solo para información de contacto pertinente.\n5. Cambia la posición visual con CSS y confirma que la estructura semántica no cambia.",
+      "errores_frecuentes": "- Usar footer como contenedor genérico inferior.\n- Creer que cualquier footer es un landmark global.\n- Confundir footer con address.\n- Duplicar información sin contexto.\n- Determinar el significado por posición CSS.",
+      "evaluacion_aprendizaje": "Entrega una página con pie global y pie interno de artículo. Justifica qué información pertenece a cada contexto y explica cuándo address es apropiado. La revisión debe comprobar el árbol de accesibilidad y la relación con el contenido.",
+      "ejemplos": [
+        {
+          "titulo": "Pies global y contextual",
+          "contexto": "Un portal tiene datos corporativos y cada artículo tiene autoría.",
+          "lenguaje": "HTML",
+          "codigo": "<body>\n  <main>\n    <article>\n      <h1>Una exposición abre sus puertas</h1>\n      <p>La muestra estará disponible hasta marzo.</p>\n      <footer><p>Artículo de María Gómez</p><a href=\"/autores/maria\">Más artículos</a></footer>\n    </article>\n  </main>\n  <footer>\n    <address><a href=\"mailto:hola@revista.example\">Contactar con la revista</a></address>\n    <p>© Revista Horizonte</p>\n  </footer>\n</body>",
+          "salida_esperada": "El primer footer cierra el artículo; el segundo cierra el documento.",
+          "explicacion": "El contexto determina a qué pieza pertenece cada footer. address se usa para contacto relacionado con la revista."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elemento de cierre",
+          "enunciado": "¿Qué elemento HTML representa el pie de una página o sección?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "footer",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Distinguir pies",
+          "enunciado": "Crea footer global con información de contacto y otro dentro de article con autoría. Explica su contexto semántico.",
+          "instrucciones": "Entrega el HTML y justifica la elección semántica. La comprobación de fragmentos no acredita por sí sola semántica ni accesibilidad; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<footer>",
+                "<article>",
+                "<address>",
+                "<main>"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML sectioning elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The article element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The header element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The footer element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The nav element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    },
+    {
+      "etapa": 11,
+      "modulo": "11.1",
+      "nivel": "basico",
+      "conocimientos_previos": "Conocer la estructura de un documento HTML, los elementos de contenido y los encabezados.",
+      "videos": [],
+      "bibliografia_complementaria": "Consulta WHATWG para el comportamiento normativo de los elementos y MDN/W3C WAI para ejemplos y técnicas de estructura accesible. Las fuentes son material de consulta y atribución; no se reproduce su contenido.",
+      "leccion": "Nav.",
+      "objetivos": "- Identificar cuándo un conjunto de enlaces constituye navegación principal.\n- Diferenciar nav de listas de enlaces contextuales.\n- Nombrar regiones de navegación cuando existan varias.\n- Garantizar etiquetas claras y navegación por teclado.",
+      "introduccion": "Los enlaces aparecen en menús, artículos, pies, tarjetas y referencias. No todos esos grupos son navegación principal. nav identifica una región importante de navegación del sitio o de una página; reservarlo para bloques relevantes permite que tecnologías de asistencia encuentren rutas sin recorrer cada enlace.",
+      "teoria_tecnica": "nav representa una sección de una página cuyo propósito es proporcionar enlaces de navegación, ya sea al documento actual o a otros documentos relacionados. Ejemplos habituales son navegación principal, índice de contenidos o navegación de paginación. No todos los grupos de enlaces requieren nav: una lista de enlaces relacionados dentro de un artículo puede ser contenido contextual.\n\nUn documento puede contener varios nav cuando cada uno cumple una función de navegación significativa. Si hay varias regiones, proporciona nombres accesibles distintos mediante aria-label o aria-labelledby para que puedan diferenciarse, por ejemplo «Principal», «En este artículo» y «Paginación». No añadas un nombre redundante cuando solo existe una región y el contexto ya es claro.\n\nDentro de nav se suele usar una lista de enlaces, aunque el elemento no exige una lista. Cada enlace necesita texto o nombre accesible que describa el destino o acción. Evita «haz clic aquí» repetido, enlaces vacíos y controles que parecen enlaces pero no navegan. Usa a con href para navegar; button se reserva para acciones en la interfaz.\n\nLa navegación debe funcionar con teclado, mantener foco visible y seguir un orden lógico. CSS puede transformar una lista en menú horizontal o desplegable, pero no debe eliminar enlaces esenciales para quienes usan teclado o tecnologías de asistencia. Si un menú tiene subniveles o interacción compleja, necesita un patrón de teclado documentado y pruebas; no agregues roles ARIA de menú de escritorio a una navegación web común sin comprender sus expectativas de interacción.",
+      "explicacion_sencilla": "nav es una zona con enlaces que ayudan a recorrer el sitio o una parte importante del documento. Un menú principal suele ser nav; una lista de tres artículos recomendados dentro de una noticia puede ser solo contenido relacionado.",
+      "conceptos_fundamentales": "- **nav:** región importante de navegación.\n- **Nombre accesible:** nombre que permite identificar la función de una región o control.\n- **aria-label:** proporciona nombre cuando no existe una etiqueta visible apropiada.\n- **a href:** enlace para navegar.\n- **button:** control para ejecutar una acción.\n- **Foco visible:** indicador de posición al navegar con teclado.",
+      "aplicaciones_practicas": "1. Construye navegación principal con enlaces descriptivos.\n2. Añade un índice de contenidos como segunda región nav con nombre distinto.\n3. Deja una lista de artículos relacionados fuera de nav si su propósito es contextual.\n4. Navega solo con Tab, Shift+Tab y Enter.\n5. Comprueba foco visible y nombres de las regiones con un lector de pantalla.\n6. Distingue enlaces de acciones que deben ser botones.",
+      "errores_frecuentes": "- Envolver cada lista de enlaces en nav.\n- Usar nav para enlaces relacionados sin función de navegación principal.\n- No distinguir varias regiones nav.\n- Usar texto genérico o enlaces vacíos.\n- Usar a sin href para acciones.\n- Aplicar roles de menú complejos a una navegación común sin implementar su teclado.",
+      "evaluacion_aprendizaje": "Entrega navegación principal y un índice interno, cada uno con nombre accesible distinto. Justifica por qué otros enlaces contextuales no necesitan nav. Demuestra operación con teclado, foco visible y nombres comprensibles.",
+      "ejemplos": [
+        {
+          "titulo": "Dos regiones de navegación",
+          "contexto": "Un manual tiene menú global e índice de secciones.",
+          "lenguaje": "HTML",
+          "codigo": "<header>\n  <nav aria-label=\"Principal\">\n    <a href=\"/\">Inicio</a>\n    <a href=\"/guias\">Guías</a>\n    <a href=\"/contacto\">Contacto</a>\n  </nav>\n</header>\n<main>\n  <h1>Guía de accesibilidad</h1>\n  <nav aria-label=\"En esta guía\">\n    <ul>\n      <li><a href=\"#teclado\">Teclado</a></li>\n      <li><a href=\"#contraste\">Contraste</a></li>\n    </ul>\n  </nav>\n  <section id=\"teclado\"><h2>Teclado</h2></section>\n  <section id=\"contraste\"><h2>Contraste</h2></section>\n</main>",
+          "salida_esperada": "Existen dos regiones de navegación con nombres accesibles distintos y enlaces a destinos concretos.",
+          "explicacion": "aria-label distingue la función de cada nav. Los enlaces utilizan href y los destinos tienen id correspondientes."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Elemento de navegación",
+          "enunciado": "¿Qué elemento identifica una región importante de navegación?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "nav",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar navegación accesible",
+          "enunciado": "Crea dos nav: principal e índice interno, con aria-label distinto, enlaces descriptivos y destinos con id. Explica cómo probarías teclado y foco.",
+          "instrucciones": "Entrega el HTML y justifica la elección semántica. La comprobación de fragmentos no acredita por sí sola semántica ni accesibilidad; requiere revisión humana.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "<nav",
+                "aria-label=",
+                "<a href=",
+                "id="
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "WHATWG",
+          "titulo": "HTML Living Standard — Sections",
+          "url": "https://html.spec.whatwg.org/multipage/sections.html",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://html.spec.whatwg.org/multipage/sections.html",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "HTML sectioning elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The article element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The header element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The footer element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "The nav element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Page Structure Tutorial",
+          "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "edicion": "Consultado 2026-12-20",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/tutorials/page-structure/",
+          "nota": "Referencia oficial para consulta y atribución; no se reproduce su contenido."
+        }
+      ]
+    }
+  ]
+}
