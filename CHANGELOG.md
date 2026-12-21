@@ -139,3 +139,9 @@
 - Reject non-boolean `permite_completar_leccion` values instead of coercing arbitrary values with `bool(...)`.
 - Revalidate critical evaluator configuration at synchronization time and add negative schema tests.
 - Execution of the new Django tests remains pending; no CI result is claimed.
+
+
+### Added (Frontend curriculum progress, 2026-12-21)
+- Added a current coverage report for ASCENSO 3.1 modules 11.1 HTML (21/21), 11.2 Accessibility (8/8), and 11.3 CSS (17/17), all as draft authoring rather than published learning content.
+- Recorded the 46 guided examples, 92 exercises, source-reference inventory, human-review gates, and remaining Frontend specialization gaps.
+- Documented the academic-authoring manifest check and Django importer dry-run added to CI; publication and route enablement remain blocked pending review and downstream curriculum.
