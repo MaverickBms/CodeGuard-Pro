@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9457 para errores HTTP y los RFC OAuth/JWT para tokens y flujos. Las aplicaciones SPA son clientes públicos: no pueden guardar un client secret. Evalúa BFF o proveedor de identidad y aplica la guía OAuth Security BCP.",
+      "leccion": "Manejo de errores.",
+      "objetivos": "- Diferenciar errores de red, HTTP, parsing, validación y cancelación.\n- Diseñar una estrategia común de errores para Fetch/Axios.\n- Utilizar status codes y Problem Details.\n- Mostrar errores útiles sin revelar información interna ni secretos.",
+      "conocimientos_previos": "Conocer Fetch/Axios, Promises, HTTP status codes y JSON.",
+      "introduccion": "Una integración de API falla por múltiples motivos: el servidor puede rechazar datos, la red puede desconectarse o la respuesta puede no cumplir el contrato. El frontend debe reconocer cada tipo de fallo y ofrecer una respuesta clara sin exponer información técnica sensible.",
+      "teoria_tecnica": "Los errores de consumo de API deben clasificarse. Error de red indica que no se obtuvo una respuesta HTTP; error HTTP indica que se recibió respuesta con status no exitoso; error de parsing indica que el body no pudo interpretarse; error de validación indica que la estructura o valores no cumplen contrato; abort/timeout indica cancelación o límite de espera. Cada caso puede requerir tratamiento diferente.\n\nFetch resuelve su Promise para status HTTP como 404/500 y requiere comprobar response.ok. Axios normalmente rechaza por status fuera de validateStatus, pero un error de Axios puede contener response, request o solo message/config. No escribas un catch que convierta todos los casos en «Error desconocido».\n\nRFC 9457 define Problem Details para APIs HTTP con media type application/problem+json. Campos estándar incluyen type, title, status, detail e instance, y pueden existir extensiones específicas. detail debe ser seguro para exponer al consumidor; no incluyas stack traces, SQL, rutas internas, tokens ni secretos.\n\nUn manejo centralizado puede normalizar errores a un modelo interno con code, message, status, retryable y fieldErrors. Mantén mensajes de usuario separados de detalles de diagnóstico. Registra correlation/request ID y contexto no sensible para soporte. Nunca registres Authorization, cookies o cuerpos privados sin justificación y controles.\n\nLos reintentos solo son apropiados para fallos transitorios y operaciones idempotentes o protegidas con idempotency key. Respeta Retry-After para 429/503, usa backoff exponencial con jitter y límite de intentos. No reintentes errores de validación 400/422 ni 401/403 sin renovar credencial mediante flujo correcto.\n\nLa UI debe diferenciar loading, success, empty, error y retry. Evita mostrar stack trace al usuario. En formularios, vincula errores por campo; para sesión expirada, solicita autenticación; para falta de permisos, explica acceso denegado sin filtrar detalles.",
+      "explicacion_sencilla": "No todos los fallos son iguales. Puede fallar la red, el servidor devolver 404/500, el JSON estar mal formado o la solicitud cancelarse. Clasificar el error permite mostrar mensajes y reintentar solo cuando tiene sentido.",
+      "conceptos_fundamentales": "- **Network error:** no se recibió respuesta HTTP.\n- **HTTP error:** respuesta con status no exitoso.\n- **Parse error:** body no interpretable.\n- **Validation error:** datos no cumplen contrato.\n- **Abort/timeout:** cancelación o espera agotada.\n- **Problem Details:** formato RFC 9457.\n- **Retry-After/backoff:** política de reintento.\n- **Correlation ID:** identificador para diagnóstico.",
+      "aplicaciones_practicas": "1. Maneja 404 y 500 con Fetch.\n2. Distingue error de red y AbortError.\n3. Parsea application/problem+json.\n4. Normaliza errores a modelo interno.\n5. Muestra errores por campo.\n6. Implementa retry con límite para 503 idempotente.\n7. Elimina tokens y stack traces de logs.",
+      "errores_frecuentes": "- Tratar cualquier status como éxito.\n- Mostrar stack trace o SQL al usuario.\n- Reintentar todos los errores indiscriminadamente.\n- Ignorar AbortError.\n- Registrar Authorization/cookies.\n- Convertir todos los errores a un mensaje genérico sin contexto útil.",
+      "evaluacion_aprendizaje": "Entrega capa de consumo que normalice errores de red, HTTP, parsing y validación. Maneja Problem Details y define retry solo para operación idempotente con backoff/Retry-After.",
+      "ejemplos": [
+        {
+          "titulo": "Normalizar error HTTP",
+          "contexto": "Una API devuelve Problem Details y el frontend debe mostrar un mensaje seguro.",
+          "lenguaje": "JavaScript / HTTP / OpenAPI",
+          "codigo": "async function leerError(response) {\n  const tipo = response.headers.get('content-type') ?? '';\n  if (tipo.includes('application/problem+json')) {\n    const problema = await response.json();\n    return {\n      status: response.status,\n      code: problema.type,\n      message: problema.title ?? 'No fue posible completar la solicitud'\n    };\n  }\n  return { status: response.status, message: 'Error al procesar la solicitud' };\n}",
+          "salida_esperada": "El frontend conserva status y un mensaje seguro, sin mostrar detalles internos.",
+          "explicacion": "Problem Details puede incluir detail y extensiones; el backend debe evitar datos sensibles y el frontend debe tratar el body como no confiable."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Formato de error HTTP",
+          "enunciado": "¿Qué RFC define Problem Details para HTTP APIs?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "RFC 9457",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear manejo centralizado",
+          "enunciado": "Implementa normalización de Problem Details y errores de red/abort. Añade política de retry solo para status transitorio e idempotente.",
+          "instrucciones": "Entrega código o contrato y explica el manejo de credenciales y errores. La coincidencia de fragmentos no demuestra seguridad; verifica flujo OAuth, cookies, CORS y permisos en un entorno de prueba.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "application/problem+json",
+                "response.status",
+                "AbortError",
+                "Retry-After",
+                "backoff"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9457 — Problem Details for HTTP APIs",
+          "url": "https://www.rfc-editor.org/rfc/rfc9457",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9457",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9457 para errores HTTP y los RFC OAuth/JWT para tokens y flujos. Las aplicaciones SPA son clientes públicos: no pueden guardar un client secret. Evalúa BFF o proveedor de identidad y aplica la guía OAuth Security BCP.",
+      "leccion": "Autenticación.",
+      "objetivos": "- Diferenciar autenticación de autorización en consumo de APIs.\n- Elegir flujos adecuados para SPA, BFF y clientes confidenciales.\n- Explicar Authorization Code con PKCE.\n- Proteger credenciales y gestionar sesión de forma segura.",
+      "conocimientos_previos": "Conocer APIs, HTTP, TLS, cookies, sesiones, Authorization y OAuth.",
+      "introduccion": "Consumir una API protegida requiere demostrar identidad y, después, verificar permisos. En frontend no puedes guardar secretos de cliente como si el navegador fuera un servidor. Por eso el flujo de autenticación debe elegirse según el tipo de aplicación y el proveedor de identidad.",
+      "teoria_tecnica": "Autenticación verifica identidad; autorización determina permisos. Una API puede utilizar sesión en cookie, API key, Basic (solo sobre TLS y en casos adecuados), Bearer token u OAuth 2.0. No todos los esquemas son apropiados para un navegador.\n\nUna SPA es un cliente público: el código y configuración pueden inspeccionarse, por lo que no puede proteger un client secret. Para OAuth, Authorization Code Flow con PKCE es el patrón recomendado para clientes públicos; PKCE vincula solicitud de autorización e intercambio de código mediante code verifier/challenge y reduce riesgo de interceptación del código.\n\nEl flujo utiliza redirección al proveedor, autenticación del usuario, consentimiento si aplica y devolución de authorization code. La aplicación intercambia el código utilizando verifier. Debe validar state/nonce cuando el protocolo y flujo lo requieran, registrar redirect URIs exactas y utilizar HTTPS. Sigue la guía OAuth 2.0 Security BCP y la implementación recomendada del proveedor.\n\nUn Backend-for-Frontend (BFF) puede actuar como cliente confidencial, mantener tokens en servidor y entregar al navegador una sesión segura mediante cookie HttpOnly. Esto reduce exposición de tokens al JavaScript, pero requiere protección CSRF y controles de sesión. El diseño debe considerar arquitectura y proveedor.\n\nNo implementes OAuth manualmente si existe SDK oficial mantenido. No guardes client secret en bundle, variables VITE_/NEXT_PUBLIC_, repositorio o localStorage. No solicites contraseña directamente si el proveedor ofrece redirect-based authentication. La API debe validar token y permisos en cada operación.\n\nCORS no autentica usuarios. Una solicitud puede llegar desde curl aunque el navegador la bloquee. Protege endpoints en servidor y diferencia 401 de 403. Gestiona expiración y renovación mediante mecanismos definidos, sin bucles de refresh.",
+      "explicacion_sencilla": "Autenticación demuestra quién eres; autorización decide qué puedes hacer. Una SPA no puede ocultar un client secret. Para OAuth en clientes públicos se utiliza Authorization Code con PKCE o una arquitectura BFF según el caso.",
+      "conceptos_fundamentales": "- **Authentication:** verificación de identidad.\n- **Authorization:** comprobación de permisos.\n- **OAuth 2.0:** marco de autorización delegada.\n- **Authorization Code:** flujo con código de autorización.\n- **PKCE:** protección del intercambio mediante verifier/challenge.\n- **Public client:** aplicación sin secreto confidencial.\n- **BFF:** backend que gestiona tokens para frontend.\n- **Redirect URI:** destino autorizado de retorno.",
+      "aplicaciones_practicas": "1. Identifica si aplicación es SPA o BFF.\n2. Configura Authorization Code + PKCE con proveedor de prueba.\n3. Registra redirect URI exacta.\n4. Valida state y nonce según flujo.\n5. Mantén secretos en backend.\n6. Comprueba 401 y 403.\n7. Protege cookie de sesión y CSRF en BFF.",
+      "errores_frecuentes": "- Guardar client secret en frontend.\n- Utilizar implicit flow en aplicaciones nuevas sin revisar BCP.\n- Implementar OAuth manualmente sin biblioteca mantenida.\n- Confundir CORS con autenticación.\n- No validar redirect URI/state.\n- Renovar tokens en bucle o exponerlos en logs.",
+      "evaluacion_aprendizaje": "Entrega diagrama de autenticación para SPA o BFF. Justifica flujo, PKCE, almacenamiento de sesión, redirect URI, protección CSRF y autorización en API.",
+      "ejemplos": [
+        {
+          "titulo": "Flujo OAuth con PKCE a alto nivel",
+          "contexto": "Una SPA se autentica con un proveedor de identidad sin almacenar client secret.",
+          "lenguaje": "JavaScript / HTTP / OpenAPI",
+          "codigo": "SPA -> Authorization Server: /authorize + code_challenge + state\nUsuario autentica y autoriza\nAuthorization Server -> SPA: authorization code\nSPA -> Token endpoint: code + code_verifier\nToken endpoint -> SPA: tokens según política del proveedor",
+          "salida_esperada": "PKCE vincula el código al cliente que inició la autorización y reduce riesgo de interceptación.",
+          "explicacion": "Es un esquema conceptual. Utiliza SDK oficial, HTTPS, redirect URI exacta y la guía de seguridad del proveedor; no inventes endpoints ni almacenes secretos en SPA."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Protección de cliente público",
+          "enunciado": "¿Qué mecanismo añade verifier/challenge al flujo Authorization Code para proteger clientes públicos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "PKCE",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar autenticación frontend",
+          "enunciado": "Dibuja Authorization Code + PKCE o BFF. Incluye redirect URI, state, code verifier, almacenamiento de sesión y autorización en servidor.",
+          "instrucciones": "Entrega código o contrato y explica el manejo de credenciales y errores. La coincidencia de fragmentos no demuestra seguridad; verifica flujo OAuth, cookies, CORS y permisos en un entorno de prueba.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Authorization Code",
+                "PKCE",
+                "code_challenge",
+                "code_verifier",
+                "redirect URI",
+                "BFF"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9700 — Best Current Practice for OAuth 2.0 Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc9700",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9700",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 7636 — Proof Key for Code Exchange (PKCE)",
+          "url": "https://www.rfc-editor.org/rfc/rfc7636",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc7636",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "OAuth 2.0 Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9457 para errores HTTP y los RFC OAuth/JWT para tokens y flujos. Las aplicaciones SPA son clientes públicos: no pueden guardar un client secret. Evalúa BFF o proveedor de identidad y aplica la guía OAuth Security BCP.",
+      "leccion": "Headers.",
+      "objetivos": "- Construir headers HTTP desde Fetch/cliente API.\n- Diferenciar headers controlados por navegador y headers de aplicación.\n- Gestionar Accept, Content-Type, Authorization y correlation IDs.\n- Evitar enviar credenciales a destinos no confiables.",
+      "conocimientos_previos": "Conocer Fetch/Axios, HTTP headers, CORS y autenticación.",
+      "introduccion": "Los headers permiten configurar formato, credenciales, trazabilidad y preferencias de una solicitud. En frontend algunos pueden establecerse desde JavaScript y otros son controlados por el navegador. Saber cuáles usar evita errores de CORS y fugas de credenciales.",
+      "teoria_tecnica": "Fetch utiliza la interfaz Headers para administrar campos de solicitud y respuesta. Puedes crear headers mediante objeto literal o new Headers(), añadir valores con append y establecer con set. Los nombres son case-insensitive según HTTP, y la interfaz normaliza/valida ciertos valores.\n\nHeaders comunes configurados por aplicación incluyen Accept, Content-Type, Authorization y X-Request-ID/correlation ID cuando el servidor lo define. No todos los campos pueden modificarse desde JavaScript: el navegador controla headers como Host, Content-Length, Cookie y otros restricted/forbidden request headers. No intentes falsificar campos de transporte.\n\nContent-Type debe coincidir con el body enviado; Accept expresa formato esperado. Authorization transporta credenciales y debe añadirse solo a destinos de confianza. Si una instancia HTTP puede llamar múltiples hosts, evita un interceptor global que envíe token a todos. Valida origen/baseURL y limita redirecciones según política.\n\nCORS preflight puede ocurrir cuando una solicitud cross-origin utiliza ciertos métodos/headers no simples. El navegador envía OPTIONS y el servidor responde Access-Control-Allow-Origin, Methods y Headers. El frontend no puede solucionar CORS agregando `Access-Control-Allow-Origin` a la solicitud; ese header debe enviarlo el servidor.\n\nCredentials y cookies se controlan mediante opciones de fetch, como credentials:'include', y atributos de cookies. No establezcas header Cookie manualmente en navegador. Si se usa credenciales cross-origin, servidor debe permitir origen explícito y Access-Control-Allow-Credentials; wildcard no es válido para ese caso.\n\nCorrelation IDs facilitan rastrear solicitudes entre servicios. Si el cliente genera un ID, el backend debe validarlo o reemplazarlo según política y evitar usarlo como identidad/autorización. No incluyas datos personales o secretos en headers de trazabilidad.",
+      "explicacion_sencilla": "Los headers configuran cómo se envía y recibe una solicitud. Puedes establecer Accept, Content-Type o Authorization, pero el navegador controla otros como Cookie y Host.",
+      "conceptos_fundamentales": "- **Headers API:** interfaz para gestionar campos HTTP.\n- **Accept:** formato esperado.\n- **Content-Type:** formato del body.\n- **Authorization:** credenciales.\n- **Forbidden request header:** campo que el navegador controla.\n- **CORS preflight:** solicitud OPTIONS previa.\n- **Correlation ID:** identificador de trazabilidad.\n- **credentials:** política de cookies/credenciales.",
+      "aplicaciones_practicas": "1. Crea Headers y añade Accept.\n2. Envía JSON con Content-Type.\n3. Añade Authorization solo a API confiable.\n4. Identifica headers prohibidos desde navegador.\n5. Configura CORS preflight en servidor.\n6. Prueba credentials include.\n7. Añade correlation ID sin datos sensibles.",
+      "errores_frecuentes": "- Intentar establecer Cookie o Host manualmente.\n- Añadir Access-Control-Allow-Origin a request cliente.\n- Enviar token a cualquier host por interceptor global.\n- Confundir Accept y Content-Type.\n- Usar wildcard CORS con credentials.\n- Utilizar correlation ID como autorización.",
+      "evaluacion_aprendizaje": "Entrega función Fetch que cree Headers, envíe JSON y agregue Authorization a un host permitido. Explica headers controlados por navegador y configuración CORS del servidor.",
+      "ejemplos": [
+        {
+          "titulo": "Construir headers de API",
+          "contexto": "Una función realiza solicitud JSON y añade identificador de trazabilidad.",
+          "lenguaje": "JavaScript / HTTP / OpenAPI",
+          "codigo": "const headers = new Headers();\nheaders.set('Accept', 'application/json');\nheaders.set('Content-Type', 'application/json');\nheaders.set('X-Request-ID', crypto.randomUUID());\n\nconst response = await fetch('/api/cursos', {\n  method: 'POST',\n  headers,\n  body: JSON.stringify({ titulo: 'HTTP' })\n});",
+          "salida_esperada": "El cliente envía preferencias, tipo de contenido y un identificador de request definido por la aplicación.",
+          "explicacion": "No intentes añadir Cookie/Host manualmente. El backend debe decidir cómo validar y propagar X-Request-ID."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Header de formato esperado",
+          "enunciado": "¿Qué header indica los formatos de respuesta que el cliente acepta?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Accept",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Gestionar headers desde Fetch",
+          "enunciado": "Crea Headers con Accept, Content-Type y X-Request-ID. Explica por qué Cookie y Access-Control-Allow-Origin no se configuran manualmente como headers de request.",
+          "instrucciones": "Entrega código o contrato y explica el manejo de credenciales y errores. La coincidencia de fragmentos no demuestra seguridad; verifica flujo OAuth, cookies, CORS y permisos en un entorno de prueba.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "new Headers()",
+                "Accept",
+                "Content-Type",
+                "X-Request-ID",
+                "credentials"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "MDN Web Docs",
+          "titulo": "Headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Headers",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://developer.mozilla.org/en-US/docs/Web/API/Headers",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9457 para errores HTTP y los RFC OAuth/JWT para tokens y flujos. Las aplicaciones SPA son clientes públicos: no pueden guardar un client secret. Evalúa BFF o proveedor de identidad y aplica la guía OAuth Security BCP.",
+      "leccion": "Tokens.",
+      "objetivos": "- Diferenciar access tokens, refresh tokens, JWT y tokens opacos.\n- Validar issuer, audience, expiración y scopes.\n- Diseñar rotación/revocación y almacenamiento seguro.\n- Evitar exposición de tokens en logs, URLs y almacenamiento vulnerable.",
+      "conocimientos_previos": "Conocer autenticación, OAuth 2.0, Authorization, cookies y TLS.",
+      "introduccion": "Los tokens permiten representar credenciales o autorizaciones entre cliente y API. Su formato no garantiza seguridad por sí solo: hay que controlar emisión, expiración, alcance, almacenamiento, renovación y revocación. Una filtración puede permitir que otra persona actúe como el usuario.",
+      "teoria_tecnica": "Un access token se presenta ante una API para acceder a recursos durante un periodo limitado. Puede ser opaco (el servidor lo consulta/introspecta) o autocontenido como JWT. Un JWT contiene claims codificados y firmados; la firma permite verificar integridad/origen, pero el payload no está cifrado por defecto y puede leerse.\n\nClaims importantes incluyen iss (issuer), aud (audience), exp (expiration), nbf, iat, sub y scopes/roles según contrato. El servidor debe validar firma, algoritmo permitido, issuer, audience, expiración y permisos. No aceptes algoritmos débiles o valores arbitrarios del header JWT.\n\nUn refresh token permite obtener nuevos access tokens sin repetir autenticación interactiva. Debe protegerse más que un access token, almacenarse en entorno seguro y rotarse en cada uso cuando el proveedor lo implemente. La reutilización de refresh token anterior puede indicar robo y debe activar revocación/alerta según política.\n\nEn SPA, guardar tokens persistentes en localStorage expone credenciales a cualquier XSS que ejecute JavaScript en el origen. Un BFF con sesión HttpOnly o almacenamiento seguro gestionado por proveedor puede reducir exposición. Cookies HttpOnly requieren defensa CSRF; no existe solución sin tradeoffs.\n\nNunca pongas tokens en query strings, logs, analytics, URLs o screenshots. Usa TLS, scopes mínimos, expiración corta y revocación. El token debe tener audiencia restringida y no conceder más permisos de los necesarios.\n\nJWT no reemplaza autorización de recurso. Aunque la firma sea válida, el usuario puede no tener permiso para ese objeto. Comprueba autorización en cada operación. Si cambian roles o se revoca cuenta, define cómo invalidar tokens o reducir su vigencia.",
+      "explicacion_sencilla": "Un access token permite acceder a una API. Un refresh token permite obtener otro access token. Un JWT puede estar firmado, pero normalmente su contenido se puede leer; por eso nunca debes incluir secretos en él.",
+      "conceptos_fundamentales": "- **Access token:** credencial para acceder a API.\n- **Refresh token:** credencial para renovar acceso.\n- **JWT:** token con claims codificados y firma opcional/según perfil.\n- **Opaque token:** identificador consultado por servidor.\n- **iss/aud/exp:** emisor, audiencia y expiración.\n- **Scope:** permisos concedidos.\n- **Rotation:** reemplazo de refresh token.\n- **Revocation:** invalidación de credencial.",
+      "aplicaciones_practicas": "1. Inspecciona JWT de prueba sin asumir confianza.\n2. Identifica iss/aud/exp.\n3. Verifica firma en servidor.\n4. Limita scopes y duración.\n5. Diseña refresh token rotation.\n6. Evita localStorage para credenciales persistentes cuando exista alternativa.\n7. Prueba revocación y reutilización de token anterior.",
+      "errores_frecuentes": "- Creer que JWT está cifrado.\n- Confiar en claims sin validar firma/issuer/audience.\n- Guardar refresh token en localStorage sin evaluar riesgo.\n- Poner token en URL o logs.\n- Dar scopes excesivos.\n- Creer que token válido implica permiso sobre cualquier recurso.",
+      "evaluacion_aprendizaje": "Entrega arquitectura de access/refresh tokens con validación, scopes, expiración, rotación y revocación. Explica almacenamiento SPA/BFF y demuestra que un JWT firmado no reemplaza autorización.",
+      "ejemplos": [
+        {
+          "titulo": "Validar claims de un token en servidor",
+          "contexto": "La API debe verificar el token antes de permitir acceso.",
+          "lenguaje": "JavaScript / HTTP / OpenAPI",
+          "codigo": "// Pseudocódigo del backend\nconst claims = await verificarFirmaYClaims(token, {\n  issuer: 'https://identity.example.com',\n  audience: 'codeguard-api',\n  algorithms: ['RS256']\n});\n\nif (!claims.scope?.includes('courses:read')) {\n  throw new Error('Permiso insuficiente');\n}",
+          "salida_esperada": "El backend verifica firma y claims y comprueba el scope requerido para la operación.",
+          "explicacion": "No decodifiques y confíes en el payload sin verificar firma. La librería debe validar expiración y algoritmo según configuración."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Token de renovación",
+          "enunciado": "¿Qué tipo de token permite obtener un nuevo access token sin repetir el login interactivo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "refresh token",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar ciclo de tokens",
+          "enunciado": "Define access token de corta duración, refresh rotation, validación iss/aud/exp y revocación. Explica por qué JWT no está cifrado por defecto.",
+          "instrucciones": "Entrega código o contrato y explica el manejo de credenciales y errores. La coincidencia de fragmentos no demuestra seguridad; verifica flujo OAuth, cookies, CORS y permisos en un entorno de prueba.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "access token",
+                "refresh token",
+                "rotation",
+                "issuer",
+                "audience",
+                "exp",
+                "revocation"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 9700 — Best Current Practice for OAuth 2.0 Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc9700",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc9700",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 7636 — Proof Key for Code Exchange (PKCE)",
+          "url": "https://www.rfc-editor.org/rfc/rfc7636",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc7636",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 6750 — OAuth 2.0 Bearer Token Usage",
+          "url": "https://www.rfc-editor.org/rfc/rfc6750",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc6750",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "IETF",
+          "titulo": "RFC 7519 — JSON Web Token (JWT)",
+          "url": "https://www.rfc-editor.org/rfc/rfc7519",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.rfc-editor.org/rfc/rfc7519",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "OAuth 2.0 Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        }
+      ]
+    },
+    {
+      "etapa": 13,
+      "modulo": "13.4",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza RFC 9457 para errores HTTP y los RFC OAuth/JWT para tokens y flujos. Las aplicaciones SPA son clientes públicos: no pueden guardar un client secret. Evalúa BFF o proveedor de identidad y aplica la guía OAuth Security BCP.",
+      "leccion": "Documentación.",
+      "objetivos": "- Elaborar documentación útil para consumidores de API.\n- Mantener contrato OpenAPI sincronizado con implementación.\n- Incluir autenticación, ejemplos, errores, paginación y límites.\n- Automatizar validación y publicación de documentación.",
+      "conocimientos_previos": "Conocer APIs, OpenAPI, endpoints, status codes, autenticación y versionado.",
+      "introduccion": "Una API sin documentación obliga a los consumidores a descubrir su comportamiento por ensayo y error. La documentación debe explicar qué ofrece, cómo se consume, qué errores puede devolver y cómo evolucionan sus contratos. Mantenerla junto al código evita que se vuelva obsoleta.",
+      "teoria_tecnica": "La documentación de API describe propósito, autenticación, operaciones, parámetros, esquemas, ejemplos, códigos de estado, errores, límites, paginación, versionado y políticas de soporte. Debe estar orientada al consumidor y permitir completar una integración sin adivinar.\n\nOpenAPI proporciona una descripción estructurada de APIs HTTP. Puede utilizarse como contrato-first (diseñar spec antes de implementar) o code-first (generar spec desde código), siempre con revisión para asegurar que refleja comportamiento real. La especificación puede alimentar documentación interactiva, validadores, SDKs, mocks y contract tests.\n\nSwagger UI es una herramienta para explorar operaciones descritas por OpenAPI. La documentación interactiva debe ejecutarse en un entorno seguro y utilizar credenciales de prueba. No expongas endpoints internos, ejemplos reales con datos personales ni tokens productivos.\n\nIncluye ejemplos de request/response realistas y completos, incluidos errores. Documenta 401/403, 404, 409, 422, 429 y 5xx cuando corresponda; explica headers Retry-After, ETag, paginación y autenticación. Indica límites de tamaño, cuotas, timeouts y política de deprecación.\n\nLa documentación debe tener versionado y changelog. Un cambio de schema debe actualizar ejemplos, pruebas y guía de migración. Automatiza lint de OpenAPI, comparación de breaking changes y publicación desde CI. Revisa links y fragmentos de código.\n\nNo sustituyas contrato por una colección de Postman sin especificación clara. Las colecciones son útiles para ejecutar ejemplos, pero OpenAPI ofrece un esquema estructurado más interoperable. Mantén una fuente de verdad definida y genera otros artefactos cuando sea posible.",
+      "explicacion_sencilla": "La documentación explica cómo usar una API sin adivinar. Debe incluir rutas, métodos, datos, autenticación, errores, límites y ejemplos. OpenAPI permite describir el contrato de forma estructurada y generar documentación.",
+      "conceptos_fundamentales": "- **OpenAPI document:** contrato estructurado de API HTTP.\n- **Swagger UI:** interfaz para explorar OpenAPI.\n- **Contract-first:** diseñar contrato antes de implementar.\n- **Code-first:** generar contrato desde código.\n- **Example:** request/response reproducible.\n- **Changelog:** historial de cambios.\n- **Breaking change check:** detección de incompatibilidad.\n- **CI validation:** validación automatizada.",
+      "aplicaciones_practicas": "1. Documenta endpoint con OpenAPI.\n2. Añade schema y ejemplos.\n3. Describe auth y scopes.\n4. Documenta errores y Retry-After.\n5. Genera Swagger UI en staging.\n6. Añade lint de OpenAPI en CI.\n7. Publica changelog y guía de migración.",
+      "errores_frecuentes": "- Documentar solo respuestas exitosas.\n- Omitir autenticación, cuotas o paginación.\n- Compartir tokens reales en ejemplos.\n- Mantener spec distinta de implementación.\n- Publicar endpoints internos accidentalmente.\n- No documentar breaking changes.",
+      "evaluacion_aprendizaje": "Entrega documento OpenAPI con operaciones, schemas, seguridad, errores, paginación y ejemplos. Añade validación en CI y explica cómo detectarías cambios incompatibles.",
+      "ejemplos": [
+        {
+          "titulo": "Documentar endpoint con OpenAPI",
+          "contexto": "Un servicio publica contrato para consultar cursos.",
+          "lenguaje": "JavaScript / HTTP / OpenAPI",
+          "codigo": "openapi: 3.1.0\ninfo:\n  title: Cursos API\n  version: 1.0.0\npaths:\n  /api/cursos:\n    get:\n      summary: Listar cursos\n      responses:\n        '200':\n          description: Lista de cursos\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  type: object\n                  required: [id, titulo]\n                  properties:\n                    id: { type: string }\n                    titulo: { type: string }",
+          "salida_esperada": "El contrato describe operación, status y estructura de respuesta JSON.",
+          "explicacion": "Es un fragmento ilustrativo. Una especificación real debe incluir servers, parámetros, seguridad, errores, paginación y componentes reutilizables."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Especificación API",
+          "enunciado": "¿Qué especificación estructurada se utiliza para describir APIs HTTP?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "OpenAPI",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear documentación OpenAPI",
+          "enunciado": "Documenta GET /api/cursos con response schema, seguridad, error 401/429 y ejemplo. Explica cómo validar spec en CI.",
+          "instrucciones": "Entrega código o contrato y explica el manejo de credenciales y errores. La coincidencia de fragmentos no demuestra seguridad; verifica flujo OAuth, cookies, CORS y permisos en un entorno de prueba.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "openapi: 3.1.0",
+                "paths:",
+                "/api/cursos:",
+                "responses:",
+                "application/json",
+                "401",
+                "429"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OpenAPI Initiative",
+          "titulo": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://spec.openapis.org/oas/latest.html",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        },
+        {
+          "publicador": "Swagger",
+          "titulo": "Swagger UI",
+          "url": "https://swagger.io/tools/swagger-ui/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://swagger.io/tools/swagger-ui/",
+          "nota": "Estándar o guía técnica oficial para consulta y atribución; aplica las recomendaciones según el flujo de autenticación y versión de la herramienta."
+        }
+      ]
+    }
+  ]
+}
