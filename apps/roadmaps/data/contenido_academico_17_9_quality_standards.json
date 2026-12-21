@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "ISO/IEC 25010.",
+      "objetivos": "- Explicar el modelo de calidad de producto ISO/IEC 25010:2023.\n- Identificar sus nueve características de calidad.\n- Traducir atributos a requisitos y medidas verificables.\n- Diferenciar edición 2023 de la estructura histórica de 2011.",
+      "conocimientos_previos": "Conocer atributos de calidad, requisitos funcionales/no funcionales, pruebas y métricas.",
+      "introduccion": "La calidad de software no se limita a que las funciones funcionen. También importa rendimiento, compatibilidad, confiabilidad, seguridad, mantenimiento y seguridad operacional. ISO/IEC 25010 ofrece un modelo de referencia para especificar y evaluar calidad de productos software y TIC.",
+      "teoria_tecnica": "ISO/IEC 25010 pertenece a la familia SQuaRE y define un modelo de calidad de producto aplicable a productos software y TIC. La edición 2023 establece nueve características y subcaracterísticas para especificar, medir y evaluar propiedades de calidad. Es un modelo de referencia, no una lista automática de requisitos obligatorios para todo producto.\n\nLas nueve características de ISO/IEC 25010:2023 son: functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility y safety. La edición 2023 no debe confundirse con la edición 2011, que utilizaba ocho características y nombres como usability y portability. En 2023, interaction capability y flexibility reflejan cambios del modelo, y safety aparece como característica de producto.\n\nFunctional suitability evalúa si funciones cubren necesidades; performance efficiency relaciona rendimiento y recursos; compatibility considera coexistencia e interoperabilidad; interaction capability considera interacción entre usuario y producto; reliability evalúa funcionamiento consistente; security protege información y accesos; maintainability facilita modificación; flexibility contempla adaptación; safety aborda condiciones que pueden afectar vida, salud, propiedad o entorno.\n\nPara frontend, un equipo puede convertir atributos en requisitos medibles: navegación accesible, respuesta bajo carga, compatibilidad con navegadores, recuperación ante errores, protección de sesión, modularidad y adaptación a dispositivos. No todas las subcaracterísticas aplican igual a cada producto.\n\nEl modelo ayuda a estructurar requisitos no funcionales y criterios de evaluación. Para cada atributo define contexto, usuario, condición, umbral, método y evidencia. «Debe ser rápido» no es medible; «p95 de la operación de búsqueda inferior a X bajo carga Y» es verificable cuando X/Y se justifican.\n\nNo declares conformidad con ISO 25010 por usar nombres de características. La evaluación requiere definir alcance, criterios, medidas y evidencia. Consulta el estándar completo para interpretar subcaracterísticas y condiciones.\n\nNo confundas modelo de calidad de producto con modelo de calidad en uso, procesos de ciclo de vida o madurez organizacional. Cada modelo responde preguntas diferentes.",
+      "explicacion_sencilla": "ISO/IEC 25010 organiza la calidad del producto en características como funcionalidad, rendimiento, compatibilidad, confiabilidad, seguridad y mantenibilidad. La edición 2023 contiene nueve características y sirve para definir qué significa calidad en un contexto concreto.",
+      "conceptos_fundamentales": "- **SQuaRE:** familia de normas de calidad de sistemas/software.\n- **Product quality model:** características del producto.\n- **Functional suitability:** adecuación funcional.\n- **Performance efficiency:** rendimiento y recursos.\n- **Compatibility:** coexistencia/interoperabilidad.\n- **Interaction capability:** capacidad de interacción.\n- **Reliability/Security:** confiabilidad y protección.\n- **Maintainability/Flexibility/Safety:** mantenimiento, adaptación y seguridad operacional.\n- **Subcharacteristic:** dimensión más específica de una característica.",
+      "aplicaciones_practicas": "1. Selecciona una aplicación frontend.\n2. Identifica características relevantes.\n3. Traduce cada una a requisito medible.\n4. Define contexto, umbral y método.\n5. Asocia pruebas y evidencia.\n6. Documenta características no aplicables y motivo.\n7. Comprueba que utilizas edición 2023.",
+      "errores_frecuentes": "- Usar lista de 2011 como si fuera edición 2023.\n- Confundir interaction capability con una etiqueta visual.\n- Tratar las nueve características como requisitos obligatorios idénticos.\n- Declarar conformidad sin medidas ni evidencia.\n- Confundir calidad de producto con calidad del proceso.\n- Usar «rápido» o «seguro» sin criterios medibles.",
+      "evaluacion_aprendizaje": "Entrega matriz de calidad para una aplicación frontend basada en ISO/IEC 25010:2023. Incluye al menos seis características, requisitos, medidas, contexto, método y evidencia. Explica diferencias principales respecto a la edición 2011.",
+      "ejemplos": [
+        {
+          "titulo": "Matriz de atributos para portal académico",
+          "contexto": "El equipo define calidad para un portal que permite buscar cursos e inscribirse.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Característica | Requisito medible | Evidencia\nFunctional suitability | inscripción respeta cupos | API/E2E\nPerformance efficiency | p95 de búsqueda dentro de SLO | k6/APM\nCompatibility | navegadores soportados | matriz cross-browser\nInteraction capability | tareas completables con teclado | prueba manual\nReliability | recuperación ante fallo transitorio | pruebas de resiliencia\nSecurity | autorización por recurso | pruebas OWASP\nMaintainability | módulos con responsabilidades claras | revisión/análisis\nFlexibility | layout adaptable | pruebas responsive\nSafety | evitar estados operativos peligrosos | análisis de riesgos",
+          "salida_esperada": "El modelo ayuda a traducir conceptos generales en requisitos y evidencias aplicables al producto.",
+          "explicacion": "Los umbrales deben definirse según riesgo y contexto. El estándar no fija automáticamente valores universales para cada aplicación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Edición vigente del modelo",
+          "enunciado": "¿Qué edición del modelo de calidad de producto ISO/IEC 25010 se publicó en 2023?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ISO/IEC 25010:2023",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicar ISO 25010",
+          "enunciado": "Crea matriz con nueve características, requisitos relevantes para frontend, métricas y evidencias. Explica diferencias con la edición 2011.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Functional suitability",
+                "Performance efficiency",
+                "Compatibility",
+                "Interaction capability",
+                "Reliability",
+                "Security",
+                "Maintainability",
+                "Flexibility",
+                "Safety"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC 25010:2023 — Product quality model",
+          "url": "https://www.iso.org/standard/78176.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/78176.html",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "ISO/IEC/IEEE 12207.",
+      "objetivos": "- Explicar ISO/IEC/IEEE 12207 como marco de procesos de ciclo de vida software.\n- Identificar fases y procesos a lo largo de adquisición, desarrollo, operación y retiro.\n- Reconocer edición 2026 como versión publicada vigente frente a 2017 retirada.\n- Aplicar procesos de forma iterativa y adaptada sin confundir norma con metodología.",
+      "conocimientos_previos": "Conocer ciclo de vida de software, desarrollo ágil, operación, mantenimiento y gestión de proyectos.",
+      "introduccion": "Un producto software no existe solo durante la programación: se concibe, adquiere, desarrolla, entrega, opera, mantiene y finalmente retira. ISO/IEC/IEEE 12207 proporciona un marco común para describir procesos de ese ciclo de vida y mejorar su gestión.",
+      "teoria_tecnica": "ISO/IEC/IEEE 12207 establece un marco común de procesos, actividades y tareas para el ciclo de vida de sistemas y productos software. La edición vigente publicada en abril de 2026 es ISO/IEC/IEEE 12207:2026; la edición 2017 aparece retirada en el catálogo ISO.\n\nEl estándar cubre adquisición, suministro, desarrollo, operación, mantenimiento y disposición/retiro de software. Incluye procesos para definir, controlar, evaluar y mejorar procesos de ciclo de vida con participación de stakeholders y orientación a satisfacción del cliente.\n\nLa norma no impone un modelo de ciclo de vida específico, lenguaje, framework o método. Puede aplicarse con enfoques ágiles, iterativos, concurrentes y recursivos. La organización selecciona procesos pertinentes y los adapta al tamaño, riesgo y contexto del producto.\n\nEn un proyecto frontend, el marco puede ayudar a estructurar requisitos, diseño, implementación, verificación, validación, transición a producción, operación, soporte y retiro. No significa crear burocracia para cada cambio; significa que las responsabilidades y evidencias necesarias se deciden de forma explícita.\n\nDistingue procesos técnicos, de gestión y acuerdos/organización según el alcance del estándar completo. No resumas 12207 como «modelo en cascada»: no prescribe una secuencia única ni obliga a etapas rígidas.\n\nEl estándar completo tiene contenido normativo sujeto a licencia. Consulta su abstract oficial y utiliza documentación autorizada; no copies tablas o cláusulas protegidas en materiales propios.\n\nLa norma tampoco certifica por sí sola que un producto tenga buena calidad. Define un marco de procesos; el cumplimiento y evaluación dependen del alcance, organización y evidencias.",
+      "explicacion_sencilla": "ISO/IEC/IEEE 12207 describe procesos que acompañan al software desde su adquisición y desarrollo hasta operación, mantenimiento y retiro. No obliga a utilizar cascada ni una metodología concreta.",
+      "conceptos_fundamentales": "- **Software life cycle:** ciclo de vida del software.\n- **Acquisition/Supply:** adquisición y suministro.\n- **Development:** desarrollo.\n- **Operation:** operación.\n- **Maintenance:** mantenimiento.\n- **Disposal:** retiro/disposición.\n- **Process tailoring:** adaptación de procesos.\n- **Stakeholder:** parte interesada.\n- **Iterative/concurrent application:** aplicación iterativa y concurrente.",
+      "aplicaciones_practicas": "1. Dibuja ciclo de vida de una SPA.\n2. Identifica procesos desde requisitos hasta retiro.\n3. Define responsables y evidencias.\n4. Adapta controles a riesgo.\n5. Relaciona desarrollo con operación/soporte.\n6. Documenta procesos no aplicables y razón.\n7. Verifica edición 2026 en referencias.",
+      "errores_frecuentes": "- Citar 12207:2017 como vigente sin advertencia.\n- Confundir norma con metodología en cascada.\n- Aplicar procesos sin adaptarlos al contexto.\n- Creer que 12207 garantiza calidad de producto.\n- Limitar ciclo de vida a programación y pruebas.\n- Copiar contenido normativo protegido sin licencia.",
+      "evaluacion_aprendizaje": "Entrega mapa de ciclo de vida de una aplicación frontend basado en ISO/IEC/IEEE 12207:2026. Incluye adquisición, desarrollo, operación, mantenimiento y retiro; define evidencias y explica cómo se adapta a un equipo ágil.",
+      "ejemplos": [
+        {
+          "titulo": "Aplicar ciclo de vida a una SPA",
+          "contexto": "Un equipo mantiene un portal académico durante varios años.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Concepción: necesidad y stakeholders\nAdquisición: servicios/hosting/licencias\nDesarrollo: requisitos, diseño, implementación\nVerificación/validación: tests y aceptación\nTransición: build, despliegue y rollback\nOperación: observabilidad y soporte\nMantenimiento: correcciones/actualizaciones\nRetiro: migración de datos y cierre seguro",
+          "salida_esperada": "El mapa muestra que operación y mantenimiento forman parte del ciclo de vida, no son tareas posteriores opcionales.",
+          "explicacion": "El estándar ofrece procesos y actividades; la organización adapta su aplicación a tamaño y riesgo. No se requiere una fase secuencial rígida."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Edición actual",
+          "enunciado": "¿Qué edición de ISO/IEC/IEEE 12207 fue publicada en abril de 2026?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ISO/IEC/IEEE 12207:2026",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Mapear ciclo de vida",
+          "enunciado": "Crea mapa de procesos de una SPA desde concepción hasta retiro. Incluye adquisición, desarrollo, operación, mantenimiento y stakeholders.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "ISO/IEC/IEEE 12207:2026",
+                "Adquisición",
+                "Desarrollo",
+                "Operación",
+                "Mantenimiento",
+                "Retiro"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC/IEEE 12207:2026 — Software life cycle processes",
+          "url": "https://www.iso.org/standard/90219.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/90219.html",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "CMMI.",
+      "objetivos": "- Explicar CMMI como modelo de mejora de capacidad y desempeño organizacional.\n- Diferenciar CMMI de normas de producto y metodologías de desarrollo.\n- Reconocer dominios y prácticas según versión/modelo aplicable.\n- Aplicar conceptos de mejora sin convertirlos en burocracia.",
+      "conocimientos_previos": "Conocer procesos de desarrollo, calidad, gestión de proyectos y mejora continua.",
+      "introduccion": "CMMI es un modelo de mejora de capacidad y desempeño que ayuda a organizaciones a evaluar y fortalecer prácticas. No es un framework de frontend ni una lista de pruebas; proporciona un enfoque organizacional para mejorar resultados y procesos de forma medible.",
+      "teoria_tecnica": "Capability Maturity Model Integration (CMMI) es un modelo de mejora de capacidad que proporciona prácticas y orientación para que organizaciones identifiquen problemas, desarrollen capacidades y mejoren resultados. Es administrado por CMMI Institute/ISACA y se adapta a diferentes dominios organizacionales.\n\nCMMI no prescribe una metodología de desarrollo, lenguaje o ciclo de vida específico. Puede complementar enfoques ágiles, DevOps y gestión de servicios. Su foco es capacidad y desempeño organizacional, no certificar que una aplicación individual sea usable, segura o rápida.\n\nEl ecosistema CMMI incluye dominios y áreas de práctica; el contenido exacto depende del modelo, versión y alcance de appraisal. La versión de desarrollo CMMI V3.0 se lanzó en 2023 y amplió dominios como Data, People y Virtual junto con Development, Services, Supplier Management, Security y Safety. En 2026 ISACA también lanzó CMMI AI Maturity (AIM), una línea específica para capacidades de IA identificada como V4.0; no debe confundirse automáticamente con el modelo general de desarrollo.\n\nLas organizaciones pueden utilizar niveles de madurez/capacidad y appraisals para evaluar institucionalización de prácticas. La interpretación y requisitos dependen del modelo y método de appraisal vigente; no reduzcas CMMI a «nivel 5 significa software sin bugs».\n\nEn un equipo frontend, conceptos CMMI pueden ayudar a definir gestión de requisitos, planificación, medición, revisión, gestión de configuración, riesgos, calidad y mejora. Adapta prácticas para resolver problemas concretos y medir resultados.\n\nCMMI no sustituye ISO/IEC 25010 (calidad del producto) ni ISO/IEC/IEEE 12207 (procesos de ciclo de vida). Se pueden complementar, pero tienen objetivos distintos.\n\nNo publiques material protegido del Model Viewer ni reproduzcas prácticas completas sin licencia. Utiliza fuentes públicas de ISACA/CMMI para explicar el propósito y consulta material autorizado para adopción formal.",
+      "explicacion_sencilla": "CMMI ayuda a una organización a mejorar cómo trabaja y qué resultados consigue. No es un framework de programación ni una certificación automática de calidad para una aplicación.",
+      "conceptos_fundamentales": "- **CMMI:** modelo de mejora de capacidad.\n- **Capability:** capacidad de realizar procesos/resultados.\n- **Maturity:** evolución de prácticas organizacionales.\n- **Practice Area:** área de práctica.\n- **Domain:** ámbito de aplicación.\n- **Appraisal:** evaluación formal según método.\n- **Continuous improvement:** mejora continua.\n- **CMMI V3.0/AIM V4.0:** versiones/modelos distintos; verifica alcance.",
+      "aplicaciones_practicas": "1. Identifica problema de proceso en equipo frontend.\n2. Define resultado medible.\n3. Selecciona prácticas de requisitos, planificación o calidad.\n4. Establece responsables/evidencias.\n5. Mide desempeño antes/después.\n6. Evita controles sin valor.\n7. Verifica versión y dominio CMMI aplicable.",
+      "errores_frecuentes": "- Confundir CMMI con ISO 25010 o 12207.\n- Tratarlo como metodología de desarrollo.\n- Afirmar que nivel de madurez elimina defectos.\n- Mezclar CMMI V3.0 con CMMI AIM V4.0.\n- Aplicar burocracia sin objetivo medible.\n- Reproducir material propietario del modelo sin permiso.",
+      "evaluacion_aprendizaje": "Entrega propuesta de mejora de proceso para un equipo frontend: problema, práctica organizacional, resultado medible, evidencia y revisión. Distingue CMMI de un estándar de calidad de producto y de un marco de ciclo de vida.",
+      "ejemplos": [
+        {
+          "titulo": "Mejorar gestión de defectos en equipo frontend",
+          "contexto": "Un equipo recibe defectos repetidos después de cada release.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Problema: defectos recurrentes en formularios\nObjetivo: reducir defectos escapados\nPrácticas:\n- criterios de aceptación claros\n- análisis de causa raíz\n- revisión de cambios\n- pruebas de regresión\n- seguimiento de métricas\nResultado: tendencia de defectos y tiempo de corrección",
+          "salida_esperada": "La propuesta fortalece capacidades de proceso y mide resultados, en lugar de imponer una herramienta concreta.",
+          "explicacion": "Es una aplicación conceptual de mejora. No equivale a una appraisal ni demuestra conformidad formal CMMI."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Modelo de capacidad",
+          "enunciado": "¿Qué modelo se utiliza para mejorar capacidad y desempeño de procesos organizacionales?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "CMMI",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Proponer mejora CMMI",
+          "enunciado": "Define problema, práctica, resultado medible y evidencia para equipo frontend. Explica diferencias entre CMMI, ISO 25010 y 12207.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "CMMI",
+                "capacidad",
+                "resultado medible",
+                "evidencia",
+                "ISO/IEC 25010",
+                "12207"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "CMMI Institute",
+          "titulo": "CMMI",
+          "url": "https://cmmiinstitute.com/capability-maturity-model-integration",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cmmiinstitute.com/capability-maturity-model-integration",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "ISACA",
+          "titulo": "CMMI AI Maturity Model (AIM)",
+          "url": "https://www.isaca.org/about-us/newsroom/press-releases/2026/cmmi-institute-launches-new-ai-maturity-aim-model",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.isaca.org/about-us/newsroom/press-releases/2026/cmmi-institute-launches-new-ai-maturity-aim-model",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Indicadores de calidad.",
+      "objetivos": "- Definir indicadores que representen calidad y desempeño.\n- Diferenciar métricas de producto, proceso y experiencia.\n- Establecer SLI/SLO, ventanas y fuentes de datos.\n- Evitar métricas vanidosas, incentivos perversos y promedios engañosos.",
+      "conocimientos_previos": "Conocer QA/QC, métricas de rendimiento, pruebas, CI/CD y observabilidad.",
+      "introduccion": "Para mejorar calidad se necesita evidencia. Los indicadores ayudan a observar si el producto cumple objetivos y cómo evoluciona el proceso. Una métrica aislada puede inducir decisiones equivocadas; debe interpretarse junto a contexto, riesgos y experiencia real.",
+      "teoria_tecnica": "Un indicador de calidad es una medida utilizada para observar una característica del producto, proceso o servicio. Puede ser cuantitativo o cualitativo y debe tener definición, unidad, fuente, frecuencia, responsable y contexto. No toda métrica es un indicador útil para tomar decisiones.\n\nDistingue métricas de producto (errores, latencia, disponibilidad, accesibilidad), proceso (lead time, defectos escapados, frecuencia de despliegue) y experiencia (éxito de tareas, abandono, satisfacción). DORA define métricas de entrega de software como deployment frequency, lead time for changes, change failure rate y failed deployment recovery time; deben interpretarse en conjunto y según contexto.\n\nSLI (Service Level Indicator) es una medida cuantitativa de un aspecto del servicio, como proporción de solicitudes exitosas o latencia dentro de objetivo. SLO (Service Level Objective) define el objetivo para un SLI durante una ventana. SLA es un compromiso formal con consecuencias; no son sinónimos.\n\nDefine denominador y población. «99% de éxito» carece de sentido si no se define qué solicitudes, período, exclusiones y umbral. Reporta percentiles y segmenta por región/dispositivo/operación cuando la experiencia varía.\n\nIndicadores deben equilibrarse. Reducir tiempo de entrega no debe incentivar despliegues inseguros; aumentar cobertura no debe incentivar tests vacíos. Combina calidad, velocidad, confiabilidad, seguridad y experiencia.\n\nUtiliza tendencias, no solo valores puntuales. Define baseline, objetivo, tolerancia y acción cuando se incumple. Una métrica sin decisión asociada puede convertirse en ruido.\n\nProtege privacidad al recolectar telemetría. Minimiza datos personales, anonimiza cuando sea posible y comunica uso. No uses indicadores para evaluar individuos sin contexto y consentimiento apropiado.",
+      "explicacion_sencilla": "Un indicador convierte un objetivo de calidad en una medida observable. Debe explicar qué mide, cómo se calcula y qué decisión ayuda a tomar; un número sin contexto puede engañar.",
+      "conceptos_fundamentales": "- **Metric:** medida cuantitativa.\n- **Indicator:** medida interpretada para decisión.\n- **SLI:** indicador de nivel de servicio.\n- **SLO:** objetivo para SLI.\n- **SLA:** compromiso formal de servicio.\n- **DORA metrics:** métricas de desempeño de entrega.\n- **Baseline:** valor inicial.\n- **Percentile:** posición en distribución.\n- **Vanity metric:** número atractivo sin utilidad decisional.",
+      "aplicaciones_practicas": "1. Define SLI de éxito API.\n2. Establece SLO p95 de búsqueda.\n3. Mide defectos escapados.\n4. Revisa lead time y change failure rate.\n5. Segmenta por dispositivo/región.\n6. Define acción al incumplir objetivo.\n7. Revisa incentivos perversos y privacidad.",
+      "errores_frecuentes": "- Confundir SLI/SLO/SLA.\n- Reportar promedio sin percentiles.\n- Comparar métricas con denominadores distintos.\n- Optimizar cobertura o despliegues como único KPI.\n- Medir sin definir decisión asociada.\n- Recolectar datos personales innecesarios.",
+      "evaluacion_aprendizaje": "Entrega cuadro de indicadores para una aplicación frontend con SLI/SLO de disponibilidad/latencia, defectos, accesibilidad, experiencia y entrega. Incluye fórmula, fuente, ventana, baseline, objetivo y acción.",
+      "ejemplos": [
+        {
+          "titulo": "Definir SLI y SLO de una API",
+          "contexto": "El equipo quiere medir confiabilidad del endpoint de catálogo.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "SLI disponibilidad = respuestas exitosas / solicitudes elegibles\nVentana: 30 días\nSLO: 99.9% de solicitudes elegibles exitosas\n\nSLI latencia = proporción de requests con duración < 400 ms\nSLO: 95% de requests bajo 400 ms\n\nAlertar si el presupuesto de error se consume rápidamente.",
+          "salida_esperada": "Los indicadores definen población, fórmula, ventana y objetivo, permitiendo decisiones operativas.",
+          "explicacion": "Los valores son ilustrativos. Define qué errores se excluyen, cómo se cuentan retries y qué operación se mide."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Objetivo de servicio",
+          "enunciado": "¿Cómo se denomina el objetivo definido para un indicador de nivel de servicio?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "SLO",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir tablero de calidad",
+          "enunciado": "Define SLI/SLO para API y frontend, más defectos escapados y métricas DORA. Incluye fórmula, ventana, fuente y acción.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "SLI",
+                "SLO",
+                "SLA",
+                "p95",
+                "defectos escapados",
+                "lead time",
+                "change failure rate"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "DORA",
+          "titulo": "DORA Metrics",
+          "url": "https://dora.dev/guides/dora-metrics/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://dora.dev/guides/dora-metrics/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Google SRE",
+          "titulo": "Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/sre-book/service-level-objectives/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Google SRE",
+          "titulo": "Implementing SLOs",
+          "url": "https://sre.google/workbook/implementing-slos/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/workbook/implementing-slos/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Mantenibilidad.",
+      "objetivos": "- Explicar mantenibilidad como facilidad/eficiencia para modificar un producto.\n- Identificar modularidad, analizabilidad, modificabilidad y testabilidad.\n- Relacionar deuda técnica con costo de cambio.\n- Diseñar prácticas frontend que reduzcan riesgo y costo de mantenimiento.",
+      "conocimientos_previos": "Conocer arquitectura frontend, componentes, testing, code smells y refactorización.",
+      "introduccion": "Una aplicación puede funcionar hoy y ser muy costosa de modificar mañana. La mantenibilidad describe qué tan fácil y eficiente es corregir, mejorar o adaptar el software. En frontend depende de modularidad, claridad, pruebas, documentación y límites entre responsabilidades.",
+      "teoria_tecnica": "Maintainability es una característica del modelo ISO/IEC 25010:2023 que describe la capacidad del producto para ser modificado por quienes lo mantienen con efectividad y eficiencia. Incluye dimensiones como modularidad, reusabilidad, analizabilidad, modificabilidad y testabilidad según el modelo.\n\nModularidad separa responsabilidades y limita dependencias; analizabilidad facilita comprender impacto de un cambio; modificabilidad permite realizar cambios sin introducir regresiones; testabilidad facilita verificar comportamiento; reusabilidad permite aprovechar componentes en contextos adecuados.\n\nEn frontend, mantenibilidad depende de arquitectura de componentes, separación de dominio/presentación, contratos API claros, tipado, gestión de estado, convenciones, documentación, accesibilidad y pruebas. Un componente monolítico con múltiples efectos y reglas puede ser difícil de modificar aunque sea pequeño en líneas.\n\nMétricas como complejidad, duplicación, acoplamiento, tamaño de módulos y tiempo de cambio pueden ayudar, pero no representan mantenibilidad completa. Revisión de código y experiencia del equipo aportan contexto.\n\nDeuda técnica describe costo futuro asociado a decisiones que priorizan rapidez o dejan problemas de estructura. No toda deuda es mala: puede ser decisión consciente con plan de pago. Se vuelve riesgosa cuando no se conoce, crece o bloquea cambios frecuentes.\n\nRefactoriza en pasos pequeños y protege comportamiento con pruebas. Evita reescrituras masivas sin evidencia o plan de migración. Mide si la intervención reduce tiempo/defectos o mejora capacidad de cambio.\n\nLa mantenibilidad también requiere dependencias actualizadas, documentación útil, onboarding y observabilidad. No es solo limpieza de código: incluye todo lo que facilita operar y modificar el producto.",
+      "explicacion_sencilla": "Mantenibilidad es qué tan fácil y eficiente resulta corregir o cambiar una aplicación. Un código modular, comprensible y probado suele ser más fácil de mantener que uno acoplado y sin pruebas.",
+      "conceptos_fundamentales": "- **Maintainability:** facilidad/eficiencia de modificación.\n- **Modularity:** separación de responsabilidades.\n- **Reusability:** reutilización apropiada.\n- **Analyzability:** facilidad de comprender impacto.\n- **Modifiability:** facilidad de cambio.\n- **Testability:** facilidad de verificar.\n- **Technical debt:** costo futuro de decisiones técnicas.\n- **Coupling:** dependencia entre módulos.",
+      "aplicaciones_practicas": "1. Revisa componente monolítico.\n2. Identifica responsabilidades mezcladas.\n3. Define límites y contratos.\n4. Añade pruebas antes de refactor.\n5. Reduce duplicación de reglas.\n6. Actualiza documentación y dependencias.\n7. Mide tiempo/defectos antes y después.",
+      "errores_frecuentes": "- Confundir mantenibilidad con estilo visual del código.\n- Extraer abstracciones sin necesidad.\n- Reescribir todo sin pruebas.\n- Ignorar deuda técnica acumulada.\n- Medir solo líneas de código.\n- Olvidar documentación, dependencias y onboarding.",
+      "evaluacion_aprendizaje": "Entrega diagnóstico de mantenibilidad de un módulo frontend. Evalúa modularidad, analizabilidad, modificabilidad, testabilidad y deuda técnica. Propón refactor incremental con pruebas y métricas de resultado.",
+      "ejemplos": [
+        {
+          "titulo": "Mejorar mantenibilidad de un módulo",
+          "contexto": "Un módulo de perfil contiene fetch, validación, estado, navegación y UI en un único componente.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Antes:\nProfilePage\n- obtiene datos\n- valida formulario\n- gestiona sesión\n- navega\n- renderiza todo\n\nPropuesta:\nprofileApi -> contrato de datos\nuseProfile -> estado/acciones\nprofileValidation -> reglas puras\nProfileForm -> interacción\nProfileSummary -> presentación",
+          "salida_esperada": "La separación reduce responsabilidades y permite probar reglas, API y UI con distintos niveles.",
+          "explicacion": "No dividas por dividir: los límites deben reflejar responsabilidades estables y reducir acoplamiento."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Facilidad de modificación",
+          "enunciado": "¿Qué característica de calidad describe la facilidad y eficiencia para modificar un producto?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Maintainability",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Auditar mantenibilidad",
+          "enunciado": "Evalúa módulo frontend por modularidad, analizabilidad, modificabilidad y testabilidad. Propón refactor con pruebas y métricas.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "modularidad",
+                "analizabilidad",
+                "modificabilidad",
+                "testabilidad",
+                "deuda técnica",
+                "pruebas"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC 25010:2023 — Product quality model",
+          "url": "https://www.iso.org/standard/78176.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/78176.html",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Google SRE",
+          "titulo": "Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/sre-book/service-level-objectives/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Fiabilidad.",
+      "objetivos": "- Explicar fiabilidad como capacidad de mantener funciones bajo condiciones y periodo definidos.\n- Reconocer disponibilidad, tolerancia a fallos y recuperabilidad.\n- Diseñar indicadores y pruebas de resiliencia.\n- Relacionar fiabilidad frontend con APIs, dependencias y experiencia degradada.",
+      "conocimientos_previos": "Conocer arquitectura web, HTTP, disponibilidad, observabilidad y manejo de errores.",
+      "introduccion": "Una aplicación fiable no es solo aquella que responde cuando todo funciona. También debe manejar errores, recuperarse de fallos y mantener funciones importantes bajo condiciones previstas. La fiabilidad depende del frontend, backend, infraestructura y servicios externos.",
+      "teoria_tecnica": "Reliability es una característica de calidad que describe la capacidad de un producto para realizar funciones especificadas bajo condiciones definidas durante un periodo. Incluye aspectos como madurez, disponibilidad, tolerancia a fallos y recuperabilidad según el modelo de calidad.\n\nDisponibilidad expresa la proporción de tiempo/solicitudes en que el servicio está utilizable según definición. MTBF estima tiempo medio entre fallos; MTTR puede referirse a tiempo medio de reparación/recuperación y debe definirse con precisión. Estas métricas requieren eventos y ventanas explícitas.\n\nTolerancia a fallos permite mantener servicio aceptable cuando componentes fallan. En frontend puede incluir estados de error, reintentos controlados, caché, fallback, degradación funcional y persistencia segura. En backend se utilizan redundancia, colas, circuit breakers, timeouts y recuperación.\n\nRecoverability describe capacidad de restaurar estado y servicio tras fallo. Diseña manejo de sesión expirada, reanudación de tareas, idempotencia, backups y reconciliación cuando hay operaciones distribuidas.\n\nFiabilidad no significa cero fallos. Se define SLI/SLO y presupuesto de error para equilibrar confiabilidad y velocidad de cambio. La observabilidad permite detectar y diagnosticar problemas antes de que afecten a muchos usuarios.\n\nPrueba fallos controlados: API 500, timeout, desconexión, expiración de token, pérdida de conexión y dependencia lenta. Verifica que UI no duplica operaciones, informa con claridad y permite recuperación segura.\n\nNo ocultes fallos con reintentos infinitos. Reintenta solo cuando procede, con backoff y límites. No repitas operaciones no idempotentes sin protección.",
+      "explicacion_sencilla": "Fiabilidad es la capacidad de funcionar correctamente durante un periodo y condiciones definidos, y de recuperarse cuando algo falla. Incluye disponibilidad, tolerancia a fallos y recuperación.",
+      "conceptos_fundamentales": "- **Reliability:** desempeño correcto bajo condiciones/periodo.\n- **Availability:** proporción de servicio utilizable.\n- **Fault tolerance:** continuidad ante fallos.\n- **Recoverability:** restauración tras fallo.\n- **MTBF:** tiempo medio entre fallos.\n- **MTTR:** tiempo medio de reparación/recuperación, según definición.\n- **SLO/error budget:** objetivo y margen de error.\n- **Resilience:** capacidad de adaptarse y recuperarse.",
+      "aplicaciones_practicas": "1. Define SLI de disponibilidad.\n2. Simula API 500/timeout.\n3. Prueba sesión expirada.\n4. Implementa retry limitado con backoff.\n5. Verifica idempotencia de operaciones.\n6. Prueba recuperación de estado.\n7. Analiza incidentes y MTTR.",
+      "errores_frecuentes": "- Confundir disponibilidad con fiabilidad completa.\n- Reintentar infinitamente.\n- Duplicar operaciones POST sin idempotencia.\n- No probar fallos de dependencias.\n- No definir ventana/denominador de SLI.\n- Ocultar errores sin permitir recuperación.",
+      "evaluacion_aprendizaje": "Entrega plan de fiabilidad para flujo de inscripción con SLI/SLO, fallos simulados, tolerancia, recuperación, idempotencia y observabilidad. Incluye acciones para mejorar MTTR.",
+      "ejemplos": [
+        {
+          "titulo": "Recuperarse de una API temporalmente caída",
+          "contexto": "El catálogo falla de forma temporal y el frontend debe mantener una experiencia clara.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Estados UI:\n- loading\n- success\n- empty\n- error recuperable\n\nPolítica:\n- timeout limitado\n- retry con backoff para GET\n- mensaje y botón reintentar\n- no duplicar POST de inscripción\n- conservar formulario si es seguro",
+          "salida_esperada": "La interfaz informa del fallo y permite recuperación sin ocultar errores ni duplicar acciones.",
+          "explicacion": "La política depende de idempotencia y sensibilidad de datos. No reintentes automáticamente una operación de escritura sin garantía."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Servicio utilizable",
+          "enunciado": "¿Qué característica mide la proporción de tiempo o solicitudes en que el servicio está disponible?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Availability",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar fiabilidad",
+          "enunciado": "Define SLI/SLO de disponibilidad y escenarios API 500/timeout/sesión expirada. Añade retry con backoff e idempotencia.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Availability",
+                "SLO",
+                "timeout",
+                "backoff",
+                "idempotencia",
+                "recuperación"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google SRE",
+          "titulo": "Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/sre-book/service-level-objectives/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Google SRE",
+          "titulo": "Implementing SLOs",
+          "url": "https://sre.google/workbook/implementing-slos/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/workbook/implementing-slos/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Seguridad.",
+      "objetivos": "- Explicar seguridad como protección de información y recursos frente a amenazas.\n- Relacionar confidencialidad, integridad, autenticidad, responsabilidad y autorización.\n- Aplicar controles de seguridad al ciclo de desarrollo frontend.\n- Definir evidencias y verificación con un estándar como OWASP ASVS.",
+      "conocimientos_previos": "Conocer autenticación, autorización, HTTP, cookies, tokens, CORS y vulnerabilidades web.",
+      "introduccion": "La seguridad de una aplicación frontend no se consigue ocultando botones ni confiando en el navegador. Se protege información y recursos mediante controles en cliente, servidor, infraestructura y proceso. El backend debe validar cada operación y el frontend debe reducir exposición y errores.",
+      "teoria_tecnica": "Security es una característica de calidad relacionada con proteger información y datos para que el acceso corresponda a identidad, autorización y nivel apropiado. ISO/IEC 25010 incluye dimensiones como confidencialidad, integridad, no repudio, responsabilidad y autenticidad en el modelo de seguridad.\n\nEl frontend es un entorno no confiable: el usuario puede inspeccionar código, modificar requests, cambiar estado local y llamar APIs directamente. La autorización debe aplicarse en servidor por usuario, rol, acción y recurso. Ocultar una opción no protege endpoint.\n\nControles frontend incluyen evitar XSS, escapar/sanitizar contenido, política CSP, manejo seguro de sesión, protección de tokens, dependencias confiables, validación de entradas y no exposición de secretos. La validación cliente mejora UX, pero el servidor vuelve a validar.\n\nOWASP ASVS ofrece requisitos verificables para controles de seguridad de aplicaciones web. El nivel y alcance se seleccionan según riesgo; no se debe afirmar conformidad por ejecutar un escáner superficial.\n\nThreat modeling identifica activos, actores, límites de confianza, flujos de datos y amenazas. Define mitigaciones y pruebas: control de acceso, CSRF, XSS, SSRF, inyección, seguridad de sesión, logging y configuración.\n\nSeguridad requiere ciclo continuo: análisis de dependencias, SAST, DAST, pruebas de autorización, revisión, gestión de vulnerabilidades, respuesta a incidentes y actualizaciones. Un producto puede ser seguro hoy y volverse vulnerable por una dependencia nueva.\n\nNo registres contraseñas, tokens, cookies ni datos personales. Minimiza telemetría y aplica retención. La seguridad debe equilibrarse con accesibilidad y usabilidad, no utilizarse como excusa para bloquear usuarios legítimos.",
+      "explicacion_sencilla": "Seguridad protege datos y funciones para que solo personas y sistemas autorizados puedan acceder y modificarlos. El navegador no es confiable: el servidor debe validar cada operación.",
+      "conceptos_fundamentales": "- **Confidentiality:** acceso a información autorizado.\n- **Integrity:** protección frente a modificación indebida.\n- **Authenticity:** demostrar identidad.\n- **Accountability:** trazabilidad de acciones.\n- **Authorization:** permisos por recurso/acción.\n- **Threat modeling:** identificación sistemática de amenazas.\n- **ASVS:** estándar verificable de seguridad de aplicaciones.\n- **Secure SDLC:** controles durante ciclo de desarrollo.",
+      "aplicaciones_practicas": "1. Dibuja límites de confianza.\n2. Identifica activos y amenazas.\n3. Prueba autorización por objeto.\n4. Revisa XSS/CSRF/sesiones.\n5. Ejecuta SAST y dependency scanning.\n6. Mapea controles a OWASP ASVS.\n7. Elimina secretos de logs y bundles.",
+      "errores_frecuentes": "- Confiar en ocultar botones como autorización.\n- Guardar secretos en frontend.\n- Validar solo en cliente.\n- Registrar tokens o contraseñas.\n- Declarar seguridad por pasar un escáner.\n- Ignorar dependencias y actualizaciones.",
+      "evaluacion_aprendizaje": "Entrega threat model de una SPA con activos, límites, amenazas y mitigaciones. Incluye controles ASVS, pruebas de autorización, sesión, XSS/CSRF y gestión de secretos.",
+      "ejemplos": [
+        {
+          "titulo": "Proteger una ruta administrativa",
+          "contexto": "El frontend muestra panel administrativo solo a usuarios autorizados.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Frontend:\n- puede ocultar navegación por rol\n- muestra estado de acceso\n\nBackend:\n- autentica sesión/token\n- verifica permiso en cada endpoint\n- comprueba propiedad/rol\n- registra evento sin secretos\n\nPrueba:\n- usuario común llama API directamente -> 403",
+          "salida_esperada": "El servidor aplica autorización aunque el cliente modifique interfaz o llame al endpoint manualmente.",
+          "explicacion": "La interfaz mejora experiencia, pero la decisión de seguridad debe ejecutarse en backend. No confíes en claims locales sin validación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Control de acceso",
+          "enunciado": "¿Qué control determina si un usuario autenticado puede ejecutar una acción sobre un recurso?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Authorization",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear threat model frontend",
+          "enunciado": "Define activos, límites de confianza, amenazas XSS/CSRF/BOLA y controles cliente/servidor. Incluye evidencia ASVS.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "activos",
+                "límites de confianza",
+                "XSS",
+                "CSRF",
+                "BOLA",
+                "Authorization",
+                "ASVS"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "OWASP",
+          "titulo": "Application Security Verification Standard",
+          "url": "https://owasp.org/www-project-application-security-verification-standard/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://owasp.org/www-project-application-security-verification-standard/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC 25010:2023 — Product quality model",
+          "url": "https://www.iso.org/standard/78176.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/78176.html",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Rendimiento.",
+      "objetivos": "- Explicar rendimiento como eficiencia temporal y de recursos.\n- Definir presupuestos de rendimiento para frontend.\n- Medir Core Web Vitals, API latency y consumo de recursos.\n- Priorizar optimizaciones mediante perfiles y objetivos medibles.",
+      "conocimientos_previos": "Conocer HTTP, JavaScript, CSS, performance testing, latencia y Core Web Vitals.",
+      "introduccion": "El rendimiento influye en cuánto tarda una persona en ver contenido y responder a la interfaz. No se limita a velocidad del servidor: depende de red, tamaño de recursos, ejecución JavaScript, renderizado y dispositivos. Debe definirse con métricas y objetivos realistas.",
+      "teoria_tecnica": "Performance efficiency en ISO/IEC 25010 relaciona rendimiento y recursos utilizados bajo condiciones definidas. Incluye comportamiento temporal, utilización de recursos y capacidad. El objetivo no es que todo sea instantáneo, sino cumplir necesidades de usuario y límites operativos.\n\nEn frontend, Core Web Vitals principales incluyen LCP (carga del contenido principal), INP (respuesta a interacciones) y CLS (estabilidad visual). Las métricas se evalúan en condiciones de campo y laboratorio con metodologías específicas; no son equivalentes a tiempo de respuesta de API.\n\nRendimiento depende de DNS, conexión/TLS, TTFB, descarga, parse/compile JavaScript, CSS, renderizado, imágenes, fuentes y tareas del hilo principal. Un backend rápido no compensa un bundle enorme ni un navegador bloqueado.\n\nDefine performance budget para tamaño de JS/CSS, imágenes, LCP/INP/CLS, p95 de API y consumo de memoria. Los umbrales deben considerar dispositivos, región, red y objetivo del producto. Utiliza Lighthouse/DevTools para laboratorio y RUM para campo.\n\nOptimiza con evidencia: code splitting, lazy loading, compresión, CDN, caching, imágenes adaptativas, reducir JavaScript, evitar long tasks, virtualizar listas cuando sea necesario y mejorar consultas API. Cada técnica tiene tradeoffs; no la apliques sin medir.\n\nPruebas de carga evalúan APIs/servidores; pruebas de navegador evalúan experiencia de renderizado. Combina ambas y registra entorno, build y datos.\n\nNo persigas un score único de Lighthouse ni ignores accesibilidad/funcionalidad para mejorar métricas. El rendimiento debe evaluarse como parte del producto completo.",
+      "explicacion_sencilla": "Rendimiento mide qué tan rápido responde la aplicación y cuántos recursos utiliza. En frontend importa red, JavaScript, renderizado e interacción, no solo el tiempo del servidor.",
+      "conceptos_fundamentales": "- **Performance efficiency:** rendimiento relativo a recursos.\n- **LCP:** carga del contenido principal.\n- **INP:** respuesta a interacciones.\n- **CLS:** estabilidad visual.\n- **TTFB:** tiempo hasta primer byte.\n- **Performance budget:** límite acordado.\n- **Long task:** tarea que bloquea hilo principal.\n- **RUM/Lab:** medición de campo/laboratorio.",
+      "aplicaciones_practicas": "1. Mide Core Web Vitals.\n2. Graba Performance trace.\n3. Revisa bundle y recursos.\n4. Define budgets JS/CSS/imagen.\n5. Optimiza cuello de botella identificado.\n6. Mide p95 de API y experiencia.\n7. Compara laboratorio y campo.",
+      "errores_frecuentes": "- Medir solo servidor.\n- Confundir LCP/INP con response time HTTP.\n- Optimizar score sin revisar experiencia.\n- Aplicar lazy loading a contenido principal sin evaluar impacto.\n- No segmentar por dispositivo/red.\n- Optimizar sin baseline.",
+      "evaluacion_aprendizaje": "Entrega auditoría de rendimiento de una página frontend con LCP/INP/CLS, TTFB, bundle, long tasks y p95 API. Define budgets y prioriza una optimización demostrada antes/después.",
+      "ejemplos": [
+        {
+          "titulo": "Crear presupuesto de rendimiento",
+          "contexto": "El equipo establece límites para una página de catálogo.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Performance budget (ejemplo de proyecto):\n- LCP p75 dentro del objetivo acordado\n- INP p75 dentro del objetivo\n- CLS p75 dentro del objetivo\n- JS inicial comprimido < presupuesto\n- imágenes optimizadas\n- API catálogo p95 < SLO\n\nMedición: Lighthouse + RUM + APM",
+          "salida_esperada": "El presupuesto combina experiencia de navegador y tiempos de API para evitar optimizar una sola capa.",
+          "explicacion": "Los umbrales deben fijarse según el producto y las recomendaciones actuales de Core Web Vitals; no son valores normativos universales."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Interacción web",
+          "enunciado": "¿Qué Core Web Vital mide la capacidad de respuesta a interacciones?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "INP",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Definir performance budget",
+          "enunciado": "Crea presupuesto con LCP, INP, CLS, JS inicial y p95 API. Define herramientas de medición y baseline.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "LCP",
+                "INP",
+                "CLS",
+                "JavaScript",
+                "p95",
+                "Lighthouse",
+                "RUM"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "web.dev",
+          "titulo": "Web Vitals",
+          "url": "https://web.dev/articles/vitals",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://web.dev/articles/vitals",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Google SRE",
+          "titulo": "Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/sre-book/service-level-objectives/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Usabilidad.",
+      "objetivos": "- Explicar usabilidad en el contexto de usuarios, objetivos y contexto.\n- Identificar eficacia, eficiencia, satisfacción y protección frente a errores.\n- Relacionar usabilidad con interaction capability de ISO/IEC 25010:2023.\n- Evaluar tareas y barreras sin reducir usabilidad a estética.",
+      "conocimientos_previos": "Conocer UX, usability testing, accesibilidad, diseño de interacción y métricas.",
+      "introduccion": "Una interfaz usable permite a personas concretas lograr objetivos en un contexto concreto. No basta con que sea bonita o técnicamente funcional. La usabilidad debe evaluarse mediante tareas, observación, errores y satisfacción, teniendo en cuenta accesibilidad y diversidad de usuarios.",
+      "teoria_tecnica": "Usabilidad describe el grado en que usuarios especificados pueden alcanzar objetivos con eficacia, eficiencia y satisfacción en un contexto de uso. En ISO/IEC 25010:2011 existía una característica denominada usability; la edición 2023 utiliza interaction capability como característica de calidad de producto. No cites ambos nombres como si fueran idénticos sin explicar edición y alcance.\n\nLa interacción con el producto puede analizarse mediante reconocibilidad, aprendizaje, operabilidad, protección frente a errores, engagement, inclusividad, asistencia al usuario y autodescriptividad según el modelo/terminología aplicable. La experiencia real también depende de contexto, dispositivo, capacidades y tarea.\n\nEficacia mide si se completa objetivo; eficiencia considera esfuerzo/tiempo; satisfacción refleja experiencia percibida. Estas dimensiones deben observarse en tareas representativas y no inferirse solo de opiniones o estética.\n\nUsabilidad y accesibilidad se relacionan, pero no son sinónimos. Una interfaz puede ser fácil para usuarios de ratón y bloquear teclado o lector de pantalla. La evaluación debe incluir diversidad de capacidades, tecnologías de asistencia y condiciones de uso.\n\nDiseño consistente, feedback visible, prevención/recuperación de errores, navegación clara, lenguaje comprensible y control del usuario suelen mejorar interacción. Evita sobrecargar interfaz con opciones simultáneas; la jerarquía y progressive disclosure pueden reducir carga cognitiva.\n\nEvalúa con tareas reales, prototipos y pruebas moderadas/no moderadas. Registra éxito, tiempo, errores, ayudas y satisfacción. No guíes a participantes para conseguir resultados positivos.\n\nUsabilidad no se garantiza con un checklist visual ni con cumplir WCAG solamente. Requiere pruebas en contexto y mejoras iterativas.",
+      "explicacion_sencilla": "Usabilidad es qué tan bien las personas pueden lograr sus objetivos con una interfaz. Se evalúa observando tareas, esfuerzo, errores y satisfacción, en el contexto donde realmente se utiliza.",
+      "conceptos_fundamentales": "- **Usability:** eficacia, eficiencia y satisfacción en contexto.\n- **Interaction capability:** característica ISO 25010:2023.\n- **Effectiveness:** logro del objetivo.\n- **Efficiency:** esfuerzo/tiempo.\n- **Satisfaction:** experiencia percibida.\n- **Learnability:** facilidad de aprendizaje.\n- **Error protection:** prevención/recuperación.\n- **Inclusivity:** interacción para diversidad de usuarios.\n- **Context of use:** usuarios, tareas y entorno.",
+      "aplicaciones_practicas": "1. Define tareas clave de la aplicación.\n2. Prueba con usuarios representativos.\n3. Mide éxito/tiempo/errores.\n4. Revisa consistencia y feedback.\n5. Prueba prevención y recuperación de errores.\n6. Incluye teclado/lector de pantalla.\n7. Prioriza cambios y repite evaluación.",
+      "errores_frecuentes": "- Confundir usabilidad con estética.\n- Confundir usabilidad con accesibilidad.\n- Citar modelo ISO 2011 como si fuera edición 2023.\n- Preguntar solo si el usuario «gusta» de la interfaz.\n- Guiar a participantes durante tareas.\n- Optimizar para un único perfil de usuario.",
+      "evaluacion_aprendizaje": "Entrega evaluación de usabilidad de una tarea frontend con perfil de usuario, contexto, métricas de eficacia/eficiencia/satisfacción y pruebas de accesibilidad. Explica terminología ISO 25010:2011 frente a 2023.",
+      "ejemplos": [
+        {
+          "titulo": "Evaluar usabilidad del buscador",
+          "contexto": "Una persona debe encontrar un curso y guardar el resultado.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Tarea: «Encuentra un curso de HTML para principiantes y guárdalo».\n\nMedir:\n- éxito sin ayuda\n- tiempo\n- errores y retrocesos\n- claridad de resultados\n- satisfacción\n- uso con teclado\n\nHallazgo: filtros no se comprenden",
+          "salida_esperada": "La evaluación mide tarea y contexto, no preferencia estética aislada.",
+          "explicacion": "Una sesión pequeña aporta hallazgos cualitativos; declara límites de muestra y combina con analítica cuando sea adecuado."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Logro de tarea",
+          "enunciado": "¿Qué dimensión de usabilidad indica si la persona consigue completar su objetivo?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Eficacia",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Planificar evaluación de usabilidad",
+          "enunciado": "Diseña prueba de búsqueda de curso con usuarios, contexto, eficacia/eficiencia/satisfacción y revisión accesible.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "tarea",
+                "usuarios",
+                "eficacia",
+                "eficiencia",
+                "satisfacción",
+                "teclado",
+                "lector de pantalla"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "W3C WAI",
+          "titulo": "Evaluating Web Accessibility",
+          "url": "https://www.w3.org/WAI/test-evaluate/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/WAI/test-evaluate/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Nielsen Norman Group",
+          "titulo": "Usability 101",
+          "url": "https://www.nngroup.com/articles/usability-101/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.nngroup.com/articles/usability-101/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.9",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "No confundas normas de calidad de producto, procesos de ciclo de vida y modelos de capacidad organizacional. ISO/IEC 25010:2023 define un modelo de calidad de producto de nueve características; ISO/IEC/IEEE 12207:2026 establece procesos de ciclo de vida; CMMI es un modelo de mejora de capacidad organizacional. No son intercambiables ni certifican por sí solos una aplicación frontend.",
+      "leccion": "Product Quality Model.",
+      "objetivos": "- Explicar un modelo de calidad de producto como estructura para definir atributos y medidas.\n- Diferenciar calidad de producto y calidad en uso.\n- Seleccionar características relevantes según contexto y riesgo.\n- Construir requisitos, medidas y evidencias trazables.",
+      "conocimientos_previos": "Conocer ISO/IEC 25010, atributos de calidad, indicadores, pruebas y requisitos no funcionales.",
+      "introduccion": "Un modelo de calidad organiza propiedades del producto para que el equipo pueda especificar y evaluar qué significa calidad. No es un ranking universal ni un checklist idéntico para todos: ayuda a seleccionar atributos importantes según usuarios, contexto y riesgos.",
+      "teoria_tecnica": "Un product quality model organiza propiedades de un producto en características y subcaracterísticas que pueden especificarse, medirse y evaluarse. ISO/IEC 25010:2023 define un modelo de nueve características para productos software/TIC; otros modelos pueden tener propósitos o estructuras diferentes.\n\nDistingue product quality de quality in use. La calidad de producto describe propiedades internas/externas del artefacto bajo condiciones especificadas; calidad en uso considera resultados para usuarios en un contexto, como eficacia, eficiencia, satisfacción, ausencia de riesgo y cobertura de contexto según modelo aplicable.\n\nUn modelo ayuda a convertir expectativas generales en requisitos de calidad. Para cada característica define escenario, actor, contexto, condición, umbral, método y evidencia. Ejemplo: «el portal soportará N solicitudes simultáneas con p95 menor a X y error rate menor a Y»; o «una persona puede completar inscripción con teclado sin ayuda».\n\nNo todas las características tienen igual prioridad. Una aplicación educativa puede priorizar interaction capability, accessibility, reliability, security y maintainability; una herramienta médica puede requerir análisis safety más riguroso. La selección debe justificarse por impacto y riesgo.\n\nLos modelos de calidad pueden guiar matrices de evaluación, pruebas, decisiones arquitectónicas y planes de mejora. Evita duplicar indicadores o crear medidas sin relación con decisiones. Una característica abstracta requiere subcaracterísticas y métricas concretas.\n\nLa evidencia puede incluir pruebas, auditorías, mediciones, revisión de código, observación de usuarios, análisis de seguridad y monitoreo de producción. Ningún método aislado evalúa todos los atributos.\n\nUn modelo no sustituye juicio profesional ni garantiza conformidad. Debes declarar edición, alcance, criterios, contexto y limitaciones. Revisa el modelo cuando cambian producto, usuarios, tecnología o riesgos.",
+      "explicacion_sencilla": "Un modelo de calidad organiza qué propiedades debe tener un producto y cómo evaluarlas. Ayuda a elegir criterios medibles según el contexto, en vez de decir simplemente que el software debe ser «bueno».",
+      "conceptos_fundamentales": "- **Product quality model:** estructura de atributos del producto.\n- **Quality in use:** resultados para usuarios en contexto.\n- **Characteristic:** dimensión de calidad.\n- **Subcharacteristic:** aspecto más específico.\n- **Quality requirement:** requisito medible.\n- **Measure:** forma de cuantificar/evaluar.\n- **Evidence:** resultado verificable.\n- **Context:** usuarios, objetivos y condiciones.\n- **Tailoring:** selección contextual de atributos.",
+      "aplicaciones_practicas": "1. Selecciona producto frontend.\n2. Define contexto y perfiles.\n3. Elige características relevantes.\n4. Traduce a requisitos medibles.\n5. Asocia método/evidencia.\n6. Prioriza por riesgo.\n7. Revisa modelo al cambiar contexto.",
+      "errores_frecuentes": "- Tratar el modelo como checklist universal.\n- Confundir calidad de producto y calidad en uso.\n- Elegir métricas sin decisión asociada.\n- Omitir contexto y condiciones de medición.\n- Declarar conformidad sin evidencia.\n- Utilizar modelo sin indicar edición.",
+      "evaluacion_aprendizaje": "Entrega un modelo de calidad adaptado a una SPA. Diferencia calidad de producto y calidad en uso, selecciona al menos seis atributos, define requisitos/medidas/evidencias y justifica prioridades.",
+      "ejemplos": [
+        {
+          "titulo": "Construir modelo de calidad para una SPA",
+          "contexto": "El equipo define atributos de calidad para un portal académico usado en móviles y escritorio.",
+          "lenguaje": "Quality Engineering / Metrics",
+          "codigo": "Contexto: estudiantes y tutores, móvil/escritorio\n\nAtributos:\n- funcionalidad: inscripción correcta\n- interacción: navegación clara y accesible\n- rendimiento: LCP/INP dentro de objetivo\n- confiabilidad: recuperación ante API fallida\n- seguridad: permisos por recurso\n- mantenibilidad: módulos testeables\n\nEvidencia: tests, auditorías, RUM, revisión",
+          "salida_esperada": "El modelo convierte calidad en un conjunto de requisitos y métodos de evaluación adaptados al producto.",
+          "explicacion": "No todas las métricas son comparables ni aplican en cualquier contexto. Documenta prioridades y criterios de aceptación."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estructura de atributos",
+          "enunciado": "¿Cómo se denomina la estructura que organiza características y subcaracterísticas para evaluar calidad de un producto?",
+          "instrucciones": "Escribe únicamente el concepto o estándar solicitado.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Product Quality Model",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir modelo de calidad",
+          "enunciado": "Crea modelo para SPA con contexto, características, requisitos, métricas, evidencia y prioridades. Distingue product quality y quality in use.",
+          "instrucciones": "Entrega modelo, matriz o conjunto de indicadores con definiciones, fuentes y umbrales contextualizados. La coincidencia de fragmentos no demuestra conformidad con un estándar; justifica alcance, método y evidencia.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Product Quality Model",
+                "Quality in use",
+                "contexto",
+                "características",
+                "métricas",
+                "evidencia",
+                "prioridades"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISO",
+          "titulo": "ISO/IEC 25010:2023 — Product quality model",
+          "url": "https://www.iso.org/standard/78176.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.iso.org/standard/78176.html",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "W3C",
+          "titulo": "WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.w3.org/TR/WCAG22/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        },
+        {
+          "publicador": "Google SRE",
+          "titulo": "Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://sre.google/sre-book/service-level-objectives/",
+          "nota": "Estándar, modelo o guía oficial/profesional para consulta y atribución. Revisa edición y ámbito de aplicación antes de usarlo como requisito contractual."
+        }
+      ]
+    }
+  ]
+}
