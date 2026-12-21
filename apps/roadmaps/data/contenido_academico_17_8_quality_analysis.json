@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las herramientas de análisis aportan señales, no sustituyen revisión técnica. Ajusta reglas al proyecto, revisa falsos positivos y define quality gates por riesgo. Formato, lint, typecheck, SAST y cobertura cumplen funciones distintas.",
+      "leccion": "Static Analysis.",
+      "objetivos": "- Explicar análisis estático y su diferencia frente a pruebas dinámicas.\n- Identificar defectos, riesgos y patrones sin ejecutar la aplicación.\n- Combinar lint, typecheck, SAST y análisis de dependencias.\n- Interpretar falsos positivos/negativos y configurar gates de CI.",
+      "conocimientos_previos": "Conocer código JavaScript/TypeScript, CI, pruebas y seguridad básica.",
+      "introduccion": "Static Analysis examina código o artefactos sin ejecutar la aplicación. Puede detectar errores de tipos, patrones peligrosos, complejidad, vulnerabilidades y convenciones incumplidas. Es una capa temprana de feedback, pero no demuestra que el comportamiento real sea correcto.",
+      "teoria_tecnica": "Static analysis analiza código fuente, bytecode o artefactos sin ejecutar el programa en el entorno objetivo. Puede utilizar parsing, AST, type checking, reglas, patrones, dataflow y análisis de dependencias para encontrar problemas.\n\nEn frontend incluye ESLint, TypeScript compiler, SAST, detección de secretos, análisis de dependencias, complejidad y reglas de arquitectura. Cada herramienta cubre una clase de problemas; ninguna reemplaza todas las demás.\n\nAnálisis estático puede encontrar variables no usadas, errores de tipos, imports inválidos, APIs inseguras, sinks XSS, dependencias vulnerables o configuraciones peligrosas. No puede demostrar que la interfaz sea usable, que una ruta funcione en navegador o que una respuesta API sea correcta en runtime.\n\nLos resultados incluyen falsos positivos (hallazgo no explotable/no relevante) y falsos negativos (problema no detectado). Revisa contexto, versión, alcance y confianza. No desactives reglas globalmente por un falso positivo aislado; documenta supresión puntual con justificación y vencimiento cuando sea posible.\n\nIntegra análisis en CI con niveles: bloquea errores críticos, informa advertencias y monitorea tendencias. Define ownership y proceso de remediación. Los gates deben ser estables y no generar ruido que lleve a ignorar alertas.\n\nSAST analiza patrones de seguridad en código; análisis de dependencias revisa componentes externos; secret scanning detecta credenciales; type checking verifica consistencia estática de tipos. Son técnicas relacionadas, pero distintas.\n\nEl análisis debe ejecutarse sobre cambios y, periódicamente, sobre todo el repositorio. Mantén herramientas actualizadas y revisa reglas con cambios de lenguaje/framework.",
+      "explicacion_sencilla": "Static Analysis revisa código sin ejecutar la aplicación. Puede detectar errores de tipos, patrones inseguros y problemas de estilo, pero no comprueba todos los comportamientos que ocurren en navegador.",
+      "conceptos_fundamentales": "- **Static analysis:** análisis sin ejecución.\n- **AST:** árbol de sintaxis abstracta.\n- **Type checking:** verificación de tipos.\n- **SAST:** análisis estático de seguridad.\n- **Dependency scanning:** análisis de paquetes externos.\n- **Secret scanning:** detección de credenciales.\n- **False positive/negative:** detección incorrecta u omisión.\n- **Quality gate:** regla para aceptar/bloquear cambios.",
+      "aplicaciones_practicas": "1. Ejecuta ESLint y TypeScript.\n2. Añade SAST en CI.\n3. Escanea dependencias y secretos.\n4. Revisa hallazgos críticos.\n5. Documenta supresión puntual.\n6. Define gate por severidad.\n7. Reevalúa reglas y falsos positivos.",
+      "errores_frecuentes": "- Creer que análisis estático reemplaza pruebas dinámicas.\n- Ignorar hallazgos por exceso de ruido.\n- Desactivar reglas globales por un caso.\n- Bloquear CI por advertencias sin priorización.\n- Confundir SAST con dependency scanning.\n- Suponer que ausencia de hallazgos significa código seguro.",
+      "evaluacion_aprendizaje": "Entrega pipeline con lint, typecheck, SAST, dependency scanning y secret scanning. Clasifica hallazgos, justifica supresiones y define qué severidades bloquean una PR.",
+      "ejemplos": [
+        {
+          "titulo": "Análisis estático en CI",
+          "contexto": "El pipeline revisa código antes de ejecutar pruebas funcionales.",
+          "lenguaje": "JavaScript / TypeScript / CI",
+          "codigo": "npm run lint\nnpx tsc --noEmit\n\n# Ejemplo de SAST según herramienta instalada\nsemgrep scan --config auto .\n\n# Revisar hallazgos y severidad antes de bloquear",
+          "salida_esperada": "La pipeline ejecuta análisis de estilo, tipos y patrones de seguridad sin iniciar la aplicación.",
+          "explicacion": "Los comandos dependen de herramientas instaladas y configuración del repositorio. Revisa reglas, falsos positivos y alcance antes de crear quality gate."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Análisis sin ejecución",
+          "enunciado": "¿Cómo se llama el análisis que examina código sin ejecutar el programa?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Static Analysis",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar análisis estático",
+          "enunciado": "Define pasos de lint, typecheck, SAST y dependency scan en CI. Establece tratamiento de falsos positivos y umbrales de bloqueo.",
+          "instrucciones": "Entrega configuración o reporte y explica alcance, reglas, umbrales y tratamiento de hallazgos. La coincidencia de fragmentos no demuestra que el análisis sea correcto; ejecuta la herramienta y revisa falsos positivos/negativos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "npm run lint",
+                "tsc --noEmit",
+                "SAST",
+                "dependency",
+                "false positive",
+                "quality gate"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ESLint",
+          "titulo": "Getting Started",
+          "url": "https://eslint.org/docs/latest/use/getting-started",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://eslint.org/docs/latest/use/getting-started",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        },
+        {
+          "publicador": "TypeScript",
+          "titulo": "TSConfig strict",
+          "url": "https://www.typescriptlang.org/tsconfig/strict.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://www.typescriptlang.org/tsconfig/strict.html",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        },
+        {
+          "publicador": "OWASP",
+          "titulo": "Source Code Analysis Tools",
+          "url": "https://owasp.org/www-community/Source_Code_Analysis_Tools",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://owasp.org/www-community/Source_Code_Analysis_Tools",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las herramientas de análisis aportan señales, no sustituyen revisión técnica. Ajusta reglas al proyecto, revisa falsos positivos y define quality gates por riesgo. Formato, lint, typecheck, SAST y cobertura cumplen funciones distintas.",
+      "leccion": "Linters.",
+      "objetivos": "- Explicar linting y su papel en calidad de código.\n- Configurar ESLint con reglas y plugins apropiados.\n- Diferenciar errores, warnings y autofix.\n- Integrar lint en editor, hooks y CI sin ocultar problemas.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, módulos, configuración y análisis estático.",
+      "introduccion": "Un linter analiza código y señala patrones que pueden ser errores, riesgos o incumplimientos de convenciones. En proyectos frontend ayuda a detectar imports no utilizados, variables problemáticas, errores frecuentes y reglas específicas de React o accesibilidad.",
+      "teoria_tecnica": "Linting es análisis estático basado en reglas que inspeccionan código y reportan patrones no deseados. ESLint analiza JavaScript y puede utilizar plugins/configuraciones para TypeScript, React, hooks, accesibilidad y convenciones del proyecto.\n\nLas reglas pueden ser error, warning u off. Error suele bloquear CI; warning informa sin bloquear, según política. Las reglas deben corresponder al lenguaje, framework y estándares del equipo. Configuraciones recomendadas son punto de partida, no sustituto de revisión.\n\nESLint puede ofrecer autofix para transformaciones seguras, como comillas o imports en ciertos plugins. No todas las reglas son auto-fixables; aplicar `--fix` no garantiza que la lógica sea correcta. Revisa diff después de autofix.\n\nPlugins amplían análisis, pero demasiadas reglas solapadas pueden generar ruido y lentitud. Mantén versiones y configuración compartidas. Usa flat config cuando corresponda a la versión actual y evita copiar configuración legacy sin comprobar compatibilidad.\n\nEn frontend, reglas de React Hooks pueden detectar dependencias incorrectas de hooks; reglas de accessibility pueden señalar ciertos patrones, pero no sustituyen evaluación WCAG manual. TypeScript ESLint integra parser y reglas de tipos.\n\nIntegra lint en editor para feedback rápido y CI como control reproducible. Los hooks pre-commit pueden mejorar experiencia, pero CI sigue siendo autoridad porque hooks locales pueden omitirse.\n\nNo utilices linter como formatter completo ni como suite de pruebas. ESLint identifica patrones; Prettier aplica formato; tests verifican comportamiento.",
+      "explicacion_sencilla": "Un linter revisa el código y avisa de patrones problemáticos o reglas incumplidas. ESLint puede detectar errores frecuentes y convenciones, pero no comprueba que toda la aplicación funcione.",
+      "conceptos_fundamentales": "- **Linter:** analizador basado en reglas.\n- **ESLint:** linter JavaScript/TypeScript mediante configuración/plugins.\n- **Rule severity:** error, warning u off.\n- **Plugin:** conjunto de reglas extendidas.\n- **Autofix:** corrección automática limitada.\n- **Flat config:** formato actual de configuración ESLint.\n- **Pre-commit hook:** ejecución antes de commit.\n- **CI lint:** verificación reproducible.",
+      "aplicaciones_practicas": "1. Configura ESLint en proyecto.\n2. Añade reglas TypeScript/React.\n3. Configura severidad.\n4. Ejecuta --fix y revisa diff.\n5. Integra editor.\n6. Añade lint a CI.\n7. Documenta excepciones puntuales.",
+      "errores_frecuentes": "- Creer que lint sustituye tests.\n- Activar demasiadas reglas sin revisar ruido.\n- Usar autofix sin revisar cambios.\n- Omitir CI porque el editor ya muestra warnings.\n- Confundir linter y formatter.\n- Desactivar reglas globalmente para evitar fallos.",
+      "evaluacion_aprendizaje": "Entrega configuración ESLint para TypeScript/React con reglas, severidad, plugin y script CI. Corrige hallazgos y documenta una excepción justificada.",
+      "ejemplos": [
+        {
+          "titulo": "Ejecutar ESLint en proyecto",
+          "contexto": "El equipo necesita un comando reproducible para revisar archivos frontend.",
+          "lenguaje": "JavaScript / TypeScript / CI",
+          "codigo": "{\n  \"scripts\": {\n    \"lint\": \"eslint .\",\n    \"lint:fix\": \"eslint . --fix\"\n  }\n}\n\n# CI\nnpm run lint",
+          "salida_esperada": "El script analiza el repositorio y puede ejecutarse en local y CI.",
+          "explicacion": "La configuración y sintaxis dependen de ESLint instalado. Revisa reglas y plugins; no asumas que --fix resuelve errores semánticos."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Linter JavaScript",
+          "enunciado": "¿Qué herramienta se utiliza habitualmente para linting en proyectos JavaScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "ESLint",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar lint",
+          "enunciado": "Añade scripts lint/lint:fix, reglas TypeScript/React y ejecución CI. Explica diferencia entre error, warning y formatter.",
+          "instrucciones": "Entrega configuración o reporte y explica alcance, reglas, umbrales y tratamiento de hallazgos. La coincidencia de fragmentos no demuestra que el análisis sea correcto; ejecuta la herramienta y revisa falsos positivos/negativos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "eslint .",
+                "--fix",
+                "rules",
+                "error",
+                "warning",
+                "npm run lint"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ESLint",
+          "titulo": "Getting Started",
+          "url": "https://eslint.org/docs/latest/use/getting-started",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://eslint.org/docs/latest/use/getting-started",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las herramientas de análisis aportan señales, no sustituyen revisión técnica. Ajusta reglas al proyecto, revisa falsos positivos y define quality gates por riesgo. Formato, lint, typecheck, SAST y cobertura cumplen funciones distintas.",
+      "leccion": "Formatters.",
+      "objetivos": "- Explicar formatters y su función de consistencia visual del código.\n- Configurar Prettier y reglas de formato.\n- Diferenciar formato de lint y calidad semántica.\n- Evitar conflictos de formato entre editor, CI y equipo.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, repositorios Git, editores y linting.",
+      "introduccion": "Un formatter aplica reglas automáticas para que el código tenga un estilo consistente. Reduce discusiones sobre espacios, comillas y saltos de línea y facilita revisar diffs. No mejora por sí solo la lógica ni detecta todos los defectos.",
+      "teoria_tecnica": "Un code formatter transforma el texto fuente para ajustarlo a reglas de estilo definidas: indentación, espacios, comillas, saltos de línea, trailing commas y organización de expresiones. Prettier es un formatter opinado que soporta JavaScript, TypeScript, JSX, CSS, HTML, JSON, Markdown y otros formatos.\n\nEl formatter debe ser determinista: el mismo archivo y configuración producen el mismo formato. Versiona configuración y versión de herramienta para evitar diffs inconsistentes entre desarrolladores y CI.\n\nFormatter y linter cumplen funciones diferentes. Prettier se enfoca en formato; ESLint analiza patrones y reglas de código. Algunos plugins integran ambos, pero conviene evitar reglas de estilo duplicadas que compitan con Prettier.\n\nConfigura scripts `format` y `format:check`. El segundo verifica que los archivos ya estén formateados sin modificarlos, útil para CI. Los editores pueden aplicar formato al guardar, pero el pipeline debe comprobarlo de forma reproducible.\n\nUn cambio de formatter puede generar diffs grandes. Aplícalo en commit separado cuando sea posible para distinguir cambios de estilo y funcionalidad. Revisa archivos generados, snapshots y documentos.\n\nNo uses formatter como señal de calidad lógica. Código formateado puede tener bugs, vulnerabilidades y mala arquitectura. Complementa con lint, typecheck, tests y revisión.",
+      "explicacion_sencilla": "Un formatter organiza automáticamente la apariencia del código para que todo el equipo utilice el mismo estilo. No comprueba si la lógica es correcta.",
+      "conceptos_fundamentales": "- **Formatter:** herramienta de formato automático.\n- **Prettier:** formatter opinado.\n- **Config file:** reglas versionadas.\n- **format:check:** verificación sin modificar.\n- **Editor integration:** formato al guardar.\n- **Linting:** análisis de patrones.\n- **Diff noise:** cambios de estilo que ocultan funcionalidad.",
+      "aplicaciones_practicas": "1. Instala Prettier.\n2. Crea configuración compartida.\n3. Añade .prettierignore.\n4. Formatea archivos.\n5. Añade format:check a CI.\n6. Configura editor al guardar.\n7. Separa cambios de formato de funcionalidad.",
+      "errores_frecuentes": "- Confundir formatter con linter.\n- No versionar configuración.\n- Usar versiones diferentes en local y CI.\n- Formatear archivos generados innecesariamente.\n- Mezclar reformat masivo con cambios lógicos.\n- Creer que formato consistente garantiza calidad.",
+      "evaluacion_aprendizaje": "Entrega configuración Prettier, scripts format/format:check y pipeline. Demuestra que CI detecta un archivo no formateado y explica qué análisis adicionales necesita el proyecto.",
+      "ejemplos": [
+        {
+          "titulo": "Verificar formato en CI",
+          "contexto": "El equipo quiere que los archivos estén formateados antes de aceptar una PR.",
+          "lenguaje": "JavaScript / TypeScript / CI",
+          "codigo": "{\n  \"scripts\": {\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\"\n  }\n}\n\n# En CI\nnpm run format:check",
+          "salida_esperada": "Prettier aplica formato en local y CI verifica que el repositorio ya cumple las reglas.",
+          "explicacion": "Excluye artefactos generados y fija versión. El comando check no corrige; reporta archivos que necesitan formato."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Herramienta de formato",
+          "enunciado": "¿Qué herramienta aplica formato automático y consistente a código JavaScript/TypeScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Prettier",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar formatter",
+          "enunciado": "Añade scripts format y format:check con Prettier, configura reglas y ejecución CI.",
+          "instrucciones": "Entrega configuración o reporte y explica alcance, reglas, umbrales y tratamiento de hallazgos. La coincidencia de fragmentos no demuestra que el análisis sea correcto; ejecuta la herramienta y revisa falsos positivos/negativos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "prettier --write",
+                "prettier --check",
+                "format:check",
+                "npm run format:check"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Prettier",
+          "titulo": "Documentation",
+          "url": "https://prettier.io/docs/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://prettier.io/docs/",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las herramientas de análisis aportan señales, no sustituyen revisión técnica. Ajusta reglas al proyecto, revisa falsos positivos y define quality gates por riesgo. Formato, lint, typecheck, SAST y cobertura cumplen funciones distintas.",
+      "leccion": "SonarQube.",
+      "objetivos": "- Explicar SonarQube como plataforma de análisis de calidad y seguridad.\n- Reconocer bugs, vulnerabilities, security hotspots y code smells.\n- Configurar análisis y quality gates en CI.\n- Interpretar resultados sin depender ciegamente de una puntuación.",
+      "conocimientos_previos": "Conocer análisis estático, linting, cobertura, CI y conceptos de seguridad.",
+      "introduccion": "SonarQube analiza código y reporta hallazgos relacionados con mantenibilidad, confiabilidad y seguridad. Puede integrarse en CI para aplicar quality gates. Sus resultados requieren revisión técnica: no toda alerta es un defecto real y una puntuación no resume toda la calidad del producto.",
+      "teoria_tecnica": "SonarQube es una plataforma de análisis continuo que inspecciona código y reporta issues como bugs, vulnerabilities y code smells, además de métricas de cobertura, duplicación y complejidad según lenguaje/edición/configuración. Puede ejecutarse como servidor propio o mediante ofertas cloud según producto.\n\nUn análisis se realiza mediante scanner asociado a proyecto y configuración. CI puede ejecutar análisis después de build/tests y publicar resultados. La integración con proveedores Git permite comentarios o decoración de PR según configuración.\n\nQuality Profiles definen reglas activas; Quality Gates evalúan condiciones para aceptar un análisis, por ejemplo nuevas vulnerabilidades, reliability issues o cobertura en código nuevo. Las condiciones deben alinearse con riesgo y madurez del proyecto; gates demasiado estrictos sin baseline pueden bloquear trabajo útil.\n\nSonarQube distingue issues como bugs, vulnerabilities y security hotspots. Un hotspot requiere revisión humana para determinar si el patrón es explotable en contexto; no debe cerrarse automáticamente sin análisis. Code smells indican problemas de mantenibilidad, no necesariamente fallos funcionales.\n\nLa cobertura debe importarse desde reporte generado por herramienta compatible; SonarQube no ejecuta por sí mismo todos los tests. Si no se genera reporte o ruta es incorrecta, la métrica puede aparecer vacía o desactualizada.\n\nNo interpretes Quality Gate verde como certificado de seguridad o ausencia de bugs. Revisa alcance, lenguajes analizados, exclusiones, calidad de reglas y fecha del análisis. Complementa con revisión, SAST especializado, dependency scanning y pruebas dinámicas.\n\nProtege tokens de análisis y URL de servidor en variables seguras de CI. No incluyas secretos en archivos versionados.",
+      "explicacion_sencilla": "SonarQube analiza código y presenta problemas de seguridad, confiabilidad y mantenibilidad. Puede bloquear una PR mediante quality gates, pero sus alertas deben revisarse y no reemplazan pruebas.",
+      "conceptos_fundamentales": "- **Scanner:** ejecuta análisis de proyecto.\n- **Quality Profile:** reglas activas.\n- **Quality Gate:** condiciones de aceptación.\n- **Bug/Vulnerability:** hallazgos de confiabilidad/seguridad.\n- **Security Hotspot:** patrón que requiere revisión.\n- **Code Smell:** señal de mantenibilidad.\n- **New Code:** cambios recientes evaluados.\n- **Coverage report:** reporte importado desde tests.",
+      "aplicaciones_practicas": "1. Configura proyecto SonarQube.\n2. Ejecuta scanner desde CI.\n3. Importa cobertura de tests.\n4. Define quality profile.\n5. Configura gate para código nuevo.\n6. Revisa hotspot manualmente.\n7. Protege token de análisis.",
+      "errores_frecuentes": "- Creer que SonarQube ejecuta todas las pruebas.\n- Tratar hotspot como vulnerabilidad confirmada sin revisión.\n- Considerar gate verde como certificado de seguridad.\n- No importar reporte de cobertura.\n- Crear gates inalcanzables sin baseline.\n- Publicar token de scanner.",
+      "evaluacion_aprendizaje": "Entrega configuración de análisis SonarQube en CI con reporte de cobertura, quality gate para código nuevo y proceso de revisión de security hotspots. Explica límites del resultado.",
+      "ejemplos": [
+        {
+          "titulo": "Quality Gate para código nuevo",
+          "contexto": "Una pipeline analiza cambios y bloquea nuevas vulnerabilidades críticas.",
+          "lenguaje": "JavaScript / TypeScript / CI",
+          "codigo": "# Esquema de pipeline\nnpm ci\nnpm test -- --coverage\nsonar-scanner \\\n  -Dsonar.projectKey=codeguard-frontend \\\n  -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info\n\n# El servidor evalúa Quality Gate",
+          "salida_esperada": "El análisis recibe el reporte de cobertura y evalúa condiciones configuradas para el proyecto.",
+          "explicacion": "La propiedad exacta depende de versión/stack. Mantén token como secreto y define gate con criterios realistas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Condiciones de aceptación",
+          "enunciado": "¿Cómo se llama el conjunto de condiciones que determina si un análisis SonarQube pasa?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Quality Gate",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Integrar SonarQube",
+          "enunciado": "Diseña pipeline con tests coverage, scanner, ruta de reporte y quality gate para código nuevo. Explica revisión de hotspots.",
+          "instrucciones": "Entrega configuración o reporte y explica alcance, reglas, umbrales y tratamiento de hallazgos. La coincidencia de fragmentos no demuestra que el análisis sea correcto; ejecuta la herramienta y revisa falsos positivos/negativos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "sonar-scanner",
+                "sonar.projectKey",
+                "lcov.info",
+                "Quality Gate",
+                "security hotspot"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "SonarSource",
+          "titulo": "SonarQube Server Documentation",
+          "url": "https://docs.sonarsource.com/sonarqube-server/latest/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.sonarsource.com/sonarqube-server/latest/",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las herramientas de análisis aportan señales, no sustituyen revisión técnica. Ajusta reglas al proyecto, revisa falsos positivos y define quality gates por riesgo. Formato, lint, typecheck, SAST y cobertura cumplen funciones distintas.",
+      "leccion": "Code Coverage.",
+      "objetivos": "- Interpretar reportes de cobertura dentro de un proceso de calidad.\n- Analizar líneas, funciones, sentencias y ramas no cubiertas.\n- Priorizar brechas por riesgo y criticidad.\n- Integrar reportes de cobertura con quality gates sin premiar tests débiles.",
+      "conocimientos_previos": "Conocer unit testing, assertions, CI y cobertura de código.",
+      "introduccion": "Code Coverage muestra qué partes del código fueron ejecutadas por una suite. En análisis de calidad sirve para localizar áreas que necesitan atención, especialmente código nuevo o crítico. El objetivo no es maximizar un porcentaje, sino descubrir comportamientos relevantes sin evidencia suficiente.",
+      "teoria_tecnica": "Code coverage mide la ejecución de código durante pruebas. Las herramientas pueden informar cobertura de líneas, sentencias, funciones y ramas. En proyectos JavaScript/TypeScript, Vitest/Jest pueden generar reportes LCOV, HTML y texto que se integran con SonarQube u otras plataformas.\n\nLa cobertura de código nuevo ayuda a observar si una PR introduce lógica sin tests. Un quality gate puede exigir un umbral para código nuevo, pero debe considerar tipo de cambio, código generado y exclusiones justificadas.\n\nRevisa líneas y ramas no cubiertas en rutas críticas: autorización, pagos, formularios, estados de error y lógica de negocio. Un porcentaje alto en utilidades triviales no compensa ausencia de pruebas en flujo de inscripción o permisos.\n\nLa cobertura no evalúa calidad de assertions, adecuación de requisitos, experiencia, accesibilidad ni seguridad completa. Un test puede ejecutar una rama y no comprobar el resultado. Mutation testing ayuda a evaluar si tests detectan cambios incorrectos.\n\nEvita escribir tests artificiales solo para subir porcentaje o excluir código difícil. Si una rama es inalcanzable o código muerto, elimínalo; si es relevante, añade prueba o explica limitación. Mantén umbrales graduales para mejorar baseline sin bloquear cambios por fluctuaciones irrelevantes.\n\nLos reportes deben corresponder al commit y configuración ejecutados. En CI, verifica que el reporte se genera, su ruta es correcta y la herramienta lo importa. Cobertura vacía no significa 0% real necesariamente; puede indicar integración fallida.\n\nUtiliza coverage como diagnóstico y señal de riesgo, junto con defectos escapados, tests flaky, tiempo de feedback y revisión humana.",
+      "explicacion_sencilla": "Code Coverage indica qué partes del código se ejecutaron en las pruebas. En calidad sirve para encontrar áreas sin evidencia, pero no mide si los tests verifican correctamente el comportamiento.",
+      "conceptos_fundamentales": "- **Line/statement/function/branch:** dimensiones de cobertura.\n- **LCOV:** formato de reporte.\n- **New code coverage:** cobertura de cambios recientes.\n- **Uncovered branch:** camino no ejecutado.\n- **Mutation testing:** evaluación de fuerza de tests.\n- **Quality gate:** umbral de aceptación.\n- **Generated code exclusion:** exclusión justificada.\n- **Coverage trend:** evolución por versiones.",
+      "aplicaciones_practicas": "1. Genera LCOV en Jest/Vitest.\n2. Inspecciona ramas críticas.\n3. Prioriza código nuevo.\n4. Importa reporte a SonarQube.\n5. Define gate gradual.\n6. Añade tests de comportamiento.\n7. Revisa mutantes supervivientes.",
+      "errores_frecuentes": "- Perseguir 100% como fin.\n- Crear tests vacíos para elevar porcentaje.\n- Excluir código sin justificación.\n- Ignorar branch coverage.\n- Confundir reporte vacío con 0% real.\n- Interpretar cobertura como calidad total.",
+      "evaluacion_aprendizaje": "Entrega reporte LCOV de una suite y analiza brechas en código nuevo y rutas críticas. Define umbral razonable y explica cómo comprobarías calidad de assertions.",
+      "ejemplos": [
+        {
+          "titulo": "Revisar ramas no cubiertas",
+          "contexto": "Un validador tiene ramas para usuario anónimo, activo e inactivo.",
+          "lenguaje": "JavaScript / TypeScript / CI",
+          "codigo": "Cobertura inicial:\n- Statements: 90%\n- Functions: 100%\n- Branches: 66%\n\nBrecha:\n- no se probó usuario inactivo\n\nAcción:\n- añadir caso de usuario suspendido\n- verificar mensaje y bloqueo",
+          "salida_esperada": "El porcentaje de ramas revela una alternativa sin ejecutar que puede afectar autorización.",
+          "explicacion": "Los valores son ilustrativos. Revisa código y comportamiento, no solo el porcentaje."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Formato de cobertura",
+          "enunciado": "¿Qué formato de reporte se utiliza comúnmente para importar cobertura a SonarQube desde JavaScript?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "LCOV",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Analizar coverage",
+          "enunciado": "Genera reporte LCOV, identifica rama no cubierta y añade test significativo. Explica cómo se configura gate para código nuevo.",
+          "instrucciones": "Entrega configuración o reporte y explica alcance, reglas, umbrales y tratamiento de hallazgos. La coincidencia de fragmentos no demuestra que el análisis sea correcto; ejecuta la herramienta y revisa falsos positivos/negativos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "coverage",
+                "lcov.info",
+                "branch",
+                "new code",
+                "Quality Gate",
+                "mutation testing"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Vitest",
+          "titulo": "Coverage",
+          "url": "https://vitest.dev/guide/coverage.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vitest.dev/guide/coverage.html",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las herramientas de análisis aportan señales, no sustituyen revisión técnica. Ajusta reglas al proyecto, revisa falsos positivos y define quality gates por riesgo. Formato, lint, typecheck, SAST y cobertura cumplen funciones distintas.",
+      "leccion": "Code Smells.",
+      "objetivos": "- Definir code smells como señales de posibles problemas de diseño.\n- Reconocer duplicación, métodos largos, acoplamiento y otras señales.\n- Diferenciar smell de bug y priorizar refactorización.\n- Utilizar pruebas para proteger comportamiento durante refactor.",
+      "conocimientos_previos": "Conocer programación orientada a objetos, modularidad, testing y refactorización.",
+      "introduccion": "El código puede funcionar hoy y aun así volverse difícil de cambiar. Code smells son señales de que una estructura puede estar generando rigidez, duplicación o complejidad. No son necesariamente bugs, pero pueden aumentar el costo y riesgo de cambios futuros.",
+      "teoria_tecnica": "Un code smell es un indicador de posible problema de diseño o mantenibilidad. No prueba por sí solo que exista un defecto; señala una estructura que merece inspección. El contexto determina si conviene refactorizar.\n\nSmells comunes incluyen Long Method (función extensa con responsabilidades múltiples), Duplicated Code, Large Class/Component, Feature Envy, Data Clumps, Primitive Obsession, Shotgun Surgery y dependencias excesivas. En frontend pueden aparecer componentes gigantes, hooks con demasiadas responsabilidades, lógica de negocio dentro de UI y estados duplicados.\n\nLos smells afectan mantenibilidad, legibilidad, testabilidad y velocidad de cambio. No siempre afectan rendimiento o funcionalidad inmediata. Un componente largo puede ser aceptable si expresa una vista simple; el smell aparece cuando mezcla reglas, efectos, datos y presentación difíciles de entender.\n\nRefactoring mejora estructura interna sin cambiar comportamiento observable. Antes de refactorizar, crea pruebas que protejan comportamiento y registra baseline. Realiza cambios pequeños, ejecuta tests y revisa diffs. Si cambia comportamiento, no es solo refactor y requiere nuevos criterios.\n\nNo refactorices todo por preferencia estética ni persigas patrones abstractos sin necesidad. Prioriza smells que generan cambios frecuentes, bugs, duplicación de reglas o dificultad para probar. Una refactorización debe reducir complejidad y no aumentar capas sin beneficio.\n\nHerramientas estáticas pueden detectar complejidad, duplicación o tamaño, pero no comprenden siempre intención del dominio. La revisión humana decide si un smell merece intervención.\n\nDocumenta deuda técnica y costo de no actuar. No utilices «code smell» como etiqueta vaga para rechazar código sin explicar impacto.",
+      "explicacion_sencilla": "Un code smell es una señal de que el diseño del código puede ser difícil de mantener. No siempre es un bug; indica que conviene revisar estructura y responsabilidades.",
+      "conceptos_fundamentales": "- **Code smell:** señal de diseño problemático.\n- **Long Method:** función demasiado extensa.\n- **Duplicated Code:** lógica repetida.\n- **Large Component:** componente con demasiadas responsabilidades.\n- **Feature Envy:** módulo depende demasiado de datos de otro.\n- **Refactoring:** mejora interna sin cambiar comportamiento.\n- **Technical debt:** costo de decisiones técnicas acumuladas.\n- **Maintainability:** facilidad de comprender/cambiar.",
+      "aplicaciones_practicas": "1. Identifica componente con responsabilidades mezcladas.\n2. Busca lógica duplicada.\n3. Mide complejidad y tamaño.\n4. Añade tests antes de refactor.\n5. Extrae función/hook con responsabilidad clara.\n6. Ejecuta suite tras cada paso.\n7. Justifica impacto en mantenibilidad.",
+      "errores_frecuentes": "- Confundir smell con bug confirmado.\n- Refactorizar sin pruebas de comportamiento.\n- Aplicar patrones por moda.\n- Crear abstracciones innecesarias.\n- Utilizar smell como crítica subjetiva.\n- Ignorar duplicación de reglas de negocio.",
+      "evaluacion_aprendizaje": "Entrega revisión de un componente frontend con al menos dos smells identificados, evidencia, impacto, plan de refactor y tests de protección. Demuestra que el comportamiento externo se conserva.",
+      "ejemplos": [
+        {
+          "titulo": "Refactorizar un componente grande",
+          "contexto": "Un componente mezcla fetch, validación, cálculo y presentación.",
+          "lenguaje": "JavaScript / TypeScript / CI",
+          "codigo": "Antes:\nfunction InscripcionPage() {\n  // fetch API\n  // valida formulario\n  // calcula cupos\n  // renderiza modal\n  // gestiona navegación\n}\n\nDespués:\n- useInscripcion() -> estado/acciones\n- validarInscripcion() -> reglas puras\n- InscripcionForm -> presentación\n- InscripcionSummary -> resumen",
+          "salida_esperada": "Separar responsabilidades reduce acoplamiento y facilita pruebas específicas.",
+          "explicacion": "No extraigas abstracciones solo por tamaño. Verifica que el nuevo diseño reduce complejidad y conserva comportamiento."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Señal de diseño",
+          "enunciado": "¿Cómo se denomina una señal de que el código puede tener problemas de diseño o mantenibilidad?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Code Smell",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Detectar y refactorizar smell",
+          "enunciado": "Analiza componente grande, identifica responsabilidades mezcladas y duplicación. Propón refactor y tests que protejan comportamiento.",
+          "instrucciones": "Entrega configuración o reporte y explica alcance, reglas, umbrales y tratamiento de hallazgos. La coincidencia de fragmentos no demuestra que el análisis sea correcto; ejecuta la herramienta y revisa falsos positivos/negativos.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Long Method",
+                "Duplicated Code",
+                "Large Component",
+                "refactor",
+                "useInscripcion",
+                "test"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Refactoring.Guru",
+          "titulo": "Code Smells",
+          "url": "https://refactoring.guru/refactoring/smells",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://refactoring.guru/refactoring/smells",
+          "nota": "Documentación oficial o guía técnica para consulta; ajusta reglas y umbrales al stack y riesgos del proyecto."
+        }
+      ]
+    }
+  ]
+}
