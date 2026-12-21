@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las metodologías son prácticas para mejorar feedback y colaboración, no recetas rígidas. Elige el ciclo y distribución de pruebas según riesgo, tamaño del sistema, experiencia del equipo y costo de mantenimiento.",
+      "leccion": "TDD.",
+      "objetivos": "- Explicar Test-Driven Development y su ciclo Red-Green-Refactor.\n- Escribir una prueba antes de implementar comportamiento.\n- Refactorizar conservando pruebas como red de seguridad.\n- Reconocer límites y errores comunes de TDD en frontend.",
+      "conocimientos_previos": "Conocer pruebas unitarias, assertions, JavaScript y refactorización.",
+      "introduccion": "Test-Driven Development propone escribir una prueba que describa el comportamiento esperado antes de implementar el código. El ciclo corto de fallo, implementación y refactorización ayuda a diseñar interfaces pequeñas y recibir feedback temprano.",
+      "teoria_tecnica": "Test-Driven Development (TDD) es una práctica de desarrollo en la que se escribe primero una prueba automatizada que expresa un comportamiento, se ejecuta para comprobar que falla por la razón esperada, se implementa el mínimo código para hacerla pasar y luego se refactoriza manteniendo la suite verde.\n\nEl ciclo se conoce como Red-Green-Refactor. Red: crea un test pequeño que falla porque el comportamiento no existe. Green: implementa la solución mínima para pasar. Refactor: mejora diseño, nombres y estructura sin cambiar comportamiento observable; ejecuta tests tras cada cambio.\n\nTDD puede ayudar a clarificar requisitos, diseñar APIs pequeñas y reducir regresiones. En frontend puede aplicarse a funciones de dominio, validadores, reducers, hooks y componentes. No todos los aspectos visuales o exploratorios se expresan fácilmente como unit tests; complementa con integración, E2E, accesibilidad y evaluación humana.\n\nLa prueba inicial debe fallar por ausencia del comportamiento, no por error de sintaxis o configuración. Si un test pasa antes de implementar, puede estar comprobando algo incorrecto. Mantén ciclos pequeños y nombres expresivos.\n\nTDD no significa escribir todos los tests posibles antes de todo el desarrollo ni garantiza buen diseño automáticamente. Una suite mal diseñada puede codificar la implementación y dificultar refactors. Revisa que tests describan comportamiento y mantén la suite rápida.\n\nRefactor no debe añadir comportamiento nuevo mientras la red de pruebas está rota. Si necesitas cambiar requisito, modifica primero especificación/test y comprende el motivo. No borres un test porque falla sin investigar.",
+      "explicacion_sencilla": "TDD consiste en escribir una prueba primero, verla fallar, implementar lo mínimo para que pase y mejorar el código sin romperla. El ciclo se llama Red-Green-Refactor.",
+      "conceptos_fundamentales": "- **TDD:** desarrollo guiado por pruebas.\n- **Red:** test falla por comportamiento ausente.\n- **Green:** implementación mínima pasa.\n- **Refactor:** mejora interna conservando comportamiento.\n- **Feedback loop:** ciclo corto de comprobación.\n- **Behavioral test:** prueba de comportamiento.\n- **Regression safety net:** suite que protege cambios.",
+      "aplicaciones_practicas": "1. Elige función pequeña.\n2. Escribe test que falle por comportamiento ausente.\n3. Ejecuta y comprueba razón del fallo.\n4. Implementa mínimo.\n5. Ejecuta suite y obtiene verde.\n6. Refactoriza.\n7. Repite con siguiente comportamiento.",
+      "errores_frecuentes": "- Escribir test que ya pasa antes del código.\n- Implementar demasiado antes de volver a probar.\n- Refactorizar con suite roja.\n- Probar detalles internos.\n- Creer que TDD sustituye E2E o accesibilidad.\n- Borrar test sin analizar causa.",
+      "evaluacion_aprendizaje": "Entrega una función de dominio desarrollada mediante al menos tres ciclos Red-Green-Refactor. Adjunta evidencia de cada estado y explica cómo las pruebas guiaron el diseño.",
+      "ejemplos": [
+        {
+          "titulo": "Ciclo TDD para validar cupo",
+          "contexto": "Una función debe indicar si una inscripción puede realizarse cuando hay cupos disponibles.",
+          "lenguaje": "JavaScript / Testing / BDD",
+          "codigo": "// RED: test primero\nit('permite inscripción si hay cupos', () => {\n  expect(puedeInscribirse({ cupos: 2 })).toBe(true);\n});\n\n// GREEN: implementación mínima\nfunction puedeInscribirse(curso) {\n  return curso.cupos > 0;\n}\n\n// REFACTOR: extraer reglas y añadir casos límite",
+          "salida_esperada": "La prueba expresa comportamiento, falla antes de implementar y guía una solución mínima.",
+          "explicacion": "La implementación es ilustrativa. Añade casos para cupos cero, negativos y valores inválidos; no confundas ejemplo con dominio completo."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Ciclo de TDD",
+          "enunciado": "¿Qué secuencia describe el ciclo clásico de Test-Driven Development?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Red-Green-Refactor",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicar TDD",
+          "enunciado": "Implementa función de cupos con ciclo Red-Green-Refactor. Incluye test inicial fallido, solución mínima y refactor con casos límite.",
+          "instrucciones": "Entrega pruebas o ejemplos estructurados y explica el propósito de cada fase. La coincidencia de fragmentos no demuestra que la metodología se aplique bien; comprueba claridad, comportamiento y feedback.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "RED",
+                "GREEN",
+                "REFACTOR",
+                "expect(",
+                "toBe(true)",
+                "cupos"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Martin Fowler",
+          "titulo": "Test-Driven Development",
+          "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+          "nota": "Artículo o documentación de referencia para consulta y atribución; aplica la metodología según contexto y arquitectura."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las metodologías son prácticas para mejorar feedback y colaboración, no recetas rígidas. Elige el ciclo y distribución de pruebas según riesgo, tamaño del sistema, experiencia del equipo y costo de mantenimiento.",
+      "leccion": "BDD.",
+      "objetivos": "- Explicar Behavior-Driven Development como colaboración centrada en comportamiento.\n- Escribir ejemplos Given-When-Then con lenguaje de dominio.\n- Relacionar criterios de aceptación con escenarios ejecutables.\n- Evitar escenarios técnicos, ambiguos o excesivamente detallados.",
+      "conocimientos_previos": "Conocer requisitos, casos de prueba, TDD y criterios de aceptación.",
+      "introduccion": "Behavior-Driven Development busca que negocio, desarrollo y testing compartan una comprensión del comportamiento esperado. Utiliza ejemplos concretos y lenguaje del dominio para reducir ambigüedad. Los escenarios pueden convertirse en especificaciones ejecutables, pero su valor principal es la conversación y claridad.",
+      "teoria_tecnica": "Behavior-Driven Development (BDD) es un enfoque de colaboración que describe comportamiento del sistema mediante ejemplos comprensibles para stakeholders. Suele utilizar Given-When-Then: Given define contexto, When describe evento/acción y Then expresa resultado observable.\n\nBDD amplía ideas de TDD y Specification by Example: los ejemplos ayudan a descubrir reglas y excepciones antes de implementar. Product owner, usuarios, QA y desarrolladores acuerdan lenguaje del dominio y criterios de aceptación.\n\nUn escenario debe describir comportamiento y valor, no pasos internos de UI. «Dado que el estudiante tiene cupo disponible, cuando confirma inscripción, entonces recibe confirmación y queda registrado» es mejor que «dado que hace clic en el botón azul».\n\nGherkin es un lenguaje estructurado utilizado por herramientas como Cucumber para vincular escenarios con step definitions ejecutables. No es obligatorio utilizar Cucumber para practicar BDD; una conversación basada en ejemplos y pruebas claras también aporta valor.\n\nEvita escenarios demasiado largos, ambiguos o duplicados. Cada escenario debe tener un resultado verificable y datos relevantes. Mantén vocabulario común y evita términos técnicos que el usuario no utiliza.\n\nBDD no significa automatizar cada frase ni convertir documentación en cientos de tests E2E lentos. Algunos ejemplos pueden verificarse en unit/integration tests o mantenerse como criterios de aceptación manuales.\n\nLos escenarios deben evolucionar con el dominio. Si cambian reglas de inscripción, actualiza ejemplos, criterios y pruebas; no mantengas documentación que contradiga el producto.",
+      "explicacion_sencilla": "BDD describe cómo debe comportarse el sistema mediante ejemplos comprensibles para negocio y desarrollo. Given-When-Then expresa contexto, acción y resultado esperado.",
+      "conceptos_fundamentales": "- **BDD:** desarrollo guiado por comportamiento.\n- **Given:** contexto inicial.\n- **When:** acción o evento.\n- **Then:** resultado observable.\n- **Gherkin:** sintaxis estructurada de escenarios.\n- **Specification by Example:** requisitos mediante ejemplos.\n- **Domain language:** vocabulario del negocio.\n- **Step definition:** código que implementa un paso.",
+      "aplicaciones_practicas": "1. Conversa sobre regla de inscripción.\n2. Redacta escenario Given/When/Then.\n3. Evita detalles visuales innecesarios.\n4. Revisa con stakeholder.\n5. Convierte escenarios críticos a tests.\n6. Decide nivel adecuado de automatización.\n7. Mantén vocabulario común.",
+      "errores_frecuentes": "- Escribir escenarios como instrucciones de clic.\n- Utilizar términos técnicos sin acuerdo.\n- Crear escenarios largos con múltiples reglas.\n- Automatizar todo como E2E.\n- No mantener escenarios tras cambios de negocio.\n- Confundir Gherkin con BDD completo.",
+      "evaluacion_aprendizaje": "Entrega tres escenarios BDD para inscripción: éxito, falta de cupo y usuario no autenticado. Valida lenguaje con un stakeholder y vincula cada escenario con prueba o criterio.",
+      "ejemplos": [
+        {
+          "titulo": "Escenario BDD de inscripción",
+          "contexto": "Negocio y desarrollo acuerdan comportamiento de inscripción con cupo.",
+          "lenguaje": "JavaScript / Testing / BDD",
+          "codigo": "Feature: Inscripción a un curso\n\nScenario: estudiante se inscribe con cupo disponible\n  Given que el curso tiene cupos disponibles\n  And el estudiante está autenticado\n  When confirma la inscripción\n  Then la inscripción queda registrada\n  And se muestra una confirmación",
+          "salida_esperada": "El escenario describe contexto, acción y resultados de negocio sin depender de botones o estructura interna.",
+          "explicacion": "La automatización puede implementarse con Cucumber u otra herramienta; la calidad depende del ejemplo compartido."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Estructura de escenario",
+          "enunciado": "¿Qué palabra del patrón Given-When-Then describe el resultado esperado?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Then",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Escribir escenarios BDD",
+          "enunciado": "Crea escenarios Given/When/Then para inscripción exitosa, sin cupo y usuario no autenticado. Evita describir detalles visuales.",
+          "instrucciones": "Entrega pruebas o ejemplos estructurados y explica el propósito de cada fase. La coincidencia de fragmentos no demuestra que la metodología se aplique bien; comprueba claridad, comportamiento y feedback.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Feature:",
+                "Scenario:",
+                "Given",
+                "When",
+                "Then",
+                "inscripción"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Cucumber",
+          "titulo": "Behavior-Driven Development",
+          "url": "https://cucumber.io/docs/bdd/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://cucumber.io/docs/bdd/",
+          "nota": "Artículo o documentación de referencia para consulta y atribución; aplica la metodología según contexto y arquitectura."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las metodologías son prácticas para mejorar feedback y colaboración, no recetas rígidas. Elige el ciclo y distribución de pruebas según riesgo, tamaño del sistema, experiencia del equipo y costo de mantenimiento.",
+      "leccion": "AAA (Arrange, Act, Assert).",
+      "objetivos": "- Explicar el patrón Arrange-Act-Assert.\n- Separar preparación, acción y comprobación.\n- Aplicar AAA a pruebas unitarias y de componentes.\n- Evitar tests con múltiples acciones y expectativas no relacionadas.",
+      "conocimientos_previos": "Conocer pruebas unitarias, casos de prueba y assertions.",
+      "introduccion": "AAA organiza cada prueba en tres partes visibles: preparar el escenario, ejecutar el comportamiento y comprobar el resultado. Esta estructura reduce ambigüedad y facilita mantener tests, especialmente cuando crece la suite.",
+      "teoria_tecnica": "Arrange-Act-Assert es un patrón de organización de pruebas. Arrange prepara estado, datos, dependencias y condiciones iniciales. Act ejecuta una única acción o comportamiento principal. Assert verifica el resultado esperado.\n\nLa separación puede expresarse mediante comentarios o bloques, pero debe resultar evidente en el código. No es obligatorio tener exactamente una línea por fase; lo importante es que cada parte tenga una responsabilidad clara.\n\nEn frontend, Arrange puede renderizar componente con props/contexto, Act puede hacer click o introducir texto, y Assert comprueba estado visible, navegación o llamada contractual. Las pruebas deben observar interfaz pública y no internals.\n\nUn test debe concentrarse en un comportamiento. Si contiene varias acciones y asserts no relacionadas, divídelo. Varias assertions pueden ser apropiadas cuando verifican el mismo resultado, por ejemplo mensaje de confirmación y estado de botón.\n\nArrange debe evitar setup excesivo. Si cada test necesita muchas líneas repetidas, extrae helper/fixture, pero no ocultes condiciones esenciales. Los helpers deben tener nombres claros y permitir entender qué estado se prepara.\n\nAAA es una convención, no un requisito del framework. Given-When-Then puede describir la misma estructura en lenguaje de dominio; ambos patrones se complementan.",
+      "explicacion_sencilla": "AAA divide una prueba en preparar datos, ejecutar la acción y comprobar el resultado. Hace que el propósito del test sea fácil de leer y mantener.",
+      "conceptos_fundamentales": "- **Arrange:** preparar condiciones y datos.\n- **Act:** ejecutar comportamiento.\n- **Assert:** comprobar expectativa.\n- **Test readability:** facilidad de entender prueba.\n- **Single behavior:** foco en un comportamiento.\n- **Fixture/helper:** preparación reutilizable.\n- **Given-When-Then:** forma narrativa relacionada.",
+      "aplicaciones_practicas": "1. Toma test existente y separa fases.\n2. Prepara props y datos.\n3. Ejecuta una acción.\n4. Comprueba resultado visible.\n5. Extrae setup repetido a helper.\n6. Divide tests con múltiples comportamientos.\n7. Revisa legibilidad en pull request.",
+      "errores_frecuentes": "- Mezclar preparación y acción sin claridad.\n- Ejecutar múltiples acciones no relacionadas.\n- Ocultar precondiciones en helpers opacos.\n- Comprobar internals en lugar de resultado.\n- Añadir asserts que no pertenecen al mismo comportamiento.\n- Confundir AAA con Given-When-Then literalmente.",
+      "evaluacion_aprendizaje": "Entrega cinco tests frontend organizados en AAA. Cada uno debe tener una acción principal, preparación explícita y assertions relacionadas. Refactoriza un test confuso y justifica el cambio.",
+      "ejemplos": [
+        {
+          "titulo": "AAA en test de botón",
+          "contexto": "Un botón guarda un curso y muestra confirmación.",
+          "lenguaje": "JavaScript / Testing / BDD",
+          "codigo": "// Arrange\nrender(<GuardarCurso cursoId=\"42\" />);\n\n// Act\nawait user.click(screen.getByRole('button', { name: /guardar/i }));\n\n// Assert\nexpect(await screen.findByRole('status')).toHaveTextContent(/guardado/i);",
+          "salida_esperada": "La prueba prepara el componente, ejecuta click y comprueba resultado accesible.",
+          "explicacion": "El test debe controlar API o entorno según nivel de prueba. No compruebes solo que el click fue registrado si el requisito es guardar."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Fase de comprobación",
+          "enunciado": "¿Qué fase de AAA verifica que el resultado coincide con la expectativa?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Assert",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Aplicar AAA a componente",
+          "enunciado": "Escribe test de botón guardar con Arrange, Act y Assert; comprueba confirmación visible y error en caso fallido.",
+          "instrucciones": "Entrega pruebas o ejemplos estructurados y explica el propósito de cada fase. La coincidencia de fragmentos no demuestra que la metodología se aplique bien; comprueba claridad, comportamiento y feedback.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Arrange",
+                "Act",
+                "Assert",
+                "render(",
+                "user.click(",
+                "findByRole"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Google Testing Blog",
+          "titulo": "Testing on the Toilet: Test Behaviors, Not Methods",
+          "url": "https://testing.googleblog.com/2013/03/testing-on-toilet-test-behaviors-not.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://testing.googleblog.com/2013/03/testing-on-toilet-test-behaviors-not.html",
+          "nota": "Artículo o documentación de referencia para consulta y atribución; aplica la metodología según contexto y arquitectura."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.6",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Las metodologías son prácticas para mejorar feedback y colaboración, no recetas rígidas. Elige el ciclo y distribución de pruebas según riesgo, tamaño del sistema, experiencia del equipo y costo de mantenimiento.",
+      "leccion": "Pirámide de testing.",
+      "objetivos": "- Explicar la pirámide de testing como modelo de distribución de pruebas.\n- Comparar costo, velocidad y alcance de unit, integration y E2E.\n- Diseñar una suite equilibrada según riesgo.\n- Evitar interpretar la pirámide como proporción fija universal.",
+      "conocimientos_previos": "Conocer unit, integration, E2E, API testing, CI y automatización.",
+      "introduccion": "Una suite equilibrada necesita pruebas rápidas y precisas para lógica frecuente y pruebas de mayor alcance para journeys críticos. La pirámide de testing representa una estrategia habitual: muchas pruebas pequeñas, una capa de integración y menos pruebas E2E costosas.",
+      "teoria_tecnica": "La pirámide de testing es un modelo conceptual para distribuir pruebas según alcance, velocidad, costo y mantenimiento. En su forma clásica, la base contiene muchas pruebas unitarias rápidas, el nivel medio pruebas de servicio/integración y la parte superior una cantidad menor de pruebas UI/E2E.\n\nLas pruebas unitarias proporcionan feedback rápido y localizan fallos con precisión. Las pruebas de integración verifican contratos entre módulos y servicios. E2E comprueba journeys completos y configuración real, pero suele ser más lento, frágil y costoso de mantener.\n\nLa pirámide no prescribe porcentajes exactos ni es ley universal. Arquitecturas frontend con componentes, microfrontends, GraphQL o aplicaciones móviles pueden necesitar otras distribuciones. Lo importante es que cada riesgo esté cubierto al nivel más barato que proporcione evidencia suficiente.\n\nAPI/contract tests pueden formar una capa importante entre integración y E2E. Pruebas de accesibilidad, visuales, rendimiento y seguridad atraviesan distintos niveles y no encajan perfectamente en una pirámide simple.\n\nUna suite invertida con muchos E2E y pocas pruebas pequeñas suele ser lenta y difícil de depurar. Una suite solo unitaria puede pasar mientras routing, API, permisos y navegador fallan. Equilibra ambos extremos.\n\nUtiliza feedback loop: unit tests en cada cambio, integración en PR, E2E crítico en PR/release, pruebas más costosas en nightly o ambientes dedicados. Ajusta según duración de CI y riesgo.\n\nNo cuentes tests como medida de calidad. Evalúa cobertura de comportamiento, confiabilidad, tiempo de feedback, flakiness y defectos escapados.",
+      "explicacion_sencilla": "La pirámide propone muchas pruebas rápidas de unidad, una capa de integración y menos pruebas E2E costosas. No establece porcentajes obligatorios; ayuda a equilibrar velocidad y confianza.",
+      "conceptos_fundamentales": "- **Testing pyramid:** distribución conceptual de niveles.\n- **Unit layer:** pruebas rápidas y localizadas.\n- **Integration layer:** colaboración entre componentes/servicios.\n- **E2E layer:** journeys completos.\n- **Feedback loop:** tiempo hasta detectar fallo.\n- **Test cost:** costo de ejecución/mantenimiento.\n- **Flakiness:** inestabilidad.\n- **Risk coverage:** cobertura de riesgos.",
+      "aplicaciones_practicas": "1. Clasifica pruebas actuales por nivel.\n2. Identifica lógica solo cubierta por E2E.\n3. Añade unit tests a reglas de negocio.\n4. Añade integration para API/router.\n5. Conserva E2E de journeys críticos.\n6. Mide duración y flakiness.\n7. Ajusta pipeline por riesgo.",
+      "errores_frecuentes": "- Tratar proporciones como regla fija.\n- Tener solo pruebas unitarias.\n- Depender de E2E para toda lógica.\n- Ignorar contract/API tests.\n- Medir cantidad de tests y no calidad.\n- No ajustar estrategia a arquitectura y riesgo.",
+      "evaluacion_aprendizaje": "Entrega mapa de pruebas para una aplicación frontend con unit, integration, API, E2E, accesibilidad y rendimiento. Justifica nivel, costo, frecuencia y riesgo de cada grupo.",
+      "ejemplos": [
+        {
+          "titulo": "Distribuir pruebas de aplicación",
+          "contexto": "Un panel contiene validación, integración con API y flujo de inscripción.",
+          "lenguaje": "JavaScript / Testing / BDD",
+          "codigo": "Base: unit\n- validadores\n- reducers\n- utilidades\n\nMedio: integration/API\n- formulario + router\n- contrato de inscripción\n- permisos y errores\n\nCima: E2E\n- login -> catálogo -> inscripción",
+          "salida_esperada": "La mayoría de reglas se verifica rápido; las pruebas de mayor alcance cubren pocos journeys críticos.",
+          "explicacion": "La distribución depende del producto. Accesibilidad y rendimiento requieren pruebas transversales, no solo un nivel."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Base de la pirámide",
+          "enunciado": "¿Qué nivel de pruebas suele formar la base de la pirámide clásica por su rapidez y bajo costo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Unit Testing",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar estrategia de testing",
+          "enunciado": "Distribuye pruebas para frontend entre unit, integration/API y E2E. Añade accesibilidad/rendimiento y justifica costo y frecuencia.",
+          "instrucciones": "Entrega pruebas o ejemplos estructurados y explica el propósito de cada fase. La coincidencia de fragmentos no demuestra que la metodología se aplique bien; comprueba claridad, comportamiento y feedback.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Unit",
+                "Integration",
+                "API",
+                "E2E",
+                "accesibilidad",
+                "rendimiento",
+                "CI"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Martin Fowler",
+          "titulo": "The Practical Test Pyramid",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "nota": "Artículo o documentación de referencia para consulta y atribución; aplica la metodología según contexto y arquitectura."
+        }
+      ]
+    }
+  ]
+}
