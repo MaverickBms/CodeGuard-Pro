@@ -19,7 +19,7 @@ Se completó el authoring estructurado de los cinco módulos de la etapa 11 que 
 
 Las 60 lecciones están distribuidas en lotes JSON versionados. Cada una incluye objetivos, prerrequisitos, introducción, teoría técnica, explicación sencilla, conceptos, aplicaciones, errores frecuentes, evaluación, un ejemplo guiado, dos ejercicios y fuentes HTTPS de referencia.
 
-El inventario de estos tres módulos contiene **60 ejemplos guiados, 120 ejercicios y 184 entradas de fuentes**. Las entradas de fuentes no representan 146 documentos independientes ni una revisión legal; son referencias atribuidas dentro de las lecciones.
+El inventario de estos tres módulos contiene **60 ejemplos guiados, 120 ejercicios y 183 entradas de fuentes**. Las entradas de fuentes no representan 146 documentos independientes ni una revisión legal; son referencias atribuidas dentro de las lecciones.
 
 ## 2. Archivos de authoring
 
