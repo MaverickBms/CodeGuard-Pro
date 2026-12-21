@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Quality Assurance (QA).",
+      "objetivos": "- Definir QA como conjunto de actividades que generan confianza en el cumplimiento de requisitos de calidad.\n- Diferenciar prevención de defectos y detección de fallos.\n- Identificar prácticas QA en el ciclo de desarrollo frontend.\n- Proponer evidencias y mejoras continuas sin reducir calidad a una métrica.",
+      "conocimientos_previos": "Conocer ciclo de desarrollo, requisitos, control de versiones y conceptos básicos de software.",
+      "introduccion": "La calidad no aparece al final de un proyecto cuando alguien ejecuta pruebas. Se construye mediante requisitos claros, diseño, revisión, automatización y aprendizaje. Quality Assurance (QA) se centra en procesos y prácticas que aumentan la confianza de que el producto cumplirá las necesidades definidas.",
+      "teoria_tecnica": "Quality Assurance es un conjunto planificado y sistemático de actividades orientadas a proporcionar confianza de que los requisitos de calidad serán satisfechos. Tiene un enfoque principalmente preventivo y de proceso: define estándares, prácticas, revisiones, criterios de aceptación, gestión de riesgos y mecanismos de mejora.\n\nQA atraviesa el ciclo de vida. En frontend puede incluir definición de criterios de aceptación, estándares de accesibilidad, revisión de arquitectura, análisis estático, revisión de código, pruebas automatizadas, gestión de dependencias, pruebas de compatibilidad y monitoreo posterior al despliegue. No es una persona o departamento aislado; es una responsabilidad compartida con roles claros.\n\nQA no equivale a testing. Las pruebas aportan evidencia sobre un producto o artefacto, pero QA también mejora cómo se construye, revisa y entrega. Una suite con muchos tests no compensa requisitos ambiguos, mala arquitectura, datos inseguros o falta de accesibilidad.\n\nUn plan QA debe basarse en riesgo y contexto. Identifica atributos de calidad relevantes, probabilidad/impacto de fallos, usuarios afectados y controles preventivos/detectivos. Define quién revisa, qué evidencia se guarda, cómo se gestionan defectos y qué criterios bloquean release.\n\nLa mejora continua utiliza resultados de producción, incidentes, defectos escapados, tiempos de feedback, flakiness y satisfacción de usuarios. No optimices una métrica aislada: aumentar cobertura de líneas puede no aumentar confianza si las pruebas no verifican comportamiento importante.\n\nQA no garantiza ausencia de defectos. Reduce riesgo y aumenta confianza con prácticas sistemáticas. La calidad es contextual: un prototipo y una aplicación financiera no requieren el mismo nivel de evidencia, pero ambos deben explicitar sus riesgos.",
+      "explicacion_sencilla": "QA consiste en organizar el trabajo para prevenir problemas y aumentar la confianza en que el producto cumplirá sus requisitos. Incluye estándares, revisiones, pruebas, accesibilidad y mejora continua; no es solo ejecutar tests al final.",
+      "conceptos_fundamentales": "- **Quality Assurance:** actividades sistemáticas que generan confianza en la calidad.\n- **Prevención:** reducir probabilidad de defectos.\n- **Proceso:** forma en que se construye y entrega software.\n- **Riesgo:** probabilidad e impacto de un problema.\n- **Criterio de aceptación:** condición verificable para aceptar trabajo.\n- **Evidencia:** resultado que respalda una conclusión.\n- **Mejora continua:** aprendizaje y ajuste del proceso.",
+      "aplicaciones_practicas": "1. Define criterios de calidad para una pantalla de login.\n2. Añade checklist de accesibilidad y seguridad.\n3. Establece revisión de código.\n4. Automatiza lint, typecheck y pruebas.\n5. Define riesgos de despliegue.\n6. Revisa defectos escapados después de release.\n7. Propón una mejora medible para el siguiente ciclo.",
+      "errores_frecuentes": "- Reducir QA a una persona que prueba al final.\n- Creer que más tests garantizan calidad.\n- Medir solo cobertura de líneas.\n- No priorizar por riesgo.\n- Confundir ausencia de defectos detectados con ausencia de defectos.\n- No utilizar incidentes de producción para mejorar.",
+      "evaluacion_aprendizaje": "Entrega un plan QA breve para una funcionalidad frontend: requisitos, riesgos, controles preventivos, pruebas, evidencias, responsables y criterio de release. Justifica por qué QA no se limita a testing.",
+      "ejemplos": [
+        {
+          "titulo": "Plan QA para formulario de inscripción",
+          "contexto": "El equipo va a publicar un formulario que recoge datos personales.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "Requisitos:\n- validación clara de campos\n- teclado y lector de pantalla\n- autorización en backend\n- protección de datos\n\nControles QA:\n- revisión de criterios\n- checklist WCAG\n- análisis estático\n- pruebas unitarias/API/E2E\n- revisión de privacidad\n- monitoreo tras release",
+          "salida_esperada": "El plan cubre prevención, verificación y evidencia antes y después del despliegue.",
+          "explicacion": "Los controles se derivan de riesgos y requisitos. Una prueba visual aislada no verifica seguridad ni accesibilidad."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Enfoque preventivo",
+          "enunciado": "¿Qué disciplina se centra en actividades sistemáticas para generar confianza en el cumplimiento de requisitos de calidad?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Quality Assurance",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar plan QA",
+          "enunciado": "Crea plan para formulario frontend con requisitos, riesgos, controles preventivos, pruebas y evidencia de release.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Quality Assurance",
+                "criterios de aceptación",
+                "accesibilidad",
+                "análisis estático",
+                "pruebas E2E",
+                "monitoreo"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Quality Assurance — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/quality-assurance",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/quality-assurance",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Quality Control (QC).",
+      "objetivos": "- Definir QC como actividades orientadas a evaluar la calidad de productos y entregables.\n- Diferenciar QC y QA sin separarlos como procesos independientes.\n- Identificar inspecciones, pruebas y mediciones para frontend.\n- Documentar hallazgos y decisiones de aceptación.",
+      "conocimientos_previos": "Conocer QA, requisitos, pruebas y ciclo de desarrollo.",
+      "introduccion": "Quality Control evalúa artefactos o resultados concretos para determinar si cumplen criterios. En frontend puede revisar una build, un componente, una API, una experiencia accesible o un release. QC aporta evidencia sobre el producto; QA mejora el proceso que lo produce.",
+      "teoria_tecnica": "Quality Control comprende actividades para evaluar si un producto o entregable cumple requisitos de calidad. Su enfoque es principalmente orientado al producto: inspección, medición, revisión, pruebas y registro de resultados. Puede detectar defectos y aportar información para decisiones de aceptación.\n\nEn una aplicación frontend, QC puede incluir revisión de una build en navegadores soportados, pruebas de formularios, validación de API, auditoría de accesibilidad, comprobación de responsive design, medición de rendimiento y revisión visual. Los criterios deben ser explícitos y reproducibles.\n\nQC no se limita a testing dinámico. Una revisión de código, análisis estático o inspección de diseño puede formar parte de actividades de control. La selección depende de requisitos y riesgo.\n\nUn resultado QC debe incluir alcance, versión/commit probado, entorno, datos, procedimiento, resultado esperado/obtenido, defectos y evidencia. Si no se especifica build o entorno, el hallazgo puede ser imposible de reproducir.\n\nUn defecto encontrado no significa automáticamente que release se bloquee; se evalúa severidad, probabilidad, alcance y riesgo residual. Los criterios de salida deben estar definidos antes de la decisión, no improvisarse al final.\n\nQC alimenta QA: los defectos repetidos pueden revelar problemas de proceso, requisitos o diseño. Si los mismos fallos regresan, no basta con añadir tests; mejora la causa sistémica.",
+      "explicacion_sencilla": "QC revisa el producto o entregable para comprobar si cumple criterios. Puede incluir pruebas, inspecciones y mediciones. QA mejora el proceso; QC aporta evidencia sobre el resultado.",
+      "conceptos_fundamentales": "- **Quality Control:** evaluación de producto/entregable.\n- **Inspection:** revisión de artefactos.\n- **Measurement:** medición contra criterio.\n- **Test result:** resultado esperado y obtenido.\n- **Acceptance criteria:** condiciones de aceptación.\n- **Defect report:** registro reproducible de hallazgo.\n- **Risk-based decision:** decisión según impacto/probabilidad.",
+      "aplicaciones_practicas": "1. Define QC para una build frontend.\n2. Prueba formulario en navegadores soportados.\n3. Inspecciona contraste y teclado.\n4. Mide rendimiento inicial.\n5. Registra versión y entorno.\n6. Clasifica hallazgos por severidad.\n7. Decide release con criterios documentados.",
+      "errores_frecuentes": "- Confundir QC con QA.\n- Probar sin definir criterios.\n- Registrar defectos sin entorno/build.\n- Bloquear release por preferencia subjetiva.\n- Aceptar release sin evaluar riesgos críticos.\n- No convertir defectos repetidos en mejora del proceso.",
+      "evaluacion_aprendizaje": "Entrega un informe QC de una pantalla frontend con alcance, build, entorno, criterios, pruebas, resultados, defectos y decisión. Explica cómo los hallazgos alimentan mejoras QA.",
+      "ejemplos": [
+        {
+          "titulo": "Informe de control de calidad",
+          "contexto": "Se revisa una release candidata de un panel de cursos.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "Build: rc-1.4.0\nEntorno: staging / Chromium + Firefox\nCriterios:\n- navegación por teclado\n- formulario valida datos\n- API devuelve estados esperados\n- LCP dentro del presupuesto acordado\n\nResultado:\n- 3 criterios aprobados\n- 1 defecto de foco visible\n- release retenida hasta corregir",
+          "salida_esperada": "El informe relaciona evidencia con criterios de aceptación y una decisión explícita.",
+          "explicacion": "El umbral de rendimiento debe definirse según producto y usuarios; no existe un número universal para todas las páginas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Evaluación del entregable",
+          "enunciado": "¿Qué disciplina evalúa productos o entregables para comprobar si cumplen criterios de calidad?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Quality Control",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear informe QC",
+          "enunciado": "Documenta una build frontend con entorno, versión, criterios de accesibilidad, pruebas funcionales, rendimiento y decisión de aceptación.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Build:",
+                "Entorno:",
+                "criterios",
+                "resultado",
+                "defecto",
+                "release"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Quality Control — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/quality-control",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/quality-control",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Verificación.",
+      "objetivos": "- Definir verificación como evaluación de artefactos frente a requisitos/especificaciones.\n- Diferenciar revisión estática y prueba dinámica.\n- Diseñar verificaciones trazables para frontend.\n- Evitar confundir «cumple especificación» con «resuelve la necesidad real».",
+      "conocimientos_previos": "Conocer QA/QC, requisitos, especificaciones y pruebas.",
+      "introduccion": "Verificar consiste en comprobar que un artefacto se construyó conforme a lo especificado. Puede revisarse un diseño, contrato API, código, configuración o producto ejecutable. La verificación responde si el resultado cumple los requisitos definidos, pero no demuestra por sí sola que esos requisitos sean adecuados.",
+      "teoria_tecnica": "La verificación evalúa si un producto de trabajo o sistema cumple requisitos y especificaciones establecidos. La pregunta clásica es «¿estamos construyendo el producto correctamente?». Puede realizarse mediante revisión, inspección, análisis estático, comprobación formal o pruebas dinámicas.\n\nEn frontend, verificar puede significar revisar que un componente respete un diseño aprobado, que una API implemente el schema OpenAPI, que un formulario aplique reglas de validación definidas o que una build funcione en navegadores de soporte. Cada verificación debe tener criterio y evidencia.\n\nLas técnicas estáticas examinan artefactos sin ejecutar el software: revisión de código, lint, typecheck, inspección de accesibilidad de markup o análisis de configuración. Las técnicas dinámicas ejecutan el software y observan resultados: pruebas unitarias, integración, E2E o pruebas de compatibilidad.\n\nLa trazabilidad vincula requisito → criterio → caso de prueba → resultado → defecto. Esto ayuda a detectar requisitos no verificados y pruebas sin propósito. No todo requisito necesita una prueba automatizada; puede requerir inspección, análisis o evaluación humana.\n\nVerificación no equivale a validación. Una interfaz puede coincidir exactamente con una especificación y aun así ser difícil de usar o no resolver el problema del usuario. Verificar confirma conformidad con requisitos existentes; validar comprueba adecuación a necesidades y uso previsto.\n\nNo afirmes que un requisito está verificado solo porque una prueba pasó: comprueba que la prueba realmente cubre el requisito, utiliza datos adecuados y tiene aserciones significativas.",
+      "explicacion_sencilla": "Verificar es comprobar que construiste el producto de acuerdo con lo que se especificó. Puedes revisar código, contratos, diseños o ejecutar pruebas. Eso no garantiza que la especificación sea la correcta para el usuario.",
+      "conceptos_fundamentales": "- **Verification:** conformidad con requisitos/especificación.\n- **Static technique:** revisión sin ejecutar.\n- **Dynamic test:** ejecución y observación.\n- **Traceability:** vínculo entre requisito y evidencia.\n- **Inspection/review:** evaluación de artefactos.\n- **Acceptance criterion:** condición verificable.\n- **Conformance:** cumplimiento de lo especificado.",
+      "aplicaciones_practicas": "1. Toma requisito de formulario.\n2. Define criterio verificable.\n3. Revisa implementación estáticamente.\n4. Ejecuta test con datos límite.\n5. Registra evidencia y commit.\n6. Vincula requisito y resultado.\n7. Identifica qué queda sin verificar.",
+      "errores_frecuentes": "- Confundir verificación con validación.\n- Suponer que una prueba pasada cubre todo el requisito.\n- No vincular evidencia a versión/commit.\n- Usar pruebas sin aserciones relevantes.\n- Tratar lint como prueba funcional.\n- Verificar solo happy path.",
+      "evaluacion_aprendizaje": "Entrega matriz de trazabilidad para tres requisitos frontend con técnica de verificación, caso, resultado y evidencia. Explica por qué conformidad no garantiza utilidad.",
+      "ejemplos": [
+        {
+          "titulo": "Verificar un requisito de formulario",
+          "contexto": "El requisito indica que el correo debe ser obligatorio y tener formato válido.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "Requisito: email requerido y válido\n\nVerificación estática:\n- label asociado al input\n- atributo type=email\n\nVerificación dinámica:\n- vacío -> error\n- formato inválido -> error\n- formato válido -> permite continuar\n\nEvidencia: test y revisión de markup",
+          "salida_esperada": "Se comprueba que la implementación respeta los criterios definidos para el campo email.",
+          "explicacion": "La validación del navegador no reemplaza validación backend. La prueba debe verificar mensaje y comportamiento, no solo existencia de type=email."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Cumplimiento de especificación",
+          "enunciado": "¿Qué actividad comprueba que un artefacto cumple requisitos y especificaciones definidos?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Verificación",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir trazabilidad",
+          "enunciado": "Crea matriz requisito → criterio → técnica → caso de prueba → resultado para un formulario frontend.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Requisito",
+                "criterio",
+                "Verificación estática",
+                "Verificación dinámica",
+                "resultado",
+                "evidencia"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Verification — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/verification",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/verification",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Validación.",
+      "objetivos": "- Definir validación como evaluación de adecuación a necesidades y uso previsto.\n- Diferenciar validación y verificación.\n- Diseñar validaciones con usuarios, prototipos y pruebas de aceptación.\n- Integrar feedback y contexto real sin depender solo de opiniones.",
+      "conocimientos_previos": "Conocer requisitos, verificación, UX y pruebas funcionales.",
+      "introduccion": "Un producto puede cumplir cada requisito escrito y aun así no resolver el problema de quienes lo utilizan. Validar consiste en comprobar si el sistema satisface necesidades y uso previsto. En frontend requiere observar tareas reales, contexto, accesibilidad y resultados para las personas.",
+      "teoria_tecnica": "La validación evalúa si el producto o sistema satisface necesidades de stakeholders y su uso previsto. La pregunta clásica es «¿estamos construyendo el producto correcto?». Puede realizarse mediante pruebas de aceptación, prototipos, sesiones de usabilidad, pilotos, evaluación contextual y feedback de usuarios.\n\nLa validación comienza antes del código: entrevistas, observación, análisis de tareas y prototipos ayudan a comprobar supuestos. Después se valida con versiones funcionales, tareas representativas, datos reales controlados y personas que representan perfiles de uso. La selección de participantes y tareas debe evitar sesgos evidentes.\n\nEn frontend, una pantalla puede cumplir el diseño y aun así resultar inaccesible con teclado, confusa en móvil o inadecuada para lectores de pantalla. Validar requiere observar si las personas completan tareas con eficacia, eficiencia y satisfacción, incluyendo diversidad de dispositivos y capacidades.\n\nLas métricas deben combinarse con observación cualitativa. Tiempo de tarea, tasa de éxito y errores aportan datos, pero no explican por sí solos por qué ocurre un problema. Entrevistas y observación ayudan a comprender contexto. No generalices resultados de una muestra pequeña sin declarar limitaciones.\n\nValidación no es una encuesta de «¿te gusta?». Debe comprobar objetivos y tareas: encontrar curso, inscribirse, recuperar acceso, completar formulario. Define criterios antes de la sesión y registra evidencia sin capturar información personal innecesaria.\n\nLos hallazgos pueden revelar que requisitos iniciales deben cambiar. Esto no es fracaso: es parte de validar que el producto responde a necesidades reales. Documenta decisiones, tradeoffs y cambios de alcance.",
+      "explicacion_sencilla": "Validar es comprobar que el producto sirve para la necesidad real de las personas. No basta con que funcione como se escribió: debe permitir completar tareas en el contexto esperado.",
+      "conceptos_fundamentales": "- **Validation:** adecuación a necesidades y uso previsto.\n- **Stakeholder:** parte interesada.\n- **User task:** tarea representativa.\n- **Acceptance testing:** evaluación contra criterios de aceptación.\n- **Usability evidence:** observación y métricas de uso.\n- **Context of use:** personas, objetivos, dispositivos y entorno.\n- **Feedback loop:** ciclo de aprendizaje y mejora.",
+      "aplicaciones_practicas": "1. Define tarea de inscripción a curso.\n2. Recluta participantes representativos.\n3. Prepara prototipo o build de prueba.\n4. Observa sin guiar la solución.\n5. Registra éxito, errores y comentarios.\n6. Incluye teclado y lector de pantalla.\n7. Prioriza cambios según impacto.",
+      "errores_frecuentes": "- Confundir validación con verificación.\n- Preguntar solo si el diseño gusta.\n- Probar con personas que no representan el uso.\n- Guiar al participante hasta que complete la tarea.\n- Generalizar de muestras pequeñas sin límites.\n- Ignorar accesibilidad o contexto móvil.",
+      "evaluacion_aprendizaje": "Diseña una sesión de validación para una tarea frontend. Incluye objetivo, participantes, escenario, criterios, métricas, observación, consentimiento y cómo convertir hallazgos en decisiones.",
+      "ejemplos": [
+        {
+          "titulo": "Validar el flujo de inscripción",
+          "contexto": "El equipo necesita saber si nuevos estudiantes pueden inscribirse sin ayuda.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "Tarea: encuentra un curso de JavaScript e inscríbete.\n\nObserva:\n- ¿localiza el curso?\n- ¿entiende requisitos?\n- ¿completa formulario?\n- ¿recibe confirmación?\n- ¿puede hacerlo con teclado?\n\nRegistra tiempo, errores y comentarios.",
+          "salida_esperada": "La sesión revela si la experiencia permite completar el objetivo, no solo si cada botón funciona.",
+          "explicacion": "Usa entorno y datos de prueba; no solicites credenciales reales. Evita explicar pasos durante la tarea."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Adecuación al uso",
+          "enunciado": "¿Qué actividad evalúa si el producto satisface necesidades y uso previsto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Validación",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Planificar validación con usuarios",
+          "enunciado": "Diseña prueba de tarea de inscripción con participantes, escenario, criterios de éxito, métricas y revisión de accesibilidad.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "tarea",
+                "participantes",
+                "criterios de éxito",
+                "tiempo",
+                "errores",
+                "teclado"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Validation — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/validation",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/validation",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Defectos.",
+      "objetivos": "- Definir defecto como imperfección en un artefacto o producto.\n- Diferenciar defecto, error humano y fallo observado.\n- Clasificar defectos por severidad, prioridad y alcance.\n- Registrar defectos reproducibles con evidencia útil.",
+      "conocimientos_previos": "Conocer QA/QC, verificación, validación y pruebas.",
+      "introduccion": "Un defecto es una imperfección en un producto o artefacto que puede provocar que no cumpla requisitos. Identificarlo y documentarlo correctamente permite corregir la causa, priorizar riesgos y evitar que el mismo problema vuelva a aparecer.",
+      "teoria_tecnica": "Un defecto es una imperfección en un componente, documento o sistema que puede causar que no cumpla un requisito o una expectativa válida. Puede existir en código, diseño, configuración, documentación, datos o infraestructura. Un defecto puede no manifestarse en todas las ejecuciones.\n\nUn modelo útil distingue error humano (acción o decisión incorrecta), defecto (imperfección introducida en artefacto) y fallo (comportamiento observado que no cumple lo esperado durante ejecución). Un defecto puede permanecer latente hasta que una condición lo activa. No todo fallo visible se origina en código: también puede deberse a entorno, datos o dependencias.\n\nLos defectos se registran con título claro, contexto, versión/build, entorno, precondiciones, pasos reproducibles, resultado esperado, resultado obtenido, evidencia, frecuencia, impacto y datos relevantes. No incluyas información personal ni secretos en capturas o logs.\n\nSeveridad describe impacto técnico/funcional; prioridad expresa urgencia/orden de corrección según negocio y riesgo. Pueden diferir: un defecto cosmético en página de inicio puede tener prioridad alta por campaña, mientras un defecto grave en función poco utilizada puede requerir evaluación inmediata por riesgo.\n\nClasifica alcance: bloqueante, crítico, mayor, menor o cosmético según taxonomía del equipo. Define criterios compartidos; las etiquetas no son universales. Considera accesibilidad, seguridad, privacidad y cumplimiento como impactos, no solo apariencia.\n\nEl análisis de causa raíz busca por qué se introdujo el defecto: requisito ambiguo, falta de revisión, test ausente, diseño frágil o configuración. Corregir una línea puede resolver el caso, pero prevenir recurrencia puede requerir actualizar proceso y pruebas.",
+      "explicacion_sencilla": "Un defecto es un problema en el código, diseño, documentación o configuración que puede hacer que el producto incumpla requisitos. Un buen reporte explica cómo reproducirlo y qué resultado debería ocurrir.",
+      "conceptos_fundamentales": "- **Defect:** imperfección en un artefacto/producto.\n- **Error:** acción o decisión humana incorrecta.\n- **Failure:** comportamiento observado incorrecto.\n- **Severity:** impacto del defecto.\n- **Priority:** urgencia de corrección.\n- **Reproduction steps:** pasos para reproducir.\n- **Root cause:** causa subyacente.\n- **Regression:** reaparición de un problema corregido.",
+      "aplicaciones_practicas": "1. Registra defecto de navegación con teclado.\n2. Adjunta build y navegador.\n3. Escribe pasos mínimos reproducibles.\n4. Separa expected y actual.\n5. Asigna severidad/prioridad.\n6. Protege datos en evidencia.\n7. Analiza causa y añade prueba de regresión.",
+      "errores_frecuentes": "- Escribir «no funciona» sin pasos.\n- Confundir severidad y prioridad.\n- Adjuntar capturas con datos sensibles.\n- Corregir síntoma sin investigar causa.\n- Clasificar solo defectos visuales.\n- Cerrar defecto sin verificar versión corregida.",
+      "evaluacion_aprendizaje": "Entrega tres reportes de defectos frontend con versión, entorno, pasos, esperado/actual, evidencia, severidad, prioridad y prueba de regresión. Incluye un defecto de accesibilidad.",
+      "ejemplos": [
+        {
+          "titulo": "Reporte de defecto accesible",
+          "contexto": "Un enlace de navegación no puede recibir foco con teclado.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "Título: enlace de menú no recibe foco\nBuild: 1.4.2-rc1\nEntorno: Firefox / Linux\nPasos:\n1. Abrir página principal\n2. Pulsar Tab hasta menú\n3. Observar que el enlace se omite\nEsperado: enlace recibe foco visible\nActual: no aparece en secuencia de foco\nImpacto: navegación por teclado bloqueada",
+          "salida_esperada": "El reporte permite reproducir el problema y describe el impacto en una capacidad esencial.",
+          "explicacion": "La evidencia debe acompañarse de DOM/estilos relevantes y prueba de regresión tras corregir. No basta con una captura estática."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Impacto del defecto",
+          "enunciado": "¿Cómo se denomina la medida del impacto técnico o funcional de un defecto?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "severity",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Redactar reporte reproducible",
+          "enunciado": "Documenta defecto de teclado o responsive con build, entorno, pasos, esperado/actual, evidencia y prueba de regresión.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Build:",
+                "Entorno:",
+                "Pasos:",
+                "Esperado:",
+                "Actual:",
+                "severidad",
+                "prioridad"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Defect — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/defect",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/defect",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        },
+        {
+          "publicador": "ISTQB",
+          "titulo": "Failure — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/failure",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/failure",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Bugs.",
+      "objetivos": "- Explicar el uso coloquial de bug y su relación con defecto/fallo.\n- Diferenciar síntoma, causa y condición de activación.\n- Reproducir y aislar problemas intermitentes.\n- Evitar atribuir todo bug a un único tipo de error.",
+      "conocimientos_previos": "Conocer defectos, fallos, debugging y reporte de incidencias.",
+      "introduccion": "En equipos de desarrollo se utiliza la palabra bug para describir un comportamiento inesperado. Aunque suele usarse como sinónimo de defecto, conviene distinguir el síntoma visible, el defecto que lo provoca y las condiciones en que aparece. Esa distinción mejora el diagnóstico.",
+      "teoria_tecnica": "Bug es un término informal ampliamente utilizado para referirse a un defecto de software o al comportamiento incorrecto que se observa. En comunicación cotidiana puede significar defecto, fallo o incidencia; en análisis técnico conviene utilizar términos precisos: error humano, defecto en artefacto y fallo observable.\n\nUn bug puede ser determinista o intermitente. Puede depender de navegador, tamaño de pantalla, zona horaria, idioma, red, concurrencia, caché, datos, permisos o secuencia de acciones. El primer paso es reproducirlo y reducir variables sin borrar evidencia.\n\nEl debugging consiste en recopilar observaciones, formular hipótesis, aislar causa, instrumentar y comprobar la corrección. Usa logs, breakpoints, Network, Performance, React DevTools y herramientas de navegador. No cambies varias cosas a la vez sin registrar qué hipótesis estás comprobando.\n\nLos bugs pueden surgir por condiciones de carrera, estado obsoleto, coerción de tipos, límites de datos, manejo de errores, compatibilidad, accesibilidad o configuración. No todo bug es un crash: una interfaz que muestra información desactualizada o permite acción no autorizada también presenta defecto.\n\nUn bug report debe contener pasos, entorno, resultado esperado/actual, frecuencia, datos mínimos y evidencia. Para problemas intermitentes registra timestamps, versión, request IDs y condiciones, evitando capturar secretos o datos personales.\n\nTras corregir, añade una prueba que falle antes y pase después cuando sea posible. La prueba debe verificar el comportamiento y no solo replicar la implementación. Si no puede automatizarse, documenta regresión manual y razón.",
+      "explicacion_sencilla": "Bug es una palabra común para un problema de software. Para resolverlo, identifica qué ocurre, cuándo ocurre y qué condición lo activa; después busca la causa y comprueba que la corrección no vuelva a romperse.",
+      "conceptos_fundamentales": "- **Bug:** término coloquial para defecto/fallo.\n- **Symptom:** comportamiento observado.\n- **Reproduction:** pasos para activar el problema.\n- **Intermittent bug:** fallo que no aparece siempre.\n- **Debugging:** proceso de investigar causa.\n- **Hypothesis:** explicación que se comprueba.\n- **Regression test:** prueba que evita reaparición.",
+      "aplicaciones_practicas": "1. Reproduce bug con pasos mínimos.\n2. Registra navegador y build.\n3. Aísla condiciones de red/datos.\n4. Utiliza breakpoints y logs.\n5. Formula y prueba hipótesis.\n6. Corrige causa raíz.\n7. Añade prueba de regresión.",
+      "errores_frecuentes": "- Cambiar código sin reproducir ni medir.\n- Confundir síntoma con causa.\n- No registrar entorno ni frecuencia.\n- Atribuir todo a navegador o red sin evidencia.\n- Corregir bug sin prueba de regresión.\n- Compartir datos sensibles al depurar.",
+      "evaluacion_aprendizaje": "Entrega diagnóstico de un bug reproducible o simulado. Incluye hipótesis, experimentos, causa, corrección y prueba de regresión. Explica qué diferencia hay entre síntoma y defecto.",
+      "ejemplos": [
+        {
+          "titulo": "Investigar un bug intermitente",
+          "contexto": "Una búsqueda muestra resultados antiguos después de cambiar rápidamente el filtro.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "Síntoma: resultados de consulta anterior aparecen al final.\nHipótesis: respuesta HTTP lenta llega después de la más reciente.\nExperimento: registrar query y request ID.\nCorrección posible: AbortController o descartar respuestas obsoletas.\nRegresión: simular respuestas fuera de orden.",
+          "salida_esperada": "El equipo aísla una condición de carrera y verifica que la respuesta antigua no sobrescriba la nueva.",
+          "explicacion": "El ejemplo es una hipótesis de diagnóstico; confirma con trazas antes de modificar código."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Problema intermitente",
+          "enunciado": "¿Cómo se denomina un bug que no aparece en todas las ejecuciones?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "intermittent bug",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diagnosticar bug intermitente",
+          "enunciado": "Describe síntoma, entorno, hipótesis, experimento, causa y prueba de regresión para respuestas fuera de orden.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Síntoma:",
+                "Hipótesis:",
+                "Experimento:",
+                "AbortController",
+                "request ID",
+                "Regresión:"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Defect — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/defect",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/defect",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        },
+        {
+          "publicador": "ISTQB",
+          "titulo": "Failure — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/failure",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/failure",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    },
+    {
+      "etapa": 17,
+      "modulo": "17.1",
+      "nivel": "basico",
+      "videos": [],
+      "bibliografia_complementaria": "Utiliza el glosario ISTQB como referencia terminológica, pero adapta los procesos a riesgo, contexto y equipo. QA no es sinónimo de testing y QC no es solo ejecutar pruebas: la calidad requiere prevención, verificación, validación y aprendizaje continuo.",
+      "leccion": "Casos de prueba.",
+      "objetivos": "- Definir un caso de prueba con precondiciones, datos, pasos y resultados esperados.\n- Diseñar casos positivos, negativos y de límites.\n- Vincular casos con requisitos y riesgos.\n- Mantener casos claros, reproducibles y sin dependencia innecesaria entre sí.",
+      "conocimientos_previos": "Conocer requisitos, criterios de aceptación, defectos y verificación.",
+      "introduccion": "Un caso de prueba describe cómo comprobar un comportamiento y qué resultado debe observarse. Los casos bien diseñados cubren escenarios importantes sin repetir trabajo ni depender de supuestos ocultos. Son la base para pruebas manuales y automatizadas.",
+      "teoria_tecnica": "Un caso de prueba es un conjunto de precondiciones, entradas, acciones y resultados esperados diseñado para evaluar un comportamiento o requisito. Puede incluir identificador, título, objetivo, prioridad/riesgo, ambiente, datos, pasos, resultado esperado, postcondiciones y vínculo a requisito.\n\nLos casos positivos comprueban uso válido; los negativos verifican rechazo seguro o mensajes adecuados; los casos límite exploran fronteras de longitud, valores, permisos, concurrencia y formatos. La combinación depende del riesgo y de técnicas como partición de equivalencia y análisis de valores límite.\n\nUn buen caso es específico y observable. «El formulario funciona» no es un resultado esperado verificable. «Con email válido y contraseña dentro de política, al enviar se muestra confirmación y se crea una sola cuenta» es más concreto, aunque debe ajustarse al contrato real.\n\nLos casos deben utilizar datos controlados y ambiente identificado. Evita depender de un estado creado por otro test si no es necesario. La independencia permite ejecutarlos en cualquier orden y paralelamente.\n\nLa trazabilidad relaciona caso con requisito, riesgo y defecto. No persigas cantidad de casos como objetivo: busca cobertura significativa de comportamiento. Un solo caso puede comprobar varios criterios relacionados, pero evita mezclar demasiadas condiciones que dificulten localizar fallos.\n\nEn frontend incluye teclado, responsive, estados loading/empty/error, permisos, validación de formulario, compatibilidad y accesibilidad. No limites casos a la ruta feliz ni a capturas visuales.",
+      "explicacion_sencilla": "Un caso de prueba explica qué condición preparar, qué pasos ejecutar y qué resultado debe ocurrir. Debe poder repetirse y tener un resultado observable.",
+      "conceptos_fundamentales": "- **Test case:** descripción reproducible de una comprobación.\n- **Precondition:** estado necesario antes de ejecutar.\n- **Test data:** entradas utilizadas.\n- **Steps:** acciones.\n- **Expected result:** comportamiento esperado.\n- **Postcondition:** estado posterior.\n- **Boundary value:** valor en un límite.\n- **Traceability:** vínculo con requisito/riesgo.",
+      "aplicaciones_practicas": "1. Diseña caso para login válido.\n2. Añade contraseña inválida y cuenta bloqueada.\n3. Prueba límites de longitud.\n4. Incluye navegación por teclado.\n5. Registra datos y entorno.\n6. Vincula caso con requisito.\n7. Ejecuta en orden aleatorio para comprobar independencia.",
+      "errores_frecuentes": "- Escribir resultados subjetivos.\n- Probar solo camino feliz.\n- No declarar precondiciones/datos.\n- Acoplar casos entre sí.\n- Usar datos reales o secretos.\n- Medir éxito por número de casos en vez de cobertura de riesgo.",
+      "evaluacion_aprendizaje": "Entrega conjunto de casos para login y formulario de inscripción con escenarios positivos, negativos, límites y accesibilidad. Cada caso debe incluir precondiciones, datos, pasos y resultado esperado.",
+      "ejemplos": [
+        {
+          "titulo": "Caso de prueba de formulario",
+          "contexto": "Se comprueba que un email obligatorio no acepta valor vacío.",
+          "lenguaje": "QA / Testing / Checklist",
+          "codigo": "ID: FORM-EMAIL-002\nObjetivo: validar campo email requerido\nPrecondición: formulario de registro abierto\nDatos: email = vacío\nPasos:\n1. Dejar email vacío\n2. Completar otros campos válidos\n3. Enviar formulario\nResultado esperado:\n- se muestra error asociado al campo\n- foco o resumen dirige al error según diseño\n- no se crea cuenta\nPostcondición: datos no se persisten",
+          "salida_esperada": "El caso define condición, pasos y resultados observables, incluyendo accesibilidad y ausencia de efecto no deseado.",
+          "explicacion": "Los criterios exactos deben alinearse con diseño y contrato; la validación de servidor también debe probarse."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Resultado esperado",
+          "enunciado": "¿Qué sección de un caso de prueba describe el comportamiento que debería ocurrir?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "basico",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Expected result",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Diseñar casos de prueba",
+          "enunciado": "Crea tres casos para formulario: válido, vacío y longitud límite. Incluye precondición, datos, pasos, expected result y requisito asociado.",
+          "instrucciones": "Entrega una matriz, caso o evidencia de prueba con criterios verificables. La coincidencia de fragmentos no demuestra calidad; justifica riesgos, datos, resultados esperados y trazabilidad.",
+          "nivel": "basico",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Precondición:",
+                "Datos:",
+                "Pasos:",
+                "Resultado esperado:",
+                "ID:",
+                "límite"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ISTQB",
+          "titulo": "Test Case — Glossary",
+          "url": "https://glossary.istqb.org/en_US/term/test-case",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://glossary.istqb.org/en_US/term/test-case",
+          "nota": "Glosario profesional de testing para consulta y atribución; las definiciones deben aplicarse al contexto y proceso del proyecto."
+        }
+      ]
+    }
+  ]
+}
