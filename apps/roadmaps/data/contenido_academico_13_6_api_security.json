@@ -78,7 +78,7 @@
         },
         {
           "publicador": "OWASP",
-          "titulo": "CORS Cheat Sheet",
+          "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
           "edicion": "Consultado 2026-12-21",
           "licencia": "Solo referencia",
