@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "lecciones": [
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "npm.",
+      "objetivos": "- Explicar el papel de npm y package.json.\n- Instalar dependencias y ejecutar scripts.\n- Diferenciar npm install y npm ci.\n- Mantener lockfile y dependencias con prácticas reproducibles y seguras.",
+      "conocimientos_previos": "Conocer Node.js, terminal, JavaScript, módulos ES y estructura de proyecto.",
+      "introduccion": "Un proyecto frontend utiliza bibliotecas, herramientas de build y scripts que deben instalarse de forma consistente. npm administra paquetes y dependencias del ecosistema Node.js. Comprender package.json, lockfiles y comandos de instalación evita que el proyecto funcione solo en una computadora.",
+      "teoria_tecnica": "npm es un gestor de paquetes que instala dependencias desde el registro y administra scripts del proyecto. package.json describe nombre, versión, scripts, dependencies, devDependencies y otros metadatos. dependencies contiene paquetes necesarios en runtime; devDependencies contiene herramientas de desarrollo/build, aunque la distinción final depende del modo de empaquetado.\n\nnpm install resuelve e instala dependencias según package.json y puede actualizar package-lock.json cuando cambia el árbol. package-lock.json registra versiones resueltas y metadatos para reproducir instalaciones. Debe versionarse en aplicaciones para que equipo y CI utilicen un árbol coherente.\n\nnpm ci está diseñado para instalaciones limpias en CI: requiere lockfile, elimina node_modules existente y falla si package.json y lockfile no están sincronizados. No actualiza el lockfile. En pipelines reproducibles suele preferirse npm ci; durante desarrollo, npm install puede modificar dependencias y lockfile.\n\nLos scripts se definen en package.json y se ejecutan con npm run, por ejemplo lint, test, build y dev. Usa scripts con nombres estables para que el equipo y CI compartan comandos. npx/npm exec pueden ejecutar binarios de paquetes, pero revisa el paquete y versión antes de ejecutar código de terceros.\n\nSemVer utiliza versiones major/minor/patch, pero rangos como ^ o ~ permiten resolver actualizaciones dentro de límites definidos. El lockfile fija el árbol instalado; revisa cambios de dependencias mediante PR y automatiza auditorías. npm audit puede detectar vulnerabilidades conocidas, pero no garantiza ausencia de riesgos ni sustituye revisión de supply chain.\n\nNo publiques tokens de registro, credenciales o archivos .env. Utiliza variables secretas del entorno CI y limita permisos. Evita instalar paquetes globalmente para herramientas del proyecto cuando pueden fijarse como dependencias locales.",
+      "explicacion_sencilla": "npm instala paquetes y ejecuta scripts. package.json describe el proyecto y package-lock.json registra las versiones resueltas. npm ci permite instalar de forma reproducible en CI.",
+      "conceptos_fundamentales": "- **npm:** gestor de paquetes.\n- **package.json:** manifiesto del proyecto.\n- **dependencies:** paquetes usados en runtime.\n- **devDependencies:** herramientas de desarrollo.\n- **package-lock.json:** árbol resuelto y reproducible.\n- **npm install:** instala/actualiza según manifiesto.\n- **npm ci:** instalación limpia basada en lockfile.\n- **npm run:** ejecuta scripts del proyecto.",
+      "aplicaciones_practicas": "1. Inicializa package.json.\n2. Instala dependencia y devDependency.\n3. Define scripts dev, lint, test y build.\n4. Genera package-lock y versiona.\n5. Ejecuta npm ci en entorno limpio.\n6. Compara cambios de lockfile.\n7. Ejecuta auditoría y revisa dependencias.",
+      "errores_frecuentes": "- No versionar package-lock en aplicación.\n- Usar npm install en CI esperando instalación idéntica.\n- Editar lockfile manualmente.\n- Ejecutar paquetes desconocidos sin revisar origen.\n- Publicar tokens o .env.\n- Creer que npm audit garantiza seguridad total.",
+      "evaluacion_aprendizaje": "Entrega package.json con scripts y dependencias, lockfile versionado y pipeline que utilice npm ci. Explica cuándo usar npm install y cómo revisar cambios de dependencias.",
+      "ejemplos": [
+        {
+          "titulo": "Scripts reproducibles de proyecto",
+          "contexto": "Un equipo necesita comandos consistentes para desarrollo, lint y build.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "{\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"format:check\": \"prettier --check .\",\n    \"build\": \"vite build\"\n  }\n}\n\n# Instalación limpia en CI\nnpm ci\nnpm run lint\nnpm run format:check\nnpm run build",
+          "salida_esperada": "CI instala el árbol registrado en package-lock y ejecuta verificaciones antes de generar el build.",
+          "explicacion": "Los scripts se versionan con el proyecto. npm ci falla si manifiesto y lockfile no están sincronizados."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Instalación limpia",
+          "enunciado": "¿Qué comando npm está diseñado para instalar dependencias desde el lockfile en entornos CI de forma limpia?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "npm ci",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar proyecto npm",
+          "enunciado": "Crea scripts dev, lint, format:check y build. Explica package-lock y usa npm ci en una secuencia de CI.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "\"scripts\"",
+                "\"dev\"",
+                "\"lint\"",
+                "\"build\"",
+                "npm ci"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "npm",
+          "titulo": "npm CLI documentation",
+          "url": "https://docs.npmjs.com/cli/v11/commands/npm-install",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.npmjs.com/cli/v11/commands/npm-install",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        },
+        {
+          "publicador": "npm",
+          "titulo": "npm ci",
+          "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://docs.npmjs.com/cli/v11/commands/npm-ci",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "pnpm.",
+      "objetivos": "- Explicar el modelo de instalación de pnpm.\n- Instalar dependencias con lockfile reproducible.\n- Utilizar scripts y comandos de workspace.\n- Reconocer diferencias de resolución y aislamiento frente a npm.",
+      "conocimientos_previos": "Conocer Node.js, gestores de paquetes, package.json y terminal.",
+      "introduccion": "pnpm es un gestor de paquetes alternativo que prioriza instalaciones eficientes y un modelo estricto de dependencias. Utiliza un almacén compartido de contenido y enlaces para evitar duplicar archivos entre proyectos. Su uso requiere comprender pnpm-lock.yaml y los comandos de workspace.",
+      "teoria_tecnica": "pnpm administra dependencias de proyectos Node.js y utiliza un content-addressable store compartido para reutilizar archivos entre proyectos. En node_modules crea una estructura basada en enlaces que mantiene dependencias directas y transitivas con reglas de resolución más estrictas que algunos flujos tradicionales. Esto ayuda a detectar paquetes utilizados sin declararlos directamente.\n\npnpm install lee package.json y pnpm-lock.yaml. El lockfile registra versiones y resolución de dependencias. En CI, `pnpm install --frozen-lockfile` evita modificar el lockfile y falla si está desincronizado. Fija la versión de pnpm mediante packageManager/corepack o la estrategia oficial adoptada por el proyecto.\n\nLos scripts se ejecutan con pnpm run o atajos como pnpm dev. pnpm dlx ejecuta un paquete temporalmente, similar a otras herramientas de ejecución, y debe utilizarse con revisión de paquete y versión. Evita asumir que todos los comandos npm tienen exactamente el mismo comportamiento o flags.\n\npnpm Workspaces permite gestionar monorepos mediante pnpm-workspace.yaml. Los paquetes pueden depender unos de otros con referencias workspace y compartir lockfile. Esto facilita mantener aplicaciones y bibliotecas en un mismo repositorio, pero exige límites claros y versiones compatibles.\n\nLa instalación estricta puede revelar dependencias fantasma: código que importa un paquete que no aparece en su package.json. Declara cada dependencia directamente en el paquete que la utiliza. No dependas de que otra dependencia transitiva la exponga accidentalmente.\n\nNo mezcles lockfiles de npm, pnpm y Yarn sin política clara. El equipo debe elegir un gestor y mantener su lockfile como fuente reproducible. Cambiar de gestor requiere migración revisada, no borrar archivos de forma improvisada.",
+      "explicacion_sencilla": "pnpm instala paquetes reutilizando archivos de un almacén compartido y mantiene una resolución estricta de dependencias. pnpm-lock.yaml registra el árbol y permite instalaciones reproducibles.",
+      "conceptos_fundamentales": "- **pnpm:** gestor de paquetes Node.js.\n- **Content-addressable store:** almacén compartido por contenido.\n- **pnpm-lock.yaml:** árbol de dependencias resuelto.\n- **Frozen lockfile:** evita modificar lockfile en CI.\n- **Workspace:** conjunto de paquetes de un monorepo.\n- **Dependencia fantasma:** paquete utilizado sin declararlo directamente.\n- **pnpm dlx:** ejecución temporal de paquete.",
+      "aplicaciones_practicas": "1. Configura pnpm en proyecto.\n2. Instala paquete y revisa pnpm-lock.\n3. Ejecuta pnpm install --frozen-lockfile.\n4. Declara dependencia directa en paquete correcto.\n5. Crea pnpm-workspace.yaml.\n6. Añade paquete local con workspace protocol.\n7. Ejecuta scripts desde raíz y paquete.",
+      "errores_frecuentes": "- Mezclar lockfiles de distintos gestores.\n- No fijar versión de pnpm.\n- Depender de paquete transitivo sin declararlo.\n- Editar pnpm-lock.yaml manualmente.\n- Usar frozen-lockfile en desarrollo esperando que actualice dependencias.\n- No entender límites de workspace.",
+      "evaluacion_aprendizaje": "Entrega monorepo pequeño con dos paquetes y pnpm workspace. Configura CI con frozen lockfile y explica cómo pnpm detecta dependencias no declaradas.",
+      "ejemplos": [
+        {
+          "titulo": "Workspace de aplicación y biblioteca",
+          "contexto": "Un repositorio mantiene una app y una biblioteca UI compartida.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "# pnpm-workspace.yaml\npackages:\n  - 'apps/*'\n  - 'packages/*'\n\n# apps/web/package.json\n{\n  \"dependencies\": {\n    \"@codeguard/ui\": \"workspace:*\"\n  }\n}\n\n# CI\npnpm install --frozen-lockfile\npnpm -r run build",
+          "salida_esperada": "pnpm reconoce paquetes dentro del workspace y resuelve la biblioteca local mediante workspace protocol.",
+          "explicacion": "El workspace comparte lockfile y permite ejecutar scripts recursivamente. La estructura y versión pnpm deben estar fijadas."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Lockfile de pnpm",
+          "enunciado": "¿Cómo se llama el archivo lockfile utilizado por pnpm?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "pnpm-lock.yaml",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Crear workspace pnpm",
+          "enunciado": "Crea pnpm-workspace.yaml con apps/* y packages/*, añade dependencia workspace:* y comando CI con frozen lockfile.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "pnpm-workspace.yaml",
+                "workspace:*",
+                "pnpm install --frozen-lockfile",
+                "pnpm -r run build"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "pnpm",
+          "titulo": "pnpm CLI — install",
+          "url": "https://pnpm.io/cli/install",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://pnpm.io/cli/install",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        },
+        {
+          "publicador": "pnpm",
+          "titulo": "pnpm Workspaces",
+          "url": "https://pnpm.io/workspaces",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://pnpm.io/workspaces",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "Vite.",
+      "objetivos": "- Explicar el servidor de desarrollo y el build de Vite.\n- Configurar scripts, plugins y variables de entorno.\n- Diferenciar dev server, preview y servidor de producción.\n- Evitar exponer secretos mediante variables VITE_.",
+      "conocimientos_previos": "Conocer JavaScript moderno, módulos ES, Node.js, npm/pnpm y estructura de proyectos.",
+      "introduccion": "Vite es una herramienta de desarrollo y build para aplicaciones frontend. Proporciona un servidor rápido con actualización en caliente y genera assets optimizados para producción. Comprender la diferencia entre desarrollo, build y preview evita desplegar por error un servidor de desarrollo.",
+      "teoria_tecnica": "Vite ofrece servidor de desarrollo y proceso de build. Durante desarrollo aprovecha módulos ES nativos del navegador y transforma archivos bajo demanda, con Hot Module Replacement (HMR) para actualizar módulos sin recargar toda la página cuando es posible. Para producción ejecuta build y genera assets optimizados.\n\nLa configuración puede definirse en vite.config.js/ts y admite plugins para frameworks, rutas, CSS y otras transformaciones. Los scripts habituales incluyen vite, vite build y vite preview. preview sirve localmente el resultado de build para verificarlo; no debe asumirse que es un servidor de producción con escalabilidad o seguridad completa.\n\nLas variables de entorno se cargan según modo y prefijo. En proyectos Vite, las variables con prefijo VITE_ se exponen al código cliente mediante import.meta.env. No pongas secretos, contraseñas o tokens privados en variables VITE_; cualquier valor incluido en bundle cliente es público. Las variables no prefijadas permanecen disponibles para configuración/build según contexto, pero no deben asumirse como secretos si se inyectan por otro medio.\n\nVite define base path para despliegues en subdirectorios, alias para imports y opciones de build. Assets estáticos pueden importarse desde módulos o servirse desde public con rutas adecuadas. Comprueba rutas de assets cuando el sitio se publica bajo un prefijo y prueba build con el mismo base path del hosting.\n\nEl dev server no representa el comportamiento de producción en todos los casos. Prueba build y preview, verifica variables de entorno, rutas, assets, code splitting y compatibilidad. Los plugins deben fijarse y mantenerse; revisa dependencias y configuración antes de actualizar versión mayor.",
+      "explicacion_sencilla": "Vite ofrece un servidor de desarrollo rápido y un comando build que genera archivos optimizados. preview permite revisar ese build localmente. Las variables VITE_ llegan al navegador, así que no pueden contener secretos.",
+      "conceptos_fundamentales": "- **Vite dev server:** servidor de desarrollo.\n- **HMR:** actualización de módulos en caliente.\n- **vite build:** genera assets de producción.\n- **vite preview:** previsualiza el build localmente.\n- **vite.config:** configuración y plugins.\n- **import.meta.env:** acceso a variables expuestas.\n- **VITE_ prefix:** variables públicas para cliente.\n- **base:** prefijo de ruta de despliegue.",
+      "aplicaciones_practicas": "1. Crea proyecto con Vite.\n2. Ejecuta dev server.\n3. Modifica módulo y observa HMR.\n4. Configura plugin de framework.\n5. Ejecuta vite build y preview.\n6. Configura base para subdirectorio.\n7. Revisa bundle y variables VITE_.",
+      "errores_frecuentes": "- Desplegar dev server como producción.\n- Creer que preview es hosting de producción.\n- Poner secretos en variables VITE_.\n- Olvidar base path al desplegar en subdirectorio.\n- No probar build de producción.\n- Instalar plugins sin revisar compatibilidad.",
+      "evaluacion_aprendizaje": "Entrega proyecto Vite con scripts dev/build/preview, configuración base y variables públicas. Demuestra build y explica por qué un token privado no puede tener prefijo VITE_.",
+      "ejemplos": [
+        {
+          "titulo": "Scripts Vite y variable pública",
+          "contexto": "Una app necesita URL pública de API y comandos de desarrollo/producción.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "{\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  }\n}\n\n// .env\nVITE_API_BASE=https://api.example.com\n\n// src/config.js\nexport const apiBase = import.meta.env.VITE_API_BASE;",
+          "salida_esperada": "Vite ejecuta servidor de desarrollo, genera build y permite previsualizarlo. apiBase queda disponible en el código cliente.",
+          "explicacion": "Las variables VITE_ se exponen al navegador. La URL base puede ser pública; las claves privadas deben permanecer en servidor."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comando de producción",
+          "enunciado": "¿Qué comando de Vite genera los assets optimizados para producción?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "vite build",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar Vite",
+          "enunciado": "Crea scripts dev/build/preview y lee VITE_API_BASE mediante import.meta.env. Explica por qué no guardarías token privado en VITE_.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "\"dev\": \"vite\"",
+                "\"build\": \"vite build\"",
+                "\"preview\": \"vite preview\"",
+                "import.meta.env",
+                "VITE_"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Vite",
+          "titulo": "Getting Started",
+          "url": "https://vite.dev/guide/",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://vite.dev/guide/",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "ESLint.",
+      "objetivos": "- Explicar análisis estático y reglas de ESLint.\n- Configurar flat config y plugins.\n- Integrar reglas React y Hooks.\n- Diferenciar linting de formateo y corregir errores sin desactivar reglas arbitrariamente.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, módulos, package managers y scripts.",
+      "introduccion": "ESLint analiza código para detectar patrones problemáticos, errores potenciales y convenciones del equipo. No ejecuta la aplicación ni demuestra que funcione, pero ayuda a detectar problemas antes de pruebas. Una configuración clara permite aplicar reglas consistentes en local y CI.",
+      "teoria_tecnica": "ESLint es una herramienta de análisis estático para JavaScript y extensiones mediante parsers/plugins. Lee archivos, construye una representación del código y aplica reglas configuradas. Las reglas pueden ser errores, advertencias o desactivadas. La configuración moderna utiliza flat config en eslint.config.js/mjs/cjs según la versión y el formato del proyecto.\n\nPlugins amplían reglas para React, Hooks, accesibilidad, importaciones y otros dominios. Un parser puede permitir analizar TypeScript o sintaxis adicional; la configuración debe ser compatible con la versión de ESLint y herramientas del proyecto. No copies configuración de versiones antiguas sin revisar migraciones.\n\nESLint puede detectar variables no usadas, errores comunes, dependencias faltantes de Hooks y patrones peligrosos. Las reglas React Hooks ayudan a respetar Rules of Hooks y dependencias de Effects. Las reglas no sustituyen pruebas, typecheck ni revisión de diseño.\n\nESLint no es un formateador general. Puede aplicar autofixes seguros con `--fix`, pero el formato de estilo suele delegarse a Prettier u otra herramienta. eslint-config-prettier puede desactivar reglas que entran en conflicto con Prettier. Mantén una fuente clara para cada responsabilidad.\n\nNo desactives una regla globalmente solo porque una línea falla. Lee el diagnóstico, corrige causa y utiliza comentario disable localizado con justificación cuando exista excepción legítima. Configura scripts lint y lint:fix; en CI ejecuta modo sin modificar archivos y falla ante errores.",
+      "explicacion_sencilla": "ESLint revisa el código sin ejecutarlo y señala patrones problemáticos. Puede detectar variables sin uso o violaciones de reglas de Hooks. No reemplaza pruebas ni es el formateador principal.",
+      "conceptos_fundamentales": "- **Linting:** análisis estático de patrones de código.\n- **Rule:** regla que reporta un patrón.\n- **Flat config:** formato moderno de configuración ESLint.\n- **Parser:** interpreta sintaxis del código.\n- **Plugin:** conjunto de reglas/funcionalidades.\n- **Autofix:** corrección automática de ciertos problemas.\n- **eslint-config-prettier:** evita conflictos de formato.",
+      "aplicaciones_practicas": "1. Instala ESLint localmente.\n2. Crea eslint.config.js.\n3. Añade plugin de React y Hooks.\n4. Ejecuta lint y revisa diagnóstico.\n5. Usa --fix en problemas seguros.\n6. Integra lint en CI.\n7. Justifica excepciones disable.",
+      "errores_frecuentes": "- Usar configuración antigua incompatible con versión.\n- Desactivar reglas globalmente para silenciar errores.\n- Confundir linting con typecheck o pruebas.\n- Usar ESLint como formateador principal sin política.\n- No incluir plugins necesarios para React/Hooks.\n- Ejecutar autofix sin revisar cambios.",
+      "evaluacion_aprendizaje": "Entrega configuración flat de ESLint con reglas React Hooks y scripts lint/lint:fix. Incluye ejemplo de diagnóstico y corrige la causa sin desactivar la regla.",
+      "ejemplos": [
+        {
+          "titulo": "Integrar ESLint en scripts",
+          "contexto": "El proyecto ejecuta lint local y en CI.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "{\n  \"scripts\": {\n    \"lint\": \"eslint .\",\n    \"lint:fix\": \"eslint . --fix\"\n  }\n}\n\n// eslint.config.js — esquema ilustrativo\nexport default [\n  {\n    files: ['**/*.{js,jsx,ts,tsx}'],\n    rules: {\n      'no-unused-vars': 'warn'\n    }\n  }\n];",
+          "salida_esperada": "npm run lint analiza el proyecto; lint:fix aplica correcciones automáticas disponibles.",
+          "explicacion": "La sintaxis exacta de flat config y plugins debe ajustarse a la versión instalada. CI debe ejecutar lint sin --fix."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Análisis estático",
+          "enunciado": "¿Qué tipo de análisis realiza ESLint sin ejecutar el programa?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "static analysis",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar lint",
+          "enunciado": "Crea scripts lint y lint:fix y archivo eslint.config.js con reglas. Explica por qué CI no debe usar --fix como validación.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "\"lint\": \"eslint .\"",
+                "--fix",
+                "eslint.config.js",
+                "rules:",
+                "'no-unused-vars'"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "ESLint",
+          "titulo": "Getting Started",
+          "url": "https://eslint.org/docs/latest/use/getting-started",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://eslint.org/docs/latest/use/getting-started",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        },
+        {
+          "publicador": "ESLint",
+          "titulo": "Configuration Files",
+          "url": "https://eslint.org/docs/latest/use/configure/configuration-files",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://eslint.org/docs/latest/use/configure/configuration-files",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "Prettier.",
+      "objetivos": "- Explicar el propósito del formateo automático.\n- Configurar Prettier y archivos ignore.\n- Integrarlo con editor, package manager y CI.\n- Evitar conflictos entre reglas de ESLint y Prettier.",
+      "conocimientos_previos": "Conocer JavaScript/TypeScript, package managers, ESLint y scripts.",
+      "introduccion": "Los equipos pueden tener estilos de formato distintos aunque el código funcione. Prettier aplica reglas consistentes automáticamente para reducir discusiones sobre comillas, espacios, saltos de línea y organización visual. Su objetivo es formato, no análisis semántico.",
+      "teoria_tecnica": "Prettier es un formateador de código opinionated. Analiza sintaxis y reescribe archivos para ajustarlos a un conjunto de reglas de formato. Soporta JavaScript, TypeScript, JSX, JSON, CSS, HTML, Markdown y otros lenguajes mediante parsers/plugins.\n\nLa configuración puede definirse en .prettierrc, prettier.config.js o package.json, según formato soportado. Opciones frecuentes incluyen semi, singleQuote, tabWidth, trailingComma y printWidth. .prettierignore excluye archivos generados, dependencias y contenido que no debe reformatearse.\n\nPrettier puede ejecutarse con `prettier --write` para modificar archivos y `prettier --check` para comprobar formato sin escribir. Integra el formateador en editor al guardar y en CI para evitar diferencias entre equipos. Fija versión como dependencia de desarrollo y revisa cambios masivos al actualizar.\n\nPrettier no detecta errores lógicos, no valida tipos y no reemplaza ESLint. eslint-config-prettier desactiva reglas de ESLint que entran en conflicto con Prettier. No necesitas duplicar reglas de formato en ESLint si Prettier es la autoridad.\n\nNo reformatees archivos generados o snapshots si no corresponde. Evita desactivar formato en bloques grandes sin motivo. Un equipo debe acordar configuración y aplicarla de forma automática para mantener diffs pequeños.",
+      "explicacion_sencilla": "Prettier da formato consistente al código. No comprueba si la lógica es correcta; solo organiza espacios, comillas, saltos de línea y otros aspectos de presentación.",
+      "conceptos_fundamentales": "- **Formatter:** herramienta que reescribe formato.\n- **Prettier config:** opciones del formateador.\n- **.prettierignore:** archivos excluidos.\n- **--write:** aplica formato.\n- **--check:** verifica formato sin modificar.\n- **eslint-config-prettier:** desactiva reglas conflictivas.\n- **Opinionated:** aplica decisiones de estilo consistentes.",
+      "aplicaciones_practicas": "1. Instala Prettier como devDependency.\n2. Crea configuración.\n3. Añade .prettierignore.\n4. Ejecuta --write en archivos.\n5. Ejecuta --check en CI.\n6. Configura editor al guardar.\n7. Combina con ESLint sin reglas duplicadas.",
+      "errores_frecuentes": "- Esperar que Prettier detecte bugs.\n- No fijar versión de Prettier.\n- Ejecutar --write en CI como si fuera validación.\n- Formatear node_modules o archivos generados.\n- Mantener reglas ESLint que contradicen Prettier.\n- Configurar distintos formatos por editor.",
+      "evaluacion_aprendizaje": "Entrega configuración Prettier, ignore y scripts format/format:check. Integra verificación en CI y explica qué problemas detecta ESLint que Prettier no detecta.",
+      "ejemplos": [
+        {
+          "titulo": "Formato automático y verificación",
+          "contexto": "El proyecto necesita aplicar formato local y comprobarlo en CI.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "{\n  \"scripts\": {\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\"\n  }\n}\n\n// .prettierrc\n{\n  \"singleQuote\": true,\n  \"semi\": true,\n  \"printWidth\": 100\n}\n\n// .prettierignore\nnode_modules\nbuild\ndist",
+          "salida_esperada": "El desarrollador ejecuta format para modificar archivos y CI usa format:check para detectar diferencias sin cambiarlas.",
+          "explicacion": "La configuración se comparte. Prettier formatea, mientras ESLint analiza reglas de código."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Comprobar formato",
+          "enunciado": "¿Qué flag de Prettier comprueba el formato sin escribir cambios?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "--check",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Configurar Prettier",
+          "enunciado": "Crea .prettierrc, .prettierignore y scripts format/format:check. Explica diferencia entre --write y --check.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "prettier --write",
+                "prettier --check",
+                ".prettierrc",
+                ".prettierignore"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Prettier",
+          "titulo": "Install",
+          "url": "https://prettier.io/docs/install",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://prettier.io/docs/install",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        },
+        {
+          "publicador": "Prettier",
+          "titulo": "Options",
+          "url": "https://prettier.io/docs/options",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://prettier.io/docs/options",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "Tailwind CSS.",
+      "objetivos": "- Explicar el enfoque utility-first de Tailwind.\n- Aplicar clases responsivas y variantes de estado.\n- Configurar tokens y temas de diseño.\n- Mantener semántica, accesibilidad y clases detectables por el proceso de build.",
+      "conocimientos_previos": "Conocer HTML, CSS, responsive design, componentes React y herramientas de build.",
+      "introduccion": "Tailwind CSS ofrece clases de utilidad para construir interfaces directamente en el marcado. En lugar de escribir una clase CSS nueva para cada componente, combinas utilidades de espaciado, color, tipografía, layout y estados. Su uso requiere un sistema de diseño coherente y atención a la legibilidad del markup.",
+      "teoria_tecnica": "Tailwind CSS es un framework utility-first que proporciona clases pequeñas para aplicar propiedades CSS. Las clases se combinan en el markup o JSX, por ejemplo flex, gap, p-4, text-sm y rounded. El proceso de build detecta clases utilizadas y genera CSS correspondiente, reduciendo estilos no usados según configuración y versión.\n\nLas variantes permiten aplicar estilos por breakpoint, estado, preferencia y contexto, por ejemplo md:, hover:, focus-visible: y dark:. El diseño responsive parte de una base y agrega reglas para breakpoints mayores según configuración. No supongas que cada breakpoint representa un dispositivo concreto; adapta al contenido.\n\nLos tokens de tema permiten definir colores, spacing, tipografía y otras decisiones compartidas. Mantén consistencia con el design system en lugar de elegir valores arbitrarios en cada componente. Las clases de utilidad no sustituyen componentes reutilizables: puedes crear componentes React que encapsulen combinaciones repetidas.\n\nEl proceso de detección necesita encontrar nombres de clases en los archivos fuente. Construir nombres dinámicos como `bg-${color}-500` puede impedir que el escáner identifique todas las clases, según versión/configuración. Prefiere mapas explícitos de variantes o mecanismos de safelist/source registration documentados.\n\nTailwind no garantiza accesibilidad. Debes seguir utilizando elementos semánticos, labels, estados de foco, contraste y navegación por teclado. No uses clases para ocultar etiquetas necesarias ni dependas solo del color para comunicar estado. Las utilidades permiten estilos rápidos, pero el diseño debe seguir teniendo jerarquía y consistencia.\n\nLa configuración y el motor de build han evolucionado entre versiones principales. Sigue la documentación de la versión fijada y no mezcles instrucciones de Tailwind 3 y 4 sin verificar.",
+      "explicacion_sencilla": "Tailwind permite construir estilos combinando clases pequeñas en el HTML o JSX. Las variantes como md: y hover: aplican estilos según tamaño o estado. Debes mantener diseño coherente y accesible.",
+      "conceptos_fundamentales": "- **Utility-first:** clases pequeñas que representan reglas CSS.\n- **Responsive variant:** prefijo por breakpoint.\n- **State variant:** prefijo como hover/focus.\n- **Design tokens:** valores compartidos de diseño.\n- **Class detection:** proceso que encuentra clases usadas.\n- **Dynamic class risk:** nombres construidos que el build no detecta.\n- **Semantic HTML:** estructura accesible independiente del estilo.",
+      "aplicaciones_practicas": "1. Construye card con utilidades de layout.\n2. Añade breakpoint responsive.\n3. Añade hover y focus-visible.\n4. Define tokens de tema.\n5. Crea mapa explícito de variantes.\n6. Comprueba CSS generado.\n7. Audita contraste, teclado y semántica.",
+      "errores_frecuentes": "- Construir clases dinámicas no detectables por build.\n- Mezclar instrucciones de versiones Tailwind distintas.\n- Utilizar clases sin sistema de diseño.\n- Creer que Tailwind garantiza accesibilidad.\n- Olvidar focus-visible y estados interactivos.\n- Usar solo color para comunicar estado.",
+      "evaluacion_aprendizaje": "Entrega tarjeta responsive con estados hover/focus y tokens del proyecto. Incluye HTML semántico, labels y contraste. Explica cómo evitar clases dinámicas no detectadas por build.",
+      "ejemplos": [
+        {
+          "titulo": "Tarjeta responsive con utilidades",
+          "contexto": "Una tarjeta debe adaptarse a móvil y escritorio y mantener foco visible.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "<article class=\"rounded-xl border p-4 shadow-sm md:flex md:items-center md:gap-6\">\n  <div class=\"min-w-0 flex-1\">\n    <h2 class=\"text-lg font-semibold\">Fundamentos de CSS</h2>\n    <p class=\"mt-2 text-sm text-slate-600\">Aprende layout y responsive design.</p>\n  </div>\n  <a class=\"mt-4 inline-flex rounded-md px-4 py-2 font-medium focus-visible:outline-2 md:mt-0\" href=\"/cursos/css\">\n    Ver curso\n  </a>\n</article>",
+          "salida_esperada": "En pantallas pequeñas el contenido se apila; desde md se organiza en fila. El enlace conserva foco visible y semántica.",
+          "explicacion": "Las clases expresan utilidades y variantes responsive. El estilo no reemplaza la estructura semántica del article y el enlace."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Prefijo responsive",
+          "enunciado": "¿Qué tipo de variante de Tailwind aplica estilos a partir de un breakpoint?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "responsive variant",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Construir componente responsive",
+          "enunciado": "Crea tarjeta con utilidades de espaciado, tipografía, layout responsive y focus-visible. Usa elemento semántico y enlace real.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "rounded-xl",
+                "p-4",
+                "md:flex",
+                "focus-visible:",
+                "<article",
+                "<a "
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "Tailwind CSS",
+          "titulo": "Installation",
+          "url": "https://tailwindcss.com/docs/installation",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://tailwindcss.com/docs/installation",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        },
+        {
+          "publicador": "Tailwind CSS",
+          "titulo": "Responsive Design",
+          "url": "https://tailwindcss.com/docs/responsive-design",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://tailwindcss.com/docs/responsive-design",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    },
+    {
+      "etapa": 12,
+      "modulo": "12.8",
+      "nivel": "intermedio",
+      "videos": [],
+      "bibliografia_complementaria": "Fija versiones de herramientas y consulta su documentación oficial. Los comandos pueden variar entre versiones principales. Automatiza instalación, lint, formato, build y pruebas en CI; nunca publiques secretos en variables expuestas al navegador.",
+      "leccion": "React DevTools.",
+      "objetivos": "- Instalar y utilizar React Developer Tools.\n- Inspeccionar árbol de componentes, props, state y context.\n- Analizar renderizados y rendimiento con Profiler.\n- Depurar sin modificar el estado interno desde herramientas como solución permanente.",
+      "conocimientos_previos": "Conocer React, componentes, props, state, Hooks y herramientas de desarrollo del navegador.",
+      "introduccion": "Cuando una interfaz React no se actualiza como esperas, inspeccionar solo el DOM puede ocultar el origen del problema. React Developer Tools permite ver el árbol de componentes, sus props, estado y contexto. Profiler ayuda a identificar renderizados costosos y optimizar con evidencia.",
+      "teoria_tecnica": "React Developer Tools es una extensión y conjunto de herramientas para navegadores que permite inspeccionar aplicaciones React. El panel Components muestra el árbol de componentes, props, state, context y Hooks asociados. Permite seleccionar componentes y localizar su representación en el DOM cuando corresponde.\n\nEl panel Profiler registra renderizados durante una interacción y ayuda a identificar qué componentes se renderizan, cuánto tiempo consumen y qué actualizaciones provocan trabajo. El profiling tiene costo y debe utilizarse para investigar escenarios representativos; no optimices solo porque un componente renderiza varias veces.\n\nLa herramienta puede mostrar cambios de props/state/context y ayudar a detectar componentes que reciben objetos nuevos en cada render. React puede renderizar componentes por múltiples motivos legítimos, incluidos Strict Mode en desarrollo, actualizaciones de contexto y cambios de estado. Un render no equivale necesariamente a una mutación DOM ni a un problema de rendimiento.\n\nLa opción de inspección puede permitir modificar valores durante depuración, pero esos cambios no son una estrategia de estado de la aplicación ni deben considerarse persistentes. Corrige el origen en el código y añade pruebas. No dependas de DevTools para modificar datos reales de usuarios.\n\nPara optimizar, mide con Profiler, identifica causa, utiliza memo/useMemo/useCallback solo cuando aporten valor, reduce trabajo y vuelve a medir. No memorices todo preventivamente: las optimizaciones pueden añadir complejidad y no siempre reducen costo. Combina React DevTools con Performance panel del navegador para analizar layout, scripting y red.",
+      "explicacion_sencilla": "React DevTools permite ver qué componentes forman la aplicación y qué props, state y Hooks utilizan. Profiler ayuda a descubrir qué renderizados consumen tiempo antes de optimizar.",
+      "conceptos_fundamentales": "- **Components panel:** inspección del árbol React.\n- **Props/state/context:** datos que utiliza cada componente.\n- **Hooks inspection:** valores de Hooks.\n- **Profiler:** registra renderizados y tiempos.\n- **Commit:** actualización confirmada de React.\n- **Performance panel:** análisis general de navegador.\n- **Memoization:** optimización que debe justificarse con medición.",
+      "aplicaciones_practicas": "1. Instala React Developer Tools.\n2. Inspecciona árbol de componentes.\n3. Localiza props y state.\n4. Registra interacción con Profiler.\n5. Identifica componente costoso.\n6. Aplica optimización medida.\n7. Vuelve a perfilar y compara.",
+      "errores_frecuentes": "- Optimizar sin medir.\n- Creer que cada render produce cambios DOM.\n- Confundir render adicional de Strict Mode con bug de producción.\n- Utilizar edición de state en DevTools como solución.\n- Memorizar todos los componentes preventivamente.\n- Ignorar trabajo de layout/red al analizar rendimiento.",
+      "evaluacion_aprendizaje": "Entrega análisis de una interacción mediante Components y Profiler. Identifica componente con trabajo innecesario, propone mejora y compara mediciones antes/después.",
+      "ejemplos": [
+        {
+          "titulo": "Investigar un render costoso",
+          "contexto": "Un catálogo se vuelve lento al filtrar una lista grande.",
+          "lenguaje": "Shell / JavaScript / CSS",
+          "codigo": "// Instrumentación de una interacción\nfunction Catalogo({ cursos, consulta }) {\n  const visibles = cursos.filter(curso => curso.titulo.includes(consulta));\n  return <ul>{visibles.map(curso => <li key={curso.id}>{curso.titulo}</li>)}</ul>;\n}\n\n// Flujo de depuración:\n// 1. Abrir React DevTools > Profiler.\n// 2. Grabar el cambio de consulta.\n// 3. Identificar componentes que consumen más tiempo.\n// 4. Medir de nuevo tras reducir trabajo o estabilizar props.",
+          "salida_esperada": "Profiler permite localizar el trabajo costoso durante la interacción y comparar después de una mejora.",
+          "explicacion": "El ejemplo es una guía de diagnóstico: no asumas que useMemo es necesario. Primero mide y determina si el filtro o un descendiente es realmente costoso."
+        }
+      ],
+      "ejercicios": [
+        {
+          "titulo": "Herramienta de perfilado",
+          "enunciado": "¿Qué panel de React Developer Tools permite registrar renderizados y medir su costo?",
+          "instrucciones": "Escribe únicamente la respuesta solicitada.",
+          "nivel": "intermedio",
+          "obligatorio": false,
+          "evaluador": {
+            "tipo": "respuesta_exacta",
+            "configuracion": {
+              "respuesta_esperada": "Profiler",
+              "sensible_mayusculas": false,
+              "normalizar_espacios": true
+            },
+            "permite_completar_leccion": false
+          }
+        },
+        {
+          "titulo": "Perfilar una interacción",
+          "enunciado": "Describe cómo grabar filtrado de catálogo en Profiler, identificar componentes costosos y medir después de una mejora.",
+          "instrucciones": "Entrega configuración o comandos y explica su propósito. La coincidencia de fragmentos no demuestra que el entorno esté instalado o que CI funcione; ejecuta los comandos en un proyecto de prueba y verifica versiones/salida.",
+          "nivel": "intermedio",
+          "obligatorio": true,
+          "evaluador": {
+            "tipo": "codigo_contiene",
+            "configuracion": {
+              "fragmentos_requeridos": [
+                "Profiler",
+                "Components",
+                "render",
+                "medir",
+                "useMemo"
+              ],
+              "fragmentos_prohibidos": []
+            },
+            "permite_completar_leccion": false
+          }
+        }
+      ],
+      "fuentes": [
+        {
+          "publicador": "React",
+          "titulo": "React Developer Tools",
+          "url": "https://react.dev/learn/react-developer-tools",
+          "edicion": "Consultado 2026-12-21",
+          "licencia": "Solo referencia",
+          "evidencia": "https://react.dev/learn/react-developer-tools",
+          "nota": "Documentación oficial de la herramienta para consulta y atribución; comandos/opciones deben verificarse con la versión fijada."
+        }
+      ]
+    }
+  ]
+}
